@@ -3,17 +3,17 @@
 Module declaring test jars as compile-time dependencies, so that they are transitively added to the test classpath, when this 
 module is added a test dependency.
 This avoids having to explicitly declare all transitive dependencies, which can be quite annoying. For instance to use 
-[`TestConfig`](../config/src/test/java/io/lavyzon/commons/config/TestConfig.java), the following transitive dependencies are required, on top of 
-the `io.lavyzon.common:config`:
+[`TestConfig`](../config/src/test/java/dev/apres/commons/config/TestConfig.java), the following transitive dependencies are required, on top of 
+the `dev.apres.common:config`:
 
-* `io.lavyzon.common:serde.jackson.yaml:test-jar`
-* `io.lavyzon.common:serde.jackson.yaml`
-* `io.lavyzon.common:serde.jackson.common:test-jar`
-* `io.lavyzon.common:serde.jackson.common`
-* `io.lavyzon.common:serde.api:test-jar`
-* `io.lavyzon.common:serde.api`
-* `io.lavyzon.common:model.api:test-jar`
-* `io.lavyzon.common:model.api`
-* `io.lavyzon.common:core:test-jar`
-* `io.lavyzon.common:core`
+* `dev.apres.common:serde.jackson.yaml:test-jar`
+* `dev.apres.common:serde.jackson.yaml`
+* `dev.apres.common:serde.jackson.common:test-jar`
+* `dev.apres.common:serde.jackson.common`
+* `dev.apres.common:serde.api:test-jar`
+* `dev.apres.common:serde.api`
+* `dev.apres.common:model.api:test-jar`
+* `dev.apres.common:model.api`
+* `dev.apres.common:core:test-jar`
+* `dev.apres.common:core`
 * `nl.jqno.equalsverifier:equalsverifier`

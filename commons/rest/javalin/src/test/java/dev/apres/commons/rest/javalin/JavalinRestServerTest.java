@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.javalin;
+package dev.apres.commons.rest.javalin;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -16,11 +16,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.rest._RestConfig;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.rest._RestConfig;
+import dev.apres.commons.test.BaseTest;
 
 class JavalinRestServerTest extends BaseTest {
 

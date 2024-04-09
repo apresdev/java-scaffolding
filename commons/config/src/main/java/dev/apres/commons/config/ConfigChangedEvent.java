@@ -1,6 +1,6 @@
-package io.lavyzon.commons.config;
+package dev.apres.commons.config;
 
-import io.lavyzon.commons.pubsub.Event;
+import dev.apres.commons.pubsub.Event;
 
 /**
  * An {@link Event} tracking a change in configuration.

@@ -1,13 +1,13 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
 import java.time.ZonedDateTime;
 import java.time.temporal.TemporalAccessor;
 import java.util.Comparator;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.flags.Flags;
-import io.lavyzon.commons.type.DateType;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.flags.Flags;
+import dev.apres.commons.type.DateType;
 
 /**
  * A {@link Range} for {@link TemporalAccessor} (dates or times).

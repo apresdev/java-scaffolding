@@ -1,4 +1,4 @@
-package io.lavyzon.commons.date;
+package dev.apres.commons.date;
 
 import javax.inject.Singleton;
 

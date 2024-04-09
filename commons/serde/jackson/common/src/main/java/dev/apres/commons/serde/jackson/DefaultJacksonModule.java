@@ -1,14 +1,14 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import dagger.Module;
 
-import io.lavyzon.commons.model.ImmutableModelModule;
-import io.lavyzon.commons.serde.jackson.JacksonModule.BlackbirdJacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonModule.GuavaJacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonModule.Jdk8JacksonModule;
-import io.lavyzon.commons.serde.jackson.config.ConfiguratorModule.DefaultConfiguratorModule;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializerModule;
-import io.lavyzon.commons.serde.jackson.polymorphism.JacksonPolymorphicModule;
+import dev.apres.commons.model.ImmutableModelModule;
+import dev.apres.commons.serde.jackson.JacksonModule.BlackbirdJacksonModule;
+import dev.apres.commons.serde.jackson.JacksonModule.GuavaJacksonModule;
+import dev.apres.commons.serde.jackson.JacksonModule.Jdk8JacksonModule;
+import dev.apres.commons.serde.jackson.config.ConfiguratorModule.DefaultConfiguratorModule;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializerModule;
+import dev.apres.commons.serde.jackson.polymorphism.JacksonPolymorphicModule;
 
 /**
  * Dagger module to include to use Jackson (de)serializers with the default configuration.

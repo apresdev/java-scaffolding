@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.smile;
+package dev.apres.commons.serde.jackson.smile;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -12,18 +12,18 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.date.DatesModule;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.serde.Deserializer.ByteSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.TestJacksonSerdeSupport;
-import io.lavyzon.commons.serde.jackson.smile.SmileModule.Smile;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.date.DatesModule;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.TestJacksonSerdeSupport;
+import dev.apres.commons.serde.jackson.smile.SmileModule.Smile;
+import dev.apres.commons.test.BaseTest;
 
 class SmileSerdeTest extends BaseTest implements TestJacksonSerdeSupport {
 

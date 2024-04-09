@@ -1,6 +1,6 @@
-package io.lavyzon.commons.app.generator;
+package dev.apres.commons.app.generator;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class ComponentGeneratorTest extends BaseTest implements TestUtilities {}

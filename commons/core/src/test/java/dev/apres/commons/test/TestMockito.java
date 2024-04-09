@@ -1,4 +1,4 @@
-package io.lavyzon.commons.test;
+package dev.apres.commons.test;
 
 import java.util.List;
 

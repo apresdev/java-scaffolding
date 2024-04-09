@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.polymorphism;
+package dev.apres.commons.serde.jackson.polymorphism;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

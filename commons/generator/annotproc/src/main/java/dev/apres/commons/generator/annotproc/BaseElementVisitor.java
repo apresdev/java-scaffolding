@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.util.Optional;
 import javax.lang.model.element.Element;
@@ -9,8 +9,8 @@ import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.TypeParameterElement;
 import javax.lang.model.element.VariableElement;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 // base element visitor that either ignores visited element by default, or fails if subclasses don't handle the element
 public abstract class BaseElementVisitor<R, C> implements ElementVisitor<Optional<R>, C> {

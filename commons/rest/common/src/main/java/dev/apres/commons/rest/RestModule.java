@@ -1,10 +1,10 @@
-package io.lavyzon.commons.rest;
+package dev.apres.commons.rest;
 
 import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.IntoSet;
 
-import io.lavyzon.commons.lifecycle.Initializable;
+import dev.apres.commons.lifecycle.Initializable;
 
 @Module
 public interface RestModule {

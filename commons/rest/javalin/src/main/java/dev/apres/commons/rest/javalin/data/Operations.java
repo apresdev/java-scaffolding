@@ -1,10 +1,10 @@
-package io.lavyzon.commons.rest.javalin.data;
+package dev.apres.commons.rest.javalin.data;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
 
 @Model
 public interface Operations {

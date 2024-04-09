@@ -1,9 +1,9 @@
-package io.lavyzon.commons.concurrent;
+package dev.apres.commons.concurrent;
 
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.exception.UnsupportedBranchException;
 
 /* default */ class ComputedReference<T> implements LazyReference<T> {
 

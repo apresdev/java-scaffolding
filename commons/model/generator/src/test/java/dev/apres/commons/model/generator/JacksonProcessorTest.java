@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import javax.lang.model.element.TypeElement;
 
@@ -8,11 +8,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.test.BaseTest;
 
 class JacksonProcessorTest extends BaseTest {
 

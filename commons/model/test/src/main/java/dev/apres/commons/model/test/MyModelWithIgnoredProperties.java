@@ -1,9 +1,9 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model;
 
 @Model(ignore = { "str1", "str2" })
 public interface MyModelWithIgnoredProperties {

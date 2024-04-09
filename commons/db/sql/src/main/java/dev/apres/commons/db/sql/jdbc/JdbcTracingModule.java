@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import javax.inject.Singleton;
 

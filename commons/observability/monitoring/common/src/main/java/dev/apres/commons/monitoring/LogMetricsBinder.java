@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
@@ -11,7 +11,7 @@ import io.micrometer.core.instrument.binder.MeterBinder;
 import io.micrometer.core.instrument.binder.logging.Log4j2Metrics;
 import io.micrometer.core.instrument.binder.logging.LogbackMetrics;
 
-import io.lavyzon.commons.util.Classes;
+import dev.apres.commons.util.Classes;
 
 @Singleton
 /* default */ class LogMetricsBinder implements MetricsBinder {

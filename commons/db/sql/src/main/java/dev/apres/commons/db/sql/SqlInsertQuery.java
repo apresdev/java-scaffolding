@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -7,9 +7,9 @@ import java.util.List;
 import com.google.common.base.Joiner;
 import com.google.common.collect.Lists;
 
-import io.lavyzon.commons.db.sql.SqlQuery.SqlParameter;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.util.Loop;
 
 /**
  * Utility to build a SQL insert query for multiple records.

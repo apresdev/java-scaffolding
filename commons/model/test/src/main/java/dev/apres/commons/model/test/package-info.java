@@ -1,4 +1,4 @@
 @PluralDictionary({ "person:people", "man:men", "woman:women" })
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
-import io.lavyzon.commons.model.annotation.Model.PluralDictionary;
+import dev.apres.commons.model.annotation.Model.PluralDictionary;

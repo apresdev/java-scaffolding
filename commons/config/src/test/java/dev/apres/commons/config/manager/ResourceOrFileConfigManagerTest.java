@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.AfterEach;
@@ -8,15 +8,15 @@ import org.mockito.Mock;
 import org.mockito.MockedConstruction;
 import org.mockito.stubbing.Answer;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.EmptyAppConfig;
-import io.lavyzon.commons.config._EmptyAppConfig;
-import io.lavyzon.commons.config.common._SystemConfig;
-import io.lavyzon.commons.property.Property;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.version.Version;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.EmptyAppConfig;
+import dev.apres.commons.config._EmptyAppConfig;
+import dev.apres.commons.config.common._SystemConfig;
+import dev.apres.commons.property.Property;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.version.Version;
 
 class ResourceOrFileConfigManagerTest extends BaseTest {
 

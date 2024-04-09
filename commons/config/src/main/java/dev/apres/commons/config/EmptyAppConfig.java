@@ -1,6 +1,6 @@
-package io.lavyzon.commons.config;
+package dev.apres.commons.config;
 
-import io.lavyzon.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model;
 
 /**
  * An empty configuration for applications that do not need any configuration.

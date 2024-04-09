@@ -1,4 +1,4 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
@@ -9,7 +9,7 @@ interface WriteOnlyRegistry<K, V> {
   /**
    * Registers the provided {@code value} under the given {@code key} in the registry.
    *
-   * <p>If there is already a value registered for the key, this will throw an {@link io.lavyzon.commons.exception.InvalidArgumentException}.
+   * <p>If there is already a value registered for the key, this will throw an {@link dev.apres.commons.exception.InvalidArgumentException}.
    *
    * @param key the key to register the value under
    * @param value the value to register
@@ -19,7 +19,7 @@ interface WriteOnlyRegistry<K, V> {
   /**
    * Registers all the values in the provided map in the registry.
    *
-   * <p>If there is already a value registered for one of the keys, this will throw an {@link io.lavyzon.commons.exception.InvalidArgumentException}.
+   * <p>If there is already a value registered for one of the keys, this will throw an {@link dev.apres.commons.exception.InvalidArgumentException}.
    *
    * @param entries the entries to register
    */

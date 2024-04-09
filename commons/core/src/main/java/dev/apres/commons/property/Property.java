@@ -1,4 +1,4 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
 import java.util.List;
 import java.util.Objects;
@@ -9,8 +9,8 @@ import com.google.common.base.Joiner;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 /**
  * Wrapper around a nested property name using {@code .} (dot) as the default separator.

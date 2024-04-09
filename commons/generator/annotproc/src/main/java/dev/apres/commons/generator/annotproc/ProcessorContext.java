@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -30,11 +30,11 @@ import javax.tools.StandardLocation;
 
 import com.squareup.javapoet.ClassName;
 
-import io.lavyzon.commons.concurrent.LazyReference;
-import io.lavyzon.commons.message.Message;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.commons.message.Message;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 // a wrapper around the annotation processor context provided by the compiler
 @SuppressWarnings({ "PMD.GuardLogStatement", "PMD.ExcessiveImports" })

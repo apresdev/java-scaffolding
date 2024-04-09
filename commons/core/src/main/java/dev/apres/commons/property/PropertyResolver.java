@@ -1,4 +1,4 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
 import java.util.Iterator;
 import java.util.Map;
@@ -8,10 +8,10 @@ import javax.annotation.Nullable;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.Null;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.message.SimpleMessage;
 
 /**
  * Utility to access the property of a POJO by its name, including nested properties.

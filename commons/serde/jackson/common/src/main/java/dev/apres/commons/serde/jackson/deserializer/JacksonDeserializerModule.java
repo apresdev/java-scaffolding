@@ -1,13 +1,13 @@
-package io.lavyzon.commons.serde.jackson.deserializer;
+package dev.apres.commons.serde.jackson.deserializer;
 
 import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.ClassKey;
 import dagger.multibindings.IntoMap;
 
-import io.lavyzon.commons.serde.Deserializer.ByteSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
 
 @Module
 public interface JacksonDeserializerModule {

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -17,16 +17,16 @@ import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.TypeSpec;
 import com.squareup.javapoet.TypeSpec.Builder;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.annotproc.RecursiveInterfaceVisitor;
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.PluralDictionary;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.annotproc.RecursiveInterfaceVisitor;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.PluralDictionary;
+import dev.apres.commons.util.Check;
 
 // wrapper around a generated class by the processor
 @SuppressWarnings("PMD.GuardLogStatement")

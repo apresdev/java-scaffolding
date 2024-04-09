@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.duckdb;
+package dev.apres.commons.db.duckdb;
 
 import java.nio.file.Path;
 
@@ -8,10 +8,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.SimpleType;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.SimpleType;
 
 class DuckDbConnectorReadOnlyTest extends BaseTest {
 

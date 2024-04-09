@@ -4,9 +4,9 @@ Provides automatic configuration for tracing using [Micrometer Tracing](https://
 implementation using Open Telemetry. To use it:
 
 * make the `AppConfig` implement `OtelTracedAppConfig`
-* include [`OtelModule`](otel/src/main/java/io/lavyzon/commons/tracing/otel/OtelModule.java) in the Dagger graph
+* include [`OtelModule`](otel/src/main/java/dev/apres/commons/tracing/otel/OtelModule.java) in the Dagger graph
 * include `OtelTracerModule` to use the default Open Telemetry SDK configuration, or provide your own
-  [`OpenTelemetryConfigurator`](otel/src/main/java/io/lavyzon/commons/tracing/otel/OpenTelemetryConfigurator.java)
+  [`OpenTelemetryConfigurator`](otel/src/main/java/dev/apres/commons/tracing/otel/OpenTelemetryConfigurator.java)
 * include `OtelSlf4jListenerModule` if you want the `trace-id` and `span-id` to be added to the MDC
 * include `OtelW3cPropagatorsModule` if you want to use the W3C propagators
 

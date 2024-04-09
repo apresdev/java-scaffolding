@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.generator;
+package dev.apres.commons.app.generator;
 
 import java.util.Collection;
 import java.util.Set;
@@ -17,15 +17,15 @@ import com.google.auto.service.AutoService;
 import com.google.common.collect.Sets;
 import com.squareup.javapoet.ClassName;
 
-import io.lavyzon.commons.app.bootstrap.App;
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.app.bootstrap.App;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.SimpleMessage;
 
-@SupportedAnnotationTypes({ "io.lavyzon.commons.app.bootstrap.App", "io.lavyzon.commons.app.bootstrap.App.Config" })
+@SupportedAnnotationTypes({ "dev.apres.commons.app.bootstrap.App", "dev.apres.commons.app.bootstrap.App.Config" })
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 @AutoService(Processor.class)
 @SuppressWarnings("PMD.GuardLogStatement")

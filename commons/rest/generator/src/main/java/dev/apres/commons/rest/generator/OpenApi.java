@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.generator;
+package dev.apres.commons.rest.generator;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

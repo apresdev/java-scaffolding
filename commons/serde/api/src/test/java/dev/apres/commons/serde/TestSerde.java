@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -32,17 +32,17 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.date.TestDates;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.io.OutputStreamSupplier;
-import io.lavyzon.commons.serde.Deserializer.ByteSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.SerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.serde.Serializer.SerializedOutput;
-import io.lavyzon.commons.type.TypeWrapper;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.date.TestDates;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.io.OutputStreamSupplier;
+import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
+import dev.apres.commons.serde.Deserializer.SerializedInput;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.Serializer.SerializedOutput;
+import dev.apres.commons.type.TypeWrapper;
+import dev.apres.commons.util.Loop;
 
 @TestInstance(Lifecycle.PER_CLASS)
 public interface TestSerde extends TestDates {

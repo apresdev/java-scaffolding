@@ -1,6 +1,6 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
-import io.lavyzon.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model;
 
 @Model
 public interface TestSqlConfig extends SqlDbConfig {}

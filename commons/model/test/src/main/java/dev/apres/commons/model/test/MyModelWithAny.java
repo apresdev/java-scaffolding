@@ -1,11 +1,11 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.property.PropertyBasedObject;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.property.PropertyBasedObject;
 
 @Model
 public interface MyModelWithAny extends PropertyBasedObject<MyModelWithAny> {

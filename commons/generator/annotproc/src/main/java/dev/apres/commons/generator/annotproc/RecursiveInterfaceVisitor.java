@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.util.List;
 import java.util.Map;
@@ -12,8 +12,8 @@ import javax.lang.model.type.TypeVariable;
 
 import com.google.common.collect.ImmutableMap;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 public final class RecursiveInterfaceVisitor {
 

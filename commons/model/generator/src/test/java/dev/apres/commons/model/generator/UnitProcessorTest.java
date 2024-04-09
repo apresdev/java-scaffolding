@@ -1,19 +1,19 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 class UnitProcessorTest extends BaseModelProcessorTest {
 
   @Test
   void testUnitQuantity() throws Exception {
     compile(source("""
-                   package io.lavyzon.commons.model.generator.test;
+                   package dev.apres.commons.model.generator.test;
 
-                   import io.lavyzon.commons.model.annotation.Model;
-                   import io.lavyzon.commons.unit.ByteUnit;
-                   import io.lavyzon.commons.unit.UnitQuantity;
+                   import dev.apres.commons.model.annotation.Model;
+                   import dev.apres.commons.unit.ByteUnit;
+                   import dev.apres.commons.unit.UnitQuantity;
                    import javax.annotation.Nonnull;
 
                    @Model
@@ -35,18 +35,18 @@ class UnitProcessorTest extends BaseModelProcessorTest {
   void testUnitQuantityFromGenericParentModel() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
                                   interface MyParentModel<T> {
                                     T bytes();
                                   }
                                   """),
         source("""
-               package io.lavyzon.commons.model.generator.test;
+               package dev.apres.commons.model.generator.test;
 
-               import io.lavyzon.commons.model.annotation.Model;
-               import io.lavyzon.commons.unit.ByteUnit;
-               import io.lavyzon.commons.unit.UnitQuantity;
+               import dev.apres.commons.model.annotation.Model;
+               import dev.apres.commons.unit.ByteUnit;
+               import dev.apres.commons.unit.UnitQuantity;
                import javax.annotation.Nonnull;
 
                @Model
@@ -66,21 +66,21 @@ class UnitProcessorTest extends BaseModelProcessorTest {
   void testUnitQuantityFromParameterizedParentModel() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
-                                  import io.lavyzon.commons.unit.Unit;
-                                  import io.lavyzon.commons.unit.UnitQuantity;
+                                  import dev.apres.commons.unit.Unit;
+                                  import dev.apres.commons.unit.UnitQuantity;
 
                                   interface MyParentModel<U extends Enum<U> & Unit<U>> {
                                     UnitQuantity<U> bytes();
                                   }
                                   """),
         source("""
-               package io.lavyzon.commons.model.generator.test;
+               package dev.apres.commons.model.generator.test;
 
-               import io.lavyzon.commons.model.annotation.Model;
-               import io.lavyzon.commons.unit.ByteUnit;
-               import io.lavyzon.commons.unit.UnitQuantity;
+               import dev.apres.commons.model.annotation.Model;
+               import dev.apres.commons.unit.ByteUnit;
+               import dev.apres.commons.unit.UnitQuantity;
                import javax.annotation.Nonnull;
 
                @Model
@@ -99,13 +99,13 @@ class UnitProcessorTest extends BaseModelProcessorTest {
   private String expectedModel(String declaredIn) {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-        import io.lavyzon.commons.unit.ByteUnit;
-        import io.lavyzon.commons.unit.UnitQuantity;
+        import dev.apres.commons.unit.ByteUnit;
+        import dev.apres.commons.unit.UnitQuantity;
         import java.lang.Override;
         import javax.annotation.Nonnull;
         import javax.annotation.Nullable;
@@ -115,7 +115,7 @@ class UnitProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.{}#bytes", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.{}#bytes", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("bytes")
           @JsonDeserialize(using = _MyModel_bytes_Deserializer.class)
@@ -128,19 +128,19 @@ class UnitProcessorTest extends BaseModelProcessorTest {
   private String expectedDeserializer(String declaredIn) {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         import com.fasterxml.jackson.core.JsonParser;
         import com.fasterxml.jackson.databind.DeserializationContext;
         import com.fasterxml.jackson.databind.JsonDeserializer;
-        import io.lavyzon.commons.unit.ByteUnit;
-        import io.lavyzon.commons.unit.UnitQuantity;
+        import dev.apres.commons.unit.ByteUnit;
+        import dev.apres.commons.unit.UnitQuantity;
         import java.io.IOException;
         import java.lang.Override;
         import java.lang.SuppressWarnings;
         import javax.annotation.processing.Generated;
 
-        @Generated({ "io.lavyzon.commons.model.generator.test.{}#bytes()", "io.lavyzon.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.commons.model.generator.test.{}#bytes()", "dev.apres.commons.model.generator.ModelProcessor" })
         class _MyModel_bytes_Deserializer extends JsonDeserializer<UnitQuantity<ByteUnit>> {
           @Override
           @SuppressWarnings({ "unchecked" })
@@ -154,18 +154,18 @@ class UnitProcessorTest extends BaseModelProcessorTest {
   private String expectedSerializer(String declaredIn) {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         import com.fasterxml.jackson.core.JsonGenerator;
         import com.fasterxml.jackson.databind.JsonSerializer;
         import com.fasterxml.jackson.databind.SerializerProvider;
-        import io.lavyzon.commons.unit.ByteUnit;
-        import io.lavyzon.commons.unit.UnitQuantity;
+        import dev.apres.commons.unit.ByteUnit;
+        import dev.apres.commons.unit.UnitQuantity;
         import java.io.IOException;
         import java.lang.Override;
         import javax.annotation.processing.Generated;
 
-        @Generated({ "io.lavyzon.commons.model.generator.test.{}#bytes()", "io.lavyzon.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.commons.model.generator.test.{}#bytes()", "dev.apres.commons.model.generator.ModelProcessor" })
         class _MyModel_bytes_Serializer extends JsonSerializer<UnitQuantity<ByteUnit>> {
           @Override
           public void serialize(UnitQuantity<ByteUnit> value, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {

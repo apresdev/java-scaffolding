@@ -1,6 +1,6 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class BootstrapTest extends BaseTest implements TestUtilities {}

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
 import java.util.List;
 import java.util.Map;
@@ -12,10 +12,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.Null;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.test.BaseTest;
 
 @SuppressWarnings("unchecked")
 class PropertyResolverTest extends BaseTest {

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -15,7 +15,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class CloseableIteratorWrapperTest extends BaseTest {
 

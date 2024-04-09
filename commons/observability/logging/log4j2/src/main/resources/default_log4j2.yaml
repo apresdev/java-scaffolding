@@ -24,7 +24,7 @@ Configuration:
 
   Loggers:
     logger:
-      - name: io.lavyzon
+      - name: dev.apres
         additivity: true
         level: ${sys:log.level}
 

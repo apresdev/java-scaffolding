@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.helper;
+package dev.apres.commons.serde.jackson.helper;
 
 import java.io.IOException;
 import java.util.Collection;
@@ -12,8 +12,8 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JavaType;
 import com.google.common.base.Splitter;
 
-import io.lavyzon.commons.serde.jackson.JacksonHelper;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.serde.jackson.JacksonHelper;
+import dev.apres.commons.type.TypeWrapper;
 
 public final class SingletonOrCollectionDeserializer {
 

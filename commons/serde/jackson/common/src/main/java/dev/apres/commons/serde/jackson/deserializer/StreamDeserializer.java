@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.deserializer;
+package dev.apres.commons.serde.jackson.deserializer;
 
 import java.io.IOException;
 import javax.annotation.Nonnull;
@@ -7,9 +7,9 @@ import javax.inject.Singleton;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import io.lavyzon.commons.io.InputStreamSupplier;
-import io.lavyzon.commons.serde.DeserializationContext;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.io.InputStreamSupplier;
+import dev.apres.commons.serde.DeserializationContext;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
 
 @Singleton
 /* default */ class StreamDeserializer extends BaseJacksonDeserializer<StreamSerializedInput>

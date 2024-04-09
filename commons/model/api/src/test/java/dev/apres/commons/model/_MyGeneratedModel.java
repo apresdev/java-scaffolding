@@ -1,6 +1,6 @@
-package io.lavyzon.commons.model;
+package dev.apres.commons.model;
 
-import io.lavyzon.commons.model.ImmutableModelNamingResolverTest._MyGeneratedModel_WithSuffix;
+import dev.apres.commons.model.ImmutableModelNamingResolverTest._MyGeneratedModel_WithSuffix;
 
 @SuppressWarnings("PMD.ClassNamingConventions")
 // CHECKSTYLE.OFF: TypeName

@@ -1,9 +1,9 @@
-package io.lavyzon.commons.unit;
+package dev.apres.commons.unit;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-import io.lavyzon.commons.util.Maths;
+import dev.apres.commons.util.Maths;
 
 /**
  * Enum of units to express an amount of bytes.

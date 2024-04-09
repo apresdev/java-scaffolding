@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -8,8 +8,8 @@ import javax.annotation.Nonnull;
 
 import com.google.common.net.MediaType;
 
-import io.lavyzon.commons.date.Dates;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.date.Dates;
+import dev.apres.commons.type.TypeWrapper;
 
 /**
  * Shared behaviour for {@link Serializer} and {@link Deserializer}.

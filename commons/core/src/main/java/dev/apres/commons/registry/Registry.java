@@ -1,4 +1,4 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import java.util.Map.Entry;
 import java.util.Set;
@@ -16,7 +16,7 @@ public interface Registry<K, V> extends WriteOnlyRegistry<K, V> {
   /**
    * Retrieves the value for the given {@code key}.
    *
-   * <p>This will throw a {@link io.lavyzon.commons.exception.InvalidArgumentException} if there is no value registered for the key.
+   * <p>This will throw a {@link dev.apres.commons.exception.InvalidArgumentException} if there is no value registered for the key.
    *
    * @param key the key to lookup
    * @return the value for the key

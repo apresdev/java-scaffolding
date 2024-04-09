@@ -2,20 +2,20 @@
 
 Abstraction for the configuration of the logging framework.
 
-This simply defines a [`LogConfigurator`](api/src/main/java/io/lavyzon/commons/logging/LogConfigurator.java) interface to initialize the logging
+This simply defines a [`LogConfigurator`](api/src/main/java/dev/apres/commons/logging/LogConfigurator.java) interface to initialize the logging
 framework on startup, and update logger level at runtime.
 
-It also provides a [`LoggingEvent`](api/src/main/java/io/lavyzon/commons/logging/LoggingEvent.java) to model a logging event regardless of the logging
+It also provides a [`LoggingEvent`](api/src/main/java/dev/apres/commons/logging/LoggingEvent.java) to model a logging event regardless of the logging
 framework used. Provided that implementations register one, then a log event publisher is available under
-[`LoggingEvents`](api/src/main/java/io/lavyzon/commons/logging/LoggingEvents.java) where subscribers can register themselves to be notified of new log
+[`LoggingEvents`](api/src/main/java/dev/apres/commons/logging/LoggingEvents.java) where subscribers can register themselves to be notified of new log
 events. See [pub/sub](../../core/README.md#publisher--subscriber).
 
 ## Log4j2
 
 The only implementation provided is for [log4j2](https://logging.apache.org/log4j/2.x/).
 
-Include the [`Log4j2Module`](log4j2/src/main/java/io/lavyzon/commons/logging/log4j2/Log4j2Module.java) in the Dagger graph or manually load
-[`Log4j2Configurator`](log4j2/src/main/java/io/lavyzon/commons/logging/log4j2/Log4j2Configurator.java) to set up log4j2 to:
+Include the [`Log4j2Module`](log4j2/src/main/java/dev/apres/commons/logging/log4j2/Log4j2Module.java) in the Dagger graph or manually load
+[`Log4j2Configurator`](log4j2/src/main/java/dev/apres/commons/logging/log4j2/Log4j2Configurator.java) to set up log4j2 to:
 
 * use the configuration from
   * the `log4j.configurationFile` system property if set
@@ -39,7 +39,7 @@ The default log configuration [`default_log4j2.yaml`](log4j2/src/main/resources/
 
 The console appender to use (regular or JSON) is controlled with the `log.appender` system property.
 
-The level for all `io.lavyzon` loggers is controlled with the `log.level` system property. The level for the root logger is set to `warn`.
+The level for all `dev.apres` loggers is controlled with the `log.level` system property. The level for the root logger is set to `warn`.
 
 ## Log Aspect
 

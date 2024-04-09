@@ -1,11 +1,11 @@
-package io.lavyzon.commons.concurrent;
+package dev.apres.commons.concurrent;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 abstract class BaseLazyReferenceTest<T> extends BaseTest {
 

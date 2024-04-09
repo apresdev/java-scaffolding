@@ -1,18 +1,18 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import io.lavyzon.commons.concurrent.LazyReference;
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.manager.ConfigModule.Config;
-import io.lavyzon.commons.property.Property;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule.Yaml;
-import io.lavyzon.commons.version.Version;
+import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.manager.ConfigModule.Config;
+import dev.apres.commons.property.Property;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.commons.version.Version;
 
 @Singleton
 /* default */ class ResourceOrFileConfigManager implements ConfigManager {

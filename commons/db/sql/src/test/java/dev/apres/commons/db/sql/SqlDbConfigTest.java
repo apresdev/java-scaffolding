@@ -1,12 +1,12 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import java.util.Map;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.config.TestConfig;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.config.TestConfig;
+import dev.apres.commons.test.BaseTest;
 
 @SuppressWarnings("unchecked")
 class SqlDbConfigTest extends BaseTest implements TestConfig<TestSqlConfig> {

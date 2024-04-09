@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import java.lang.reflect.Modifier;
 
@@ -6,14 +6,14 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.model.annotation.TestGeneratedModelObject;
-import io.lavyzon.commons.model.test.MyParameterizedModel.MyListOfParameterizedModels;
-import io.lavyzon.commons.model.test.MySecrets.MySecret;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.SerializationContext;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.model.annotation.TestGeneratedModelObject;
+import dev.apres.commons.model.test.MyParameterizedModel.MyListOfParameterizedModels;
+import dev.apres.commons.model.test.MySecrets.MySecret;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.SerializationContext;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.TypeWrapper;
 
 class MyModelTest extends BaseTest implements TestGeneratedModelObject<MyModel>, BaseMyModelTest {
 

@@ -1,6 +1,6 @@
-package io.lavyzon.commons.rest;
+package dev.apres.commons.rest;
 
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.lifecycle.Terminable;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.lifecycle.Terminable;
 
 public interface RestServer extends Initializable, Terminable {}

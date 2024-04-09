@@ -1,4 +1,4 @@
-package io.lavyzon.commons.immutable;
+package dev.apres.commons.immutable;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

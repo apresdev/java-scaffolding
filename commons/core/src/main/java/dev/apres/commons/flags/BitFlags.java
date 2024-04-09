@@ -1,4 +1,4 @@
-package io.lavyzon.commons.flags;
+package dev.apres.commons.flags;
 
 import java.util.Objects;
 import javax.annotation.Nonnull;

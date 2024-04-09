@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
@@ -10,21 +10,21 @@ import dagger.Component;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.date.TestDates;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.SerializationContext;
-import io.lavyzon.commons.serde.jackson.JacksonModule.BlackbirdJacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonModule.GuavaJacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonModule.JavaTimeJacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonModule.Jdk8JacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonSerdeTest.TestJacksonSerde;
-import io.lavyzon.commons.serde.jackson.config.ConfiguratorModule.EnumConfiguratorModule;
-import io.lavyzon.commons.serde.jackson.config.ConfiguratorModule.ModuleConfiguratorModule;
-import io.lavyzon.commons.serde.jackson.config.ConfiguratorModule.NonEmptyConfiguratorModule;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializer;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializerModule;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.date.TestDates;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.SerializationContext;
+import dev.apres.commons.serde.jackson.JacksonModule.BlackbirdJacksonModule;
+import dev.apres.commons.serde.jackson.JacksonModule.GuavaJacksonModule;
+import dev.apres.commons.serde.jackson.JacksonModule.JavaTimeJacksonModule;
+import dev.apres.commons.serde.jackson.JacksonModule.Jdk8JacksonModule;
+import dev.apres.commons.serde.jackson.JacksonSerdeTest.TestJacksonSerde;
+import dev.apres.commons.serde.jackson.config.ConfiguratorModule.EnumConfiguratorModule;
+import dev.apres.commons.serde.jackson.config.ConfiguratorModule.ModuleConfiguratorModule;
+import dev.apres.commons.serde.jackson.config.ConfiguratorModule.NonEmptyConfiguratorModule;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializerModule;
+import dev.apres.commons.test.BaseTest;
 
 class JacksonSerdeWithoutDateModuleTest extends BaseTest implements TestDates {
 

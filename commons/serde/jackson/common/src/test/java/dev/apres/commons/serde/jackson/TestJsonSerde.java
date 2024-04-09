@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 public interface TestJsonSerde extends TestJacksonSerde {
 
@@ -182,8 +182,8 @@ public interface TestJsonSerde extends TestJacksonSerde {
   default String polymorphicMapWithoutBinding() {
     return """
            {\
-           "type1":{"@type":"io.lavyzon.commons.serde.jackson.MyContractWithoutBindingImpl1","str":"value1"},\
-           "type2":{"@type":"io.lavyzon.commons.serde.jackson.MyContractWithoutBindingImpl2","str":"value2"}\
+           "type1":{"@type":"dev.apres.commons.serde.jackson.MyContractWithoutBindingImpl1","str":"value1"},\
+           "type2":{"@type":"dev.apres.commons.serde.jackson.MyContractWithoutBindingImpl2","str":"value2"}\
            }\
            """;
   }

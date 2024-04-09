@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>io.lavyzon.commons</groupId>
+    <groupId>dev.apres.commons</groupId>
     <artifactId>commons</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
@@ -78,7 +78,7 @@
                     <!-- coverage is reached, however when the test runs on a system with little concurrency available, like github action, we are not
                          always testing the case where 2 threads try to set the value at the same time, and we end up with only 87% coverage
                      -->
-                    <exclude>io/lavyzon/commons/concurrent/DoubleCheckLockReference*</exclude>
+                    <exclude>dev/apres/commons/concurrent/DoubleCheckLockReference*</exclude>
                     <exclude>**/*_*Factory*</exclude>
                   </excludes>
                 </configuration>

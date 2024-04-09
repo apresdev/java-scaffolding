@@ -1,4 +1,4 @@
-package io.lavyzon.commons.logging;
+package dev.apres.commons.logging;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
@@ -6,8 +6,8 @@ import javax.annotation.Nullable;
 
 import org.slf4j.event.Level;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
 
 @Model
 public interface LogConfig {

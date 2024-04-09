@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,19 +14,19 @@ import io.micrometer.observation.ObservationRegistry;
 import net.ttddyy.dsproxy.support.ProxyDataSourceBuilder;
 import net.ttddyy.observation.tracing.DataSourceObservationListener;
 
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.db.sql.SqlDbConfig;
-import io.lavyzon.commons.db.sql.SqlDbConnector;
-import io.lavyzon.commons.db.sql.SqlQuery;
-import io.lavyzon.commons.db.sql.SqlRecordBuilder;
-import io.lavyzon.commons.io.CloseableIterator;
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.tracing.TracingManager;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.db.sql.SqlDbConfig;
+import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.commons.db.sql.SqlQuery;
+import dev.apres.commons.db.sql.SqlRecordBuilder;
+import dev.apres.commons.io.CloseableIterator;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.tracing.TracingManager;
 
 /**
  * Base {@link SqlDbConnector} using JDBC to connect to the database.

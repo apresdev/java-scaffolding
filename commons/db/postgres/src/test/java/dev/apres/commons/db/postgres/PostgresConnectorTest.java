@@ -1,13 +1,13 @@
-package io.lavyzon.commons.db.postgres;
+package dev.apres.commons.db.postgres;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-import io.lavyzon.commons.db.sql.SqlDbConnector;
-import io.lavyzon.commons.db.sql.jdbc.BaseJdbcConnectorTest;
-import io.lavyzon.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.commons.db.sql.jdbc.BaseJdbcConnectorTest;
+import dev.apres.commons.db.sql.jdbc.JdbcConnector;
 
 class PostgresConnectorTest extends BaseJdbcConnectorTest<PostgresConfig> {
 

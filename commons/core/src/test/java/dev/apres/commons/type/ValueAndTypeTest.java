@@ -1,4 +1,4 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -25,8 +25,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.date.TestDates;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.date.TestDates;
+import dev.apres.commons.test.BaseTest;
 
 class ValueAndTypeTest extends BaseTest implements TestDates {
 

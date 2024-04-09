@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.util.List;
 import javax.tools.JavaFileObject;
@@ -6,8 +6,8 @@ import javax.tools.JavaFileObject;
 import com.google.common.base.Joiner;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.test.BaseTest;
 
 class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotationProcessor {
 
@@ -16,7 +16,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
     compile(javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass {
@@ -42,7 +42,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
             javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass extends MyParent {}
@@ -75,7 +75,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
             javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass extends MyParent {}
@@ -103,7 +103,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
             javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass extends MyParent<String> {}
@@ -136,7 +136,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
             javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass extends MyParent<String> {}
@@ -166,7 +166,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
             javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass extends MyParent<String> {}
@@ -204,7 +204,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
             javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass extends MyParent<String, Integer> {}
@@ -242,7 +242,7 @@ class RecursiveParameterizedVisitorTest extends BaseTest implements TestAnnotati
             javaFile("MyClass", """
                                 package test;
 
-                                import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                                import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                 @ProcTestAnnot
                                 interface MyClass extends MyParent<Object, Integer> {}

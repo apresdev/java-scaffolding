@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.generator;
+package dev.apres.commons.app.generator;
 
 import java.util.Collection;
 import java.util.List;
@@ -25,12 +25,12 @@ import com.squareup.javapoet.WildcardTypeName;
 import dagger.Module;
 import dagger.Provides;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.config.manager.ConfigManager;
-import io.lavyzon.commons.generator.annotproc.BaseElementVisitor;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.java.JavaPoet;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.config.manager.ConfigManager;
+import dev.apres.commons.generator.annotproc.BaseElementVisitor;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.java.JavaPoet;
 
 /* default */ final class ConfigModuleGenerator {
 

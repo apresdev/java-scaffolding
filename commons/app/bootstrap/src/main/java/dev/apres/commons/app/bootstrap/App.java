@@ -1,12 +1,12 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.EmptyAppConfig;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.EmptyAppConfig;
 
 /**
  * Annotation to denote the interface with the Dagger dependencies required by the application.

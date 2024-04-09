@@ -1,3 +1,3 @@
-package io.lavyzon.commons.app.cli;
+package dev.apres.commons.app.cli;
 
 public interface CliCommand {}

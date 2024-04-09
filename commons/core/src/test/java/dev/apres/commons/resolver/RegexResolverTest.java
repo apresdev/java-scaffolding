@@ -1,11 +1,11 @@
-package io.lavyzon.commons.resolver;
+package dev.apres.commons.resolver;
 
 import com.google.common.truth.Truth;
 import com.google.re2j.Pattern;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class RegexResolverTest extends BaseTest {
 

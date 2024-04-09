@@ -1,9 +1,9 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import javax.lang.model.util.SimpleAnnotationValueVisitor14;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.message.SimpleMessage;
 
 public abstract class BaseAnnotationValueVisitor<T> extends SimpleAnnotationValueVisitor14<T, Void> {
 

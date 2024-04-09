@@ -1,6 +1,6 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class RangesTest extends BaseTest implements TestUtilities {}

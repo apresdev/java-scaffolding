@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.nio.file.Paths;
 import javax.annotation.processing.Filer;
@@ -13,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class ProcessorContextMockTest extends BaseTest {
 

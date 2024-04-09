@@ -1,11 +1,11 @@
-package io.lavyzon.commons.concurrent;
+package dev.apres.commons.concurrent;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Null;
+import dev.apres.commons.Null;
 
 class DoubleCheckLockOperationTest extends BaseLazyReferenceTest<Null> {
 

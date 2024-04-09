@@ -1,10 +1,10 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.Defaults;
+import dev.apres.commons.Defaults;
 
 /**
  * Supplier for an {@link OutputStream}.

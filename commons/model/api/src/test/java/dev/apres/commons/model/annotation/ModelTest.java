@@ -1,13 +1,13 @@
-package io.lavyzon.commons.model.annotation;
+package dev.apres.commons.model.annotation;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
-import io.lavyzon.commons.model.annotation.Model.SingletonBehaviour;
-import io.lavyzon.commons.model.annotation.Model.Visibility;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.model.annotation.Model.SingletonBehaviour;
+import dev.apres.commons.model.annotation.Model.Visibility;
+import dev.apres.commons.test.BaseTest;
 
 // only to reach coverage thresholds
 class ModelTest extends BaseTest {

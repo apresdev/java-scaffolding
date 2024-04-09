@@ -1,9 +1,9 @@
-package io.lavyzon.commons.lifecycle;
+package dev.apres.commons.lifecycle;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class InitializableTest extends BaseTest {
 

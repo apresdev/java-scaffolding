@@ -1,4 +1,4 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
 import java.util.List;
 import java.util.Map;

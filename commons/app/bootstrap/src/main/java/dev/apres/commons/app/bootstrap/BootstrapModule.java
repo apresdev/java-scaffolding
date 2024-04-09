@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import java.util.Set;
 import javax.inject.Singleton;
@@ -7,19 +7,19 @@ import dagger.Module;
 import dagger.Provides;
 import dagger.multibindings.Multibinds;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.EmptyAppConfig;
-import io.lavyzon.commons.config.manager.ConfigManager;
-import io.lavyzon.commons.config.manager.ConfigModule;
-import io.lavyzon.commons.date.DatesModule;
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.lifecycle.TerminatorModule;
-import io.lavyzon.commons.monitoring.MonitoringConfig;
-import io.lavyzon.commons.monitoring.MonitoringModule;
-import io.lavyzon.commons.monitoring._MonitoringConfig;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.converter.JacksonConverterModule;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.EmptyAppConfig;
+import dev.apres.commons.config.manager.ConfigManager;
+import dev.apres.commons.config.manager.ConfigModule;
+import dev.apres.commons.date.DatesModule;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.lifecycle.TerminatorModule;
+import dev.apres.commons.monitoring.MonitoringConfig;
+import dev.apres.commons.monitoring.MonitoringModule;
+import dev.apres.commons.monitoring._MonitoringConfig;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.converter.JacksonConverterModule;
+import dev.apres.commons.serde.jackson.yaml.YamlModule;
 
 /**
  * Dagger module with the minimal dependencies required to bootstrap an application with {@link Bootstrap}.

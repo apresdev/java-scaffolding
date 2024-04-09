@@ -1,14 +1,14 @@
-package io.lavyzon.commons.tracing.otel;
+package dev.apres.commons.tracing.otel;
 
 import java.util.Set;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.tracing.TracingConfig;
-import io.lavyzon.commons.version.Version;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.tracing.TracingConfig;
+import dev.apres.commons.version.Version;
 
 @Model
 public interface OtelTracingConfig extends TracingConfig {
@@ -42,7 +42,7 @@ public interface OtelTracingConfig extends TracingConfig {
 
     @Nonnull
     default String scopeName() {
-      return "io.lavyzon.tracing";
+      return "dev.apres.tracing";
     }
 
     @Nonnull

@@ -1,9 +1,9 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.serde.jackson.polymorphism.JacksonTypeInfo;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
 
 public interface MyPolymorphicModel {
 

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -6,11 +6,11 @@ import java.util.Map.Entry;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.config.common.InheritedConfig;
-import io.lavyzon.commons.merge.MergeStrategy;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.config.common.InheritedConfig;
+import dev.apres.commons.merge.MergeStrategy;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.type.TypeWrapper;
 
 /* default */ class InheritedConfigResolver {
 

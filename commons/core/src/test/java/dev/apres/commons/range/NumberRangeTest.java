@@ -1,4 +1,4 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
 import java.util.stream.Stream;
 
@@ -9,11 +9,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.range.Range.Inclusion;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestModelObject;
-import io.lavyzon.commons.type.TypeException;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.range.Range.Inclusion;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestModelObject;
+import dev.apres.commons.type.TypeException;
 
 class NumberRangeTest extends BaseTest implements TestModelObject<NumberRange> {
 

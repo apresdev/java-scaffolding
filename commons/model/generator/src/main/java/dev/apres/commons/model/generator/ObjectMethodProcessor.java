@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.lang.reflect.Type;
 import javax.lang.model.element.ExecutableElement;
@@ -11,13 +11,13 @@ import com.squareup.javapoet.MethodSpec.Builder;
 import com.squareup.javapoet.ParameterSpec;
 import com.squareup.javapoet.TypeName;
 
-import io.lavyzon.commons.flags.BitFlags;
-import io.lavyzon.commons.flags.Flags;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.util.Check;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.flags.BitFlags;
+import dev.apres.commons.flags.Flags;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.util.Check;
+import dev.apres.commons.util.Loop;
 
 // processor for toString, equals and hashCode methods
 // makes sure that the methods annotated respect the contract of the method

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.logging.log4j2;
+package dev.apres.commons.logging.log4j2;
 
 import java.lang.reflect.Field;
 import java.util.Optional;
@@ -18,15 +18,15 @@ import org.apache.logging.log4j.core.util.ShutdownCallbackRegistry;
 import org.apache.logging.slf4j.Log4jLogger;
 import org.slf4j.Logger;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.log.Logs;
-import io.lavyzon.commons.log.Logs.FirstLogger;
-import io.lavyzon.commons.logging.LogConfigurator;
-import io.lavyzon.commons.message.Message;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Resources;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.log.Logs;
+import dev.apres.commons.log.Logs.FirstLogger;
+import dev.apres.commons.logging.LogConfigurator;
+import dev.apres.commons.message.Message;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Resources;
 
 @Singleton
 /* default */ class Log4j2Configurator implements LogConfigurator {

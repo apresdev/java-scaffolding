@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.util.Date;
 import java.util.List;
@@ -17,14 +17,14 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.date.TestDates;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.SerdeException;
-import io.lavyzon.commons.serde.TestSerde.TestEnum;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializer;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.date.TestDates;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.SerdeException;
+import dev.apres.commons.serde.TestSerde.TestEnum;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.TypeWrapper;
 
 class JacksonSerdeWithoutConfigurationTest extends BaseTest implements TestDates {
 

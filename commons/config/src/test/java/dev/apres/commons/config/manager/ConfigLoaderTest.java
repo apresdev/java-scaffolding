@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,21 +15,21 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import io.lavyzon.commons.config.ConfigurationException;
-import io.lavyzon.commons.config.manager.TestInheritedAppConfig.TestInheritedConfig;
-import io.lavyzon.commons.date.Dates;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.converter.JacksonConverterModule;
-import io.lavyzon.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule.Yaml;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.config.ConfigurationException;
+import dev.apres.commons.config.manager.TestInheritedAppConfig.TestInheritedConfig;
+import dev.apres.commons.date.Dates;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.converter.JacksonConverterModule;
+import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.commons.serde.jackson.yaml.YamlModule;
+import dev.apres.commons.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.TypeWrapper;
 
 class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 

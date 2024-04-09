@@ -1,4 +1,4 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
 import java.io.Closeable;
 import javax.annotation.Nonnull;

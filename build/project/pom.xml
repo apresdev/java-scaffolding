@@ -7,7 +7,7 @@
   <!-- POM file that projects should inherit as the parent POM -->
 
   <parent>
-    <groupId>io.lavyzon.commons</groupId>
+    <groupId>dev.apres.commons</groupId>
     <artifactId>build</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
@@ -20,7 +20,7 @@
     <!-- To be overridden by every project with the actual Java Commons version used -->
     <lvz.commons.version>${project.version}</lvz.commons.version>
 
-    <lvz.build.groupId>io.lavyzon.commons</lvz.build.groupId>
+    <lvz.build.groupId>dev.apres.commons</lvz.build.groupId>
 
     <!-- Unit and integration test properties -->
     <lvz.test.skip>false</lvz.test.skip>
@@ -375,7 +375,7 @@
           <effort>Max</effort>
           <threshold>Low</threshold>
           <failOnError>${spotbugs.fail}</failOnError>
-          <excludeFilterFile>io/lavyzon/spotbugs.xml</excludeFilterFile>
+          <excludeFilterFile>dev/apres/spotbugs.xml</excludeFilterFile>
           <xmlOutput>true</xmlOutput>
           <plugins>
             <plugin>
@@ -419,7 +419,7 @@
           <linkXRef>false</linkXRef>
           <failurePriority>5</failurePriority>
           <rulesets>
-            <ruleset>io/lavyzon/pmd.xml</ruleset>
+            <ruleset>dev/apres/pmd.xml</ruleset>
           </rulesets>
           <excludes>
             <!-- Generated immutable classes -->
@@ -477,7 +477,7 @@
                 <excludeRoot>${basedir}/src/main/java</excludeRoot>
               </excludeRoots>
               <rulesets>
-                <ruleset>io/lavyzon/pmd-test.xml</ruleset>
+                <ruleset>dev/apres/pmd-test.xml</ruleset>
               </rulesets>
             </configuration>
           </execution>
@@ -496,8 +496,8 @@
         <artifactId>maven-checkstyle-plugin</artifactId>
         <configuration>
           <skip>${checkstyle.skip}</skip>
-          <configLocation>io/lavyzon/checkstyle.xml</configLocation>
-          <suppressionsLocation>io/lavyzon/checkstyle-suppressions.xml</suppressionsLocation>
+          <configLocation>dev/apres/checkstyle.xml</configLocation>
+          <suppressionsLocation>dev/apres/checkstyle-suppressions.xml</suppressionsLocation>
           <includeTestSourceDirectory>true</includeTestSourceDirectory>
           <sourceDirectories>
             <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
@@ -586,7 +586,7 @@
         <artifactId>maven-assembly-plugin</artifactId>
         <dependencies>
           <dependency>
-            <groupId>io.lavyzon.commons</groupId>
+            <groupId>dev.apres.commons</groupId>
             <artifactId>assembly</artifactId>
             <version>${lvz.commons.version}</version>
           </dependency>

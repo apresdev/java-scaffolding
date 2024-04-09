@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.generator;
+package dev.apres.commons.rest.generator;
 
 import java.util.stream.Stream;
 import javax.annotation.processing.Generated;
@@ -16,9 +16,9 @@ import io.javalin.http.HandlerType;
 import io.javalin.router.Endpoint;
 import io.javalin.router.Endpoint.Companion.EndpointBuilder;
 
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.Messages;
 
 // generates a Dagger module binding the endpoint's path to its implementation
 /* default */ class DaggerModuleProcessor {

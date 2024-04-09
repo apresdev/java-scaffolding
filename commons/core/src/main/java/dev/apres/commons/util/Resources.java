@@ -1,4 +1,4 @@
-package io.lavyzon.commons.util;
+package dev.apres.commons.util;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -10,9 +10,9 @@ import io.github.classgraph.ScanResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.lavyzon.commons.concurrent.LazyReference;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.message.SimpleMessage;
 
 /**
  * Utility to help find resources in the classpath.

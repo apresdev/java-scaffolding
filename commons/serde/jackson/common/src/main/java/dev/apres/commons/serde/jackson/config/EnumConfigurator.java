@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.config;
+package dev.apres.commons.serde.jackson.config;
 
 import javax.annotation.Nonnull;
 import javax.inject.Inject;

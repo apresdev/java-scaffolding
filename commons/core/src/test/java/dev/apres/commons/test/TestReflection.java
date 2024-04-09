@@ -1,4 +1,4 @@
-package io.lavyzon.commons.test;
+package dev.apres.commons.test;
 
 @SuppressWarnings("PMD.UseVarargs")
 public interface TestReflection {

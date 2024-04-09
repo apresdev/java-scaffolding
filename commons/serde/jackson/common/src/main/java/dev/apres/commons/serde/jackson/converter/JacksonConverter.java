@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.converter;
+package dev.apres.commons.serde.jackson.converter;
 
 import java.util.Set;
 import javax.annotation.Nonnull;
@@ -8,13 +8,13 @@ import javax.inject.Singleton;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.serde.DeserializationContext;
-import io.lavyzon.commons.serde.SerializationContext;
-import io.lavyzon.commons.serde.jackson.BaseJacksonMapper;
-import io.lavyzon.commons.serde.jackson.JacksonHelper;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.serde.DeserializationContext;
+import dev.apres.commons.serde.SerializationContext;
+import dev.apres.commons.serde.jackson.BaseJacksonMapper;
+import dev.apres.commons.serde.jackson.JacksonHelper;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.type.TypeWrapper;
 
 @Singleton
 /* default */ class JacksonConverter extends BaseJacksonMapper implements Converter {

@@ -1,9 +1,9 @@
-package io.lavyzon.commons.resolver;
+package dev.apres.commons.resolver;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.message.SimpleMessage;
 
 /**
  * Simple interface to resolve a string with references in it, along with behaviour to apply when a reference is missing.

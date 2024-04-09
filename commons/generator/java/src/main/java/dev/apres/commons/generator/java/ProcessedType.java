@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.java;
+package dev.apres.commons.generator.java;
 
 import java.lang.annotation.Annotation;
 import javax.annotation.Nonnull;

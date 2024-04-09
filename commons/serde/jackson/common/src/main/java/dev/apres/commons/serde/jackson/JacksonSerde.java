@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,17 +11,17 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.net.MediaType;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.registry.ClassRegistry;
-import io.lavyzon.commons.registry.ConcurrentClassRegistry;
-import io.lavyzon.commons.serde.DeserializationContext;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.SerializationContext;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializer;
-import io.lavyzon.commons.serde.jackson.serializer.JacksonSerializer;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.registry.ClassRegistry;
+import dev.apres.commons.registry.ConcurrentClassRegistry;
+import dev.apres.commons.serde.DeserializationContext;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.SerializationContext;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.commons.serde.jackson.serializer.JacksonSerializer;
+import dev.apres.commons.util.Check;
 
 /**
  * Base Jackson serde class that can be extended to support different media type (JSON, YAML, XML, ...).

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableList;
 
-import io.lavyzon.commons.date.Dates;
+import dev.apres.commons.date.Dates;
 
 /**
  * Wrapper around a SQL query and its parameters (for a prepared statement).

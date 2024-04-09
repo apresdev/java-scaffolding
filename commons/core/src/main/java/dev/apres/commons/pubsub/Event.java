@@ -1,4 +1,4 @@
-package io.lavyzon.commons.pubsub;
+package dev.apres.commons.pubsub;
 
 /**
  * Marker interface for an event published by a {@link Publisher} or consumed by a {@link Subscriber}.

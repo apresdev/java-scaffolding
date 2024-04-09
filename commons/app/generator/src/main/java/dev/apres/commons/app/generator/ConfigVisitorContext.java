@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.generator;
+package dev.apres.commons.app.generator;
 
 import java.util.Collection;
 import java.util.Deque;
@@ -16,11 +16,11 @@ import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.TypeName;
 import org.apache.commons.lang3.StringUtils;
 
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
+import dev.apres.commons.util.Loop;
 
 /* default */ class ConfigVisitorContext {
 

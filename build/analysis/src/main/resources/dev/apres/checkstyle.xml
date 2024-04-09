@@ -238,7 +238,7 @@
     <module name="CustomImportOrder">
       <property name="sortImportsInGroupAlphabetically" value="true" />
       <property name="separateLineBetweenGroups" value="true" />
-      <!-- lavyzon modification: add import group for all io.lavyzon packages -->
+      <!-- lavyzon modification: add import group for all dev.apres packages -->
       <property name="specialImportsRegExp" value="^io\.lavyzon\." />
       <!-- lavyzon modification: organize imports with static, java, third-party, lavyzon -->
       <property name="customImportOrderRules" value="STATIC###STANDARD_JAVA_PACKAGE###THIRD_PARTY_PACKAGE###SPECIAL_IMPORTS" />

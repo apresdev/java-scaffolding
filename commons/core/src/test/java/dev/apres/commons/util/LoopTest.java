@@ -1,4 +1,4 @@
-package io.lavyzon.commons.util;
+package dev.apres.commons.util;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -17,11 +17,11 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
-import io.lavyzon.commons.util.Loop.IterableOption;
-import io.lavyzon.commons.util.Loop.MapOption;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
+import dev.apres.commons.util.Loop.IterableOption;
+import dev.apres.commons.util.Loop.MapOption;
 
 class LoopTest extends BaseTest implements TestUtilities {
 

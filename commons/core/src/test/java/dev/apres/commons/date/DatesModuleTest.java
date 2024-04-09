@@ -1,4 +1,4 @@
-package io.lavyzon.commons.date;
+package dev.apres.commons.date;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -11,8 +11,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.date.DatesModule.SystemTimeZoneModule;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.date.DatesModule.SystemTimeZoneModule;
+import dev.apres.commons.test.BaseTest;
 
 class DatesModuleTest extends BaseTest implements TestDates {
 

@@ -1,13 +1,13 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import java.util.List;
 
 import com.google.common.base.Joiner;
 import com.google.common.collect.Lists;
 
-import io.lavyzon.commons.config.ConfigurationException;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.config.ConfigurationException;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 /* default */ class LoopDetector {
 

@@ -1,12 +1,12 @@
-package io.lavyzon.commons.concurrent;
+package dev.apres.commons.concurrent;
 
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.Null;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 /* default */ class DoubleCheckLockReference<T> implements LazyReference<T> {
 

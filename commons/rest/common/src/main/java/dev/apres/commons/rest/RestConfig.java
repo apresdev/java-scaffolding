@@ -1,7 +1,7 @@
-package io.lavyzon.commons.rest;
+package dev.apres.commons.rest;
 
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.model.annotation.Model;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.model.annotation.Model;
 
 @Model
 public interface RestConfig extends Config {

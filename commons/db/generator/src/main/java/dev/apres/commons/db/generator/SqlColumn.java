@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.generator;
+package dev.apres.commons.db.generator;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -21,17 +21,17 @@ import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.TypeName;
 
-import io.lavyzon.commons.db.sql.SqlRecord;
-import io.lavyzon.commons.db.sql.jdbc.StructAsObject;
-import io.lavyzon.commons.generator.annotproc.ParameterizedTypes;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.model.generator.ProcessedModelProperty;
-import io.lavyzon.commons.type.ArrayType;
-import io.lavyzon.commons.type.DateType;
-import io.lavyzon.commons.type.EnumType;
-import io.lavyzon.commons.type.NumberType;
-import io.lavyzon.commons.type.ObjectType;
-import io.lavyzon.commons.type.SimpleType;
+import dev.apres.commons.db.sql.SqlRecord;
+import dev.apres.commons.db.sql.jdbc.StructAsObject;
+import dev.apres.commons.generator.annotproc.ParameterizedTypes;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.model.generator.ProcessedModelProperty;
+import dev.apres.commons.type.ArrayType;
+import dev.apres.commons.type.DateType;
+import dev.apres.commons.type.EnumType;
+import dev.apres.commons.type.NumberType;
+import dev.apres.commons.type.ObjectType;
+import dev.apres.commons.type.SimpleType;
 
 @SuppressWarnings({ "PMD.CouplingBetweenObjects", "PMD.ExcessiveImports" })
 /* default */ class SqlColumn {

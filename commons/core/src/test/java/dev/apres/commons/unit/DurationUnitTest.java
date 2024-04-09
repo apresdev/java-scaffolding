@@ -1,4 +1,4 @@
-package io.lavyzon.commons.unit;
+package dev.apres.commons.unit;
 
 import java.time.Duration;
 import java.time.temporal.ChronoField;
@@ -14,7 +14,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class DurationUnitTest extends BaseTest {
 

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.Arrays;
 import java.util.List;
@@ -10,8 +10,8 @@ import com.google.common.collect.Lists;
 import com.squareup.javapoet.TypeName;
 import org.apache.commons.lang3.StringUtils;
 
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
 
 // wrapper around a property that can be accessed by its name for implementation of PropertyBasedObject
 /* default */ class NamedProperty {

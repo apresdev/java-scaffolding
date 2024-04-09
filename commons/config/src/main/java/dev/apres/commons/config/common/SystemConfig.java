@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.common;
+package dev.apres.commons.config.common;
 
 import java.beans.Transient;
 import java.util.Map;
@@ -7,11 +7,11 @@ import javax.annotation.Nonnull;
 
 import com.google.common.collect.Maps;
 
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
 
 /**
  * Configuration wrapper around the system properties.

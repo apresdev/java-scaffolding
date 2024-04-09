@@ -1,8 +1,8 @@
-package io.lavyzon.commons.monitoring.prometheus;
+package dev.apres.commons.monitoring.prometheus;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.monitoring.MonitoredAppConfig;
+import dev.apres.commons.monitoring.MonitoredAppConfig;
 
 public interface PrometheusMonitoredAppConfig extends MonitoredAppConfig {
 

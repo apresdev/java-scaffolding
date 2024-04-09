@@ -1,12 +1,12 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
 import java.util.List;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.property.Dictionary.DictionaryWriter;
-import io.lavyzon.commons.property.MapPropertyResolver.FlatOptions;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.property.Dictionary.DictionaryWriter;
+import dev.apres.commons.property.MapPropertyResolver.FlatOptions;
+import dev.apres.commons.util.Check;
 
 // internal utility to help deal with flat lists
 /* default */ final class FlatLists {

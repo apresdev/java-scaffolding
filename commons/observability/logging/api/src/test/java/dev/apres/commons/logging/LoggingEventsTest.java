@@ -1,6 +1,6 @@
-package io.lavyzon.commons.logging;
+package dev.apres.commons.logging;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class LoggingEventsTest extends BaseTest implements TestUtilities {}

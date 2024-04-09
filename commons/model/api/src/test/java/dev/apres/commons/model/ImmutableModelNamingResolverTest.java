@@ -1,11 +1,11 @@
-package io.lavyzon.commons.model;
+package dev.apres.commons.model;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.model.MyImmutable.MyInnerImmutable;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.model.MyImmutable.MyInnerImmutable;
+import dev.apres.commons.test.BaseTest;
 
 @SuppressWarnings("PMD.ClassNamingConventions")
 class ImmutableModelNamingResolverTest extends BaseTest {

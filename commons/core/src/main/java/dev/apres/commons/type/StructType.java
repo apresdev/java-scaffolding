@@ -1,4 +1,4 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.util.Collections;
 import java.util.Iterator;
@@ -11,10 +11,10 @@ import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.Null;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 /**
  * Type representing a structure with predifined named attributes of a specific type.

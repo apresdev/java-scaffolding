@@ -1,4 +1,4 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import javax.annotation.Nonnull;
 
@@ -6,9 +6,9 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.test.BaseTest;
 
 class ServiceFactoryTest extends BaseTest {
 

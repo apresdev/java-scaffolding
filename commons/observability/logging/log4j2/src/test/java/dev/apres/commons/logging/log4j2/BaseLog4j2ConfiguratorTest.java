@@ -1,4 +1,4 @@
-package io.lavyzon.commons.logging.log4j2;
+package dev.apres.commons.logging.log4j2;
 
 import com.google.common.truth.Truth;
 import org.apache.logging.log4j.core.async.AsyncLoggerContextSelector;
@@ -7,7 +7,7 @@ import org.apache.logging.log4j.core.util.Constants;
 import org.apache.logging.log4j.core.util.ShutdownCallbackRegistry;
 import org.junit.jupiter.api.AfterEach;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class BaseLog4j2ConfiguratorTest extends BaseTest {
 

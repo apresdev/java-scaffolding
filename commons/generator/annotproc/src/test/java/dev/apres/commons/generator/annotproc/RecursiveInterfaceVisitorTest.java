@@ -1,6 +1,6 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class RecursiveInterfaceVisitorTest extends BaseTest implements TestUtilities {}

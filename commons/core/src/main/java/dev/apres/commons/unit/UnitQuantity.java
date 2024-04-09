@@ -1,4 +1,4 @@
-package io.lavyzon.commons.unit;
+package dev.apres.commons.unit;
 
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -16,16 +16,16 @@ import com.google.common.collect.Lists;
 import com.google.re2j.Matcher;
 import com.google.re2j.Pattern;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.ParameterizedMessage;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.registry.ConcurrentRegistry;
-import io.lavyzon.commons.registry.Registry;
-import io.lavyzon.commons.util.Check;
-import io.lavyzon.commons.util.Classes;
-import io.lavyzon.commons.util.Loop;
-import io.lavyzon.commons.util.Maths;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.ParameterizedMessage;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.registry.ConcurrentRegistry;
+import dev.apres.commons.registry.Registry;
+import dev.apres.commons.util.Check;
+import dev.apres.commons.util.Classes;
+import dev.apres.commons.util.Loop;
+import dev.apres.commons.util.Maths;
 
 /**
  * A quantity expressed in a given unit.

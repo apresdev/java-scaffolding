@@ -1,4 +1,4 @@
-package io.lavyzon.commons.concurrent;
+package dev.apres.commons.concurrent;
 
 import java.util.List;
 import java.util.concurrent.AbstractExecutorService;

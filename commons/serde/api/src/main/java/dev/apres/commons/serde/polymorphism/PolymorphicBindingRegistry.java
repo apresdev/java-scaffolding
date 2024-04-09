@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.polymorphism;
+package dev.apres.commons.serde.polymorphism;
 
 import java.util.Map;
 import java.util.Optional;
@@ -10,9 +10,9 @@ import javax.inject.Singleton;
 
 import com.google.common.collect.Maps;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.ModelNamingResolver;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.ModelNamingResolver;
+import dev.apres.commons.util.Check;
 
 @Singleton
 /* default */ class PolymorphicBindingRegistry implements PolymorphicResolver {

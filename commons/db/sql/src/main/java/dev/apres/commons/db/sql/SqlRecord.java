@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 /**
  * Denotes a model object that can be built from a SQL record.

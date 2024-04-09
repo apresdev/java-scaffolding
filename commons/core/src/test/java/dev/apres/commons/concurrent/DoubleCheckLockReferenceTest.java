@@ -1,4 +1,4 @@
-package io.lavyzon.commons.concurrent;
+package dev.apres.commons.concurrent;
 
 import java.util.concurrent.Future;
 
@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.exception.UnsupportedBranchException;
 
 class DoubleCheckLockReferenceTest extends BaseLazyReferenceTest<Integer> {
 

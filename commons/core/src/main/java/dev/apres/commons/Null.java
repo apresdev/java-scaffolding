@@ -1,4 +1,4 @@
-package io.lavyzon.commons;
+package dev.apres.commons;
 
 import javax.annotation.Nullable;
 

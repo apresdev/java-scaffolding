@@ -1,4 +1,4 @@
-package io.lavyzon.commons.log;
+package dev.apres.commons.log;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -9,8 +9,8 @@ import com.google.common.base.Joiner;
 import com.google.common.collect.Maps;
 import org.slf4j.Logger;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.message.SimpleMessage;
 
 /**
  * Abstract class that singletons can extend to easily implement the {@link LogAware} interface.

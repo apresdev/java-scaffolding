@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -8,9 +8,9 @@ import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 
-import io.lavyzon.commons.serde.SerializationContext;
-import io.lavyzon.commons.type.TypeWrapper;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.serde.SerializationContext;
+import dev.apres.commons.type.TypeWrapper;
+import dev.apres.commons.util.Loop;
 
 public class JacksonHelper {
 

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.stream.Stream;
 
@@ -6,7 +6,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 class VisibilityModelProcessorTest extends BaseModelProcessorTest {
 
@@ -22,9 +22,9 @@ class VisibilityModelProcessorTest extends BaseModelProcessorTest {
   ) throws Exception {
     String source = Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
-        import io.lavyzon.commons.model.annotation.Model;
+        import dev.apres.commons.model.annotation.Model;
         import javax.annotation.Nonnull;
 
         {}

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.cli;
+package dev.apres.commons.app.cli;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -11,7 +11,7 @@ import org.slf4j.event.Level;
 import picocli.CommandLine;
 import picocli.CommandLine.IFactory;
 
-import io.lavyzon.commons.log.LogAwareSingleton;
+import dev.apres.commons.log.LogAwareSingleton;
 
 @Singleton
 /* default */ class PicocliExecutor extends LogAwareSingleton implements CliExecutor {

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -10,7 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
 
@@ -37,10 +37,10 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
     compile(
         source(Messages.format(
             """
-            package io.lavyzon.commons.model.generator.test;
+            package dev.apres.commons.model.generator.test;
 
             import java.util.List;
-            import io.lavyzon.commons.model.annotation.Model;
+            import dev.apres.commons.model.annotation.Model;
             import javax.annotation.Nonnull;
             @Model
             public interface MyModel<{}, {}> {
@@ -57,13 +57,13 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
         .generatesSources(
             expected(Messages.format(
                 """
-                package io.lavyzon.commons.model.generator.test;
+                package dev.apres.commons.model.generator.test;
 
                 {}
                 {}
                 public abstract class _MyModel_Model<{}, {}> implements MyModel<{}, {}> {
                   @Override
-                  @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+                  @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
                   @Nonnull
                   @JsonProperty("children")
                   @JsonAlias({ "child" })
@@ -82,11 +82,11 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
                 "_MyModel_children_Deserializer",
                 Messages.format(
                     """
-                    package io.lavyzon.commons.model.generator.test;
+                    package dev.apres.commons.model.generator.test;
 
                     {}
 
-                    @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#children()", "io.lavyzon.commons.model.generator.ModelProcessor" })
+                    @Generated({ "dev.apres.commons.model.generator.test.MyModel#children()", "dev.apres.commons.model.generator.ModelProcessor" })
                     class _MyModel_children_Deserializer extends JsonDeserializer<List<MyParameterizedType<{}, {}>>> {
                       @Override
                       @SuppressWarnings({ "unchecked" })
@@ -117,10 +117,10 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
   void testComputedList() throws Exception {
     compile(
         source("""
-               package io.lavyzon.commons.model.generator.test;
+               package dev.apres.commons.model.generator.test;
 
                import java.util.List;
-               import io.lavyzon.commons.model.annotation.Model;
+               import dev.apres.commons.model.annotation.Model;
                import javax.annotation.Nonnull;
                @Model
                public interface MyModel {
@@ -138,7 +138,7 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
         .generatesSources(
             expected(Messages.format(
                 """
-                package io.lavyzon.commons.model.generator.test;
+                package dev.apres.commons.model.generator.test;
 
                 import com.fasterxml.jackson.annotation.JsonIgnore;
                 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -153,7 +153,7 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
                 {}
                 public abstract class _MyModel_Model implements MyModel {
                   @Override
-                  @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#values", "io.lavyzon.commons.model.generator.ModelProcessor" })
+                  @Generated({ "dev.apres.commons.model.generator.test.MyModel#values", "dev.apres.commons.model.generator.ModelProcessor" })
                   @Nonnull
                   @Value.Derived
                   @JsonIgnore
@@ -171,10 +171,10 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
   void testSingletonDeserializerFromGenericParentModel() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
                                   import java.util.List;
-                                  import io.lavyzon.commons.model.annotation.Model;
+                                  import dev.apres.commons.model.annotation.Model;
 
                                   interface MyParentModel<T> {
                                     @Model.Property(singular = "child")
@@ -182,9 +182,9 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
                                   }
                                   """),
         source("""
-               package io.lavyzon.commons.model.generator.test;
+               package dev.apres.commons.model.generator.test;
 
-               import io.lavyzon.commons.model.annotation.Model;
+               import dev.apres.commons.model.annotation.Model;
 
                @Model
                public interface MyModel extends MyParentModel<String> {}
@@ -205,9 +205,9 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
   void testSingletonDeserializerFromParameterizedParentModel() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
-                                  import io.lavyzon.commons.model.annotation.Model;
+                                  import dev.apres.commons.model.annotation.Model;
 
                                   interface MyParentModel<T> {
                                     @Model.Property(singular = "child")
@@ -215,10 +215,10 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
                                   }
                                   """),
         source("""
-               package io.lavyzon.commons.model.generator.test;
+               package dev.apres.commons.model.generator.test;
 
                import java.util.List;
-               import io.lavyzon.commons.model.annotation.Model;
+               import dev.apres.commons.model.annotation.Model;
 
                @Model
                public interface MyModel extends MyParentModel<List<String>> {}
@@ -239,10 +239,10 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
     return javaFile(
         "MyModel",
         Messages.format("""
-                        package io.lavyzon.commons.model.generator.test;
+                        package dev.apres.commons.model.generator.test;
 
                         import java.util.{};
-                        import io.lavyzon.commons.model.annotation.Model;
+                        import dev.apres.commons.model.annotation.Model;
                         import javax.annotation.Nonnull;
 
                         @Model
@@ -259,7 +259,7 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
     return javaFile(
         "MyOtherType",
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         class MyOtherType {}
         """
@@ -270,7 +270,7 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
     return javaFile(
         "MyParameterizedType",
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         class MyParameterizedType<T, U> {}
         """
@@ -284,14 +284,14 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
   private String impl(List<String> toImport, String collection, String element, String declaredIn) {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         {}
 
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.{}#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.{}#children", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -331,11 +331,11 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
   private String deserializer(List<String> toImport, String collection, String element, String typeWrapper, String declaredIn) {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         {}
 
-        @Generated({ "io.lavyzon.commons.model.generator.test.{}#children()", "io.lavyzon.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.commons.model.generator.test.{}#children()", "dev.apres.commons.model.generator.ModelProcessor" })
         class _MyModel_children_Deserializer extends JsonDeserializer<{}<{}>> {
           @Override
           @SuppressWarnings({ "unchecked" })
@@ -371,8 +371,8 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
         "com.fasterxml.jackson.core.JsonParser",
         "com.fasterxml.jackson.databind.DeserializationContext",
         "com.fasterxml.jackson.databind.JsonDeserializer",
-        "io.lavyzon.commons.serde.jackson.helper.SingletonOrCollectionDeserializer",
-        "io.lavyzon.commons.type.TypeWrapper",
+        "dev.apres.commons.serde.jackson.helper.SingletonOrCollectionDeserializer",
+        "dev.apres.commons.type.TypeWrapper",
         "java.io.IOException",
         "java.lang.Override",
         "java.lang.SuppressWarnings",

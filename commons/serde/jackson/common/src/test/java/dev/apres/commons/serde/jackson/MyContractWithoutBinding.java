@@ -1,7 +1,7 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
-import io.lavyzon.commons.serde.MyContract;
-import io.lavyzon.commons.serde.jackson.polymorphism.JacksonTypeInfo;
+import dev.apres.commons.serde.MyContract;
+import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
 
 @JacksonTypeInfo
 interface MyContractWithoutBinding extends MyContract {}

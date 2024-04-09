@@ -1,11 +1,11 @@
-package io.lavyzon.commons.serde.polymorphism;
+package dev.apres.commons.serde.polymorphism;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.immutable.TestImmutable;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.immutable.TestImmutable;
+import dev.apres.commons.test.BaseTest;
 
 class PolymorphicBindingTest extends BaseTest implements TestImmutable<PolymorphicBinding> {
 

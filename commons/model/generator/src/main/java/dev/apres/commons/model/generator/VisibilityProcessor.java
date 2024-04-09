@@ -1,9 +1,9 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import javax.annotation.Nonnull;
 import javax.lang.model.element.Modifier;
 
-import io.lavyzon.commons.model.annotation.Model.Visibility;
+import dev.apres.commons.model.annotation.Model.Visibility;
 
 // internal processor to set the visibility of the generated type
 /* default */ final class VisibilityProcessor implements DelegateTypeProcessor {

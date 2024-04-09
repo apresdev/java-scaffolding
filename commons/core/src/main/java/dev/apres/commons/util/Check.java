@@ -1,11 +1,11 @@
-package io.lavyzon.commons.util;
+package dev.apres.commons.util;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.message.Message;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.message.Message;
 
 /**
  * Utility to help check conditions and throw exceptions when they are not met.

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -8,12 +8,12 @@ import javax.annotation.Nonnull;
 
 import com.google.common.collect.ImmutableList;
 
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.io.CloseableIterator;
-import io.lavyzon.commons.lifecycle.Terminable;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.type.NumberType;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.io.CloseableIterator;
+import dev.apres.commons.lifecycle.Terminable;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.type.NumberType;
 
 /**
  * A connector to access data in a SQL database.

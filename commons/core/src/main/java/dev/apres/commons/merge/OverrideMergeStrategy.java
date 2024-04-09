@@ -1,4 +1,4 @@
-package io.lavyzon.commons.merge;
+package dev.apres.commons.merge;
 
 import java.util.Map;
 import java.util.Map.Entry;

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.date;
+package dev.apres.commons.date;
 
 import java.time.Clock;
 import java.time.ZoneId;

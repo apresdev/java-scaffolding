@@ -1,13 +1,13 @@
-package io.lavyzon.commons.serde.jackson.smile;
+package dev.apres.commons.serde.jackson.smile;
 
 import javax.inject.Qualifier;
 
 import dagger.Binds;
 import dagger.Module;
 
-import io.lavyzon.commons.serde.Deserializer;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.Serializer;
+import dev.apres.commons.serde.Deserializer;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.Serializer;
 
 @Module
 public interface SmileModule {

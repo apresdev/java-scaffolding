@@ -1,4 +1,4 @@
-package io.lavyzon.commons.unit;
+package dev.apres.commons.unit;
 
 import java.math.BigDecimal;
 import java.util.stream.Stream;
@@ -13,11 +13,11 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestModelObject;
-import io.lavyzon.commons.unit.UnitQuantityTest.DistanceUnit;
-import io.lavyzon.commons.util.Maths;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestModelObject;
+import dev.apres.commons.unit.UnitQuantityTest.DistanceUnit;
+import dev.apres.commons.util.Maths;
 
 class UnitQuantityTest extends BaseTest implements TestModelObject<UnitQuantity<DistanceUnit>> {
 

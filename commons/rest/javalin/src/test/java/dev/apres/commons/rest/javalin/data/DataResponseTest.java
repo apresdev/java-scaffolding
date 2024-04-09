@@ -1,11 +1,11 @@
-package io.lavyzon.commons.rest.javalin.data;
+package dev.apres.commons.rest.javalin.data;
 
 import java.util.List;
 
-import io.lavyzon.commons.model.annotation.TestGeneratedModelObject;
-import io.lavyzon.commons.rest.javalin.data.DataResponse.ApiStatus;
-import io.lavyzon.commons.serde.jackson.yaml.TestYamlSerializable;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.model.annotation.TestGeneratedModelObject;
+import dev.apres.commons.rest.javalin.data.DataResponse.ApiStatus;
+import dev.apres.commons.serde.jackson.yaml.TestYamlSerializable;
+import dev.apres.commons.test.BaseTest;
 
 class DataResponseTest extends BaseTest implements TestYamlSerializable<DataResponse<?>>, TestGeneratedModelObject<DataResponse<?>> {
 

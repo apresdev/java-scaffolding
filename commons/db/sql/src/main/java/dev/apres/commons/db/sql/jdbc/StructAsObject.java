@@ -1,11 +1,11 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.type.ObjectType;
-import io.lavyzon.commons.type.StructType;
-import io.lavyzon.commons.type.ValueType;
+import dev.apres.commons.type.ObjectType;
+import dev.apres.commons.type.StructType;
+import dev.apres.commons.type.ValueType;
 
 public record StructAsObject(StructType struct, ObjectType object) implements ValueType {
 

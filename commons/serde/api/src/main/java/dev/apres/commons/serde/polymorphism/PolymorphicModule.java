@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.polymorphism;
+package dev.apres.commons.serde.polymorphism;
 
 import java.util.Set;
 
@@ -6,7 +6,7 @@ import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.Multibinds;
 
-import io.lavyzon.commons.model.ModelNamingResolver;
+import dev.apres.commons.model.ModelNamingResolver;
 
 /**
  * Module binding the {@link PolymorphicResolver} to a registry based on {@link PolymorphicBinding} available in the dependency graph.

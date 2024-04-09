@@ -1,20 +1,20 @@
-package io.lavyzon.commons.config;
+package dev.apres.commons.config;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.config.common.EnvConfig;
-import io.lavyzon.commons.config.common.SystemConfig;
-import io.lavyzon.commons.config.common._EnvConfig;
-import io.lavyzon.commons.config.common._SystemConfig;
-import io.lavyzon.commons.date.Dates;
-import io.lavyzon.commons.logging.LogConfig;
-import io.lavyzon.commons.logging._LogConfig;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
-import io.lavyzon.commons.model.annotation.Model.Transient;
+import dev.apres.commons.config.common.EnvConfig;
+import dev.apres.commons.config.common.SystemConfig;
+import dev.apres.commons.config.common._EnvConfig;
+import dev.apres.commons.config.common._SystemConfig;
+import dev.apres.commons.date.Dates;
+import dev.apres.commons.logging.LogConfig;
+import dev.apres.commons.logging._LogConfig;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.model.annotation.Model.Transient;
 
 /**
  * Top-level configuration model object for a runnable application, which may contain sub-configuration objects.

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,10 +8,10 @@ import java.util.NoSuchElementException;
 import java.util.function.Function;
 import javax.sql.DataSource;
 
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.db.sql.SqlQuery;
-import io.lavyzon.commons.db.sql.SqlRecordBuilder;
-import io.lavyzon.commons.io.CloseableIterator;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.db.sql.SqlQuery;
+import dev.apres.commons.db.sql.SqlRecordBuilder;
+import dev.apres.commons.io.CloseableIterator;
 
 /**
  * An iterator over the results of a query, closing the result set, statement and connection when the iterator is closed.

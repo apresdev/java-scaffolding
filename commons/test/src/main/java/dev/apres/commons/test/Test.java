@@ -1,4 +1,4 @@
-package io.lavyzon.commons.test;
+package dev.apres.commons.test;
 
 // marker interface just so that the module is not empty
 public interface Test {}

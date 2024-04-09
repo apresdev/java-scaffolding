@@ -1,4 +1,4 @@
-package io.lavyzon.commons.test;
+package dev.apres.commons.test;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -10,8 +10,8 @@ import java.util.function.Predicate;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 @SuppressWarnings({ "PMD.UseVarargs", "PMD.NullAssignment", "unchecked" })
 public final class Reflections {

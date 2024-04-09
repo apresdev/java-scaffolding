@@ -1,11 +1,11 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.io.IOException;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.io.OutputStreamSupplier;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.io.OutputStreamSupplier;
+import dev.apres.commons.message.SimpleMessage;
 
 class MockSerializer extends MockContentHandler implements Serializer {
 

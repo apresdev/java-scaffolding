@@ -1,4 +1,4 @@
 @ModelStyle
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
-import io.lavyzon.commons.immutable.ModelStyle;
+import dev.apres.commons.immutable.ModelStyle;

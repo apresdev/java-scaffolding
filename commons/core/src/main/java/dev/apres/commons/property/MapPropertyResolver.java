@@ -1,4 +1,4 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -7,11 +7,11 @@ import javax.annotation.Nullable;
 
 import com.google.common.collect.Iterables;
 
-import io.lavyzon.commons.property.Dictionary.DictionaryBuilder;
-import io.lavyzon.commons.property.Dictionary.DictionaryIterator;
-import io.lavyzon.commons.property.Dictionary.DictionaryReader;
-import io.lavyzon.commons.property.Dictionary.DictionaryWriter;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.property.Dictionary.DictionaryBuilder;
+import dev.apres.commons.property.Dictionary.DictionaryIterator;
+import dev.apres.commons.property.Dictionary.DictionaryReader;
+import dev.apres.commons.property.Dictionary.DictionaryWriter;
+import dev.apres.commons.util.Loop;
 
 /**
  * Utility to access nested properties in hash maps.

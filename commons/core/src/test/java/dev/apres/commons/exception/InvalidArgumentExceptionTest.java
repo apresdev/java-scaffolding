@@ -1,5 +1,5 @@
-package io.lavyzon.commons.exception;
+package dev.apres.commons.exception;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class InvalidArgumentExceptionTest extends BaseTest implements TestParameterizedException {}

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -15,7 +15,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
@@ -33,10 +33,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImports(), defaultGeneratedModelAnnotations(), constantsAndStr(), methodImpl());
     compile(source("""
-                   package io.lavyzon.commons.model.generator.test;
+                   package dev.apres.commons.model.generator.test;
 
-                   import io.lavyzon.commons.model.annotation.Model;
-                   import io.lavyzon.commons.property.PropertyBasedObject;
+                   import dev.apres.commons.model.annotation.Model;
+                   import dev.apres.commons.property.PropertyBasedObject;
                    import javax.annotation.Nonnull;
 
                    @Model
@@ -54,14 +54,14 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   void testWithAllowPropertyAccessByNameWithSingularForm() throws Exception {
     String expected = Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonAlias;
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
         import com.google.common.collect.ImmutableList;
         import com.google.common.collect.ImmutableSet;
-        import io.lavyzon.commons.property.PropertyResolver;
+        import dev.apres.commons.property.PropertyResolver;
         import java.lang.Iterable;
         import java.lang.Object;
         import java.lang.Override;
@@ -76,7 +76,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         import javax.annotation.processing.Generated;
         import org.immutables.value.Value;
 
-        @Generated({ "io.lavyzon.commons.model.generator.test.MyModel", "io.lavyzon.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.commons.model.generator.test.MyModel", "dev.apres.commons.model.generator.ModelProcessor" })
         {}
         {}
         @JsonSerialize
@@ -95,7 +95,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .build();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -153,10 +153,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         }
         """, immutableAnnotation(true), styleAnnotation(SAME, "\"child:children\"", SECRET));
     compile(source("""
-                   package io.lavyzon.commons.model.generator.test;
+                   package dev.apres.commons.model.generator.test;
 
-                   import io.lavyzon.commons.model.annotation.Model;
-                   import io.lavyzon.commons.property.PropertyBasedObject;
+                   import dev.apres.commons.model.annotation.Model;
+                   import dev.apres.commons.property.PropertyBasedObject;
                    import java.util.List;
                    import javax.annotation.Nonnull;
 
@@ -177,7 +177,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   void testWithAllowPropertyAccessByNameParameterizedProperty(List<String> imports, String type, String withType) throws Exception {
     String expected = Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         {}
 
@@ -196,7 +196,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .build();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#property", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#property", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("property")
           public abstract {} property();
@@ -254,7 +254,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         """, accessByNameImports(imports), defaultGeneratedModelAnnotations(), type, withType, withType);
     String source = Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         {}
 
@@ -266,8 +266,8 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         }
         """,
         imports(ImmutableSet.<String>builder()
-                    .add("io.lavyzon.commons.model.annotation.Model")
-                    .add("io.lavyzon.commons.property.PropertyBasedObject")
+                    .add("dev.apres.commons.model.annotation.Model")
+                    .add("dev.apres.commons.property.PropertyBasedObject")
                     .add("javax.annotation.Nonnull")
                     .addAll(imports)
                     .build()),
@@ -304,14 +304,14 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   @Test
   void testAnyOnLazyMapProperty() throws Exception {
     String expected = """
-                      package io.lavyzon.commons.model.generator.test;
+                      package dev.apres.commons.model.generator.test;
 
                       import com.fasterxml.jackson.annotation.JsonIgnore;
                       import com.fasterxml.jackson.annotation.JsonProperty;
                       import com.fasterxml.jackson.databind.annotation.JsonSerialize;
                       import com.google.common.collect.ImmutableList;
                       import com.google.common.collect.ImmutableSet;
-                      import io.lavyzon.commons.property.PropertyResolver;
+                      import dev.apres.commons.property.PropertyResolver;
                       import java.lang.Iterable;
                       import java.lang.Object;
                       import java.lang.Override;
@@ -325,7 +325,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                       import javax.annotation.processing.Generated;
                       import org.immutables.value.Value;
 
-                      @Generated({ "io.lavyzon.commons.model.generator.test.MyModel", "io.lavyzon.commons.model.generator.ModelProcessor" })
+                      @Generated({ "dev.apres.commons.model.generator.test.MyModel", "dev.apres.commons.model.generator.ModelProcessor" })
                       @Value.Immutable(
                           lazyhash = true
                       )
@@ -356,13 +356,13 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                           .build();
 
                         @Override
-                        @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#str", "io.lavyzon.commons.model.generator.ModelProcessor" })
+                        @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
                         @Nonnull
                         @JsonProperty("str")
                         public abstract String str();
 
                         @Override
-                        @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#any", "io.lavyzon.commons.model.generator.ModelProcessor" })
+                        @Generated({ "dev.apres.commons.model.generator.test.MyModel#any", "dev.apres.commons.model.generator.ModelProcessor" })
                         @Nonnull
                         @Value.Lazy
                         @JsonIgnore
@@ -436,10 +436,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                       """;
     compile(source(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
-        import io.lavyzon.commons.model.annotation.Model;
-        import io.lavyzon.commons.property.PropertyBasedObject;
+        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.commons.property.PropertyBasedObject;
         import javax.annotation.Nonnull;
         import java.util.Map;
 
@@ -482,13 +482,13 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .build();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#str", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#other", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#other", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("other")
           public abstract String other();
@@ -497,10 +497,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImports(), defaultGeneratedModelAnnotations(), readOnlyImpl());
     compile(source("""
-                   package io.lavyzon.commons.model.generator.test;
+                   package dev.apres.commons.model.generator.test;
 
-                   import io.lavyzon.commons.model.annotation.Model;
-                   import io.lavyzon.commons.property.PropertyBasedObject;
+                   import dev.apres.commons.model.annotation.Model;
+                   import dev.apres.commons.property.PropertyBasedObject;
                    import javax.annotation.Nonnull;
 
                    @Model
@@ -529,7 +529,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           {}
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#other", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#other", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("other")
           public abstract String other();
@@ -538,10 +538,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImports(), defaultGeneratedModelAnnotations(), constantsAndStr(), methodImpl());
     compile(source("""
-                   package io.lavyzon.commons.model.generator.test;
+                   package dev.apres.commons.model.generator.test;
 
-                   import io.lavyzon.commons.model.annotation.Model;
-                   import io.lavyzon.commons.property.PropertyBasedObject;
+                   import dev.apres.commons.model.annotation.Model;
+                   import dev.apres.commons.property.PropertyBasedObject;
                    import javax.annotation.Nonnull;
 
                    @Model
@@ -563,13 +563,13 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   void testWithoutAnyAccessibleProperty() throws Exception {
     String expected = Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
         import com.google.common.collect.ImmutableList;
         import com.google.common.collect.ImmutableSet;
-        import io.lavyzon.commons.property.PropertyResolver;
+        import dev.apres.commons.property.PropertyResolver;
         import java.lang.Iterable;
         import java.lang.Object;
         import java.lang.Override;
@@ -596,7 +596,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .build();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#str", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
@@ -642,10 +642,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         }
         """, defaultGeneratedModelAnnotations(), constantsAndStr());
     compile(source("""
-                   package io.lavyzon.commons.model.generator.test;
+                   package dev.apres.commons.model.generator.test;
 
-                   import io.lavyzon.commons.model.annotation.Model;
-                   import io.lavyzon.commons.property.PropertyBasedObject;
+                   import dev.apres.commons.model.annotation.Model;
+                   import dev.apres.commons.property.PropertyBasedObject;
                    import javax.annotation.Nonnull;
 
                    @Model
@@ -664,7 +664,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   void testParameterizedPropertyFromParentModel() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
                                   import java.lang.Number;
                                   import java.util.Map;
@@ -674,10 +674,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                                   }
                                   """),
         source("""
-               package io.lavyzon.commons.model.generator.test;
+               package dev.apres.commons.model.generator.test;
 
-               import io.lavyzon.commons.model.annotation.Model;
-               import io.lavyzon.commons.property.PropertyBasedObject;
+               import dev.apres.commons.model.annotation.Model;
+               import dev.apres.commons.property.PropertyBasedObject;
                import javax.annotation.Nonnull;
 
                @Model
@@ -696,17 +696,17 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   void testGenericPropertyFromParentModel() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
                                   interface MyParentModel<T> {
                                     T children();
                                   }
                                   """),
         source("""
-               package io.lavyzon.commons.model.generator.test;
+               package dev.apres.commons.model.generator.test;
 
-               import io.lavyzon.commons.model.annotation.Model;
-               import io.lavyzon.commons.property.PropertyBasedObject;
+               import dev.apres.commons.model.annotation.Model;
+               import dev.apres.commons.property.PropertyBasedObject;
                import java.util.Map;
                import javax.annotation.Nonnull;
 
@@ -751,10 +751,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
     );
     compile(source(Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
-        import io.lavyzon.commons.model.annotation.Model;
-        import io.lavyzon.commons.property.PropertyBasedObject;
+        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.commons.property.PropertyBasedObject;
         import javax.annotation.Nonnull;
 
         @Model
@@ -774,7 +774,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         "com.fasterxml.jackson.databind.annotation.JsonSerialize",
         "com.google.common.collect.ImmutableList",
         "com.google.common.collect.ImmutableSet",
-        "io.lavyzon.commons.property.PropertyResolver",
+        "dev.apres.commons.property.PropertyResolver",
         "java.lang.Iterable",
         "java.lang.Object",
         "java.lang.Override",
@@ -797,7 +797,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   private String packageAndImports(List<String> imports) {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         {}
         """, imports(imports));
@@ -823,7 +823,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           .build();
 
         @Override
-        @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#{}", "io.lavyzon.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.commons.model.generator.test.MyModel#{}", "dev.apres.commons.model.generator.ModelProcessor" })
         {}@JsonProperty("{}")
         public abstract {} {}();
         """, name, name, nonNull, name, type, name);
@@ -946,10 +946,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
   private String sourceWithAny(String valueType, String annotation) {
     return Messages.format("""
-                           package io.lavyzon.commons.model.generator.test;
+                           package dev.apres.commons.model.generator.test;
 
-                           import io.lavyzon.commons.model.annotation.Model;
-                           import io.lavyzon.commons.property.PropertyBasedObject;
+                           import dev.apres.commons.model.annotation.Model;
+                           import dev.apres.commons.property.PropertyBasedObject;
                            import javax.annotation.Nonnull;
                            import java.util.Map;
 
@@ -969,7 +969,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   private String expectedWithAny(String annotation, String valueType, String valueWildcard) {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonAnyGetter;
         import com.fasterxml.jackson.annotation.JsonProperty;
@@ -1004,13 +1004,13 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .build();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#str", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#any", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#any", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           {}@JsonAnyGetter
           public abstract Map<String, {}> any();
@@ -1087,13 +1087,13 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
   private String genericExpected() {
     return Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
         import com.google.common.collect.ImmutableList;
         import com.google.common.collect.ImmutableSet;
-        import io.lavyzon.commons.property.PropertyResolver;
+        import dev.apres.commons.property.PropertyResolver;
         import java.lang.Integer;
         import java.lang.Iterable;
         import java.lang.Object;
@@ -1124,13 +1124,13 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .build();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#str", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
 
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyParentModel#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyParentModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           public abstract Map<String, Integer> children();
@@ -1199,7 +1199,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                        .add("com.fasterxml.jackson.databind.annotation.JsonSerialize")
                        .add("com.google.common.collect.ImmutableList")
                        .add("com.google.common.collect.ImmutableSet")
-                       .add("io.lavyzon.commons.property.PropertyResolver")
+                       .add("dev.apres.commons.property.PropertyResolver")
                        .add("java.lang.Iterable")
                        .add("java.lang.Object")
                        .add("java.lang.Override")

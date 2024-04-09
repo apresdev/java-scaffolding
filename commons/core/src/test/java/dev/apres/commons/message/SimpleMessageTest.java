@@ -1,12 +1,12 @@
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
 import java.util.function.Supplier;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.immutable.TestImmutable;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.immutable.TestImmutable;
+import dev.apres.commons.test.BaseTest;
 
 class SimpleMessageTest extends BaseTest implements TestImmutable<ParameterizedMessage> {
 

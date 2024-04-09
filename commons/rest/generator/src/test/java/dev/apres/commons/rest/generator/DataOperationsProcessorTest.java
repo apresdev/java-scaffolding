@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.generator;
+package dev.apres.commons.rest.generator;
 
 import java.nio.file.Paths;
 import java.util.List;
@@ -6,9 +6,9 @@ import javax.tools.StandardLocation;
 
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.generator.annotproc.TestAnnotationProcessor;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.generator.annotproc.TestAnnotationProcessor;
+import dev.apres.commons.test.BaseTest;
 
 class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
@@ -16,9 +16,9 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
   void testProcessMissingOperations() throws Exception {
     compile(
         javaFile("MyOperations", """
-                                 package io.lavyzon.commons.rest.generator.test;
+                                 package dev.apres.commons.rest.generator.test;
 
-                                 import io.lavyzon.commons.rest.generator.DataOperations;
+                                 import dev.apres.commons.rest.generator.DataOperations;
 
                                  @DataOperations(
                                      operations = "operations.yaml",
@@ -29,16 +29,16 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
         List.of(new DataOperationsProcessor())
     ).failsToCompile()
         .withErrorContaining("Error copying " + Paths.get("").toAbsolutePath() + "/operations.yaml "
-                             + "to resource mem:///SOURCE_OUTPUT/io/lavyzon/commons/rest/generator/test/operations.yaml");
+                             + "to resource mem:///SOURCE_OUTPUT/dev/apres/commons/rest/generator/test/operations.yaml");
   }
 
   @Test
   void testProcess() throws Exception {
     compile(
         javaFile("MyOperations", """
-                                 package io.lavyzon.commons.rest.generator.test;
+                                 package dev.apres.commons.rest.generator.test;
 
-                                 import io.lavyzon.commons.rest.generator.DataOperations;
+                                 import dev.apres.commons.rest.generator.DataOperations;
 
                                  @DataOperations(
                                      operations = "src/test/resources/test-operations.yaml",
@@ -53,18 +53,18 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
             javaFile(
                 "_MyOperations_DataOperations",
                 """
-                package io.lavyzon.commons.rest.generator.test;
+                package dev.apres.commons.rest.generator.test;
 
-                import io.lavyzon.commons.rest.generator.OpenApi;
+                import dev.apres.commons.rest.generator.OpenApi;
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "io.lavyzon.commons.rest.generator.test.MyOperations",
-                  "io.lavyzon.commons.rest.generator.DataOperationsProcessor"
+                  "dev.apres.commons.rest.generator.test.MyOperations",
+                  "dev.apres.commons.rest.generator.DataOperationsProcessor"
                 })
                 @OpenApi(
                     spec = "openapi.json",
-                    queries = "io/lavyzon/commons/rest/generator/test/test-operations.yaml",
+                    queries = "dev/apres/commons/rest/generator/test/test-operations.yaml",
                     implementation = OpenApi.Implementation.JDBC,
                     operations = {
                       @OpenApi.Operation("myFirstOperation"),
@@ -77,7 +77,7 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
             )
         )
         .and()
-        .generatesFileNamed(StandardLocation.SOURCE_OUTPUT, "io.lavyzon.commons.rest.generator.test", "test-operations.yaml")
+        .generatesFileNamed(StandardLocation.SOURCE_OUTPUT, "dev.apres.commons.rest.generator.test", "test-operations.yaml")
         .withStringContents(Defaults.DEFAULT_CHARSET, """
                                                       ---
                                                       db: test

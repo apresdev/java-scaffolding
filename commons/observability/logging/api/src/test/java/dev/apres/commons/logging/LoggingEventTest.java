@@ -1,10 +1,10 @@
-package io.lavyzon.commons.logging;
+package dev.apres.commons.logging;
 
 import org.slf4j.event.Level;
 
-import io.lavyzon.commons.model.annotation.TestGeneratedModelObject;
-import io.lavyzon.commons.serde.jackson.yaml.TestYamlSerializable;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.model.annotation.TestGeneratedModelObject;
+import dev.apres.commons.serde.jackson.yaml.TestYamlSerializable;
+import dev.apres.commons.test.BaseTest;
 
 class LoggingEventTest extends BaseTest implements TestYamlSerializable<LoggingEvent>, TestGeneratedModelObject<LoggingEvent> {
 

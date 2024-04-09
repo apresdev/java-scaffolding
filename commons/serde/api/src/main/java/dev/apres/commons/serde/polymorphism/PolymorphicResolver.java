@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.polymorphism;
+package dev.apres.commons.serde.polymorphism;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;

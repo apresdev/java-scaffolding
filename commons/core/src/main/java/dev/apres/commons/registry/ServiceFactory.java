@@ -1,9 +1,9 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.log.LogAwareSingleton;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.log.LogAwareSingleton;
 
 /**
  * Factory caching services (or any type of objects) based on a key, building a new instance if the key is not already in the cache.

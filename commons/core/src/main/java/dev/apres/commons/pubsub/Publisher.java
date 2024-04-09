@@ -1,4 +1,4 @@
-package io.lavyzon.commons.pubsub;
+package dev.apres.commons.pubsub;
 
 import javax.annotation.Nonnull;
 

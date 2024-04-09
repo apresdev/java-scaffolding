@@ -1,8 +1,8 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.type.TypeWrapper;
 
 /**
  * Converts a Java object from one type to another.

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.io.ByteArrayOutputStream;
 
@@ -6,11 +6,11 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.io.OutputStreamSupplier;
-import io.lavyzon.commons.serde.Serializer.SerializedOutput;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.io.OutputStreamSupplier;
+import dev.apres.commons.serde.Serializer.SerializedOutput;
+import dev.apres.commons.test.BaseTest;
 
 // dummy tests for code coverage only
 class SerializerTest extends BaseTest {

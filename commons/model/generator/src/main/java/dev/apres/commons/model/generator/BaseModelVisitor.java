@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.lang.annotation.Annotation;
 import java.util.Set;
@@ -6,17 +6,17 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeKind;
 
-import io.lavyzon.commons.generator.annotproc.BaseElementVisitor;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model.Equals;
-import io.lavyzon.commons.model.annotation.Model.HashCode;
-import io.lavyzon.commons.model.annotation.Model.Ignore;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.Secret;
-import io.lavyzon.commons.model.annotation.Model.ToString;
-import io.lavyzon.commons.model.annotation.Model.Transient;
-import io.lavyzon.commons.property.PropertyBasedObject;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.generator.annotproc.BaseElementVisitor;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model.Equals;
+import dev.apres.commons.model.annotation.Model.HashCode;
+import dev.apres.commons.model.annotation.Model.Ignore;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.Secret;
+import dev.apres.commons.model.annotation.Model.ToString;
+import dev.apres.commons.model.annotation.Model.Transient;
+import dev.apres.commons.property.PropertyBasedObject;
+import dev.apres.commons.util.Check;
 
 public class BaseModelVisitor<R, C> extends BaseElementVisitor<R, C> {
 

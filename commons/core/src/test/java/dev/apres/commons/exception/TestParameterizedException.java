@@ -1,4 +1,4 @@
-package io.lavyzon.commons.exception;
+package dev.apres.commons.exception;
 
 import java.lang.reflect.Constructor;
 
@@ -6,12 +6,12 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.flags.Flags;
-import io.lavyzon.commons.message.Message;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.message.UserMessage;
-import io.lavyzon.commons.test.TestHelper;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.flags.Flags;
+import dev.apres.commons.message.Message;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.message.UserMessage;
+import dev.apres.commons.test.TestHelper;
 
 public interface TestParameterizedException extends TestHelper {
 

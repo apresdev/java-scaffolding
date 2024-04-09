@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.generator;
+package dev.apres.commons.rest.generator;
 
 import java.nio.file.Path;
 import java.util.Map;
@@ -22,24 +22,24 @@ import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.TypeSpec;
 import dagger.Component;
 
-import io.lavyzon.commons.date.DatesModule;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.annotproc.ProcessorException;
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.rest.generator.OpenApi.Implementation;
-import io.lavyzon.commons.rest.generator.OpenApi.Operation;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.commons.date.DatesModule;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.annotproc.ProcessorException;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.rest.generator.OpenApi.Implementation;
+import dev.apres.commons.rest.generator.OpenApi.Operation;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.yaml.YamlModule;
+import dev.apres.commons.serde.jackson.yaml.YamlModule.Yaml;
 
 // generates a class with the @OpenApi annotation listing the operations to be generated based on the operations listed in the specification file
 // defined by the @DataOperations annotation.
-@SupportedAnnotationTypes("io.lavyzon.commons.rest.generator.DataOperations")
+@SupportedAnnotationTypes("dev.apres.commons.rest.generator.DataOperations")
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 @AutoService(Processor.class)
 @SuppressWarnings("PMD.ExcessiveImports")

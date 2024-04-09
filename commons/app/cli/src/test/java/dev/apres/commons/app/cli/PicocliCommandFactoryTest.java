@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.cli;
+package dev.apres.commons.app.cli;
 
 import java.util.Map;
 
@@ -6,7 +6,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class PicocliCommandFactoryTest extends BaseTest {
 

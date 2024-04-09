@@ -1,11 +1,11 @@
-package io.lavyzon.commons.test;
+package dev.apres.commons.test;
 
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.opentest4j.AssertionFailedError;
 
-import io.lavyzon.commons.log.LogAwareSingleton;
+import dev.apres.commons.log.LogAwareSingleton;
 
 public interface TestHelper extends TestReflection {
 

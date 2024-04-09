@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import java.util.List;
 import java.util.Map.Entry;
@@ -6,15 +6,15 @@ import java.util.Objects;
 
 import com.google.common.collect.Lists;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.config.ConfigChangedEvent;
-import io.lavyzon.commons.config.ConfigurationException;
-import io.lavyzon.commons.config.common.SystemConfig;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.property.Property;
-import io.lavyzon.commons.pubsub.NotifyOnChangedValuePublisher;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.config.ConfigChangedEvent;
+import dev.apres.commons.config.ConfigurationException;
+import dev.apres.commons.config.common.SystemConfig;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.property.Property;
+import dev.apres.commons.pubsub.NotifyOnChangedValuePublisher;
 
 /* default */ class ConfigUpdater {
 

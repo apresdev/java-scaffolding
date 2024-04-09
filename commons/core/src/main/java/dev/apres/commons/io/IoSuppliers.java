@@ -1,4 +1,4 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,11 +14,11 @@ import com.google.common.reflect.ClassPath.ResourceInfo;
 import com.google.re2j.Pattern;
 import io.github.classgraph.Resource;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.concurrent.LazyReference;
-import io.lavyzon.commons.io.StreamWrapper.InputStreamWrapper;
-import io.lavyzon.commons.io.StreamWrapper.OutputStreamWrapper;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.commons.io.StreamWrapper.InputStreamWrapper;
+import dev.apres.commons.io.StreamWrapper.OutputStreamWrapper;
+import dev.apres.commons.message.SimpleMessage;
 
 /**
  * Utility to create {@link InputStreamSupplier} and {@link OutputStreamSupplier}.

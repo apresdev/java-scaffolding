@@ -1,11 +1,11 @@
-package io.lavyzon.commons.db.duckdb;
+package dev.apres.commons.db.duckdb;
 
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import io.lavyzon.commons.db.sql.jdbc.BaseJdbcConnectorProvider;
-import io.lavyzon.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.commons.db.sql.jdbc.BaseJdbcConnectorProvider;
+import dev.apres.commons.db.sql.jdbc.JdbcConnector;
 
 @Singleton
 /* default */ class DuckDbConnectorProvider extends BaseJdbcConnectorProvider<DuckDbConfig> {

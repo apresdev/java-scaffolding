@@ -1,16 +1,16 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import io.lavyzon.commons.db.DbConfig;
-import io.lavyzon.commons.db.sql.SqlDbConnector;
-import io.lavyzon.commons.db.sql.SqlDbConnectorFactory;
-import io.lavyzon.commons.registry.ClassRegistry;
-import io.lavyzon.commons.registry.ConcurrentClassRegistry;
-import io.lavyzon.commons.registry.ServiceFactory;
+import dev.apres.commons.db.DbConfig;
+import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.commons.db.sql.SqlDbConnectorFactory;
+import dev.apres.commons.registry.ClassRegistry;
+import dev.apres.commons.registry.ConcurrentClassRegistry;
+import dev.apres.commons.registry.ServiceFactory;
 
 @Singleton
 /* default */ class JdbcConnectorFactory extends ServiceFactory<DbConfig, SqlDbConnector> implements SqlDbConnectorFactory {

@@ -1,12 +1,12 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import javax.annotation.Nonnull;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
-import io.lavyzon.commons.io.InputStreamSupplier;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.io.InputStreamSupplier;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.type.TypeWrapper;
 
 /**
  * A deserializer able to read content from a stream, array of bytes, or a string and convert it into a Java Object.

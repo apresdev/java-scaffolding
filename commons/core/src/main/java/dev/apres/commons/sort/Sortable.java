@@ -1,4 +1,4 @@
-package io.lavyzon.commons.sort;
+package dev.apres.commons.sort;
 
 import java.util.List;
 import javax.annotation.Nonnull;

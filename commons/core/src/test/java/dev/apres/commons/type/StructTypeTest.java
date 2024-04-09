@@ -1,4 +1,4 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.util.List;
 import java.util.Map;
@@ -8,11 +8,11 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestModelObject;
-import io.lavyzon.commons.type.StructType.Attribute;
-import io.lavyzon.commons.type.StructType.Struct;
+import dev.apres.commons.Null;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestModelObject;
+import dev.apres.commons.type.StructType.Attribute;
+import dev.apres.commons.type.StructType.Struct;
 
 class StructTypeTest extends BaseTest implements TestModelObject<StructType> {
 

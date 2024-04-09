@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.util.Set;
 
@@ -11,7 +11,7 @@ import dagger.Provides;
 import dagger.multibindings.IntoSet;
 import dagger.multibindings.Multibinds;
 
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
 
 /**
  * Base Dagger module to include to use Jackson (de)serializers.
@@ -72,7 +72,7 @@ public interface JacksonModule {
   /**
    * Dagger module to configure the Jackson {@link JavaTimeModule}.
    *
-   * <p>Only include this if {@link io.lavyzon.commons.serde.jackson.config.ConfiguratorModule.DateConfiguratorModule} is not included, otherwise
+   * <p>Only include this if {@link dev.apres.commons.serde.jackson.config.ConfiguratorModule.DateConfiguratorModule} is not included, otherwise
    * the special handling of {@link java.time.ZonedDateTime} may be inconsistent depending on the order in which the Jackson modules are registered.
    */
   @Module

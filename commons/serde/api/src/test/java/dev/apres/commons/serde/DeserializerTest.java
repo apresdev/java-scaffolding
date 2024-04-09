@@ -1,20 +1,20 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.io.ByteArrayInputStream;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.io.InputStreamSupplier;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.serde.Deserializer.ByteSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.SerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.serde.MockDeserializer.Deserialized;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.io.InputStreamSupplier;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
+import dev.apres.commons.serde.Deserializer.SerializedInput;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.MockDeserializer.Deserialized;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.TypeWrapper;
 
 // dummy tests for code coverage only
 class DeserializerTest extends BaseTest {

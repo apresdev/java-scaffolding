@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.List;
 import java.util.Set;
@@ -13,17 +13,17 @@ import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.TypeName;
 
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.SingletonBehaviour;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.SingletonBehaviour;
+import dev.apres.commons.type.TypeWrapper;
 
 // processor to generate a Jackson deserializer able to read either a single value or a list into a list/set model property
 /* default */ final class SingularDeserializerProcessor implements DelegatePropertyProcessor {
 
-  private static final ClassName BASE_DESERIALIZER = ClassName.bestGuess("io.lavyzon.commons.serde.jackson.helper.SingletonOrCollectionDeserializer");
+  private static final ClassName BASE_DESERIALIZER = ClassName.bestGuess("dev.apres.commons.serde.jackson.helper.SingletonOrCollectionDeserializer");
   private static final String INDENT = "  ";
 
   /* default */ static final SingularDeserializerProcessor INSTANCE = new SingularDeserializerProcessor();

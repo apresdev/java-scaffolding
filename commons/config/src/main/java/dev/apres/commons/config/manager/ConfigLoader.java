@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,22 +13,22 @@ import com.google.common.base.Splitter;
 import com.google.common.collect.Lists;
 import io.github.classgraph.Resource;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.ConfigurationException;
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.io.InputStreamSupplier;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.merge.MergeStrategy;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.yaml.TypeIdentifierPreservingValue;
-import io.lavyzon.commons.type.TypeWrapper;
-import io.lavyzon.commons.util.Loop;
-import io.lavyzon.commons.util.Resources;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.ConfigurationException;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.io.InputStreamSupplier;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.merge.MergeStrategy;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.yaml.TypeIdentifierPreservingValue;
+import dev.apres.commons.type.TypeWrapper;
+import dev.apres.commons.util.Loop;
+import dev.apres.commons.util.Resources;
 
 /* default */ class ConfigLoader extends LogAwareSingleton {
 

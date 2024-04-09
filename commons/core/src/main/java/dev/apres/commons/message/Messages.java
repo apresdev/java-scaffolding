@@ -1,4 +1,4 @@
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
 import java.util.List;
 import java.util.Optional;
@@ -10,8 +10,8 @@ import com.google.common.base.Joiner;
 import org.slf4j.helpers.FormattingTuple;
 import org.slf4j.helpers.MessageFormatter;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.Null;
+import dev.apres.commons.util.Loop;
 
 /**
  * Utility to work with {@link Message}.

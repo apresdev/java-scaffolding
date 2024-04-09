@@ -1,9 +1,9 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Equals;
-import io.lavyzon.commons.model.annotation.Model.HashCode;
-import io.lavyzon.commons.model.annotation.Model.ToString;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Equals;
+import dev.apres.commons.model.annotation.Model.HashCode;
+import dev.apres.commons.model.annotation.Model.ToString;
 
 @Model
 public interface MyCustomModel extends MyString {

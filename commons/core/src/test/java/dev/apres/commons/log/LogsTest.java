@@ -1,4 +1,4 @@
-package io.lavyzon.commons.log;
+package dev.apres.commons.log;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -13,12 +13,12 @@ import org.mockito.Mockito;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.lavyzon.commons.concurrent.LazyReference;
-import io.lavyzon.commons.log.Logs.FirstLogger;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.test.TestMockito;
-import io.lavyzon.commons.test.TestReflection;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.commons.log.Logs.FirstLogger;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.test.TestMockito;
+import dev.apres.commons.test.TestReflection;
+import dev.apres.commons.test.TestUtilities;
 
 class LogsTest extends Mockito implements TestUtilities, TestMockito, TestReflection {
 
@@ -42,7 +42,7 @@ class LogsTest extends Mockito implements TestUtilities, TestMockito, TestReflec
   void testGetByClass() throws Exception {
     loggerFactory.when(() -> LoggerFactory.getLogger(LogsTest.class.getName())).thenReturn(logger);
     Truth.assertThat(Logs.get(LogsTest.class)).isSameInstanceAs(logger);
-    assertFirstLogger("io.lavyzon.commons.log.LogsTest", "testGetByClass");
+    assertFirstLogger("dev.apres.commons.log.LogsTest", "testGetByClass");
   }
 
   @Test
@@ -66,13 +66,13 @@ class LogsTest extends Mockito implements TestUtilities, TestMockito, TestReflec
     Truth.assertThat(firstLogger).isPresent();
     Truth.assertThat(firstLogger.get().name()).isEqualTo(name);
     StackTraceElement caller = firstLogger.get().relevantStack()[0];
-    Truth.assertThat(caller.getClassName()).isEqualTo("io.lavyzon.commons.log.LogsTest");
+    Truth.assertThat(caller.getClassName()).isEqualTo("dev.apres.commons.log.LogsTest");
     Truth.assertThat(caller.getMethodName()).isEqualTo(method);
 
     Truth.assertThat(firstLogger.get().toString())
         .startsWith(Messages.format("""
                                     name: '{}'
-                                      at io.lavyzon.commons.log.LogsTest.{}""", name, method));
+                                      at dev.apres.commons.log.LogsTest.{}""", name, method));
   }
 
 }

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import java.util.List;
 import java.util.Set;
@@ -12,11 +12,11 @@ import io.micrometer.core.instrument.Metrics;
 import io.micrometer.core.instrument.Tag;
 import io.micrometer.core.instrument.composite.CompositeMeterRegistry;
 
-import io.lavyzon.commons.lifecycle.Terminable;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.lifecycle.Terminable;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.util.Loop;
 
 @Singleton
 /* default */ class MicrometerMonitoringManager extends LogAwareSingleton implements MonitoringManager, Terminable {

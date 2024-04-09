@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model;
+package dev.apres.commons.model;
 
 import dagger.Binds;
 import dagger.Module;

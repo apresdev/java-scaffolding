@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.Collection;
@@ -24,15 +24,15 @@ import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
 import com.squareup.javapoet.TypeVariableName;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.property.PropertyBasedObject;
-import io.lavyzon.commons.property.PropertyResolver;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.property.PropertyBasedObject;
+import dev.apres.commons.property.PropertyResolver;
+import dev.apres.commons.util.Loop;
 
 // processor to implement PropertyBasedObject, if enabled
 @SuppressWarnings("PMD.ExcessiveImports")

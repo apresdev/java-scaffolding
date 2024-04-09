@@ -1,8 +1,8 @@
-package io.lavyzon.commons.model;
+package dev.apres.commons.model;
 
 import org.immutables.value.Value.Immutable;
 
-import io.lavyzon.commons.immutable.ModelStyle;
+import dev.apres.commons.immutable.ModelStyle;
 
 @Immutable
 @ModelStyle

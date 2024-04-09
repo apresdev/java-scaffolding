@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.config;
+package dev.apres.commons.serde.jackson.config;
 
 import java.text.SimpleDateFormat;
 import java.util.TimeZone;
@@ -9,8 +9,8 @@ import javax.inject.Singleton;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.cfg.MapperBuilder;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.date.Dates;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.date.Dates;
 
 @Singleton
 /* default */ class DateConfigurator implements JacksonConfigurator {

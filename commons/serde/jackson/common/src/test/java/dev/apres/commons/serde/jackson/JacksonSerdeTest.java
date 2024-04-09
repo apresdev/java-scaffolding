@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.util.List;
 import java.util.Map;
@@ -17,13 +17,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.date.DatesModule;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.serde.Deserializer.SerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializer;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.date.DatesModule;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.serde.Deserializer.SerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.commons.test.BaseTest;
 
 class JacksonSerdeTest extends BaseTest implements TestJsonSerde {
 

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import java.util.Map.Entry;
 import java.util.Set;

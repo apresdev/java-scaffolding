@@ -1,4 +1,4 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,7 +7,7 @@ import javax.annotation.Nonnull;
 import com.google.common.collect.ImmutableList;
 import com.google.common.io.ByteStreams;
 
-import io.lavyzon.commons.Defaults;
+import dev.apres.commons.Defaults;
 
 /**
  * Supplier for an {@link InputStream}.

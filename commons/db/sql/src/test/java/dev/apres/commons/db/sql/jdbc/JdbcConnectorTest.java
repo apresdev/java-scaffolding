@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -18,16 +18,16 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.db.sql.SqlDbConnector;
-import io.lavyzon.commons.db.sql.SqlQuery;
-import io.lavyzon.commons.db.sql.SqlQuery.SqlParameter;
-import io.lavyzon.commons.db.sql._TestSqlConfig;
-import io.lavyzon.commons.db.sql.hsqldb.HsqlDbConfig;
-import io.lavyzon.commons.db.sql.hsqldb.HsqlDbConnectorProvider_Factory;
-import io.lavyzon.commons.db.sql.hsqldb._HsqlDbConfig;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.type.SimpleType;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.commons.db.sql.SqlQuery;
+import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
+import dev.apres.commons.db.sql._TestSqlConfig;
+import dev.apres.commons.db.sql.hsqldb.HsqlDbConfig;
+import dev.apres.commons.db.sql.hsqldb.HsqlDbConnectorProvider_Factory;
+import dev.apres.commons.db.sql.hsqldb._HsqlDbConfig;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.type.SimpleType;
 
 class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
 

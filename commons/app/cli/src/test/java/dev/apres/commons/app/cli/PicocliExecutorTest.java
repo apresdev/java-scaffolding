@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.cli;
+package dev.apres.commons.app.cli;
 
 import java.io.IOException;
 
@@ -13,8 +13,8 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.IFactory;
 import picocli.CommandLine.Option;
 
-import io.lavyzon.commons.app.cli.PicocliExecutor.LogWriter;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.app.cli.PicocliExecutor.LogWriter;
+import dev.apres.commons.test.BaseTest;
 
 class PicocliExecutorTest extends BaseTest {
 

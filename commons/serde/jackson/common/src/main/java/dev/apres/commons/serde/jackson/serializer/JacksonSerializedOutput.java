@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.serializer;
+package dev.apres.commons.serde.jackson.serializer;
 
 import java.io.IOException;
 import javax.annotation.Nonnull;
@@ -9,14 +9,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.io.OutputStreamSupplier;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.message.UserMessage;
-import io.lavyzon.commons.serde.SerdeException;
-import io.lavyzon.commons.serde.SerializationContext;
-import io.lavyzon.commons.serde.Serializer.SerializedOutput;
-import io.lavyzon.commons.serde.jackson.JacksonHelper;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.io.OutputStreamSupplier;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.message.UserMessage;
+import dev.apres.commons.serde.SerdeException;
+import dev.apres.commons.serde.SerializationContext;
+import dev.apres.commons.serde.Serializer.SerializedOutput;
+import dev.apres.commons.serde.jackson.JacksonHelper;
 
 /* default */ class JacksonSerializedOutput extends JacksonHelper implements SerializedOutput {
 

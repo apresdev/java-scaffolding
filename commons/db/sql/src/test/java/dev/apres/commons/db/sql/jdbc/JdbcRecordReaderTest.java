@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.sql.Array;
 import java.sql.ResultSet;
@@ -15,16 +15,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.ArrayType;
-import io.lavyzon.commons.type.NumberType;
-import io.lavyzon.commons.type.ObjectType;
-import io.lavyzon.commons.type.SimpleType;
-import io.lavyzon.commons.type.StructType;
-import io.lavyzon.commons.type.StructType.Attribute;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.ArrayType;
+import dev.apres.commons.type.NumberType;
+import dev.apres.commons.type.ObjectType;
+import dev.apres.commons.type.SimpleType;
+import dev.apres.commons.type.StructType;
+import dev.apres.commons.type.StructType.Attribute;
+import dev.apres.commons.type.TypeWrapper;
 
 class JdbcRecordReaderTest extends BaseTest {
 

@@ -1,12 +1,12 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.cfg.MapperBuilder;
 
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
 
 /**
  * Base class for an implementation based on Jackson's {@link com.fasterxml.jackson.databind.ObjectMapper}.

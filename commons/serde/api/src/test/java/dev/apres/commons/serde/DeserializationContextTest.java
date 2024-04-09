@@ -1,10 +1,10 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.util.List;
 
-import io.lavyzon.commons.immutable.TestImmutable;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.immutable.TestImmutable;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.TypeWrapper;
 
 class DeserializationContextTest extends BaseTest implements TestImmutable<DeserializationContext> {
 

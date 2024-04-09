@@ -1,13 +1,13 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.util.Map;
 import java.util.Map.Entry;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.util.Loop;
 
 /**
  * {@link ValueType} to represent a dictionary ({@link Map}), where the keys and values are themselves of a given {@link ValueType}.

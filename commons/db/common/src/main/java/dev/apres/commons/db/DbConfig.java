@@ -1,10 +1,10 @@
-package io.lavyzon.commons.db;
+package dev.apres.commons.db;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.config.common.InheritedConfig;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.serde.jackson.polymorphism.JacksonTypeInfo;
+import dev.apres.commons.config.common.InheritedConfig;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
 
 /**
  * Marker interface to denote a database configuration.

@@ -1,8 +1,8 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.config.AppConfig;
+import dev.apres.commons.config.AppConfig;
 
 public interface MonitoredAppConfig extends AppConfig {
 

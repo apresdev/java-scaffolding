@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 public interface MyContract {
 

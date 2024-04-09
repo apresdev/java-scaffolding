@@ -1,4 +1,4 @@
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
 import javax.annotation.Nonnull;
 

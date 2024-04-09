@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Paths;
@@ -22,9 +22,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.util.Loop;
 
 // we could just mock everything, but that wouldn't have much value
 // instead using a real processor as a proxy to get a real instance of ProcessorContext
@@ -133,9 +133,9 @@ class ProcessorContextTest extends BaseTest implements TestAnnotationProcessor {
 
   private JavaFileObject javaFile() {
     return javaFile("MyClass", """
-                               package io.lavyzon.commons.generator.annotproc.test;
+                               package dev.apres.commons.generator.annotproc.test;
 
-                               import io.lavyzon.commons.generator.annotproc.ProcTestAnnot;
+                               import dev.apres.commons.generator.annotproc.ProcTestAnnot;
 
                                @ProcTestAnnot
                                class MyClass {}

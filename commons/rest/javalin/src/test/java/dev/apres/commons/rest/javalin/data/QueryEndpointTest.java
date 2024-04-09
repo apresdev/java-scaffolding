@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.javalin.data;
+package dev.apres.commons.rest.javalin.data;
 
 import java.util.List;
 import java.util.function.Function;
@@ -18,27 +18,27 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.db.DbConfig;
-import io.lavyzon.commons.db.sql.SqlDbConnector;
-import io.lavyzon.commons.db.sql.SqlDbConnectorFactory;
-import io.lavyzon.commons.db.sql.SqlQuery;
-import io.lavyzon.commons.db.sql.SqlQuery.SqlParameter;
-import io.lavyzon.commons.db.sql.SqlRecord;
-import io.lavyzon.commons.db.sql.SqlRecordBuilder;
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.io.InputStreamSupplier;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.rest.javalin.TestRest;
-import io.lavyzon.commons.rest.javalin.data.EndpointParameter.ParameterType;
-import io.lavyzon.commons.rest.javalin.data.QueryEndpoint.Type;
-import io.lavyzon.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import io.lavyzon.commons.serde.jackson.yaml.DaggerYamlSerdeTest_YamlComponent;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.ArrayType;
-import io.lavyzon.commons.type.SimpleType;
-import io.lavyzon.commons.util.Resources;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.db.DbConfig;
+import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.commons.db.sql.SqlDbConnectorFactory;
+import dev.apres.commons.db.sql.SqlQuery;
+import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
+import dev.apres.commons.db.sql.SqlRecord;
+import dev.apres.commons.db.sql.SqlRecordBuilder;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.io.InputStreamSupplier;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.rest.javalin.TestRest;
+import dev.apres.commons.rest.javalin.data.EndpointParameter.ParameterType;
+import dev.apres.commons.rest.javalin.data.QueryEndpoint.Type;
+import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.commons.serde.jackson.yaml.DaggerYamlSerdeTest_YamlComponent;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.ArrayType;
+import dev.apres.commons.type.SimpleType;
+import dev.apres.commons.util.Resources;
 
 class QueryEndpointTest extends BaseTest implements TestRest, TestWithJacksonPolymorphism {
 

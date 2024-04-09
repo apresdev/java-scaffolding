@@ -1,15 +1,15 @@
-package io.lavyzon.commons.config;
+package dev.apres.commons.config;
 
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
-import io.lavyzon.commons.model.annotation.Model.Transient;
-import io.lavyzon.commons.property.PropertyBasedObject;
-import io.lavyzon.commons.pubsub.NotifyOnChangedValuePublisher;
-import io.lavyzon.commons.pubsub.Publisher;
-import io.lavyzon.commons.pubsub.Subscriber;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.model.annotation.Model.Transient;
+import dev.apres.commons.property.PropertyBasedObject;
+import dev.apres.commons.pubsub.NotifyOnChangedValuePublisher;
+import dev.apres.commons.pubsub.Publisher;
+import dev.apres.commons.pubsub.Subscriber;
 
 /**
  * Marker interface for a model object holding configuration data, able to notify subscribers when the configuration is changed.

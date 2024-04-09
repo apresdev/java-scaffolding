@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
@@ -14,7 +14,7 @@ import io.micrometer.core.instrument.binder.jvm.JvmInfoMetrics;
 import io.micrometer.core.instrument.binder.jvm.JvmMemoryMetrics;
 import io.micrometer.core.instrument.binder.jvm.JvmThreadMetrics;
 
-import io.lavyzon.commons.monitoring.MonitoringConfig.JvmMonitoringConfig;
+import dev.apres.commons.monitoring.MonitoringConfig.JvmMonitoringConfig;
 
 @Singleton
 /* default */ class JvmMetricsBinder implements MetricsBinder {

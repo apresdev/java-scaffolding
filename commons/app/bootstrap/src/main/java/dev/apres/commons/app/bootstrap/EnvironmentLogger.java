@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import java.io.File;
 import java.util.List;
@@ -9,7 +9,7 @@ import com.google.common.base.Strings;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 @SuppressWarnings("PMD.GuardLogStatement")
 /* default */ final class EnvironmentLogger {

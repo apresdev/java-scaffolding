@@ -1,4 +1,4 @@
-package io.lavyzon.commons.tracing.otel;
+package dev.apres.commons.tracing.otel;
 
 import java.util.Set;
 import javax.annotation.Nonnull;
@@ -16,10 +16,10 @@ import io.opentelemetry.sdk.trace.SpanProcessor;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
 import io.opentelemetry.semconv.ResourceAttributes;
 
-import io.lavyzon.commons.lifecycle.Terminable;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.tracing.otel.OtelTracingConfig.OtelConfig;
+import dev.apres.commons.lifecycle.Terminable;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.tracing.otel.OtelTracingConfig.OtelConfig;
 
 @Singleton
 /* default */ class DefaultOpenTelemetryConfigurator implements OpenTelemetryConfigurator, Terminable {

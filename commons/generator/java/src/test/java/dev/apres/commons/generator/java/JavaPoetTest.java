@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.java;
+package dev.apres.commons.generator.java;
 
 import java.io.IOException;
 import java.io.StringWriter;
@@ -17,9 +17,9 @@ import com.squareup.javapoet.TypeSpec;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.message.Message;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.message.Message;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class JavaPoetTest extends BaseTest implements TestUtilities {
 
@@ -31,13 +31,13 @@ class JavaPoetTest extends BaseTest implements TestUtilities {
   @Test
   void testGeneratedClassFrom() throws Exception {
     Truth.assertThat(JavaPoet.generatedClassFrom(ClassName.get(JavaPoetTest.class), "_{}").canonicalName())
-        .isEqualTo("io.lavyzon.commons.generator.java._JavaPoetTest");
+        .isEqualTo("dev.apres.commons.generator.java._JavaPoetTest");
   }
 
   @Test
   void testGeneratedClassFromOtherGeneratedClass() throws Exception {
     Truth.assertThat(JavaPoet.generatedClassFrom(ClassName.get(_GeneratedType.class), "_{}_Gen").canonicalName())
-        .isEqualTo("io.lavyzon.commons.generator.java._GeneratedType_Gen");
+        .isEqualTo("dev.apres.commons.generator.java._GeneratedType_Gen");
   }
 
   @Test

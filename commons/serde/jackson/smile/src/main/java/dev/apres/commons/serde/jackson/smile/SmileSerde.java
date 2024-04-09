@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.smile;
+package dev.apres.commons.serde.jackson.smile;
 
 import java.util.Map;
 import java.util.Set;
@@ -8,10 +8,10 @@ import javax.inject.Singleton;
 import com.fasterxml.jackson.dataformat.smile.databind.SmileMapper;
 import com.google.common.net.MediaType;
 
-import io.lavyzon.commons.serde.jackson.JacksonSerde;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonBinaryDeserializer;
-import io.lavyzon.commons.serde.jackson.serializer.JacksonBinarySerializer;
+import dev.apres.commons.serde.jackson.JacksonSerde;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.serde.jackson.deserializer.JacksonBinaryDeserializer;
+import dev.apres.commons.serde.jackson.serializer.JacksonBinarySerializer;
 
 @Singleton
 /* default */ class SmileSerde extends JacksonSerde implements JacksonBinarySerializer {

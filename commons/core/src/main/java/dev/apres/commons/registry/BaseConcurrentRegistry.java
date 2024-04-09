@@ -1,12 +1,12 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 abstract class BaseConcurrentRegistry<K, V> implements WriteOnlyRegistry<K, V> {
 

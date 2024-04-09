@@ -1,6 +1,6 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
-import io.lavyzon.commons.exception.TestParameterizedException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.TestParameterizedException;
+import dev.apres.commons.test.BaseTest;
 
 class ProcessorExceptionTest extends BaseTest implements TestParameterizedException {}

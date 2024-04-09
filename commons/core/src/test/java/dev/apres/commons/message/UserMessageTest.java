@@ -1,10 +1,10 @@
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.immutable.TestImmutable;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.immutable.TestImmutable;
+import dev.apres.commons.test.BaseTest;
 
 class UserMessageTest extends BaseTest implements TestImmutable<UserMessage> {
 

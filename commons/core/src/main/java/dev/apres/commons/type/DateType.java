@@ -1,4 +1,4 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -11,7 +11,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.date.Dates;
+import dev.apres.commons.date.Dates;
 
 /**
  * {@link ValueType} for some {@link TemporalAccessor} types.

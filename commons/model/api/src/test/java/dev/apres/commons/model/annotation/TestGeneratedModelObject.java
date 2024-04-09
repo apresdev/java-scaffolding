@@ -1,9 +1,9 @@
-package io.lavyzon.commons.model.annotation;
+package dev.apres.commons.model.annotation;
 
 import nl.jqno.equalsverifier.Warning;
 import nl.jqno.equalsverifier.api.SingleTypeEqualsVerifierApi;
 
-import io.lavyzon.commons.immutable.TestImmutable;
+import dev.apres.commons.immutable.TestImmutable;
 
 public interface TestGeneratedModelObject<T> extends TestImmutable<T> {
 

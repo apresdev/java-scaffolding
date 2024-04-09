@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.lifecycle;
+package dev.apres.commons.lifecycle;
 
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -9,9 +9,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.concurrent.TestExecutorService;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.concurrent.TestExecutorService;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.test.BaseTest;
 
 class TopologicalSortTerminatorTest extends BaseTest {
 

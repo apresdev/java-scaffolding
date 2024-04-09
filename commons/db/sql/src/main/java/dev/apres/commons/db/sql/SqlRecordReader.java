@@ -1,9 +1,9 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import java.sql.SQLException;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.type.ValueType;
+import dev.apres.commons.type.ValueType;
 
 /**
  * Reads the result of a SQL query.

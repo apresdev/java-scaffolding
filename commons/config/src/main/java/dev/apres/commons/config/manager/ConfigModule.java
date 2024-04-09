@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import javax.inject.Qualifier;
 import javax.inject.Singleton;
@@ -7,8 +7,8 @@ import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.version.Version;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.version.Version;
 
 @Module
 public interface ConfigModule {

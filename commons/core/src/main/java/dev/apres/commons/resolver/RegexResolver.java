@@ -1,4 +1,4 @@
-package io.lavyzon.commons.resolver;
+package dev.apres.commons.resolver;
 
 import java.util.function.Function;
 import javax.annotation.Nonnull;

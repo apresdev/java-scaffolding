@@ -1,4 +1,4 @@
-package io.lavyzon.commons.version;
+package dev.apres.commons.version;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,7 +11,7 @@ import com.google.common.annotations.VisibleForTesting;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 /**
  * Wraps the version information in the manifest of a JAR file.

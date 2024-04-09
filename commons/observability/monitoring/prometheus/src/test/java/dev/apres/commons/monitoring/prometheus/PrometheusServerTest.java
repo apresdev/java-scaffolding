@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring.prometheus;
+package dev.apres.commons.monitoring.prometheus;
 
 import java.io.IOException;
 import java.net.ConnectException;
@@ -21,12 +21,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.config.ConfigurationException;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.config.ConfigurationException;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.test.BaseTest;
 
 class PrometheusServerTest extends BaseTest {
 

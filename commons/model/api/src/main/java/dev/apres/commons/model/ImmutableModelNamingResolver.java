@@ -1,11 +1,11 @@
-package io.lavyzon.commons.model;
+package dev.apres.commons.model;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import io.lavyzon.commons.util.Classes;
+import dev.apres.commons.util.Classes;
 
 @Singleton
 /* default */ class ImmutableModelNamingResolver implements ModelNamingResolver {

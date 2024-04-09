@@ -1,6 +1,6 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
-import io.lavyzon.commons.exception.TestParameterizedException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.TestParameterizedException;
+import dev.apres.commons.test.BaseTest;
 
 class TypeExceptionTest extends BaseTest implements TestParameterizedException {}

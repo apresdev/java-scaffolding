@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.config;
+package dev.apres.commons.serde.jackson.config;
 
 import java.io.IOException;
 import java.time.ZonedDateTime;
@@ -14,9 +14,9 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
-import io.lavyzon.commons.date.Dates;
-import io.lavyzon.commons.serde.DeserializationContext;
-import io.lavyzon.commons.serde.SerializationContext;
+import dev.apres.commons.date.Dates;
+import dev.apres.commons.serde.DeserializationContext;
+import dev.apres.commons.serde.SerializationContext;
 
 @Singleton
 /* default */ final class ZonedDateTimeModule extends SimpleModule {

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.inject.Inject;
@@ -7,7 +7,7 @@ import javax.inject.Singleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
+import dev.apres.commons.exception.InvalidArgumentException;
 
 @Singleton
 /* default */ class SystemShutdown implements Shutdown {

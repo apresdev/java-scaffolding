@@ -1,9 +1,9 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import java.util.Set;
 
-import io.lavyzon.commons.config.TestConfig;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.config.TestConfig;
+import dev.apres.commons.test.BaseTest;
 
 class MonitoringConfigTest extends BaseTest implements TestConfig<MonitoringConfig> {
 

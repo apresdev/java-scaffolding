@@ -1,10 +1,10 @@
-package io.lavyzon.commons.exception;
+package dev.apres.commons.exception;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.message.Message;
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.message.Message;
+import dev.apres.commons.message.SimpleMessage;
 
 /**
  * Generic checked exception that implements {@link ParameterizedException}.

@@ -1,10 +1,10 @@
-package io.lavyzon.commons.tracing.otel;
+package dev.apres.commons.tracing.otel;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.test.BaseTest;
 
 class OtelTracedAppConfigTest extends BaseTest {
 

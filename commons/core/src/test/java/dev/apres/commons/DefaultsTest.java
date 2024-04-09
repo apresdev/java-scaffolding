@@ -1,6 +1,6 @@
-package io.lavyzon.commons;
+package dev.apres.commons;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class DefaultsTest extends BaseTest implements TestUtilities {}

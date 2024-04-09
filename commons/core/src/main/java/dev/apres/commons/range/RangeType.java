@@ -1,11 +1,11 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.flags.Flags;
-import io.lavyzon.commons.range.Range.Inclusion;
-import io.lavyzon.commons.type.ValueType;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.flags.Flags;
+import dev.apres.commons.range.Range.Inclusion;
+import dev.apres.commons.type.ValueType;
 
 /**
  * A {@link ValueType} to represent {@link Range} values.

@@ -1,12 +1,12 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import java.util.Set;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.logging.LogConfigurator;
-import io.lavyzon.commons.monitoring.MonitoringManager;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.logging.LogConfigurator;
+import dev.apres.commons.monitoring.MonitoringManager;
 
 /**
  * Base Dagger component to extend to bootstrap an application with {@link Bootstrap}.

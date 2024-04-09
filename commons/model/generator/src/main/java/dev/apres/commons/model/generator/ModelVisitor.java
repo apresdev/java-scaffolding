@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.lang.annotation.Annotation;
 import java.util.Optional;
@@ -7,12 +7,12 @@ import javax.lang.model.element.ExecutableElement;
 
 import com.google.common.collect.ImmutableSet;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model.Equals;
-import io.lavyzon.commons.model.annotation.Model.HashCode;
-import io.lavyzon.commons.model.annotation.Model.Ignore;
-import io.lavyzon.commons.model.annotation.Model.ToString;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model.Equals;
+import dev.apres.commons.model.annotation.Model.HashCode;
+import dev.apres.commons.model.annotation.Model.Ignore;
+import dev.apres.commons.model.annotation.Model.ToString;
+import dev.apres.commons.util.Check;
 
 // visitor to find all model property candidates, it creates a GeneratedModelProperty for each property
 /* default */ class ModelVisitor extends BaseModelVisitor<GeneratedModelMethod, GeneratedModel> {

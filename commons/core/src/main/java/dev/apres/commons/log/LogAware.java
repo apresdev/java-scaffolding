@@ -1,11 +1,11 @@
-package io.lavyzon.commons.log;
+package dev.apres.commons.log;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.slf4j.Logger;
 import org.slf4j.event.Level;
 
-import io.lavyzon.commons.message.Message;
-import io.lavyzon.commons.message.UserMessage;
+import dev.apres.commons.message.Message;
+import dev.apres.commons.message.UserMessage;
 
 /**
  * Simple wrapper around a logger providing shortcuts to log messages at different log levels.

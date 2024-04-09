@@ -1,4 +1,4 @@
-package io.lavyzon.commons.unit;
+package dev.apres.commons.unit;
 
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -7,7 +7,7 @@ import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalField;
 import java.time.temporal.TemporalUnit;
 
-import io.lavyzon.commons.util.Maths;
+import dev.apres.commons.util.Maths;
 
 /**
  * Enum of units to express a duration of time.

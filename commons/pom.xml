@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>io.lavyzon.commons</groupId>
+    <groupId>dev.apres.commons</groupId>
     <artifactId>project</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../build/project</relativePath>
@@ -141,18 +141,18 @@
 
                 <!-- May be required as a transitive test dependencies -->
                 <ignoredUnusedDeclaredDependency>com.google.dagger:dagger</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:core</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:model.api</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:serde.api</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:serde.jackson.common</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:serde.jackson.yaml</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:config</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:core</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:model.api</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:serde.api</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:serde.jackson.common</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:serde.jackson.yaml</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:config</ignoredUnusedDeclaredDependency>
 
                 <!-- Needed for the annotation processor -->
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:model.generator</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:db.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:model.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:db.generator</ignoredUnusedDeclaredDependency>
                 <!-- May be used for the logging configuration -->
-                <ignoredUnusedDeclaredDependency>io.lavyzon.commons:observability.logging.log4j2</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.commons:observability.logging.log4j2</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>org.apache.logging.log4j:log4j-core</ignoredUnusedDeclaredDependency>
               </ignoredUnusedDeclaredDependencies>
               <ignoredNonTestScopedDependencies>
@@ -167,9 +167,9 @@
                 <!-- Even if it is only used in test, it cannot be scoped as test as it is most likely a transitive compile dependency -->
                 <ignoreNonTestScopedDependency>javax.inject:javax.inject</ignoreNonTestScopedDependency>
                 <ignoreNonTestScopedDependency>com.fasterxml.jackson.core:jackson-databind</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>io.lavyzon.commons:core</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>io.lavyzon.commons:serde.api</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>io.lavyzon.commons:model.api</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>dev.apres.commons:core</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>dev.apres.commons:serde.api</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>dev.apres.commons:model.api</ignoreNonTestScopedDependency>
               </ignoredNonTestScopedDependencies>
             </configuration>
           </execution>

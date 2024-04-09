@@ -1,11 +1,11 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.db.sql.SqlQuery.SqlParameter;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.test.BaseTest;
 
 class SqlInsertQueryTest extends BaseTest {
 

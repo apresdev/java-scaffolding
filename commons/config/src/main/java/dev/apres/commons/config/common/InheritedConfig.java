@@ -1,13 +1,13 @@
-package io.lavyzon.commons.config.common;
+package dev.apres.commons.config.common;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
-import io.lavyzon.commons.model.annotation.Model.Transient;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.model.annotation.Model.Transient;
 
 public interface InheritedConfig<C extends InheritedConfig<C>> extends Config {
 

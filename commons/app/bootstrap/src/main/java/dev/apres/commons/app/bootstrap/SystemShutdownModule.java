@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import dagger.Binds;
 import dagger.Module;

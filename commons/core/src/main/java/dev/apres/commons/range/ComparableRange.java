@@ -1,10 +1,10 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
 import java.util.Comparator;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.flags.Flags;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.flags.Flags;
 
 /**
  * A {@link Range} for {@link Comparable} values.

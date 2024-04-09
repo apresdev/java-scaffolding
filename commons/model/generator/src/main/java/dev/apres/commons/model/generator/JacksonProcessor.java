@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -9,13 +9,13 @@ import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
 
 // processor to add Jackson annotations for proper (de)serialization
 /* default */ final class JacksonProcessor implements DelegateTypeProcessor, DelegatePropertyProcessor {

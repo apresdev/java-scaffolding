@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import java.util.List;
 import java.util.Set;
@@ -21,12 +21,12 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.monitoring.MonitoringConfig.JvmMonitoringConfig;
-import io.lavyzon.commons.monitoring.MonitoringConfig.SystemMonitoringConfig;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.monitoring.MonitoringConfig.JvmMonitoringConfig;
+import dev.apres.commons.monitoring.MonitoringConfig.SystemMonitoringConfig;
+import dev.apres.commons.test.BaseTest;
 
 class MicrometerMonitoringManagerTest extends BaseTest {
 

@@ -1,11 +1,11 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.time.temporal.TemporalAccessor;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.util.Maths;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.util.Maths;
 
 /**
  * Enum for simple Java types.

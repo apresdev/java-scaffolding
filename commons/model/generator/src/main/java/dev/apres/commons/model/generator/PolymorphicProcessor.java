@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.Collection;
 import java.util.Set;
@@ -15,19 +15,19 @@ import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.TypeSpec;
 import com.squareup.javapoet.TypeSpec.Builder;
 
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model;
 
 // processor to generate a Dagger module with the polymorphic bindings needed to deserialize the model object from its base class
 /* default */ final class PolymorphicProcessor implements DelegateTypeProcessor {
 
   // Jackson and Dagger are not in the classpath of the annotation processor, we need to refer to those annotations by their fully qualified names
-  private static final String JACKSON_TYPE_INFO = "io.lavyzon.commons.serde.jackson.polymorphism.JacksonTypeInfo";
-  private static final ClassName POLYMORPHIC_BINDING = ClassName.bestGuess("io.lavyzon.commons.serde.polymorphism.PolymorphicBinding");
+  private static final String JACKSON_TYPE_INFO = "dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo";
+  private static final ClassName POLYMORPHIC_BINDING = ClassName.bestGuess("dev.apres.commons.serde.polymorphism.PolymorphicBinding");
   private static final ClassName DAGGER_MODULE = ClassName.bestGuess("dagger.Module");
   private static final ClassName DAGGER_PROVIDES = ClassName.bestGuess("dagger.Provides");
   private static final ClassName DAGGER_INTO_SET = ClassName.bestGuess("dagger.multibindings.IntoSet");

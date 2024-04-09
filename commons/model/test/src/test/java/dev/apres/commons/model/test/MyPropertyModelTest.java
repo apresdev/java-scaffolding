@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.List;
@@ -7,8 +7,8 @@ import java.util.Map;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.model.annotation.TestGeneratedModelObject;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.model.annotation.TestGeneratedModelObject;
+import dev.apres.commons.test.BaseTest;
 
 class MyPropertyModelTest extends BaseTest implements TestGeneratedModelObject<MyPropertyModel>, BaseMyModelTest {
 

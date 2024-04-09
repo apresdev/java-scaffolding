@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.cli;
+package dev.apres.commons.app.cli;
 
 import java.util.Map;
 import javax.inject.Inject;

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.generator;
+package dev.apres.commons.rest.generator;
 
 import java.util.Set;
 import javax.annotation.processing.AbstractProcessor;
@@ -12,11 +12,11 @@ import javax.lang.model.element.TypeElement;
 
 import com.google.auto.service.AutoService;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.annotproc.ProcessorException;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.annotproc.ProcessorException;
 
-@SupportedAnnotationTypes("io.lavyzon.commons.rest.generator.OpenApi")
+@SupportedAnnotationTypes("dev.apres.commons.rest.generator.OpenApi")
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 @AutoService(Processor.class)
 public class OpenApiProcessor extends AbstractProcessor {

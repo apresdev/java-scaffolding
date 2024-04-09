@@ -7,7 +7,7 @@
   <!-- POM file to reference all Java Commons modules -->
 
   <parent>
-    <groupId>io.lavyzon.commons</groupId>
+    <groupId>dev.apres.commons</groupId>
     <artifactId>commons</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>

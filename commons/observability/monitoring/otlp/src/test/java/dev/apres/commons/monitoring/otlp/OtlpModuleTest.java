@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring.otlp;
+package dev.apres.commons.monitoring.otlp;
 
 import java.net.InetSocketAddress;
 import java.util.Random;
@@ -11,9 +11,9 @@ import io.opentelemetry.proto.metrics.v1.Metric;
 import io.opentelemetry.proto.metrics.v1.MetricsData;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.unit.DurationUnit;
-import io.lavyzon.commons.unit.UnitQuantity;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.unit.DurationUnit;
+import dev.apres.commons.unit.UnitQuantity;
 
 class OtlpModuleTest extends BaseTest {
 

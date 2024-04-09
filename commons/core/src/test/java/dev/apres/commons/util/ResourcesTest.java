@@ -1,4 +1,4 @@
-package io.lavyzon.commons.util;
+package dev.apres.commons.util;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -9,10 +9,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.concurrent.LazyReference;
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class ResourcesTest extends BaseTest implements TestUtilities {
 

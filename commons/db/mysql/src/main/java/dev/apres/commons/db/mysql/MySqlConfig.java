@@ -1,11 +1,11 @@
-package io.lavyzon.commons.db.mysql;
+package dev.apres.commons.db.mysql;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.db.sql.SqlDbConfig;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.db.sql.SqlDbConfig;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
 
 @Model(typeIdentifier = "mysql")
 public interface MySqlConfig extends SqlDbConfig {

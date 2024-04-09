@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring.prometheus;
+package dev.apres.commons.monitoring.prometheus;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -11,14 +11,14 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import io.micrometer.prometheus.PrometheusMeterRegistry;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.config.ConfigurationException;
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.lifecycle.Terminable;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.monitoring.prometheus.PrometheusMonitoringConfig.PrometheusServerConfig;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.config.ConfigurationException;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.lifecycle.Terminable;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.monitoring.prometheus.PrometheusMonitoringConfig.PrometheusServerConfig;
 
 @Singleton
 /* default */ class PrometheusServer implements Initializable, Terminable {

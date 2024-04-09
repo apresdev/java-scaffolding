@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.lang.annotation.Annotation;
 import java.util.Optional;
@@ -6,7 +6,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.lang.model.element.ExecutableElement;
 
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.message.SimpleMessage;
 
 // processor to add Nonnull or Nullable annotations on every model property
 /* default */ final class NullProcessor implements DelegatePropertyProcessor {

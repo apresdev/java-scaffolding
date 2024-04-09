@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.helper;
+package dev.apres.commons.serde.jackson.helper;
 
 import java.io.IOException;
 import java.util.List;
@@ -13,9 +13,9 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
+import dev.apres.commons.type.TypeWrapper;
 
 @SuppressWarnings("unchecked")
 class SingletonOrCollectionDeserializerTest extends BaseTest implements TestUtilities {

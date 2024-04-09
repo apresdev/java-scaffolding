@@ -1,4 +1,4 @@
-package io.lavyzon.commons.unit;
+package dev.apres.commons.unit;
 
 import java.math.BigDecimal;
 

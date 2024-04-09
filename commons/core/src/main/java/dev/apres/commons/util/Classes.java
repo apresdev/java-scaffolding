@@ -1,10 +1,10 @@
-package io.lavyzon.commons.util;
+package dev.apres.commons.util;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.registry.ConcurrentRegistry;
-import io.lavyzon.commons.registry.Registry;
+import dev.apres.commons.registry.ConcurrentRegistry;
+import dev.apres.commons.registry.Registry;
 
 public final class Classes {
 

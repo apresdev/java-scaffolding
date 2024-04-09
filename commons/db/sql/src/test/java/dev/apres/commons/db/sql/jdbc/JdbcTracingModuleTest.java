@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import com.google.common.truth.Truth;
 import io.micrometer.tracing.Tracer;
@@ -9,7 +9,7 @@ import net.ttddyy.observation.tracing.ResultSetTracingObservationHandler;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class JdbcTracingModuleTest extends BaseTest {
 

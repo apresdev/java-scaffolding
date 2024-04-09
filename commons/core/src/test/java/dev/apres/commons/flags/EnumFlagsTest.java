@@ -1,11 +1,11 @@
-package io.lavyzon.commons.flags;
+package dev.apres.commons.flags;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.flags.EnumFlagsTest.TestFlag;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestModelObject;
+import dev.apres.commons.flags.EnumFlagsTest.TestFlag;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestModelObject;
 
 class EnumFlagsTest extends BaseTest implements TestModelObject<Flags<TestFlag>> {
 

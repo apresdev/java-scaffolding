@@ -1,14 +1,14 @@
-package io.lavyzon.commons.db.duckdb;
+package dev.apres.commons.db.duckdb;
 
 import java.util.TimeZone;
 import javax.annotation.Nonnull;
 
 import com.zaxxer.hikari.HikariConfig;
 
-import io.lavyzon.commons.db.sql.jdbc.JdbcConnector;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.unit.ByteUnit;
-import io.lavyzon.commons.unit.UnitQuantity;
+import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.unit.ByteUnit;
+import dev.apres.commons.unit.UnitQuantity;
 
 /* default */ class DuckDbConnector extends JdbcConnector<DuckDbConfig> {
 

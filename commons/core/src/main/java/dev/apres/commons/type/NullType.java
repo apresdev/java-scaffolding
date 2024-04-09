@@ -1,8 +1,8 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.Null;
+import dev.apres.commons.Null;
 
 /**
  * Marker for a null value, whose type cannot be inferred.

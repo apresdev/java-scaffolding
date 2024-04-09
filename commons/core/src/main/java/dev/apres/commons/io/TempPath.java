@@ -1,4 +1,4 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -8,7 +8,7 @@ import java.nio.file.Paths;
 
 import com.google.common.base.StandardSystemProperty;
 
-import io.lavyzon.commons.message.SimpleMessage;
+import dev.apres.commons.message.SimpleMessage;
 
 /**
  * Wrapper around a temporary path that will be deleted when closed.

@@ -1,6 +1,6 @@
-package io.lavyzon.commons.db;
+package dev.apres.commons.db;
 
-import io.lavyzon.commons.exception.TestParameterizedException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.TestParameterizedException;
+import dev.apres.commons.test.BaseTest;
 
 class DbExceptionTest extends BaseTest implements TestParameterizedException {}

@@ -1,11 +1,11 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.util.List;
 import javax.lang.model.element.AnnotationValue;
 import javax.lang.model.element.AnnotationValueVisitor;
 import javax.lang.model.type.TypeMirror;
 
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.util.Loop;
 
 public final class AnnotationClassArrayValue extends BaseAnnotationValueVisitor<List<TypeMirror>> {
 

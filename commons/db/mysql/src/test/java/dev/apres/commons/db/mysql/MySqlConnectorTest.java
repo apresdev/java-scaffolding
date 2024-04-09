@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.mysql;
+package dev.apres.commons.db.mysql;
 
 import java.util.UUID;
 
@@ -8,11 +8,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-import io.lavyzon.commons.db.sql.SqlDbConnector;
-import io.lavyzon.commons.db.sql.SqlQuery.SqlParameter;
-import io.lavyzon.commons.db.sql.jdbc.BaseJdbcConnectorTest;
-import io.lavyzon.commons.db.sql.jdbc.JdbcConnector;
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
+import dev.apres.commons.db.sql.jdbc.BaseJdbcConnectorTest;
+import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.commons.message.Messages;
 
 @Testcontainers
 class MySqlConnectorTest extends BaseJdbcConnectorTest<MySqlConfig> {

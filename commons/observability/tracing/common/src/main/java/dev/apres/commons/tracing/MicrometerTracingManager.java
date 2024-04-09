@@ -1,4 +1,4 @@
-package io.lavyzon.commons.tracing;
+package dev.apres.commons.tracing;
 
 import java.util.Set;
 import javax.annotation.Nonnull;

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.log;
+package dev.apres.commons.log;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -7,8 +7,8 @@ import javax.annotation.Nonnull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.lavyzon.commons.concurrent.LazyReference;
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.commons.message.Messages;
 
 /**
  * Utility to access loggers.

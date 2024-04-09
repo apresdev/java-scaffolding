@@ -1,6 +1,6 @@
-package io.lavyzon.commons.config.common;
+package dev.apres.commons.config.common;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class InheritedConfigTest extends BaseTest {
 

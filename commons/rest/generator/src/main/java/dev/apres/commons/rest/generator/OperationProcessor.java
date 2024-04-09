@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.generator;
+package dev.apres.commons.rest.generator;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -13,13 +13,13 @@ import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.parser.OpenAPIV3Parser;
 import io.swagger.v3.parser.core.models.ParseOptions;
 
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.annotproc.ProcessorException;
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.rest.javalin.data.QueryEndpoint.Type;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.annotproc.ProcessorException;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.rest.javalin.data.QueryEndpoint.Type;
+import dev.apres.commons.util.Check;
 
 /* default */ class OperationProcessor {
 

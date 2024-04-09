@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -13,14 +13,14 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.io.IoSuppliers;
-import io.lavyzon.commons.serde.Deserializer.ByteSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.SerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StreamSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.io.IoSuppliers;
+import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
+import dev.apres.commons.serde.Deserializer.SerializedInput;
+import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
 
 @TestInstance(Lifecycle.PER_CLASS)
 public interface TestJacksonSerdeSupport extends TestWithJacksonPolymorphism {

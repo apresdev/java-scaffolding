@@ -1,9 +1,9 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
 import java.util.Comparator;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.flags.Flags;
+import dev.apres.commons.flags.Flags;
 
 /**
  * A range of values from a lower bound (inclusive or exclusive) to an upper bound (inclusive or exclusive).

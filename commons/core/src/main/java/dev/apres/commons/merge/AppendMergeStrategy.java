@@ -1,4 +1,4 @@
-package io.lavyzon.commons.merge;
+package dev.apres.commons.merge;
 
 import java.util.Collection;
 import java.util.Iterator;
@@ -14,9 +14,9 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
+import dev.apres.commons.util.Loop;
 
 /* default */ final class AppendMergeStrategy implements MergeStrategy {
 

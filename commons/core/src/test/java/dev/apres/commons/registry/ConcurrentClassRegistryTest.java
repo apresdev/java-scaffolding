@@ -1,4 +1,4 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import java.util.Map;
 
@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.test.BaseTest;
 
 class ConcurrentClassRegistryTest extends BaseTest {
 

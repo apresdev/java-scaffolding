@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import java.util.List;
 import java.util.Map;
@@ -9,14 +9,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.config.AppConfig;
-import io.lavyzon.commons.config.ConfigChangedEvent;
-import io.lavyzon.commons.config.ConfigurationException;
-import io.lavyzon.commons.config.common._SystemConfig;
-import io.lavyzon.commons.config.manager.TestAppConfig.NestedConfig;
-import io.lavyzon.commons.property.Property;
-import io.lavyzon.commons.pubsub.Subscriber;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.config.AppConfig;
+import dev.apres.commons.config.ConfigChangedEvent;
+import dev.apres.commons.config.ConfigurationException;
+import dev.apres.commons.config.common._SystemConfig;
+import dev.apres.commons.config.manager.TestAppConfig.NestedConfig;
+import dev.apres.commons.property.Property;
+import dev.apres.commons.pubsub.Subscriber;
+import dev.apres.commons.test.BaseTest;
 
 @SuppressWarnings("deprecation")
 class ConfigUpdaterTest extends BaseTest {

@@ -1,10 +1,10 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.exception.ParameterizedRuntimeException;
-import io.lavyzon.commons.message.Message;
+import dev.apres.commons.exception.ParameterizedRuntimeException;
+import dev.apres.commons.message.Message;
 
 public class ProcessorException extends ParameterizedRuntimeException {
 

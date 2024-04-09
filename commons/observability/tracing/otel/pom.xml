@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>io.lavyzon.commons</groupId>
+    <groupId>dev.apres.commons</groupId>
     <artifactId>observability.tracing</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>

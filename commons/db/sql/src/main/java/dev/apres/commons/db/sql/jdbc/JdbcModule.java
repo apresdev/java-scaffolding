@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.util.Map;
 
@@ -6,7 +6,7 @@ import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.Multibinds;
 
-import io.lavyzon.commons.db.sql.SqlDbConnectorFactory;
+import dev.apres.commons.db.sql.SqlDbConnectorFactory;
 
 @Module
 public interface JdbcModule {

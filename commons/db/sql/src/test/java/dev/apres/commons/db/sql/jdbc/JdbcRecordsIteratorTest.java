@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,11 +15,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.db.sql.SqlQuery;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.SimpleType;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.db.sql.SqlQuery;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.SimpleType;
 
 class JdbcRecordsIteratorTest extends BaseTest {
 

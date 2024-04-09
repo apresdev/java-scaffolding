@@ -1,6 +1,6 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
 
 class DictionaryTest extends BaseTest implements TestUtilities {}

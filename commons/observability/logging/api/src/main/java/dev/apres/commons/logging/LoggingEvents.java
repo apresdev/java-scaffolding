@@ -1,8 +1,8 @@
-package io.lavyzon.commons.logging;
+package dev.apres.commons.logging;
 
-import io.lavyzon.commons.pubsub.Publisher;
-import io.lavyzon.commons.registry.AtomicReferenceSingletonRegistry;
-import io.lavyzon.commons.registry.SingletonRegistry;
+import dev.apres.commons.pubsub.Publisher;
+import dev.apres.commons.registry.AtomicReferenceSingletonRegistry;
+import dev.apres.commons.registry.SingletonRegistry;
 
 public final class LoggingEvents {
 

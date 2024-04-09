@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -7,8 +7,8 @@ import javax.annotation.Nonnull;
 
 import org.immutables.value.Value.Immutable;
 
-import io.lavyzon.commons.serde.ContentHandler.ContentContext;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.serde.ContentHandler.ContentContext;
+import dev.apres.commons.type.TypeWrapper;
 
 /**
  * Context controlling the serialization behaviour.

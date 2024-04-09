@@ -1,4 +1,4 @@
-package io.lavyzon.commons.logging.log4j2;
+package dev.apres.commons.logging.log4j2;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -20,11 +20,11 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.MockedStatic;
 
-import io.lavyzon.commons.date.TestDates;
-import io.lavyzon.commons.logging.LoggingEvent;
-import io.lavyzon.commons.logging.LoggingEvents;
-import io.lavyzon.commons.logging._LoggingEvent;
-import io.lavyzon.commons.test.TestRegistries;
+import dev.apres.commons.date.TestDates;
+import dev.apres.commons.logging.LoggingEvent;
+import dev.apres.commons.logging.LoggingEvents;
+import dev.apres.commons.logging._LoggingEvent;
+import dev.apres.commons.test.TestRegistries;
 
 class PubSubAppenderTest extends BaseLog4j2ConfiguratorTest implements TestDates, TestRegistries {
 
@@ -110,7 +110,7 @@ class PubSubAppenderTest extends BaseLog4j2ConfiguratorTest implements TestDates
     Truth.assertThat(event.context()).isEmpty();
     Truth.assertThat(event.thrown()).startsWith("""
                                                 java.lang.Exception: error
-                                                  at io.lavyzon.commons.logging.log4j2.PubSubAppenderTest.testAppend""");
+                                                  at dev.apres.commons.logging.log4j2.PubSubAppenderTest.testAppend""");
   }
 
   private static Stream<Arguments> levels() {

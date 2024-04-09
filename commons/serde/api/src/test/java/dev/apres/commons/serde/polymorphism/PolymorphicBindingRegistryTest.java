@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.polymorphism;
+package dev.apres.commons.serde.polymorphism;
 
 import java.util.Optional;
 import java.util.Set;
@@ -10,9 +10,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.model.ModelNamingResolver;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.model.ModelNamingResolver;
+import dev.apres.commons.test.BaseTest;
 
 class PolymorphicBindingRegistryTest extends BaseTest {
 
@@ -77,7 +77,7 @@ class PolymorphicBindingRegistryTest extends BaseTest {
     ));
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("Type identifier for class io.lavyzon.commons.serde.polymorphism.PolymorphicBindingRegistryTest$TypeA "
+        .isEqualTo("Type identifier for class dev.apres.commons.serde.polymorphism.PolymorphicBindingRegistryTest$TypeA "
                    + "is already registered as 'typeA', can't change to 'typeB'");
   }
 
@@ -93,8 +93,8 @@ class PolymorphicBindingRegistryTest extends BaseTest {
     Truth.assertThat(ex)
         .hasMessageThat()
         .isEqualTo("Implementation for type identifier 'typeA' already registered as "
-                   + "class io.lavyzon.commons.serde.polymorphism.PolymorphicBindingRegistryTest$TypeA, "
-                   + "can't change to class io.lavyzon.commons.serde.polymorphism.PolymorphicBindingRegistryTest$TypeB");
+                   + "class dev.apres.commons.serde.polymorphism.PolymorphicBindingRegistryTest$TypeA, "
+                   + "can't change to class dev.apres.commons.serde.polymorphism.PolymorphicBindingRegistryTest$TypeB");
   }
 
   private interface Inf1 {}

@@ -1,11 +1,11 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.db.sql.jdbc.JdbcConfig;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.db.sql.jdbc.JdbcConfig;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
 
 /**
  * Base config for connecting to a SQL database, optionally secured with a username and password.

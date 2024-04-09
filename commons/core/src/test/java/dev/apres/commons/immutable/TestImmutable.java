@@ -1,4 +1,4 @@
-package io.lavyzon.commons.immutable;
+package dev.apres.commons.immutable;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -13,8 +13,8 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.test.TestModelObject;
+import dev.apres.commons.Null;
+import dev.apres.commons.test.TestModelObject;
 
 public interface TestImmutable<T> extends TestModelObject<T> {
 

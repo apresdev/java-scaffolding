@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring.otlp;
+package dev.apres.commons.monitoring.otlp;
 
 import javax.inject.Singleton;
 

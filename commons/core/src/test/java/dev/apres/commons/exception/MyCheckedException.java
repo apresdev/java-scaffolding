@@ -1,6 +1,6 @@
-package io.lavyzon.commons.exception;
+package dev.apres.commons.exception;
 
-import io.lavyzon.commons.message.Message;
+import dev.apres.commons.message.Message;
 
 class MyCheckedException extends ParameterizedCheckedException {
 

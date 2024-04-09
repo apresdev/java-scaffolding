@@ -1,4 +1,4 @@
-package io.lavyzon.commons.tracing.otel;
+package dev.apres.commons.tracing.otel;
 
 import java.util.List;
 import java.util.Set;
@@ -29,7 +29,7 @@ import io.opentelemetry.context.propagation.TextMapPropagator;
 import io.opentelemetry.sdk.trace.SpanProcessor;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
 
-import io.lavyzon.commons.tracing.TracingModule;
+import dev.apres.commons.tracing.TracingModule;
 
 @Module(includes = TracingModule.class)
 public interface OtelModule {

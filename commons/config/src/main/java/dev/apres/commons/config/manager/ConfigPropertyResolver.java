@@ -1,4 +1,4 @@
-package io.lavyzon.commons.config.manager;
+package dev.apres.commons.config.manager;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -10,13 +10,13 @@ import com.google.common.collect.ImmutableMap;
 import com.google.re2j.Matcher;
 import com.google.re2j.Pattern;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.property.MapPropertyResolver;
-import io.lavyzon.commons.property.Property;
-import io.lavyzon.commons.property.PropertyResolver;
-import io.lavyzon.commons.resolver.PatternReplacementResolver;
-import io.lavyzon.commons.resolver.Resolver;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.property.MapPropertyResolver;
+import dev.apres.commons.property.Property;
+import dev.apres.commons.property.PropertyResolver;
+import dev.apres.commons.resolver.PatternReplacementResolver;
+import dev.apres.commons.resolver.Resolver;
+import dev.apres.commons.util.Loop;
 
 /* default */ class ConfigPropertyResolver implements Resolver {
 

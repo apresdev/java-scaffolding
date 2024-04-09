@@ -1,12 +1,12 @@
-package io.lavyzon.commons.flags;
+package dev.apres.commons.flags;
 
 import com.google.common.truth.Truth;
 import nl.jqno.equalsverifier.Warning;
 import nl.jqno.equalsverifier.api.SingleTypeEqualsVerifierApi;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestModelObject;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestModelObject;
 
 class BitFlagsTest extends BaseTest implements TestModelObject<Flags<Long>> {
 

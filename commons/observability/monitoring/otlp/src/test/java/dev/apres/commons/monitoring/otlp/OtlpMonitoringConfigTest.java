@@ -1,10 +1,10 @@
-package io.lavyzon.commons.monitoring.otlp;
+package dev.apres.commons.monitoring.otlp;
 
 import com.google.common.truth.Truth;
 import io.micrometer.registry.otlp.OtlpConfig;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class OtlpMonitoringConfigTest extends BaseTest {
 

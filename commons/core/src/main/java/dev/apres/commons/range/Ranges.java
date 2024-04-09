@@ -1,4 +1,4 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
 import java.util.Comparator;
 import java.util.List;
@@ -7,14 +7,14 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.Splitter;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.flags.Flags;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.range.Range.Inclusion;
-import io.lavyzon.commons.type.TypeException;
-import io.lavyzon.commons.type.ValueAndType;
-import io.lavyzon.commons.type.ValueType;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.flags.Flags;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.range.Range.Inclusion;
+import dev.apres.commons.type.TypeException;
+import dev.apres.commons.type.ValueAndType;
+import dev.apres.commons.type.ValueType;
+import dev.apres.commons.util.Check;
 
 public final class Ranges {
 

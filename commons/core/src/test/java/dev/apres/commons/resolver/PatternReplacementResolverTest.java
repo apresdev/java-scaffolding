@@ -1,4 +1,4 @@
-package io.lavyzon.commons.resolver;
+package dev.apres.commons.resolver;
 
 import java.util.Map;
 import java.util.stream.Stream;
@@ -10,10 +10,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.resolver.Resolver.MissingReference;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.resolver.Resolver.MissingReference;
+import dev.apres.commons.test.BaseTest;
 
 class PatternReplacementResolverTest extends BaseTest {
 

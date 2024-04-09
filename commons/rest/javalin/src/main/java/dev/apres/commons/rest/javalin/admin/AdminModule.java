@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.javalin.admin;
+package dev.apres.commons.rest.javalin.admin;
 
 import dagger.Module;
 import dagger.Provides;

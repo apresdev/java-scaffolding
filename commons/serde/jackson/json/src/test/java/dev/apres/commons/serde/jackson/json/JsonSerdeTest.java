@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.json;
+package dev.apres.commons.serde.jackson.json;
 
 import java.util.List;
 import javax.inject.Singleton;
@@ -6,13 +6,13 @@ import javax.inject.Singleton;
 import dagger.Component;
 import org.junit.jupiter.api.BeforeEach;
 
-import io.lavyzon.commons.date.DatesModule;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonSerdeTestModule;
-import io.lavyzon.commons.serde.jackson.TestJsonSerde;
-import io.lavyzon.commons.serde.jackson.json.JsonModule.Json;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.date.DatesModule;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.JacksonSerdeTestModule;
+import dev.apres.commons.serde.jackson.TestJsonSerde;
+import dev.apres.commons.serde.jackson.json.JsonModule.Json;
+import dev.apres.commons.test.BaseTest;
 
 class JsonSerdeTest extends BaseTest implements TestJsonSerde {
 

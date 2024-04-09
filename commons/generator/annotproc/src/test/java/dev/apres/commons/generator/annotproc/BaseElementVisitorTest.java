@@ -1,4 +1,4 @@
-package io.lavyzon.commons.generator.annotproc;
+package dev.apres.commons.generator.annotproc;
 
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -20,8 +20,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Spy;
 
-import io.lavyzon.commons.exception.InvalidArgumentException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.commons.test.BaseTest;
 
 @TestInstance(Lifecycle.PER_CLASS)
 class BaseElementVisitorTest extends BaseTest {

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.javalin;
+package dev.apres.commons.rest.javalin;
 
 import java.util.Set;
 import java.util.function.Consumer;
@@ -10,11 +10,11 @@ import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.router.Endpoint;
 
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.log.LogAwareSingleton;
-import io.lavyzon.commons.rest.RestConfig;
-import io.lavyzon.commons.rest.RestServer;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.commons.rest.RestConfig;
+import dev.apres.commons.rest.RestServer;
 
 @Singleton
 /* default */ class JavalinRestServer extends LogAwareSingleton implements RestServer {

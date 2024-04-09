@@ -1,11 +1,11 @@
-package io.lavyzon.commons.db.sql.hsqldb;
+package dev.apres.commons.db.sql.hsqldb;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.db.sql.jdbc.JdbcConfig;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.db.sql.jdbc.JdbcConfig;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
 
 @Model(typeIdentifier = "hsqldb")
 public interface HsqlDbConfig extends JdbcConfig {

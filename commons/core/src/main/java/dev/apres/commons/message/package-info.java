@@ -1,4 +1,4 @@
 @ModelStyle
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
-import io.lavyzon.commons.immutable.ModelStyle;
+import dev.apres.commons.immutable.ModelStyle;

@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import javax.inject.Singleton;
 
@@ -6,12 +6,12 @@ import dagger.BindsInstance;
 import dagger.Component;
 import dagger.Component.Builder;
 
-import io.lavyzon.commons.date.Dates;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule;
-import io.lavyzon.commons.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.commons.date.Dates;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.commons.serde.jackson.yaml.YamlModule;
+import dev.apres.commons.serde.jackson.yaml.YamlModule.Yaml;
 
 public interface BaseMyModelTest extends TestWithJacksonPolymorphism {
 

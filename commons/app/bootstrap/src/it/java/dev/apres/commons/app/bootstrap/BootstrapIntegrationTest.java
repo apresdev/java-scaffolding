@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -21,17 +21,17 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.app.bootstrap.BootstrapModule.NoConfigModule;
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.log.Logs;
-import io.lavyzon.commons.logging.LoggingEvent;
-import io.lavyzon.commons.logging.LoggingEvents;
-import io.lavyzon.commons.logging.log4j2.Log4j2Module;
-import io.lavyzon.commons.logging.log4j2.PubSubAppender;
-import io.lavyzon.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import io.lavyzon.commons.sort.Sortable;
-import io.lavyzon.commons.test.TestHelper;
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.app.bootstrap.BootstrapModule.NoConfigModule;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.log.Logs;
+import dev.apres.commons.logging.LoggingEvent;
+import dev.apres.commons.logging.LoggingEvents;
+import dev.apres.commons.logging.log4j2.Log4j2Module;
+import dev.apres.commons.logging.log4j2.PubSubAppender;
+import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.commons.sort.Sortable;
+import dev.apres.commons.test.TestHelper;
+import dev.apres.commons.util.Loop;
 
 class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphism {
 
@@ -82,15 +82,15 @@ class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphis
   @Test
   void testLoggerLevels() throws Exception {
     bootstrap();
-    org.slf4j.Logger logger1 = Logs.get("io.lavyzon.test1");
+    org.slf4j.Logger logger1 = Logs.get("dev.apres.test1");
     Truth.assertThat(logger1.isTraceEnabled()).isFalse();
     Truth.assertThat(logger1.isDebugEnabled()).isTrue();
 
-    org.slf4j.Logger logger2 = Logs.get("io.lavyzon.test2");
+    org.slf4j.Logger logger2 = Logs.get("dev.apres.test2");
     Truth.assertThat(logger2.isWarnEnabled()).isFalse();
     Truth.assertThat(logger2.isErrorEnabled()).isTrue();
 
-    org.slf4j.Logger logger3 = Logs.get("io.lavyzon.test3");
+    org.slf4j.Logger logger3 = Logs.get("dev.apres.test3");
     Truth.assertThat(logger3.isTraceEnabled()).isTrue();
   }
 

@@ -1,9 +1,9 @@
-package io.lavyzon.commons.logging;
+package dev.apres.commons.logging;
 
 import org.slf4j.event.Level;
 
-import io.lavyzon.commons.model.annotation.TestGeneratedModelObject;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.model.annotation.TestGeneratedModelObject;
+import dev.apres.commons.test.BaseTest;
 
 class LogConfigTest extends BaseTest implements TestGeneratedModelObject<LogConfig> {
 
@@ -13,7 +13,7 @@ class LogConfigTest extends BaseTest implements TestGeneratedModelObject<LogConf
         () -> _LogConfig.builder()
             .root(Level.WARN)
             .julLevel("fine")
-            .putLogger("io.lavyzon.test", Level.INFO)
+            .putLogger("dev.apres.test", Level.INFO)
             .putLogger("test", Level.INFO)
             .build(),
         _LogConfig.builder().build()

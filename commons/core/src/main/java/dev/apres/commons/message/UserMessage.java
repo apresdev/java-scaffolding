@@ -1,10 +1,10 @@
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
 import javax.annotation.Nonnull;
 
 import org.immutables.value.Value.Immutable;
 
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.util.Loop;
 
 /**
  * A user facing message with additional technical details for logging/debugging and a code for reference.

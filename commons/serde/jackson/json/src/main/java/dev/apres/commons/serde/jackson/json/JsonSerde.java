@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.json;
+package dev.apres.commons.serde.jackson.json;
 
 import java.util.List;
 import java.util.Map;
@@ -10,9 +10,9 @@ import javax.inject.Singleton;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.common.net.MediaType;
 
-import io.lavyzon.commons.serde.jackson.JacksonSerde;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.commons.serde.jackson.JacksonSerde;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
 
 @Singleton
 /* default */ class JsonSerde extends JacksonSerde {

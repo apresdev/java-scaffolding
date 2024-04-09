@@ -1,10 +1,10 @@
-package io.lavyzon.commons.lifecycle;
+package dev.apres.commons.lifecycle;
 
 import java.util.List;
 
 import com.google.common.collect.Lists;
 
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.lifecycle.Terminator.Priority;
 
 // wrapper around the priority and constraints requested for a terminable
 /* default */ class TerminableRequest {

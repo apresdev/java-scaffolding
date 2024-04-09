@@ -1,13 +1,13 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.SerdeException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.SerdeException;
+import dev.apres.commons.test.BaseTest;
 
 class MyModelWithIgnoredPropertiesTest extends BaseTest implements BaseMyModelTest {
 

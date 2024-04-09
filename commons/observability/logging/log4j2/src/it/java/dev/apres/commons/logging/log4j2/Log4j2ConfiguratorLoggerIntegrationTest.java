@@ -1,4 +1,4 @@
-package io.lavyzon.commons.logging.log4j2;
+package dev.apres.commons.logging.log4j2;
 
 import java.util.List;
 
@@ -17,10 +17,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
 
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.ToppologicalSortTerminator_Factory;
-import io.lavyzon.commons.logging.LoggingEvent;
-import io.lavyzon.commons.logging.LoggingEvents;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.ToppologicalSortTerminator_Factory;
+import dev.apres.commons.logging.LoggingEvent;
+import dev.apres.commons.logging.LoggingEvents;
 
 class Log4j2ConfiguratorLoggerIntegrationTest {
 
@@ -47,7 +47,7 @@ class Log4j2ConfiguratorLoggerIntegrationTest {
   void beforeEach() throws Exception {
     logger1 = new TestLogger1();
     logger2 = new TestLogger2();
-    configurator.updateLevel("io.lavyzon", Level.TRACE);
+    configurator.updateLevel("dev.apres", Level.TRACE);
     configurator.updateLevel(TestLogger1.class, Level.TRACE);
     configurator.updateRootLevel(Level.TRACE);
   }
@@ -71,7 +71,7 @@ class Log4j2ConfiguratorLoggerIntegrationTest {
     Truth.assertThat(logger2.logger().isTraceEnabled()).isTrue();
     Truth.assertThat(com.other.Test.LOG.isTraceEnabled()).isTrue();
 
-    configurator.updateLevel("io.lavyzon", Level.ERROR);
+    configurator.updateLevel("dev.apres", Level.ERROR);
     Truth.assertThat(logger1.logger().isWarnEnabled()).isFalse();
     Truth.assertThat(logger2.logger().isWarnEnabled()).isFalse();
     Truth.assertThat(logger1.logger().isErrorEnabled()).isTrue();
@@ -98,7 +98,7 @@ class Log4j2ConfiguratorLoggerIntegrationTest {
 
     configurator.updateRootLevel(Level.ERROR);
     Truth.assertThat(logger1.logger().isTraceEnabled()).isTrue(); // has its own config
-    Truth.assertThat(logger2.logger().isTraceEnabled()).isTrue(); // inherits io.lavyzon
+    Truth.assertThat(logger2.logger().isTraceEnabled()).isTrue(); // inherits dev.apres
     Truth.assertThat(com.other.Test.LOG.isWarnEnabled()).isFalse();
     Truth.assertThat(logger2.logger().isErrorEnabled()).isTrue();
     Truth.assertThat(com.other.Test.LOG.isErrorEnabled()).isTrue();

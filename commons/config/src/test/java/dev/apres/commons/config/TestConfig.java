@@ -1,7 +1,7 @@
-package io.lavyzon.commons.config;
+package dev.apres.commons.config;
 
-import io.lavyzon.commons.model.annotation.TestGeneratedModelObject;
-import io.lavyzon.commons.serde.jackson.yaml.TestYamlSerializable;
+import dev.apres.commons.model.annotation.TestGeneratedModelObject;
+import dev.apres.commons.serde.jackson.yaml.TestYamlSerializable;
 
 public interface TestConfig<T> extends TestGeneratedModelObject<T>, TestYamlSerializable<T> {
 

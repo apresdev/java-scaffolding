@@ -1,9 +1,9 @@
-package io.lavyzon.commons.concurrent;
+package dev.apres.commons.concurrent;
 
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.Null;
+import dev.apres.commons.Null;
 
 /**
  * Wrapper around a reference, whose value is computed and invoked exactly once in a concurrent environment, without incurring synchronization costs

@@ -1,11 +1,11 @@
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.util.Loop;
+import dev.apres.commons.util.Loop;
 
 /**
  * A message that can be parameterized given a pattern.

@@ -1,11 +1,11 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.Null;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.Null;
+import dev.apres.commons.test.BaseTest;
 
 class NullTypeTest extends BaseTest {
 

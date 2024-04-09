@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import java.util.List;
 import java.util.Map;

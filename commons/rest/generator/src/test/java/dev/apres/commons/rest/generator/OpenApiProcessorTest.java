@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.generator;
+package dev.apres.commons.rest.generator;
 
 import java.util.List;
 import javax.tools.JavaFileObject;
@@ -7,11 +7,11 @@ import com.google.common.base.CaseFormat;
 import org.immutables.processor.ProxyProcessor;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.db.generator.SqlRecordProcessor;
-import io.lavyzon.commons.generator.annotproc.TestAnnotationProcessor;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.model.generator.ModelProcessor;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.db.generator.SqlRecordProcessor;
+import dev.apres.commons.generator.annotproc.TestAnnotationProcessor;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.model.generator.ModelProcessor;
+import dev.apres.commons.test.BaseTest;
 
 class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
@@ -95,16 +95,16 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
             javaFile(
                 "_MyApi_Endpoint",
                 """
-                package io.lavyzon.commons.rest.generator.test;
+                package dev.apres.commons.rest.generator.test;
 
                 import io.javalin.http.Context;
-                import io.lavyzon.commons.io.InputStreamSupplier;
-                import io.lavyzon.commons.io.IoSuppliers;
-                import io.lavyzon.commons.rest.javalin.data.EndpointParameter;
-                import io.lavyzon.commons.rest.javalin.data.QueryEndpoint;
-                import io.lavyzon.commons.type.NumberType;
-                import io.lavyzon.commons.type.SimpleType;
-                import io.lavyzon.commons.util.Resources;
+                import dev.apres.commons.io.InputStreamSupplier;
+                import dev.apres.commons.io.IoSuppliers;
+                import dev.apres.commons.rest.javalin.data.EndpointParameter;
+                import dev.apres.commons.rest.javalin.data.QueryEndpoint;
+                import dev.apres.commons.type.NumberType;
+                import dev.apres.commons.type.SimpleType;
+                import dev.apres.commons.util.Resources;
                 import java.lang.Override;
                 import java.util.List;
                 import javax.annotation.processing.Generated;
@@ -112,8 +112,8 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 import javax.inject.Singleton;
 
                 @Generated({
-                  "io.lavyzon.commons.rest.generator.test.MyApi",
-                  "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                  "dev.apres.commons.rest.generator.test.MyApi",
+                  "dev.apres.commons.rest.generator.OpenApiProcessor"
                 })
                 @Singleton
                 class _MyApi_Endpoint extends QueryEndpoint {
@@ -145,7 +145,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
             javaFile(
                 "_MyApi_Module",
                 """
-                package io.lavyzon.commons.rest.generator.test;
+                package dev.apres.commons.rest.generator.test;
 
                 import dagger.Module;
                 import dagger.Provides;
@@ -155,8 +155,8 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "io.lavyzon.commons.rest.generator.test.MyApi",
-                  "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                  "dev.apres.commons.rest.generator.test.MyApi",
+                  "dev.apres.commons.rest.generator.OpenApiProcessor"
                 })
                 @Module
                 interface _MyApi_Module {
@@ -190,10 +190,10 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
             javaFile(
                 "_MyApi_ListMyTypesResponse_Schema",
                 """
-                package io.lavyzon.commons.rest.generator.test;
+                package dev.apres.commons.rest.generator.test;
 
-                import io.lavyzon.commons.db.sql.SqlRecord;
-                import io.lavyzon.commons.model.annotation.Model;
+                import dev.apres.commons.db.sql.SqlRecord;
+                import dev.apres.commons.model.annotation.Model;
                 import java.lang.Boolean;
                 import java.lang.Double;
                 import java.lang.Long;
@@ -211,9 +211,9 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "io.lavyzon.commons.rest.generator.test.MyApi",
+                  "dev.apres.commons.rest.generator.test.MyApi",
                   "listMyTypes",
-                  "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                  "dev.apres.commons.rest.generator.OpenApiProcessor"
                 })
                 @Model(modelNamePattern = "_MyApi_ListMyTypesResponse_Model")
                 @SqlRecord
@@ -287,19 +287,19 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
             javaFile(
                 "_MyApi_ListMyNestedResponse_Schema",
                 """
-                package io.lavyzon.commons.rest.generator.test;
+                package dev.apres.commons.rest.generator.test;
 
-                import io.lavyzon.commons.db.sql.SqlRecord;
-                import io.lavyzon.commons.model.annotation.Model;
+                import dev.apres.commons.db.sql.SqlRecord;
+                import dev.apres.commons.model.annotation.Model;
                 import java.util.List;
                 import javax.annotation.Nonnull;
                 import javax.annotation.Nullable;
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "io.lavyzon.commons.rest.generator.test.MyApi",
+                  "dev.apres.commons.rest.generator.test.MyApi",
                   "listMyNested",
-                  "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                  "dev.apres.commons.rest.generator.OpenApiProcessor"
                 })
                 @Model(modelNamePattern = "_MyApi_ListMyNestedResponse_Model")
                 @SqlRecord
@@ -336,17 +336,17 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
             javaFile(
                 "_MyApi_Endpoint",
                 """
-                package io.lavyzon.commons.rest.generator.test;
+                package dev.apres.commons.rest.generator.test;
 
                 import io.javalin.http.Context;
-                import io.lavyzon.commons.io.InputStreamSupplier;
-                import io.lavyzon.commons.io.IoSuppliers;
-                import io.lavyzon.commons.rest.javalin.data.EndpointParameter;
-                import io.lavyzon.commons.rest.javalin.data.QueryEndpoint;
-                import io.lavyzon.commons.type.ArrayType;
-                import io.lavyzon.commons.type.DateType;
-                import io.lavyzon.commons.type.SimpleType;
-                import io.lavyzon.commons.util.Resources;
+                import dev.apres.commons.io.InputStreamSupplier;
+                import dev.apres.commons.io.IoSuppliers;
+                import dev.apres.commons.rest.javalin.data.EndpointParameter;
+                import dev.apres.commons.rest.javalin.data.QueryEndpoint;
+                import dev.apres.commons.type.ArrayType;
+                import dev.apres.commons.type.DateType;
+                import dev.apres.commons.type.SimpleType;
+                import dev.apres.commons.util.Resources;
                 import java.lang.Override;
                 import java.util.List;
                 import javax.annotation.processing.Generated;
@@ -354,8 +354,8 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 import javax.inject.Singleton;
 
                 @Generated({
-                  "io.lavyzon.commons.rest.generator.test.MyApi",
-                  "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                  "dev.apres.commons.rest.generator.test.MyApi",
+                  "dev.apres.commons.rest.generator.OpenApiProcessor"
                 })
                 @Singleton
                 class _MyApi_Endpoint extends QueryEndpoint {
@@ -386,9 +386,9 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
   private JavaFileObject myApi(String operations) {
     return javaFile("MyApi", Messages.format(
         """
-        package io.lavyzon.commons.rest.generator.test;
+        package dev.apres.commons.rest.generator.test;
 
-        import io.lavyzon.commons.rest.generator.OpenApi;
+        import dev.apres.commons.rest.generator.OpenApi;
 
         @OpenApi(
             spec = "src/test/resources/test-spec.json",
@@ -410,19 +410,19 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     return javaFile(
         Messages.format("_MyApi_{}_Schema", name),
         Messages.format("""
-                        package io.lavyzon.commons.rest.generator.test;
+                        package dev.apres.commons.rest.generator.test;
 
-                        import io.lavyzon.commons.db.sql.SqlRecord;
-                        import io.lavyzon.commons.model.annotation.Model;
+                        import dev.apres.commons.db.sql.SqlRecord;
+                        import dev.apres.commons.model.annotation.Model;
                         import java.lang.String;
                         import java.math.BigDecimal;
                         import javax.annotation.Nullable;
                         import javax.annotation.processing.Generated;
 
                         @Generated({
-                          "io.lavyzon.commons.rest.generator.test.MyApi",
+                          "dev.apres.commons.rest.generator.test.MyApi",
                           "{}",
-                          "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                          "dev.apres.commons.rest.generator.OpenApiProcessor"
                         })
                         @Model(modelNamePattern = "_MyApi_{}_Model")
                         @SqlRecord
@@ -443,15 +443,15 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     return javaFile(
         "_MyApi_Endpoint",
         Messages.format("""
-                        package io.lavyzon.commons.rest.generator.test;
+                        package dev.apres.commons.rest.generator.test;
 
                         import io.javalin.http.Context;
-                        import io.lavyzon.commons.io.InputStreamSupplier;
-                        import io.lavyzon.commons.io.IoSuppliers;
-                        import io.lavyzon.commons.rest.javalin.data.EndpointParameter;
-                        import io.lavyzon.commons.rest.javalin.data.QueryEndpoint;
-                        import io.lavyzon.commons.type.NumberType;
-                        import io.lavyzon.commons.util.Resources;
+                        import dev.apres.commons.io.InputStreamSupplier;
+                        import dev.apres.commons.io.IoSuppliers;
+                        import dev.apres.commons.rest.javalin.data.EndpointParameter;
+                        import dev.apres.commons.rest.javalin.data.QueryEndpoint;
+                        import dev.apres.commons.type.NumberType;
+                        import dev.apres.commons.util.Resources;
                         import java.lang.Override;
                         import java.util.List;
                         import javax.annotation.processing.Generated;
@@ -459,8 +459,8 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                         import javax.inject.Singleton;
 
                         @Generated({
-                          "io.lavyzon.commons.rest.generator.test.MyApi",
-                          "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                          "dev.apres.commons.rest.generator.test.MyApi",
+                          "dev.apres.commons.rest.generator.OpenApiProcessor"
                         })
                         @Singleton
                         class _MyApi_Endpoint extends QueryEndpoint {
@@ -489,7 +489,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     return javaFile(
         "_MyApi_Module",
         Messages.format("""
-                        package io.lavyzon.commons.rest.generator.test;
+                        package dev.apres.commons.rest.generator.test;
 
                         import dagger.Module;
                         import dagger.Provides;
@@ -499,8 +499,8 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                         import javax.annotation.processing.Generated;
 
                         @Generated({
-                          "io.lavyzon.commons.rest.generator.test.MyApi",
-                          "io.lavyzon.commons.rest.generator.OpenApiProcessor"
+                          "dev.apres.commons.rest.generator.test.MyApi",
+                          "dev.apres.commons.rest.generator.OpenApiProcessor"
                         })
                         @Module
                         interface _MyApi_Module {

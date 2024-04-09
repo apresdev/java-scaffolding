@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.duckdb;
+package dev.apres.commons.db.duckdb;
 
 import java.time.ZoneId;
 import java.util.Properties;
@@ -10,9 +10,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.unit.ByteUnit;
-import io.lavyzon.commons.unit.UnitQuantity;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.unit.ByteUnit;
+import dev.apres.commons.unit.UnitQuantity;
 
 class DuckDbConnectorConfigTest extends BaseTest {
 

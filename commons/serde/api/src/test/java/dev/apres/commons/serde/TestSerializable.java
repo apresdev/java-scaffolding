@@ -1,13 +1,13 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.serde.Deserializer.ByteSerializedInput;
-import io.lavyzon.commons.serde.Deserializer.StringSerializedInput;
-import io.lavyzon.commons.test.TestModelObject;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
+import dev.apres.commons.serde.Deserializer.StringSerializedInput;
+import dev.apres.commons.test.TestModelObject;
+import dev.apres.commons.type.TypeWrapper;
 
 public interface TestSerializable<T> extends TestModelObject<T> {
 

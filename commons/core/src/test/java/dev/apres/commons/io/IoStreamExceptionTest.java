@@ -1,6 +1,6 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
-import io.lavyzon.commons.exception.TestParameterizedException;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.TestParameterizedException;
+import dev.apres.commons.test.BaseTest;
 
 class IoStreamExceptionTest extends BaseTest implements TestParameterizedException {}

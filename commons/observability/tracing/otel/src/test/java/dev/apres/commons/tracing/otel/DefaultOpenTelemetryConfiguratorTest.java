@@ -1,4 +1,4 @@
-package io.lavyzon.commons.tracing.otel;
+package dev.apres.commons.tracing.otel;
 
 import java.util.Set;
 
@@ -11,11 +11,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.tracing.otel.OtelModule.OtelTracerModule;
-import io.lavyzon.commons.tracing.otel.OtelModule.OtelW3cPropagatorsModule;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.tracing.otel.OtelModule.OtelTracerModule;
+import dev.apres.commons.tracing.otel.OtelModule.OtelW3cPropagatorsModule;
 
 class DefaultOpenTelemetryConfiguratorTest extends BaseTest {
 
@@ -52,7 +52,7 @@ class DefaultOpenTelemetryConfiguratorTest extends BaseTest {
     verify(processor).onStart(
         any(),
         argThat(span -> {
-          Truth.assertThat(span.getInstrumentationScopeInfo().getName()).isEqualTo("io.lavyzon.tracing");
+          Truth.assertThat(span.getInstrumentationScopeInfo().getName()).isEqualTo("dev.apres.tracing");
           Truth.assertThat(span.getInstrumentationScopeInfo().getVersion()).isEqualTo("local");
           Truth.assertThat(span.toSpanData().getResource().getAttribute(AttributeKey.stringKey("service.name")))
               .isEqualTo("${process}");

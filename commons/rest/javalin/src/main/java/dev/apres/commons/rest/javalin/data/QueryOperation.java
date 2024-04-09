@@ -1,8 +1,8 @@
-package io.lavyzon.commons.rest.javalin.data;
+package dev.apres.commons.rest.javalin.data;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model;
 
 @Model
 public interface QueryOperation {

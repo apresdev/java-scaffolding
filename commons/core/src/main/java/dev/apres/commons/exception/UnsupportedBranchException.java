@@ -1,9 +1,9 @@
-package io.lavyzon.commons.exception;
+package dev.apres.commons.exception;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.message.Message;
+import dev.apres.commons.message.Message;
 
 /**
  * Parameterized runtime exception that can be thrown for branches of code that are not expected to be invoked. This can for instance be used as

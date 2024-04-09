@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.generator;
+package dev.apres.commons.db.generator;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -21,15 +21,15 @@ import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
 
-import io.lavyzon.commons.db.sql.SqlRecordReader;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.generator.annotproc.RecursiveInterfaceVisitor;
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.generator.java.ProcessedType;
-import io.lavyzon.commons.model.generator.BaseModelVisitor;
-import io.lavyzon.commons.model.generator.ProcessedModelProperty;
-import io.lavyzon.commons.type.StructType;
-import io.lavyzon.commons.type.StructType.Attribute;
+import dev.apres.commons.db.sql.SqlRecordReader;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.generator.annotproc.RecursiveInterfaceVisitor;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.generator.java.ProcessedType;
+import dev.apres.commons.model.generator.BaseModelVisitor;
+import dev.apres.commons.model.generator.ProcessedModelProperty;
+import dev.apres.commons.type.StructType;
+import dev.apres.commons.type.StructType.Attribute;
 
 /* default */ class RecordBuilderProcessor {
 

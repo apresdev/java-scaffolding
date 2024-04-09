@@ -1,14 +1,14 @@
-package io.lavyzon.commons.range;
+package dev.apres.commons.range;
 
 import java.time.temporal.TemporalAccessor;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.flags.Flags;
-import io.lavyzon.commons.range.Range.Inclusion;
-import io.lavyzon.commons.type.DateType;
-import io.lavyzon.commons.type.ValueAndType;
+import dev.apres.commons.flags.Flags;
+import dev.apres.commons.range.Range.Inclusion;
+import dev.apres.commons.type.DateType;
+import dev.apres.commons.type.ValueAndType;
 
 /**
  * A {@link RangeType} for {@link TemporalAccessor}.

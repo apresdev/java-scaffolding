@@ -1,4 +1,4 @@
-package io.lavyzon.commons.app.bootstrap;
+package dev.apres.commons.app.bootstrap;
 
 import java.util.function.Supplier;
 import java.util.logging.Level;
@@ -7,12 +7,12 @@ import java.util.logging.LogManager;
 import io.micrometer.core.instrument.Gauge;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.lifecycle.Initializable;
-import io.lavyzon.commons.logging.LogConfig;
-import io.lavyzon.commons.logging.LogConfigurator;
-import io.lavyzon.commons.sort.Sortable;
-import io.lavyzon.commons.version.Version;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.commons.logging.LogConfig;
+import dev.apres.commons.logging.LogConfigurator;
+import dev.apres.commons.sort.Sortable;
+import dev.apres.commons.version.Version;
 
 /**
  * Utility to bootstrap an application, given a Dagger dependency graph.

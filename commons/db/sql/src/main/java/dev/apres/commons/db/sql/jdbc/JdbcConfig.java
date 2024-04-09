@@ -1,10 +1,10 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.db.DbConfig;
-import io.lavyzon.commons.model.annotation.Model.Property;
+import dev.apres.commons.db.DbConfig;
+import dev.apres.commons.model.annotation.Model.Property;
 
 /**
  * Base config for a JDBC-backed connector.

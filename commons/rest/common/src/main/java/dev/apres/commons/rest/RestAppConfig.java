@@ -1,8 +1,8 @@
-package io.lavyzon.commons.rest;
+package dev.apres.commons.rest;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.config.AppConfig;
+import dev.apres.commons.config.AppConfig;
 
 public interface RestAppConfig extends AppConfig {
 

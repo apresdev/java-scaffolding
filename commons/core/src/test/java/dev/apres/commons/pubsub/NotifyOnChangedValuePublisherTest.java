@@ -1,4 +1,4 @@
-package io.lavyzon.commons.pubsub;
+package dev.apres.commons.pubsub;
 
 import java.util.List;
 import java.util.function.BiFunction;
@@ -9,8 +9,8 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.concurrent.TestExecutorService;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.concurrent.TestExecutorService;
+import dev.apres.commons.test.BaseTest;
 
 class NotifyOnChangedValuePublisherTest extends BaseTest {
 

@@ -1,17 +1,17 @@
-package io.lavyzon.commons.monitoring.prometheus;
+package dev.apres.commons.monitoring.prometheus;
 
 import java.time.Duration;
 import javax.annotation.Nonnull;
 
 import io.micrometer.prometheus.PrometheusConfig;
 
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
-import io.lavyzon.commons.monitoring.MonitoringConfig;
-import io.lavyzon.commons.unit.DurationUnit;
-import io.lavyzon.commons.unit.UnitQuantity;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.monitoring.MonitoringConfig;
+import dev.apres.commons.unit.DurationUnit;
+import dev.apres.commons.unit.UnitQuantity;
 
 @Model(typeIdentifier = "prometheus")
 public interface PrometheusMonitoringConfig extends MonitoringConfig {

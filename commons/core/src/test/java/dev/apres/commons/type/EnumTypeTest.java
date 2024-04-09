@@ -1,11 +1,11 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestModelObject;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestModelObject;
 
 class EnumTypeTest extends BaseTest implements TestModelObject<EnumType<?>> {
 
@@ -27,7 +27,7 @@ class EnumTypeTest extends BaseTest implements TestModelObject<EnumType<?>> {
 
   @Test
   void testName() throws Exception {
-    Truth.assertThat(instances().instance1().name()).isEqualTo("io.lavyzon.commons.type.EnumTypeTest$Enum1");
+    Truth.assertThat(instances().instance1().name()).isEqualTo("dev.apres.commons.type.EnumTypeTest$Enum1");
   }
 
   @Test

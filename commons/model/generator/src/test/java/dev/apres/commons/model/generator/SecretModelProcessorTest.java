@@ -1,8 +1,8 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 class SecretModelProcessorTest extends BaseModelProcessorTest {
 
@@ -15,7 +15,7 @@ class SecretModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#str", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @Value.Redacted
           @JsonProperty("str")
@@ -23,9 +23,9 @@ class SecretModelProcessorTest extends BaseModelProcessorTest {
         }
         """, defaultPackageAndImports(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package io.lavyzon.commons.model.generator.test;
+                  package dev.apres.commons.model.generator.test;
 
-                  import io.lavyzon.commons.model.annotation.Model;
+                  import dev.apres.commons.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model
@@ -41,9 +41,9 @@ class SecretModelProcessorTest extends BaseModelProcessorTest {
   void testSecretMask() throws Exception {
     String expected = generatedSource(true, PUBLIC, SAME, EMPTY, "<secret>");
     compileSimple(Messages.format("""
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
-                                  import io.lavyzon.commons.model.annotation.Model;
+                                  import dev.apres.commons.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model(secretMask= "<secret>")

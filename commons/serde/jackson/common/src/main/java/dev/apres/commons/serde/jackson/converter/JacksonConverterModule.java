@@ -1,9 +1,9 @@
-package io.lavyzon.commons.serde.jackson.converter;
+package dev.apres.commons.serde.jackson.converter;
 
 import dagger.Binds;
 import dagger.Module;
 
-import io.lavyzon.commons.serde.Converter;
+import dev.apres.commons.serde.Converter;
 
 @Module
 public interface JacksonConverterModule {

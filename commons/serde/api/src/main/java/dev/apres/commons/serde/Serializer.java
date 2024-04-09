@@ -1,8 +1,8 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.io.OutputStreamSupplier;
+import dev.apres.commons.io.OutputStreamSupplier;
 
 /**
  * A serializer able to write a Java object into an array of bytes, a string or append the serialized to a data stream.

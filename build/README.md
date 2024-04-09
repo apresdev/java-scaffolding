@@ -93,7 +93,7 @@ To bootstrap a new project using the parent POM file:
 * Create a new POM file declaring the parent POM
   ```xml
     <parent>
-      <groupId>io.lavyzon.commons</groupId>
+      <groupId>dev.apres.commons</groupId>
       <artifactId>pom</artifactId>
       <version>1.0.0-SNAPSHOT</version>
     </parent>

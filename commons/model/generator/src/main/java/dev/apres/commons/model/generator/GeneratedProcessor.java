@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.stream.Stream;
 import javax.annotation.Nonnull;
@@ -8,8 +8,8 @@ import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.MethodSpec;
 
-import io.lavyzon.commons.generator.java.JavaPoet;
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.commons.message.Messages;
 
 // internal processor to add @Generated annotation to generated types and methods
 /* default */ final class GeneratedProcessor implements DelegateTypeProcessor, DelegatePropertyProcessor {

@@ -1,14 +1,14 @@
-package io.lavyzon.commons.db.duckdb;
+package dev.apres.commons.db.duckdb;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import io.lavyzon.commons.db.sql.jdbc.JdbcConfig;
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
-import io.lavyzon.commons.unit.ByteUnit;
-import io.lavyzon.commons.unit.UnitQuantity;
+import dev.apres.commons.db.sql.jdbc.JdbcConfig;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.unit.ByteUnit;
+import dev.apres.commons.unit.UnitQuantity;
 
 @Model(typeIdentifier = "duckdb")
 public interface DuckDbConfig extends JdbcConfig {

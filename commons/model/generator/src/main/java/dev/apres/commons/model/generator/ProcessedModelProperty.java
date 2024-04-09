@@ -1,17 +1,17 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyType;
-import io.lavyzon.commons.model.annotation.Model.Secret;
-import io.lavyzon.commons.model.annotation.Model.Transient;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.commons.model.annotation.Model.Secret;
+import dev.apres.commons.model.annotation.Model.Transient;
+import dev.apres.commons.util.Check;
 
 // wrapper around a processed model property
 public class ProcessedModelProperty {

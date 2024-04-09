@@ -1,11 +1,11 @@
-package io.lavyzon.commons.tracing.otel;
+package dev.apres.commons.tracing.otel;
 
 import com.google.common.truth.Truth;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.tracing.otel.OtelModule.OtelTracerModule;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.tracing.otel.OtelModule.OtelTracerModule;
 
 class OtelModuleTest extends BaseTest {
 

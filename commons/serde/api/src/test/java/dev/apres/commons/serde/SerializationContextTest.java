@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde;
+package dev.apres.commons.serde;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -10,10 +10,10 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.date.Dates;
-import io.lavyzon.commons.immutable.TestImmutable;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.date.Dates;
+import dev.apres.commons.immutable.TestImmutable;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.TypeWrapper;
 
 class SerializationContextTest extends BaseTest implements TestImmutable<SerializationContext> {
 

@@ -1,13 +1,13 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 
-import io.lavyzon.commons.db.sql.SqlDbConnector;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.tracing.TracingManager;
+import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.tracing.TracingManager;
 
 public abstract class BaseJdbcConnectorProvider<C extends JdbcConfig> implements JdbcConnectorProvider<C> {
 

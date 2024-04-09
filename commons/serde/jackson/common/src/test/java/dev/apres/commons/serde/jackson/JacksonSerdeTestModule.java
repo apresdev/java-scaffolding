@@ -1,10 +1,10 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import dagger.Module;
 import dagger.Provides;
 import dagger.multibindings.IntoSet;
 
-import io.lavyzon.commons.serde.polymorphism.PolymorphicBinding;
+import dev.apres.commons.serde.polymorphism.PolymorphicBinding;
 
 @Module
 public interface JacksonSerdeTestModule {

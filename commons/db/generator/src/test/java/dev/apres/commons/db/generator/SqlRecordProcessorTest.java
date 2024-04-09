@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.generator;
+package dev.apres.commons.db.generator;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -10,10 +10,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.generator.annotproc.TestAnnotationProcessor;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.model.generator.ModelProcessor;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.generator.annotproc.TestAnnotationProcessor;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.model.generator.ModelProcessor;
+import dev.apres.commons.test.BaseTest;
 
 class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
@@ -21,10 +21,10 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
   void testSqlRecord() throws Exception {
     compile(
         javaFile("MyRecord", """
-                             package io.lavyzon.commons.db.generator.test;
+                             package dev.apres.commons.db.generator.test;
 
-                             import io.lavyzon.commons.db.sql.SqlRecord;
-                             import io.lavyzon.commons.model.annotation.Model;
+                             import dev.apres.commons.db.sql.SqlRecord;
+                             import dev.apres.commons.model.annotation.Model;
 
                              @Model
                              @SqlRecord
@@ -41,22 +41,22 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
             "_MyRecord_SqlRecordBuilder",
             Messages.format(
                 """
-                package io.lavyzon.commons.db.generator.test;
+                package dev.apres.commons.db.generator.test;
 
                 import com.google.common.base.Joiner;
                 import com.google.common.collect.ImmutableList;
-                import io.lavyzon.commons.db.sql.SqlRecordReader;
-                import io.lavyzon.commons.type.NumberType;
-                import io.lavyzon.commons.type.SimpleType;
-                import io.lavyzon.commons.type.StructType;
+                import dev.apres.commons.db.sql.SqlRecordReader;
+                import dev.apres.commons.type.NumberType;
+                import dev.apres.commons.type.SimpleType;
+                import dev.apres.commons.type.StructType;
                 import java.lang.String;
                 import java.sql.SQLException;
                 import java.util.List;
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "io.lavyzon.commons.db.generator.test.MyRecord",
-                  "io.lavyzon.commons.db.generator.SqlRecordProcessor"
+                  "dev.apres.commons.db.generator.test.MyRecord",
+                  "dev.apres.commons.db.generator.SqlRecordProcessor"
                 })
                 public final class _MyRecord_SqlRecordBuilder {
 
@@ -98,10 +98,10 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
   void testSqlRecordModelProperty() throws Exception {
     compile(
         javaFile("MyRecord", """
-                             package io.lavyzon.commons.db.generator.test;
+                             package dev.apres.commons.db.generator.test;
 
-                             import io.lavyzon.commons.db.sql.SqlRecord;
-                             import io.lavyzon.commons.model.annotation.Model;
+                             import dev.apres.commons.db.sql.SqlRecord;
+                             import dev.apres.commons.model.annotation.Model;
 
                              @Model
                              @SqlRecord
@@ -132,22 +132,22 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
             "_MyRecord_SqlRecordBuilder",
             Messages.format(
                 """
-                package io.lavyzon.commons.db.generator.test;
+                package dev.apres.commons.db.generator.test;
 
                 import com.google.common.base.Joiner;
                 import com.google.common.collect.ImmutableList;
-                import io.lavyzon.commons.db.sql.SqlRecordReader;
-                import io.lavyzon.commons.type.NumberType;
-                import io.lavyzon.commons.type.SimpleType;
-                import io.lavyzon.commons.type.StructType;
+                import dev.apres.commons.db.sql.SqlRecordReader;
+                import dev.apres.commons.type.NumberType;
+                import dev.apres.commons.type.SimpleType;
+                import dev.apres.commons.type.StructType;
                 import java.lang.String;
                 import java.sql.SQLException;
                 import java.util.List;
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "io.lavyzon.commons.db.generator.test.MyRecord",
-                  "io.lavyzon.commons.db.generator.SqlRecordProcessor"
+                  "dev.apres.commons.db.generator.test.MyRecord",
+                  "dev.apres.commons.db.generator.SqlRecordProcessor"
                 })
                 public final class _MyRecord_SqlRecordBuilder {
 
@@ -189,11 +189,11 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
             "MyRecord",
             Messages.format(
                 """
-                package io.lavyzon.commons.db.generator.test;
+                package dev.apres.commons.db.generator.test;
 
                 {}
-                import io.lavyzon.commons.db.sql.SqlRecord;
-                import io.lavyzon.commons.model.annotation.Model;
+                import dev.apres.commons.db.sql.SqlRecord;
+                import dev.apres.commons.model.annotation.Model;
 
                 @Model
                 @SqlRecord
@@ -211,13 +211,13 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
             "_MyRecord_SqlRecordBuilder",
             Messages.format(
                 """
-                package io.lavyzon.commons.db.generator.test;
+                package dev.apres.commons.db.generator.test;
 
                 {}
 
                 @Generated({
-                  "io.lavyzon.commons.db.generator.test.MyRecord",
-                  "io.lavyzon.commons.db.generator.SqlRecordProcessor"
+                  "dev.apres.commons.db.generator.test.MyRecord",
+                  "dev.apres.commons.db.generator.SqlRecordProcessor"
                 })
                 public final class _MyRecord_SqlRecordBuilder {
 
@@ -248,8 +248,8 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                             .addAll(toImportInBuilder)
                             .add("com.google.common.base.Joiner")
                             .add("com.google.common.collect.ImmutableList")
-                            .add("io.lavyzon.commons.db.sql.SqlRecordReader")
-                            .add("io.lavyzon.commons.type.StructType")
+                            .add("dev.apres.commons.db.sql.SqlRecordReader")
+                            .add("dev.apres.commons.type.StructType")
                             .add("java.lang.String")
                             .add("java.sql.SQLException")
                             .add("java.util.List")
@@ -267,17 +267,17 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
     compile(
         List.of(
             javaFile("MyEnum", """
-                               package io.lavyzon.commons.db.generator.test;
+                               package dev.apres.commons.db.generator.test;
 
                                public enum MyEnum {
                                  ENUM_1, ENUM_2
                                }
                                """),
             javaFile("MyRecord", """
-                                 package io.lavyzon.commons.db.generator.test;
+                                 package dev.apres.commons.db.generator.test;
 
-                                 import io.lavyzon.commons.db.sql.SqlRecord;
-                                 import io.lavyzon.commons.model.annotation.Model;
+                                 import dev.apres.commons.db.sql.SqlRecord;
+                                 import dev.apres.commons.model.annotation.Model;
 
                                  @Model
                                  @SqlRecord
@@ -293,21 +293,21 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
             "_MyRecord_SqlRecordBuilder",
             Messages.format(
                 """
-                package io.lavyzon.commons.db.generator.test;
+                package dev.apres.commons.db.generator.test;
 
                 import com.google.common.base.Joiner;
                 import com.google.common.collect.ImmutableList;
-                import io.lavyzon.commons.db.sql.SqlRecordReader;
-                import io.lavyzon.commons.type.EnumType;
-                import io.lavyzon.commons.type.StructType;
+                import dev.apres.commons.db.sql.SqlRecordReader;
+                import dev.apres.commons.type.EnumType;
+                import dev.apres.commons.type.StructType;
                 import java.lang.String;
                 import java.sql.SQLException;
                 import java.util.List;
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "io.lavyzon.commons.db.generator.test.MyRecord",
-                  "io.lavyzon.commons.db.generator.SqlRecordProcessor"
+                  "dev.apres.commons.db.generator.test.MyRecord",
+                  "dev.apres.commons.db.generator.SqlRecordProcessor"
                 })
                 public final class _MyRecord_SqlRecordBuilder {
 
@@ -342,10 +342,10 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
     compile(
         List.of(
             javaFile("MyOtherRecord", """
-                                      package io.lavyzon.commons.db.generator.test;
+                                      package dev.apres.commons.db.generator.test;
 
-                                      import io.lavyzon.commons.db.sql.SqlRecord;
-                                      import io.lavyzon.commons.model.annotation.Model;
+                                      import dev.apres.commons.db.sql.SqlRecord;
+                                      import dev.apres.commons.model.annotation.Model;
 
                                       @Model
                                       @SqlRecord
@@ -355,10 +355,10 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                                       }
                                       """),
             javaFile("MyRecord", """
-                                 package io.lavyzon.commons.db.generator.test;
+                                 package dev.apres.commons.db.generator.test;
 
-                                 import io.lavyzon.commons.db.sql.SqlRecord;
-                                 import io.lavyzon.commons.model.annotation.Model;
+                                 import dev.apres.commons.db.sql.SqlRecord;
+                                 import dev.apres.commons.model.annotation.Model;
 
                                  @Model
                                  @SqlRecord
@@ -376,22 +376,22 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                 "_MyOtherRecord_SqlRecordBuilder",
                 Messages.format(
                     """
-                    package io.lavyzon.commons.db.generator.test;
+                    package dev.apres.commons.db.generator.test;
 
                     import com.google.common.base.Joiner;
                     import com.google.common.collect.ImmutableList;
-                    import io.lavyzon.commons.db.sql.SqlRecordReader;
-                    import io.lavyzon.commons.type.NumberType;
-                    import io.lavyzon.commons.type.SimpleType;
-                    import io.lavyzon.commons.type.StructType;
+                    import dev.apres.commons.db.sql.SqlRecordReader;
+                    import dev.apres.commons.type.NumberType;
+                    import dev.apres.commons.type.SimpleType;
+                    import dev.apres.commons.type.StructType;
                     import java.lang.String;
                     import java.sql.SQLException;
                     import java.util.List;
                     import javax.annotation.processing.Generated;
 
                     @Generated({
-                      "io.lavyzon.commons.db.generator.test.MyOtherRecord",
-                      "io.lavyzon.commons.db.generator.SqlRecordProcessor"
+                      "dev.apres.commons.db.generator.test.MyOtherRecord",
+                      "dev.apres.commons.db.generator.SqlRecordProcessor"
                     })
                     public final class _MyOtherRecord_SqlRecordBuilder {
 
@@ -428,23 +428,23 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                 "_MyRecord_SqlRecordBuilder",
                 Messages.format(
                     """
-                    package io.lavyzon.commons.db.generator.test;
+                    package dev.apres.commons.db.generator.test;
 
                     import com.google.common.base.Joiner;
                     import com.google.common.collect.ImmutableList;
-                    import io.lavyzon.commons.db.sql.SqlRecordReader;
-                    import io.lavyzon.commons.db.sql.jdbc.StructAsObject;
-                    import io.lavyzon.commons.type.ObjectType;
-                    import io.lavyzon.commons.type.SimpleType;
-                    import io.lavyzon.commons.type.StructType;
+                    import dev.apres.commons.db.sql.SqlRecordReader;
+                    import dev.apres.commons.db.sql.jdbc.StructAsObject;
+                    import dev.apres.commons.type.ObjectType;
+                    import dev.apres.commons.type.SimpleType;
+                    import dev.apres.commons.type.StructType;
                     import java.lang.String;
                     import java.sql.SQLException;
                     import java.util.List;
                     import javax.annotation.processing.Generated;
 
                     @Generated({
-                      "io.lavyzon.commons.db.generator.test.MyRecord",
-                      "io.lavyzon.commons.db.generator.SqlRecordProcessor"
+                      "dev.apres.commons.db.generator.test.MyRecord",
+                      "dev.apres.commons.db.generator.SqlRecordProcessor"
                     })
                     public final class _MyRecord_SqlRecordBuilder {
 
@@ -486,9 +486,9 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
   void testSqlRecordNotModel() throws Exception {
     compile(
         javaFile("MyRecord", """
-                             package io.lavyzon.commons.db.generator.test;
+                             package dev.apres.commons.db.generator.test;
 
-                             import io.lavyzon.commons.db.sql.SqlRecord;
+                             import dev.apres.commons.db.sql.SqlRecord;
 
                              @SqlRecord
                              public interface MyRecord {
@@ -499,7 +499,7 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
     ).failsToCompile()
         .withErrorCount(1)
         .withErrorContaining("a SqlRecord must be declared within an interface annotated with @Model: "
-                             + "io.lavyzon.commons.db.generator.test.MyRecord");
+                             + "dev.apres.commons.db.generator.test.MyRecord");
   }
 
   private String accessors() {
@@ -522,52 +522,52 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
 
   private static Stream<Arguments> types() {
     return Stream.<Arguments>builder()
-        .add(Arguments.of(List.of(), "String", List.of("io.lavyzon.commons.type.SimpleType"), "SimpleType.STRING"))
-        .add(Arguments.of(List.of(), "boolean", List.of("io.lavyzon.commons.type.SimpleType"), "SimpleType.BOOLEAN"))
-        .add(Arguments.of(List.of(), "Boolean", List.of("io.lavyzon.commons.type.SimpleType"), "SimpleType.BOOLEAN"))
-        .add(Arguments.of(List.of(), "short", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.SHORT"))
-        .add(Arguments.of(List.of(), "Short", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.SHORT"))
-        .add(Arguments.of(List.of(), "int", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.INT"))
-        .add(Arguments.of(List.of(), "Integer", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.INT"))
-        .add(Arguments.of(List.of(), "long", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.LONG"))
-        .add(Arguments.of(List.of(), "Long", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.LONG"))
-        .add(Arguments.of(List.of("java.math.BigInteger"), "BigInteger", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.BIG_INTEGER"))
-        .add(Arguments.of(List.of(), "float", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.FLOAT"))
-        .add(Arguments.of(List.of(), "Float", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.FLOAT"))
-        .add(Arguments.of(List.of(), "double", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.DOUBLE"))
-        .add(Arguments.of(List.of(), "Double", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.DOUBLE"))
-        .add(Arguments.of(List.of("java.math.BigDecimal"), "BigDecimal", List.of("io.lavyzon.commons.type.NumberType"), "NumberType.BIG_DECIMAL"))
-        .add(Arguments.of(List.of(), "Number", List.of("io.lavyzon.commons.type.SimpleType"), "SimpleType.NUMBER"))
-        .add(Arguments.of(List.of("java.time.LocalDate"), "LocalDate", List.of("io.lavyzon.commons.type.DateType"), "DateType.DATE"))
-        .add(Arguments.of(List.of("java.time.LocalTime"), "LocalTime", List.of("io.lavyzon.commons.type.DateType"), "DateType.TIME"))
+        .add(Arguments.of(List.of(), "String", List.of("dev.apres.commons.type.SimpleType"), "SimpleType.STRING"))
+        .add(Arguments.of(List.of(), "boolean", List.of("dev.apres.commons.type.SimpleType"), "SimpleType.BOOLEAN"))
+        .add(Arguments.of(List.of(), "Boolean", List.of("dev.apres.commons.type.SimpleType"), "SimpleType.BOOLEAN"))
+        .add(Arguments.of(List.of(), "short", List.of("dev.apres.commons.type.NumberType"), "NumberType.SHORT"))
+        .add(Arguments.of(List.of(), "Short", List.of("dev.apres.commons.type.NumberType"), "NumberType.SHORT"))
+        .add(Arguments.of(List.of(), "int", List.of("dev.apres.commons.type.NumberType"), "NumberType.INT"))
+        .add(Arguments.of(List.of(), "Integer", List.of("dev.apres.commons.type.NumberType"), "NumberType.INT"))
+        .add(Arguments.of(List.of(), "long", List.of("dev.apres.commons.type.NumberType"), "NumberType.LONG"))
+        .add(Arguments.of(List.of(), "Long", List.of("dev.apres.commons.type.NumberType"), "NumberType.LONG"))
+        .add(Arguments.of(List.of("java.math.BigInteger"), "BigInteger", List.of("dev.apres.commons.type.NumberType"), "NumberType.BIG_INTEGER"))
+        .add(Arguments.of(List.of(), "float", List.of("dev.apres.commons.type.NumberType"), "NumberType.FLOAT"))
+        .add(Arguments.of(List.of(), "Float", List.of("dev.apres.commons.type.NumberType"), "NumberType.FLOAT"))
+        .add(Arguments.of(List.of(), "double", List.of("dev.apres.commons.type.NumberType"), "NumberType.DOUBLE"))
+        .add(Arguments.of(List.of(), "Double", List.of("dev.apres.commons.type.NumberType"), "NumberType.DOUBLE"))
+        .add(Arguments.of(List.of("java.math.BigDecimal"), "BigDecimal", List.of("dev.apres.commons.type.NumberType"), "NumberType.BIG_DECIMAL"))
+        .add(Arguments.of(List.of(), "Number", List.of("dev.apres.commons.type.SimpleType"), "SimpleType.NUMBER"))
+        .add(Arguments.of(List.of("java.time.LocalDate"), "LocalDate", List.of("dev.apres.commons.type.DateType"), "DateType.DATE"))
+        .add(Arguments.of(List.of("java.time.LocalTime"), "LocalTime", List.of("dev.apres.commons.type.DateType"), "DateType.TIME"))
         .add(Arguments.of(
             List.of("java.time.ZonedDateTime"),
             "ZonedDateTime",
-            List.of("io.lavyzon.commons.type.DateType"),
+            List.of("dev.apres.commons.type.DateType"),
             "DateType.ZONED_DATE_TIME"
         ))
         .add(Arguments.of(
             List.of("java.time.temporal.TemporalAccessor"),
             "TemporalAccessor",
-            List.of("io.lavyzon.commons.type.SimpleType"),
+            List.of("dev.apres.commons.type.SimpleType"),
             "SimpleType.DATE_TIME"
         ))
         .add(Arguments.of(
             List.of("java.util.List"),
             "List<String>",
-            List.of("io.lavyzon.commons.type.ArrayType", "io.lavyzon.commons.type.SimpleType"),
+            List.of("dev.apres.commons.type.ArrayType", "dev.apres.commons.type.SimpleType"),
             "new ArrayType(SimpleType.STRING)"
         ))
         .add(Arguments.of(
             List.of("java.util.Set"),
             "Set<String>",
-            List.of("io.lavyzon.commons.type.ArrayType", "io.lavyzon.commons.type.SimpleType"),
+            List.of("dev.apres.commons.type.ArrayType", "dev.apres.commons.type.SimpleType"),
             "new ArrayType(SimpleType.STRING)"
         ))
         .add(Arguments.of(
             List.of(),
             "Object",
-            List.of("io.lavyzon.commons.type.ObjectType", "java.lang.Object"),
+            List.of("dev.apres.commons.type.ObjectType", "java.lang.Object"),
             "new ObjectType(Object.class)"
         ))
         .build();

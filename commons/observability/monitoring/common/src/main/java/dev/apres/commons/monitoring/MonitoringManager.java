@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import javax.annotation.Nonnull;
 

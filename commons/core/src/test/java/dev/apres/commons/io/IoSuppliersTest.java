@@ -1,4 +1,4 @@
-package io.lavyzon.commons.io;
+package dev.apres.commons.io;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -21,10 +21,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
-import io.lavyzon.commons.Defaults;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.test.TestUtilities;
-import io.lavyzon.commons.util.Resources;
+import dev.apres.commons.Defaults;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.test.TestUtilities;
+import dev.apres.commons.util.Resources;
 
 class IoSuppliersTest extends BaseTest implements TestUtilities {
 

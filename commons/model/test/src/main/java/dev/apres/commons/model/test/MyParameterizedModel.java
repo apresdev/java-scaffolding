@@ -1,11 +1,11 @@
-package io.lavyzon.commons.model.test;
+package dev.apres.commons.model.test;
 
 import java.util.List;
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.test.MySecrets.MySecret;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.test.MySecrets.MySecret;
 
 @Model
 public interface MyParameterizedModel<T extends MyString> {

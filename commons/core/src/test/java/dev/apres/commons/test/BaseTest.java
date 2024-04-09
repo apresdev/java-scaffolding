@@ -1,4 +1,4 @@
-package io.lavyzon.commons.test;
+package dev.apres.commons.test;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,7 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.event.Level;
 import org.slf4j.spi.LoggingEventBuilder;
 
-import io.lavyzon.commons.log.Logs;
+import dev.apres.commons.log.Logs;
 
 /**
  * Base test that all test should extend for consistency.

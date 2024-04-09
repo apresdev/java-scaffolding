@@ -1,4 +1,4 @@
-package io.lavyzon.commons;
+package dev.apres.commons;
 
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;

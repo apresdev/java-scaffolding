@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson;
+package dev.apres.commons.serde.jackson;
 
 import java.util.Map;
 import java.util.Set;
@@ -11,12 +11,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.exception.UnsupportedBranchException;
-import io.lavyzon.commons.serde.Serde;
-import io.lavyzon.commons.serde.jackson.config.JacksonConfigurator;
-import io.lavyzon.commons.serde.jackson.deserializer.JacksonDeserializer;
-import io.lavyzon.commons.serde.jackson.serializer.JacksonBinarySerializer;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.commons.serde.Serde;
+import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
+import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.commons.serde.jackson.serializer.JacksonBinarySerializer;
+import dev.apres.commons.test.BaseTest;
 
 class JacksonBinarySerdeTest extends BaseTest {
 

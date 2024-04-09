@@ -1,4 +1,4 @@
-package io.lavyzon.commons.flags;
+package dev.apres.commons.flags;
 
 import java.util.EnumSet;
 import java.util.Objects;

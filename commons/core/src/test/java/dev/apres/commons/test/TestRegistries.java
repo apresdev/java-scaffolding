@@ -1,8 +1,8 @@
-package io.lavyzon.commons.test;
+package dev.apres.commons.test;
 
 import java.util.concurrent.atomic.AtomicReference;
 
-import io.lavyzon.commons.registry.SingletonRegistry;
+import dev.apres.commons.registry.SingletonRegistry;
 
 public interface TestRegistries extends TestReflection {
 

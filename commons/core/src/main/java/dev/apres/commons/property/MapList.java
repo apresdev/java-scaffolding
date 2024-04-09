@@ -1,4 +1,4 @@
-package io.lavyzon.commons.property;
+package dev.apres.commons.property;
 
 import java.util.List;
 import java.util.Map;
@@ -8,7 +8,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Maps;
 
-import io.lavyzon.commons.Null;
+import dev.apres.commons.Null;
 
 // helper to build a list of unknown size, with elements potentially out of order
 /* default */ class MapList {

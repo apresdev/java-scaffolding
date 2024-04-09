@@ -1,4 +1,4 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -10,8 +10,8 @@ import javax.annotation.Nonnull;
 
 import com.google.re2j.Pattern;
 
-import io.lavyzon.commons.date.Dates;
-import io.lavyzon.commons.util.Maths;
+import dev.apres.commons.date.Dates;
+import dev.apres.commons.util.Maths;
 
 /**
  * {@link ValueType} for any number type.

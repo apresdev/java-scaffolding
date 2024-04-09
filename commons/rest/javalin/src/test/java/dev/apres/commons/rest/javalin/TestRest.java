@@ -1,9 +1,9 @@
-package io.lavyzon.commons.rest.javalin;
+package dev.apres.commons.rest.javalin;
 
 import com.google.common.truth.Truth;
 import okhttp3.Response;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 public interface TestRest {
 

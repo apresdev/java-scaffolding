@@ -1,9 +1,9 @@
-package io.lavyzon.commons.registry;
+package dev.apres.commons.registry;
 
 import java.util.concurrent.atomic.AtomicReference;
 
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.util.Check;
 
 /**
  * {@link SingletonRegistry} based on an {@link java.util.concurrent.atomic.AtomicReference}.

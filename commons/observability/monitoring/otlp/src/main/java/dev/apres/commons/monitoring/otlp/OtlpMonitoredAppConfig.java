@@ -1,8 +1,8 @@
-package io.lavyzon.commons.monitoring.otlp;
+package dev.apres.commons.monitoring.otlp;
 
 import javax.annotation.Nonnull;
 
-import io.lavyzon.commons.monitoring.MonitoredAppConfig;
+import dev.apres.commons.monitoring.MonitoredAppConfig;
 
 public interface OtlpMonitoredAppConfig extends MonitoredAppConfig {
 

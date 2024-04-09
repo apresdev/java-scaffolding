@@ -1,4 +1,4 @@
-package io.lavyzon.commons.serde.jackson.converter;
+package dev.apres.commons.serde.jackson.converter;
 
 import java.util.Map;
 import javax.inject.Singleton;
@@ -8,22 +8,22 @@ import dagger.Component;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.date.DatesModule;
-import io.lavyzon.commons.date.TestDates;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.serde.MyContract;
-import io.lavyzon.commons.serde.MyImmutable;
-import io.lavyzon.commons.serde.MyPojo;
-import io.lavyzon.commons.serde.MyRecord;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.JacksonSerdeTestModule;
-import io.lavyzon.commons.serde.jackson.MyContractImpl1;
-import io.lavyzon.commons.serde.jackson.MyJacksonContract;
-import io.lavyzon.commons.serde.jackson.MyJacksonImmutable;
-import io.lavyzon.commons.serde.jackson._MyJacksonImmutable;
-import io.lavyzon.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.type.TypeWrapper;
+import dev.apres.commons.date.DatesModule;
+import dev.apres.commons.date.TestDates;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.serde.MyContract;
+import dev.apres.commons.serde.MyImmutable;
+import dev.apres.commons.serde.MyPojo;
+import dev.apres.commons.serde.MyRecord;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.JacksonSerdeTestModule;
+import dev.apres.commons.serde.jackson.MyContractImpl1;
+import dev.apres.commons.serde.jackson.MyJacksonContract;
+import dev.apres.commons.serde.jackson.MyJacksonImmutable;
+import dev.apres.commons.serde.jackson._MyJacksonImmutable;
+import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.type.TypeWrapper;
 
 class JacksonConverterTest extends BaseTest implements TestDates, TestWithJacksonPolymorphism {
 

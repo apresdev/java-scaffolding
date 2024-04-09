@@ -1,6 +1,6 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
-import io.lavyzon.commons.db.DbConfig;
+import dev.apres.commons.db.DbConfig;
 
 /**
  * Factory for {@link SqlDbConnector} caching instances based on the configuration used.
@@ -15,7 +15,7 @@ public interface SqlDbConnectorFactory {
   /**
    * Provides the connector for the given named config nested under the provided config.
    *
-   * @see io.lavyzon.commons.config.common.InheritedConfig#child(String)
+   * @see dev.apres.commons.config.common.InheritedConfig#child(String)
    */
   default <C extends DbConfig> SqlDbConnector connector(C config, String name) {
     return connector(config.child(name));

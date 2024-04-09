@@ -1,4 +1,4 @@
-package io.lavyzon.commons.message;
+package dev.apres.commons.message;
 
 import java.util.Optional;
 import java.util.function.Supplier;

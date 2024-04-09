@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql.jdbc;
+package dev.apres.commons.db.sql.jdbc;
 
 import javax.inject.Singleton;
 
@@ -7,16 +7,16 @@ import io.micrometer.observation.ObservationRegistry;
 import io.micrometer.observation.ObservationRegistry.ObservationConfig;
 import org.mockito.Mock;
 
-import io.lavyzon.commons.date.DatesModule;
-import io.lavyzon.commons.db.sql.TestSqlDbConnector;
-import io.lavyzon.commons.lifecycle.Terminator;
-import io.lavyzon.commons.lifecycle.Terminator.Priority;
-import io.lavyzon.commons.serde.Converter;
-import io.lavyzon.commons.serde.jackson.DefaultJacksonModule;
-import io.lavyzon.commons.serde.jackson.converter.JacksonConverterModule;
-import io.lavyzon.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import io.lavyzon.commons.test.BaseTest;
-import io.lavyzon.commons.tracing.TracingManager;
+import dev.apres.commons.date.DatesModule;
+import dev.apres.commons.db.sql.TestSqlDbConnector;
+import dev.apres.commons.lifecycle.Terminator;
+import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.commons.serde.Converter;
+import dev.apres.commons.serde.jackson.DefaultJacksonModule;
+import dev.apres.commons.serde.jackson.converter.JacksonConverterModule;
+import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.commons.test.BaseTest;
+import dev.apres.commons.tracing.TracingManager;
 
 public abstract class BaseJdbcConnectorTest<C extends JdbcConfig> extends BaseTest implements TestSqlDbConnector, TestWithJacksonPolymorphism {
 

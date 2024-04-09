@@ -1,4 +1,4 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.List;
 import java.util.Map;
@@ -13,15 +13,15 @@ import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.MethodSpec.Builder;
 import com.squareup.javapoet.TypeName;
 
-import io.lavyzon.commons.generator.annotproc.ParameterizedTypes;
-import io.lavyzon.commons.generator.annotproc.ProcessorContext;
-import io.lavyzon.commons.message.SimpleMessage;
-import io.lavyzon.commons.model.annotation.Model.Equals;
-import io.lavyzon.commons.model.annotation.Model.HashCode;
-import io.lavyzon.commons.model.annotation.Model.Property;
-import io.lavyzon.commons.model.annotation.Model.PropertyUsage;
-import io.lavyzon.commons.model.annotation.Model.ToString;
-import io.lavyzon.commons.util.Check;
+import dev.apres.commons.generator.annotproc.ParameterizedTypes;
+import dev.apres.commons.generator.annotproc.ProcessorContext;
+import dev.apres.commons.message.SimpleMessage;
+import dev.apres.commons.model.annotation.Model.Equals;
+import dev.apres.commons.model.annotation.Model.HashCode;
+import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.commons.model.annotation.Model.PropertyUsage;
+import dev.apres.commons.model.annotation.Model.ToString;
+import dev.apres.commons.util.Check;
 
 // wrapper around a generated model property
 /* default */ class GeneratedModelMethod {

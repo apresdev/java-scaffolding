@@ -1,7 +1,7 @@
-package io.lavyzon.commons.tracing;
+package dev.apres.commons.tracing;
 
-import io.lavyzon.commons.config.Config;
-import io.lavyzon.commons.model.annotation.Model;
+import dev.apres.commons.config.Config;
+import dev.apres.commons.model.annotation.Model;
 
 @Model
 public interface TracingConfig extends Config {}

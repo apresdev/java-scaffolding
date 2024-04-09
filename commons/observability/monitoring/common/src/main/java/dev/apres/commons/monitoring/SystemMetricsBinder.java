@@ -1,4 +1,4 @@
-package io.lavyzon.commons.monitoring;
+package dev.apres.commons.monitoring;
 
 import java.nio.file.Paths;
 import java.util.List;
@@ -12,7 +12,7 @@ import io.micrometer.core.instrument.binder.system.FileDescriptorMetrics;
 import io.micrometer.core.instrument.binder.system.ProcessorMetrics;
 import io.micrometer.core.instrument.binder.system.UptimeMetrics;
 
-import io.lavyzon.commons.monitoring.MonitoringConfig.SystemMonitoringConfig;
+import dev.apres.commons.monitoring.MonitoringConfig.SystemMonitoringConfig;
 
 @Singleton
 /* default */ class SystemMetricsBinder implements MetricsBinder {

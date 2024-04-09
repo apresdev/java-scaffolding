@@ -1,4 +1,4 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.lang.reflect.Array;
 import java.util.Optional;
@@ -8,10 +8,10 @@ import javax.annotation.Nullable;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 
-import io.lavyzon.commons.flags.EnumFlags;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.util.Loop;
-import io.lavyzon.commons.util.Loop.IterableOption;
+import dev.apres.commons.flags.EnumFlags;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.util.Loop;
+import dev.apres.commons.util.Loop.IterableOption;
 
 /**
  * {@link ValueType} to represent an array of values, where elements are themselves of a given {@link ValueType}.

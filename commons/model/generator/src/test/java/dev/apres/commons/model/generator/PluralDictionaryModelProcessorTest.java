@@ -1,8 +1,8 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.message.Messages;
+import dev.apres.commons.message.Messages;
 
 class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
 
@@ -11,9 +11,9 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
     String expected = generatedSource(true, PUBLIC, SAME, "\"child:children\", \"person:people\"", SECRET);
     compileSimple(Messages.format(
         """
-        package io.lavyzon.commons.model.generator.test;
+        package dev.apres.commons.model.generator.test;
 
-        import io.lavyzon.commons.model.annotation.Model;
+        import dev.apres.commons.model.annotation.Model;
         import javax.annotation.Nonnull;
 
         @Model
@@ -35,7 +35,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -43,10 +43,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImportsWithList(), modelAnnotations(true, SAME, "\"child:children\"", SECRET, true));
     compileSimple(Messages.format("""
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
                                   import java.util.List;
-                                  import io.lavyzon.commons.model.annotation.Model;
+                                  import dev.apres.commons.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model
@@ -67,7 +67,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -75,10 +75,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImportsWithList(), modelAnnotations(true, SAME, "\"child:children\", \"person:people\"", SECRET, true));
     compileSimple(Messages.format("""
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
                                   import java.util.List;
-                                  import io.lavyzon.commons.model.annotation.Model;
+                                  import dev.apres.commons.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model
@@ -100,7 +100,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -108,10 +108,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImportsWithList(), modelAnnotations(true, SAME, "\"person:people\", \"child:children\"", SECRET, true));
     compileSimple(Messages.format("""
-                                  package io.lavyzon.commons.model.generator.test;
+                                  package dev.apres.commons.model.generator.test;
 
                                   import java.util.List;
-                                  import io.lavyzon.commons.model.annotation.Model;
+                                  import dev.apres.commons.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model
@@ -127,10 +127,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
   @Test
   void testPackagePluralDictionary() throws Exception {
     String source = """
-                    package io.lavyzon.commons.model.generator.test;
+                    package dev.apres.commons.model.generator.test;
 
                     import java.util.List;
-                    import io.lavyzon.commons.model.annotation.Model;
+                    import dev.apres.commons.model.annotation.Model;
                     import javax.annotation.Nonnull;
 
                     @Model
@@ -148,7 +148,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#children", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -163,9 +163,9 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
             "package-info",
             """
             @Model.PluralDictionary({ "person:people", "man:men", "woman:women" })
-            package io.lavyzon.commons.model.generator.test;
+            package dev.apres.commons.model.generator.test;
 
-            import io.lavyzon.commons.model.annotation.Model;
+            import dev.apres.commons.model.annotation.Model;
             """
         ),
         source(source)

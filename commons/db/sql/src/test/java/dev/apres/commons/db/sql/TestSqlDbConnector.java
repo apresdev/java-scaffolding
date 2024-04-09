@@ -1,4 +1,4 @@
-package io.lavyzon.commons.db.sql;
+package dev.apres.commons.db.sql;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -20,22 +20,22 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import io.lavyzon.commons.date.TestDates;
-import io.lavyzon.commons.db.DbException;
-import io.lavyzon.commons.db.sql.SqlQuery.SqlParameter;
-import io.lavyzon.commons.db.sql.jdbc.StructAsObject;
-import io.lavyzon.commons.io.CloseableIterator;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.type.ArrayType;
-import io.lavyzon.commons.type.DateType;
-import io.lavyzon.commons.type.EnumType;
-import io.lavyzon.commons.type.NumberType;
-import io.lavyzon.commons.type.ObjectType;
-import io.lavyzon.commons.type.SimpleType;
-import io.lavyzon.commons.type.StructType;
-import io.lavyzon.commons.type.StructType.Attribute;
-import io.lavyzon.commons.type.StructType.Struct;
-import io.lavyzon.commons.type.ValueType;
+import dev.apres.commons.date.TestDates;
+import dev.apres.commons.db.DbException;
+import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
+import dev.apres.commons.db.sql.jdbc.StructAsObject;
+import dev.apres.commons.io.CloseableIterator;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.type.ArrayType;
+import dev.apres.commons.type.DateType;
+import dev.apres.commons.type.EnumType;
+import dev.apres.commons.type.NumberType;
+import dev.apres.commons.type.ObjectType;
+import dev.apres.commons.type.SimpleType;
+import dev.apres.commons.type.StructType;
+import dev.apres.commons.type.StructType.Attribute;
+import dev.apres.commons.type.StructType.Struct;
+import dev.apres.commons.type.ValueType;
 
 public interface TestSqlDbConnector extends TestDates {
 

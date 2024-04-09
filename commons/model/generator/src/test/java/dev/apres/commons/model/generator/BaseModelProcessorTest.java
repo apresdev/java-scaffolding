@@ -1,13 +1,13 @@
-package io.lavyzon.commons.model.generator;
+package dev.apres.commons.model.generator;
 
 import java.util.List;
 import javax.tools.JavaFileObject;
 
 import com.google.testing.compile.CompileTester;
 
-import io.lavyzon.commons.generator.annotproc.TestAnnotationProcessor;
-import io.lavyzon.commons.message.Messages;
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.generator.annotproc.TestAnnotationProcessor;
+import dev.apres.commons.message.Messages;
+import dev.apres.commons.test.BaseTest;
 
 class BaseModelProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
@@ -40,8 +40,8 @@ class BaseModelProcessorTest extends BaseTest implements TestAnnotationProcessor
         .withWarningContaining(NO_PROC_FOR_ANNOT)
         .and()
         .withNoteCount(1)
-        .withNoteContaining("Writing generated class io.lavyzon.commons.model.generator.test._MyModel_Model "
-                            + "for io.lavyzon.commons.model.generator.test.MyModel")
+        .withNoteContaining("Writing generated class dev.apres.commons.model.generator.test._MyModel_Model "
+                            + "for dev.apres.commons.model.generator.test.MyModel")
         .and()
         .and()
         .generatesSources(expected(expected));
@@ -75,7 +75,7 @@ class BaseModelProcessorTest extends BaseTest implements TestAnnotationProcessor
         {}
         {}abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "io.lavyzon.commons.model.generator.test.MyModel#str", "io.lavyzon.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
@@ -89,7 +89,7 @@ class BaseModelProcessorTest extends BaseTest implements TestAnnotationProcessor
 
   String defaultPackageAndImports(boolean jsonIgnore) {
     return Messages.format("""
-                           package io.lavyzon.commons.model.generator.test;
+                           package dev.apres.commons.model.generator.test;
 
                            import com.fasterxml.jackson.annotation.Json{};
                            import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -104,7 +104,7 @@ class BaseModelProcessorTest extends BaseTest implements TestAnnotationProcessor
 
   String packageAndImportsWithList() {
     return """
-           package io.lavyzon.commons.model.generator.test;
+           package dev.apres.commons.model.generator.test;
 
            import com.fasterxml.jackson.annotation.JsonAlias;
            import com.fasterxml.jackson.annotation.JsonProperty;
@@ -126,7 +126,7 @@ class BaseModelProcessorTest extends BaseTest implements TestAnnotationProcessor
   String modelAnnotations(boolean lazy, String visibility, String pluralDictionary, String secretMask, boolean json) {
     return Messages.format(
         """
-        @Generated({ "io.lavyzon.commons.model.generator.test.MyModel", "io.lavyzon.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.commons.model.generator.test.MyModel", "dev.apres.commons.model.generator.ModelProcessor" })
         {}
         {}{}
         """, immutableAnnotation(lazy), styleAnnotation(visibility, pluralDictionary, secretMask), json ? "\n@JsonSerialize" : EMPTY);

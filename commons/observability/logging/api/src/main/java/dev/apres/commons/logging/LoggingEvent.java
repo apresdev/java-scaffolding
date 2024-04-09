@@ -1,4 +1,4 @@
-package io.lavyzon.commons.logging;
+package dev.apres.commons.logging;
 
 import java.time.ZonedDateTime;
 import java.util.Map;
@@ -7,8 +7,8 @@ import javax.annotation.Nullable;
 
 import org.slf4j.event.Level;
 
-import io.lavyzon.commons.model.annotation.Model;
-import io.lavyzon.commons.pubsub.Event;
+import dev.apres.commons.model.annotation.Model;
+import dev.apres.commons.pubsub.Event;
 
 @Model
 public interface LoggingEvent extends Event {

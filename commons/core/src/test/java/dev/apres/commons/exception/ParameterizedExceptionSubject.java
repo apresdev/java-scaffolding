@@ -1,4 +1,4 @@
-package io.lavyzon.commons.exception;
+package dev.apres.commons.exception;
 
 import javax.annotation.Nonnull;
 
@@ -7,8 +7,8 @@ import com.google.common.truth.StringSubject;
 import com.google.common.truth.Subject;
 import com.google.common.truth.Truth;
 
-import io.lavyzon.commons.message.Message;
-import io.lavyzon.commons.message.UserMessage;
+import dev.apres.commons.message.Message;
+import dev.apres.commons.message.UserMessage;
 
 public final class ParameterizedExceptionSubject extends Subject {
 

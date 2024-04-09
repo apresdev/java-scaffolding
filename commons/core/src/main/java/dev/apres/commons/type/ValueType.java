@@ -1,4 +1,4 @@
-package io.lavyzon.commons.type;
+package dev.apres.commons.type;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;

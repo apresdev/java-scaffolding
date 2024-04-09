@@ -1,4 +1,4 @@
-package io.lavyzon.commons.rest.javalin.admin;
+package dev.apres.commons.rest.javalin.admin;
 
 import com.google.common.truth.Truth;
 import io.javalin.Javalin;
@@ -7,7 +7,7 @@ import io.javalin.testtools.TestConfig;
 import okhttp3.Response;
 import org.junit.jupiter.api.Test;
 
-import io.lavyzon.commons.test.BaseTest;
+import dev.apres.commons.test.BaseTest;
 
 class HealthCheckTest extends BaseTest {
 
