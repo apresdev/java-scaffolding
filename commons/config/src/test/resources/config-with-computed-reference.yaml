@@ -1,0 +1,5 @@
+---
+process: test
+server: localhost
+vars:
+  ref: '${computed}'

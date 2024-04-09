@@ -1,0 +1,9 @@
+---
+process: test
+server: localhost
+log:
+  julLevel: ${system.jul_level:finest}
+  root: ${system.root_level:trace}
+  loggers:
+    io.lavyzon.test1: debug
+    io.lavyzon.test2: error

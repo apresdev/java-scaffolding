@@ -1,0 +1,22 @@
+---
+Configuration:
+  Properties:
+    property:
+      - name: log.console.test.level
+        value: 'off'
+
+  Appenders:
+    Console:
+      - name: console
+        PatternLayout:
+          pattern: "%d %-5p %-32c{1.} %m%n"
+    PubSub:
+      - name: pubsub
+  Loggers:
+    Root:
+      level: trace
+      AppenderRef:
+        - ref: console
+          level: ${sys:log.console.test.level}
+        - ref: pubsub
+          level: trace

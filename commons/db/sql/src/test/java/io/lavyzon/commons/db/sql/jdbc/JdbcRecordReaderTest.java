@@ -1,0 +1,173 @@
+package io.lavyzon.commons.db.sql.jdbc;
+
+import java.sql.Array;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.sql.Struct;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+
+import com.google.common.truth.Truth;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
+
+import io.lavyzon.commons.db.DbException;
+import io.lavyzon.commons.serde.Converter;
+import io.lavyzon.commons.test.BaseTest;
+import io.lavyzon.commons.type.ArrayType;
+import io.lavyzon.commons.type.NumberType;
+import io.lavyzon.commons.type.ObjectType;
+import io.lavyzon.commons.type.SimpleType;
+import io.lavyzon.commons.type.StructType;
+import io.lavyzon.commons.type.StructType.Attribute;
+import io.lavyzon.commons.type.TypeWrapper;
+
+class JdbcRecordReaderTest extends BaseTest {
+
+  @Mock
+  private ResultSet resultSet;
+  @Mock
+  private ResultSetMetaData resultSetMetaData;
+  @Mock
+  private Array sqlArray;
+  @Mock
+  private Struct sqlStruct;
+  @Mock
+  private Converter converter;
+
+  private JdbcRecordReader reader;
+
+  @BeforeEach
+  void beforeEach() throws Exception {
+    reader = new JdbcRecordReader(converter, resultSet);
+    when(resultSet.getMetaData()).thenReturn(resultSetMetaData);
+  }
+
+  @Test
+  void testMetadataException() throws Exception {
+    when(resultSetMetaData.getColumnCount()).thenReturn(2);
+    when(resultSetMetaData.getColumnName(1)).thenThrow(new SQLException("error"));
+    Assertions.assertThrows(DbException.class, () -> reader.read("col", SimpleType.STRING));
+  }
+
+  @Test
+  void testReadArray() throws Exception {
+    when(resultSet.getArray(1)).thenReturn(sqlArray);
+    when(sqlArray.getResultSet()).thenReturn(resultSet);
+    when(resultSet.next()).thenReturn(true, true, true, false);
+    when(resultSet.getObject(2)).thenReturn("a", "b", "c");
+    Collection<String> values = reader.read(1, new ArrayType(SimpleType.STRING));
+    Truth.assertThat(values).containsExactly("a", "b", "c");
+  }
+
+  @Test
+  void testReadArrayWithNullValue() throws Exception {
+    when(resultSet.getArray(1)).thenReturn(sqlArray);
+    when(sqlArray.getResultSet()).thenReturn(resultSet);
+    when(resultSet.next()).thenReturn(true, true, true, false);
+    when(resultSet.getObject(2)).thenReturn("a", null, "c");
+    Collection<String> values = reader.read(1, new ArrayType(SimpleType.STRING));
+    Truth.assertThat(values).containsExactly("a", null, "c");
+  }
+
+  @Test
+  void testReadNullArray() throws Exception {
+    when(resultSet.getArray(1)).thenReturn(null);
+    Collection<String> values = reader.read(1, new ArrayType(SimpleType.STRING));
+    Truth.assertThat(values).isNull();
+  }
+
+  @Test
+  void testReadStruct() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(sqlStruct);
+    when(sqlStruct.getAttributes()).thenReturn(new Object[] { "a", 1 });
+    StructType type = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    StructType.Struct struct = reader.read(1, type);
+    Truth.assertThat(struct).isEqualTo(new StructType.Struct(type, List.of("a", 1)));
+  }
+
+  @Test
+  void testReadNullStruct() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(null);
+    StructType type = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    StructType.Struct struct = reader.read(1, type);
+    Truth.assertThat(struct).isNull();
+  }
+
+  @Test
+  void testReadStructAsObject() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(sqlStruct);
+    when(sqlStruct.getAttributes()).thenReturn(new Object[] { "a", 1 });
+    when(converter.convert(Map.of("a", "a", "b", 1), TypeWrapper.of(MyPojo.class))).thenReturn(new MyPojo("a", 1));
+    StructType structType = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    ObjectType objectType = new ObjectType(MyPojo.class);
+    MyPojo pojo = reader.read(1, new StructAsObject(structType, objectType));
+    Truth.assertThat(pojo).isEqualTo(new MyPojo("a", 1));
+  }
+
+  @Test
+  void testReadNullStructAsObject() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(null);
+    StructType structType = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    ObjectType objectType = new ObjectType(MyPojo.class);
+    MyPojo pojo = reader.read(1, new StructAsObject(structType, objectType));
+    Truth.assertThat(pojo).isNull();
+  }
+
+  @Test
+  void testReadArrayOfStructAsObject() throws Exception {
+    when(resultSet.getArray(1)).thenReturn(sqlArray);
+    when(sqlArray.getResultSet()).thenReturn(resultSet);
+    when(resultSet.next()).thenReturn(true, true, false);
+    when(resultSet.getObject(2)).thenReturn(sqlStruct);
+
+    when(sqlStruct.getAttributes()).thenReturn(new Object[] { "a", 1 }, new Object[] { "b", 2 });
+    when(converter.convert(Map.of("a", "a", "b", 1), TypeWrapper.of(MyPojo.class))).thenReturn(new MyPojo("a", 1));
+    when(converter.convert(Map.of("a", "b", "b", 2), TypeWrapper.of(MyPojo.class))).thenReturn(new MyPojo("b", 2));
+
+    StructType structType = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    ObjectType objectType = new ObjectType(MyPojo.class);
+    Collection<MyPojo> values = reader.read(1, new ArrayType(new StructAsObject(structType, objectType)));
+    Truth.assertThat(values).containsExactly(new MyPojo("a", 1), new MyPojo("b", 2));
+  }
+
+  @Test
+  void testColumnCount() throws Exception {
+    when(resultSetMetaData.getColumnCount()).thenReturn(3);
+    Truth.assertThat(reader.columnCount()).isEqualTo(3);
+  }
+
+  @Test
+  void testColumns() throws Exception {
+    mockColumnNames();
+    Truth.assertThat(reader.columns()).containsExactly("col2", "col1", "col3");
+    Truth.assertThat(getField(reader, Map.class)).containsExactly("col1", 2, "col2", 1, "col3", 3);
+  }
+
+  @Test
+  void testColumnsAlreadyRead() throws Exception {
+    mockColumnNames();
+    when(resultSet.getObject(anyInt())).thenReturn("val");
+    reader.read("col1", SimpleType.STRING);
+    reader.read("col2", SimpleType.STRING);
+    reader.read("col3", SimpleType.STRING);
+    Truth.assertThat(reader.columns()).containsExactly("col2", "col1", "col3");
+    verify(resultSetMetaData, times(1)).getColumnName(1);
+    verify(resultSetMetaData, times(1)).getColumnName(2);
+    verify(resultSetMetaData, times(1)).getColumnName(3);
+  }
+
+  private void mockColumnNames() throws Exception {
+    when(resultSetMetaData.getColumnCount()).thenReturn(3);
+    when(resultSetMetaData.getColumnName(1)).thenReturn("col2");
+    when(resultSetMetaData.getColumnName(2)).thenReturn("col1");
+    when(resultSetMetaData.getColumnName(3)).thenReturn("col3");
+  }
+
+  private record MyPojo(String a, int b) {}
+
+}

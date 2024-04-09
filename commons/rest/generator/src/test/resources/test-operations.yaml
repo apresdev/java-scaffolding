@@ -1,0 +1,6 @@
+---
+db: test
+operations:
+  myFirstOperation: content does not matter
+  mySecondOperation: content does not matter
+  myThirdOperation: content does not matter

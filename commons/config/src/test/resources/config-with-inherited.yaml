@@ -1,0 +1,26 @@
+---
+process: test
+server: localhost
+inherited:
+  str: a
+  num: 1
+  list:
+    - abc
+    - def
+  map:
+    k1: v1
+    k2: v2
+  child1:
+    list:
+      - xyz
+    map:
+      k3: v3
+  child2:
+    str: b
+    num: 2
+    list:
+      - __merge: override
+    map:
+      __remove:
+        - k1
+        - k2

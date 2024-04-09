@@ -1,0 +1,52 @@
+package io.lavyzon.commons.config.manager;
+
+import java.util.Map;
+import java.util.Map.Entry;
+
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Maps;
+
+import io.lavyzon.commons.config.Config;
+import io.lavyzon.commons.config.common.InheritedConfig;
+import io.lavyzon.commons.merge.MergeStrategy;
+import io.lavyzon.commons.serde.Converter;
+import io.lavyzon.commons.type.TypeWrapper;
+
+/* default */ class InheritedConfigResolver {
+
+  private final Converter converter;
+
+  /* default */ InheritedConfigResolver(Converter converter) {
+    super();
+    this.converter = converter;
+  }
+
+  /* default */ Config resolveInheritedConfigs(Config config) {
+    Config resolved = config;
+    for (String property : config.writablePropertyNames()) {
+      Object value = config.get(property);
+      if (value instanceof Config nested) {
+        Config resolvedNested = resolveInheritedConfigs(nested);
+        resolved = resolved.with(property, resolvedNested);
+      }
+    }
+    if (resolved instanceof InheritedConfig<?> inheritedConfig) {
+      resolved = resolveInheritedConfig(inheritedConfig);
+    }
+    return resolved;
+  }
+
+  private <C extends InheritedConfig<C>> InheritedConfig<C> resolveInheritedConfig(InheritedConfig<? extends C> config) {
+    TypeWrapper type = TypeWrapper.of(config.getClass());
+    Map<String, Object> parent = Maps.newHashMap();
+    InheritedConfig<C> withoutNested = config.withNested(Map.of());
+    withoutNested.entries().forEach(e -> parent.put(e.getKey(), e.getValue()));
+    ImmutableMap.Builder<String, C> children = ImmutableMap.builder();
+    for (Entry<String, Object> child : config.nested().entrySet()) {
+      Object childConfig = MergeStrategy.append().merge(parent, child.getValue());
+      children.put(child.getKey(), converter.convert(childConfig, type));
+    }
+    return withoutNested.withChildren(children.build());
+  }
+
+}

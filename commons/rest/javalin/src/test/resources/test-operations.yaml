@@ -1,0 +1,18 @@
+---
+db: test
+operations:
+  testList:
+    columns: col1, col2
+    source: |
+      FROM table
+      WHERE col3 = ${param}
+  testGet:
+    columns: col1, col2
+    source: |
+      FROM table
+      WHERE id = ${id}
+  testListIn:
+    columns: col1, col2
+    source: |
+      FROM table
+      WHERE col3 IN (${param})

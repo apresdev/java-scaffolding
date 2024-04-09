@@ -1,0 +1,125 @@
+package io.lavyzon.commons.rest.generator;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.function.BiFunction;
+import java.util.stream.Stream;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import javax.annotation.processing.Generated;
+import javax.lang.model.element.Modifier;
+
+import com.google.common.base.CaseFormat;
+import com.google.common.collect.ImmutableList;
+import com.squareup.javapoet.AnnotationSpec;
+import com.squareup.javapoet.ClassName;
+import com.squareup.javapoet.CodeBlock;
+import com.squareup.javapoet.MethodSpec;
+import com.squareup.javapoet.TypeSpec;
+import io.swagger.v3.oas.models.media.Schema;
+
+import io.lavyzon.commons.generator.annotproc.ProcessorContext;
+import io.lavyzon.commons.generator.java.JavaPoet;
+import io.lavyzon.commons.generator.java.ProcessedType;
+import io.lavyzon.commons.message.Messages;
+import io.lavyzon.commons.message.SimpleMessage;
+import io.lavyzon.commons.model.annotation.Model;
+import io.lavyzon.commons.model.annotation.Model.Property;
+import io.lavyzon.commons.rest.generator.OpenApi.Implementation;
+import io.lavyzon.commons.rest.generator.OpenApi.Operation;
+import io.lavyzon.commons.util.Check;
+
+// generates a Java model from a JSON schema
+/* default */
+@SuppressWarnings("rawtypes")
+class OperationSchemaProcessor {
+
+  private static final String SCHEMA_SUFFIX = "_Schema";
+  private static final String RESPONSE_PATTERN = "_{}_{}Response" + SCHEMA_SUFFIX;
+  private static final String PROPERTY_PATTERN = "_{}_{}_{}" + SCHEMA_SUFFIX;
+  private static final String SQL_RECORD = "io.lavyzon.commons.db.sql.SqlRecord";
+
+  private final ProcessorContext context;
+
+  /* default */ OperationSchemaProcessor(ProcessorContext context) {
+    super();
+    this.context = context;
+  }
+
+  /* default */ ClassName process(ProcessedType<OpenApi> processedType, Operation operation, Schema<?> schema) {
+    ClassName name = className(processedType, operation);
+    return process(processedType, operation, name, schema);
+  }
+
+  /* default */ ClassName process(ProcessedType<OpenApi> processedType, Operation operation, ClassName name, Schema<?> schema) {
+    // todo: find a way to avoid generating multiple times the same schema under different names
+    TypeSpec.Builder generated = TypeSpec.interfaceBuilder(name)
+        .addAnnotation(JavaPoet.annotation(
+            Generated.class,
+            JavaPoet.arrayInitializer(Stream.of(processedType.name(), operation.value(), ClassName.get(OpenApiProcessor.class)))
+        ))
+        .addAnnotation(JavaPoet.annotation(Model.class, CodeBlock.of("modelNamePattern = $S", name.simpleName().replace(SCHEMA_SUFFIX, "_Model"))))
+        .addAnnotations(modelAnnotations(processedType));
+
+    properties(processedType, operation, schema.getProperties(), required(schema)).forEach(generated::addMethod);
+
+    JavaPoet.writeGenerated(context.filer(), context::info, context::error, generated, name, operation.value());
+
+    return name;
+  }
+
+  /* default */ ClassName className(ProcessedType<OpenApi> processedType, Operation operation, String property) {
+    return className(processedType, operation, (name, model) -> Messages.format(PROPERTY_PATTERN, name, model, property));
+  }
+
+  private ClassName className(ProcessedType<OpenApi> processedType, Operation operation) {
+    return className(processedType, operation, (name, model) -> Messages.format(RESPONSE_PATTERN, name, model));
+  }
+
+  private ClassName className(ProcessedType<OpenApi> processedType, Operation operation, BiFunction<? super String, ? super String, String> pattern) {
+    ClassName processedName = ClassName.get(processedType.type());
+    String model = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation.value());
+    return JavaPoet.generatedClassFrom(processedName, name -> pattern.apply(name, model));
+  }
+
+  private Iterable<AnnotationSpec> modelAnnotations(ProcessedType<OpenApi> processedType) {
+    Implementation implementation = processedType.annotation().implementation();
+    Check.that(implementation == Implementation.JDBC)
+        .otherwise(() -> SimpleMessage.of("Unsupported implementation {}", implementation));
+    return List.of(AnnotationSpec.builder(ClassName.bestGuess(SQL_RECORD)).build());
+  }
+
+  private List<MethodSpec> properties(
+      ProcessedType<OpenApi> processedType,
+      Operation operation,
+      Map<String, Schema> properties,
+      Collection<String> required
+  ) {
+    ImmutableList.Builder<MethodSpec> methods = ImmutableList.builder();
+    for (Entry<String, Schema> property : properties.entrySet()) {
+      methods.add(property(processedType, operation, property.getKey(), property.getValue(), required));
+    }
+    return methods.build();
+  }
+
+  private MethodSpec property(ProcessedType<OpenApi> processedType, Operation operation, String name, Schema<?> schema, Collection<String> required) {
+    MethodSpec.Builder method = MethodSpec.methodBuilder(CaseFormat.LOWER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, name))
+        .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT)
+        .addAnnotation(JavaPoet.annotation(Property.class, CodeBlock.of("name = $S", name)))
+        .returns(JsonSchemaToJava.convert(this, processedType, operation, name, schema));
+    if (required.contains(name) || JsonSchemaToJava.ARRAY_TYPE.equals(schema.getType())) {
+      method.addAnnotation(Nonnull.class);
+    } else {
+      method.addAnnotation(Nullable.class);
+    }
+    return method.build();
+  }
+
+  private List<String> required(Schema<?> schema) {
+    List<String> required = schema.getRequired();
+    return required == null ? List.of() : required;
+  }
+
+}

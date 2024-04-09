@@ -1,0 +1,456 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Test API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/my-data": {
+      "get": {
+        "operationId": "listMyData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/LimitParameter"
+          },
+          {
+            "$ref": "#/components/parameters/OffsetParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListMyDataResponse"
+          }
+        }
+      }
+    },
+    "/my-data/{myId}": {
+      "get": {
+        "operationId": "getMyData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/MyId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetMyDataResponse"
+          }
+        }
+      }
+    },
+    "/my-types": {
+      "get": {
+        "operationId": "listMyTypes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/LimitParameter"
+          },
+          {
+            "$ref": "#/components/parameters/OffsetParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListMyTypesResponse"
+          }
+        }
+      }
+    },
+    "/my-nested": {
+      "get": {
+        "operationId": "listMyNested",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/LimitParameter"
+          },
+          {
+            "$ref": "#/components/parameters/OffsetParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListMyNestedResponse"
+          }
+        }
+      }
+    },
+    "/my-params": {
+      "get": {
+        "operationId": "listMyDataWithParams",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "my-bool",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "my-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "in": "query",
+            "name": "my-list",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListMyDataResponse"
+          }
+        }
+      }
+    },
+    "/no-envelope": {
+      "get": {
+        "operationId": "listNoEnvelope",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyData"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bad-schema": {
+      "get": {
+        "operationId": "listBadSchema",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "$ref": "#/components/schemas/ApiStatus"
+                    },
+                    "metadata": {
+                      "$ref": "#/components/schemas/Metadata"
+                    },
+                    "data": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bad-type": {
+      "get": {
+        "operationId": "listBadType",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "$ref": "#/components/schemas/ApiStatus"
+                    },
+                    "metadata": {
+                      "$ref": "#/components/schemas/Metadata"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "str": {
+                          "type": "bad"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bad-format": {
+      "get": {
+        "operationId": "listBadFormat",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "$ref": "#/components/schemas/ApiStatus"
+                    },
+                    "metadata": {
+                      "$ref": "#/components/schemas/Metadata"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "str": {
+                          "type": "string",
+                          "format": "bad"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "LimitParameter": {
+        "in": "query",
+        "name": "limit",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "OffsetParameter": {
+        "in": "query",
+        "name": "offset",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "MyId": {
+        "in": "path",
+        "name": "myId",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "responses": {
+      "ListMyDataResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListMyDataResponse"
+            }
+          }
+        }
+      },
+      "GetMyDataResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetMyDataResponse"
+            }
+          }
+        }
+      },
+      "ListMyTypesResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListMyTypesResponse"
+            }
+          }
+        }
+      },
+      "ListMyNestedResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListMyNestedResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ApiStatus": {
+        "type": "string",
+        "enum": [
+          "success",
+          "failure"
+        ]
+      },
+      "Metadata": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          }
+        }
+      },
+      "MyData": {
+        "type": "object",
+        "properties": {
+          "str": {
+            "type": "string"
+          },
+          "num": {
+            "type": "number"
+          }
+        }
+      },
+      "MyTypes": {
+        "type": "object",
+        "required": [
+          "uuid"
+        ],
+        "properties": {
+          "string": {
+            "type": "string"
+          },
+          "date_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "format": "time"
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "number": {
+            "type": "number"
+          },
+          "integer": {
+            "type": "integer"
+          },
+          "decimal": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "int_num": {
+            "type": "number",
+            "format": "integer"
+          },
+          "bool": {
+            "type": "boolean"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "MyNested": {
+        "type": "object",
+        "properties": {
+          "nested": {
+            "$ref": "#/components/schemas/MyData"
+          },
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyData"
+            }
+          }
+        }
+      },
+      "ListMyDataResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyData"
+            }
+          }
+        }
+      },
+      "GetMyDataResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/MyData"
+          }
+        }
+      },
+      "ListMyTypesResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyTypes"
+            }
+          }
+        }
+      },
+      "ListMyNestedResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyNested"
+            }
+          }
+        }
+      }
+    }
+  }
+}
