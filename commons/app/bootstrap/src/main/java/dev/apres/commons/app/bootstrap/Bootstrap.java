@@ -34,7 +34,7 @@ public final class Bootstrap {
     updateLoggers(logConfigurator, component.appConfig().log());
 
     Version version = Version.loadFor(Bootstrap.class);
-    Gauge.builder("lvz.info", () -> 1L)
+    Gauge.builder("ast.info", () -> 1L)
         .description("Apres version info")
         .tag("semver", version.semver())
         .tag("revision", version.revision())

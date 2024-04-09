@@ -113,7 +113,7 @@ class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphis
     MeterRegistry meterRegistry = component.monitoringManager().registry();
     List<Meter> meters = meterRegistry.getMeters();
     Truth.assertThat(meters).isNotEmpty();
-    Truth.assertThat(meterRegistry.get("lvz.info").meters()).hasSize(1);
+    Truth.assertThat(meterRegistry.get("ast.info").meters()).hasSize(1);
 
     Class.forName(PubSubAppender.class.getName());
   }

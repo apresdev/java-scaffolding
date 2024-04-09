@@ -11,8 +11,8 @@ Then by adding the [`ConfigModule`](src/main/java/dev/apres/commons/config/manag
 the [`ConfigManager`](src/main/java/dev/apres/commons/config/manager/ConfigManager.java) will provide the top-level configuration model object
 deserialized from the `config.yaml` file.
 
-The configuration file name can be controlled with the `lvz.config` system property. There can also be "override" configuration files specified as a
-comma-separated list under the `lvz.config.override` system property. The override files are optional, and the config manager will not fail if one or
+The configuration file name can be controlled with the `ast.config` system property. There can also be "override" configuration files specified as a
+comma-separated list under the `ast.config.override` system property. The override files are optional, and the config manager will not fail if one or
 all of the override files cannot be found.
 
 Configuration files will first be deserialized into a temporary structure that will:

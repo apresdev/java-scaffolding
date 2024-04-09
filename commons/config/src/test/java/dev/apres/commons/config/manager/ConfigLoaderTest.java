@@ -45,8 +45,8 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   @AfterEach
   void afterEach() throws Exception {
-    System.clearProperty("lvz.config");
-    System.clearProperty("lvz.config.override");
+    System.clearProperty("ast.config");
+    System.clearProperty("ast.config.override");
     System.clearProperty("config.ref");
   }
 
@@ -63,7 +63,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
   @Test
   void testLoadWithConfigLocationProperty() throws Exception {
     // loads my-config.yaml, which includes config.yaml
-    System.setProperty("lvz.config", "my-config.yaml");
+    System.setProperty("ast.config", "my-config.yaml");
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("my-test")
                                                   .server("localhost")
@@ -82,7 +82,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
         server: fs
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("fs")
@@ -92,7 +92,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   @Test
   void testLoadWithBadConfigLocationProperty() throws Exception {
-    System.setProperty("lvz.config", "bad.yaml");
+    System.setProperty("ast.config", "bad.yaml");
     Truth.assertThat(Assertions.assertThrows(ConfigurationException.class, () -> loader.load()))
         .hasMessageThat()
         .isEqualTo("Missing configuration file bad.yaml");
@@ -110,7 +110,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
         server: fs
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(Assertions.assertThrows(ConfigurationException.class, () -> loader.load()))
         .hasMessageThat()
         .matches("Missing configuration file missing.yaml, included in /.*/fs.yaml");
@@ -119,7 +119,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
   @Test
   void testLoadWithOverrideConfigLocationProperty() throws Exception {
     // loads config.yaml with override1.yaml and override2.yaml as override
-    System.setProperty("lvz.config.override", "override1.yaml, override2.yaml");
+    System.setProperty("ast.config.override", "override1.yaml, override2.yaml");
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("override2")
                                                   .server("localhost")
@@ -131,7 +131,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   @Test
   void testLoadWithMissingOverrideConfigLocation() throws Exception {
-    System.setProperty("lvz.config.override", "missing.yaml");
+    System.setProperty("ast.config.override", "missing.yaml");
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("localhost")
@@ -159,7 +159,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
                         server: fs
                         """, tmp)
     );
-    System.setProperty("lvz.config", config1.toString());
+    System.setProperty("ast.config", config1.toString());
     Truth.assertThat(Assertions.assertThrows(ConfigurationException.class, () -> loader.load()))
         .hasMessageThat()
         .matches("""
@@ -201,7 +201,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
                           var3: 3
                         """, tmp)
     );
-    System.setProperty("lvz.config", config1.toString());
+    System.setProperty("ast.config", config1.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("fs")
@@ -225,7 +225,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           server: var-localhost
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("var-test")
                                                   .server("var-localhost")
@@ -251,7 +251,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           server: var-localhost
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("var-test")
                                                   .server("var-localhost")
@@ -278,7 +278,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           var2: v2
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("localhost")
@@ -300,7 +300,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
         server: ${java-default}
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("java")
@@ -322,7 +322,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           - e-localhost
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("e-test")
                                                   .server("e-localhost")
@@ -342,7 +342,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
         server: localhost
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     System.setProperty("config.ref", "sys-test");
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("sys-test")
@@ -362,7 +362,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
         server: ${env.USER}
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server(System.getenv("USER"))
@@ -397,7 +397,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           - e3
         """
     );
-    System.setProperty("lvz.config", config1.toString());
+    System.setProperty("ast.config", config1.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("localhost")
@@ -421,7 +421,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
         other: ${list}
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("localhost")
@@ -446,7 +446,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
         map: ${vars}
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("localhost")
@@ -471,7 +471,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           var1: ${missing}
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("test")
                                                   .server("localhost")
@@ -493,7 +493,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           var1: ${process}
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(Assertions.assertThrows(InvalidArgumentException.class, () -> loader.load()))
         .hasMessageThat()
         .isEqualTo("Loop in reference resolution: vars.var1 -> process -> vars.var1");
@@ -512,7 +512,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
           str: value
         """
     );
-    System.setProperty("lvz.config", config.toString());
+    System.setProperty("ast.config", config.toString());
     Truth.assertThat(loader.load()).isEqualTo(_TestAppConfig.builder()
                                                   .process("value")
                                                   .server("localhost")
@@ -572,7 +572,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   @Test
   void testLoadDefaultServer() throws Exception {
-    System.setProperty("lvz.config", "no-server.yaml");
+    System.setProperty("ast.config", "no-server.yaml");
     String server = System.getenv("HOSTNAME");
     if (server == null) {
       server = System.getenv("NAME");
@@ -589,7 +589,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   @Test
   void testLoadInheritedConfig() throws Exception {
-    System.setProperty("lvz.config", "config-with-inherited.yaml");
+    System.setProperty("ast.config", "config-with-inherited.yaml");
     setField(loader, TypeWrapper.class, TypeWrapper.of(TestInheritedAppConfig.class));
 
     TestInheritedConfig child1 = _TestInheritedConfig.builder()
@@ -627,7 +627,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   @Test
   void testLoadConfigWithTypeIdentifiers() throws Exception {
-    System.setProperty("lvz.config", "config-with-type-identifiers.yaml");
+    System.setProperty("ast.config", "config-with-type-identifiers.yaml");
     setField(loader, TypeWrapper.class, TypeWrapper.of(TestPolymorphicAppConfig.class));
     TestPolymorphicAppConfig config = (TestPolymorphicAppConfig) loader.load();
     Truth.assertThat(config)
@@ -650,7 +650,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   @Test
   void testLoadConfigWithComputedReference() throws Exception {
-    System.setProperty("lvz.config", "config-with-computed-reference.yaml");
+    System.setProperty("ast.config", "config-with-computed-reference.yaml");
     TestAppConfig config = (TestAppConfig) loader.load();
     Truth.assertThat(config)
         .isEqualTo(_TestAppConfig.builder()

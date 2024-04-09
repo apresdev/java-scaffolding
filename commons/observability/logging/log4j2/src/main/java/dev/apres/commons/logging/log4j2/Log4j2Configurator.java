@@ -33,7 +33,7 @@ import dev.apres.commons.util.Resources;
 
   private static final String LOG4J2_YAML_CONFIG = "log4j2.yaml";
   private static final String DEFAULT_YAML_CONFIG = "default_log4j2.yaml";
-  /* default */ static final String ALLOW_SYNC_LOGGER = "lvz.log4j2.allow_sync";
+  /* default */ static final String ALLOW_SYNC_LOGGER = "ast.log4j2.allow_sync";
 
   // run this as early as possible to limit the chances of requesting a logger before it runs
   // the configurator requires a Terminator to be injected, which may request a logger and would be requested before an instance of this class is

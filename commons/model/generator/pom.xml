@@ -15,11 +15,11 @@
 
   <properties>
     <!-- the compile-testing library accesses non-exported APIs from jdk.compiler -->
-    <lvz.test.args>
+    <ast.test.args>
       --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED
       --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED
       --add-exports=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED
-    </lvz.test.args>
+    </ast.test.args>
   </properties>
 
   <dependencyManagement>

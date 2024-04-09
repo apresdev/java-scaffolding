@@ -18,44 +18,44 @@
 
   <properties>
     <!-- Java version and compiler arguments -->
-    <lvz.java.version>17</lvz.java.version>
-    <lvz.javac.args>-Xlint:all,-serial,-processing</lvz.javac.args>
-    <lvz.javac.test.args>${lvz.javac.args},-unchecked</lvz.javac.test.args>
-    <lvz.java.module.name>${project.groupId}.${project.artifactId}</lvz.java.module.name>
+    <ast.java.version>17</ast.java.version>
+    <ast.javac.args>-Xlint:all,-serial,-processing</ast.javac.args>
+    <ast.javac.test.args>${ast.javac.args},-unchecked</ast.javac.test.args>
+    <ast.java.module.name>${project.groupId}.${project.artifactId}</ast.java.module.name>
 
     <!-- Fail build for non-compile issues (failing tests, analysis thresholds not met, ...) -->
-    <!-- Can be negated by using -Dlvz.analysis.ignore in the command line, see profile 'ignore-analysis' in the build/project module, that
+    <!-- Can be negated by using -Dast.analysis.ignore in the command line, see profile 'ignore-analysis' in the build/project module, that
          projects should use as parent pom
      -->
-    <lvz.analysis.fail>true</lvz.analysis.fail>
+    <ast.analysis.fail>true</ast.analysis.fail>
     <!-- Skips all analysis plugins -->
-    <lvz.analysis.skip>false</lvz.analysis.skip>
+    <ast.analysis.skip>false</ast.analysis.skip>
 
     <!-- Fail if dependencies are declared but not used, or used but not declared -->
-    <lvz.dependency.fail>${lvz.analysis.fail}</lvz.dependency.fail>
+    <ast.dependency.fail>${ast.analysis.fail}</ast.dependency.fail>
     <!-- Skip dependency analysis -->
-    <lvz.dependency.skip>${lvz.analysis.skip}</lvz.dependency.skip>
+    <ast.dependency.skip>${ast.analysis.skip}</ast.dependency.skip>
     <!-- Skip maven enforcer plugin -->
-    <lvz.enforcer.skip>${lvz.analysis.skip}</lvz.enforcer.skip>
+    <ast.enforcer.skip>${ast.analysis.skip}</ast.enforcer.skip>
 
     <!-- Properties used to add build information to the JAR manifest. These are meant to be overridden in the command line by the build tool -->
-    <lvz.build.number>local-${user.name}</lvz.build.number>
-    <lvz.build.revision>HEAD</lvz.build.revision>
-    <lvz.build.time>${maven.build.timestamp}</lvz.build.time>
+    <ast.build.number>local-${user.name}</ast.build.number>
+    <ast.build.revision>HEAD</ast.build.revision>
+    <ast.build.time>${maven.build.timestamp}</ast.build.time>
 
-    <lvz.pom.fail>Stop</lvz.pom.fail>
+    <ast.pom.fail>Stop</ast.pom.fail>
 
     <!--
          Other than plugin versions, properties below this point shouldn't need to be modified unless the plugin configuration is changed.
-         They also shouldn't need to be overridden by child poms. Overridable properties are pre-fixed with 'lvz' above and referenced by other
+         They also shouldn't need to be overridden by child poms. Overridable properties are pre-fixed with 'ast' above and referenced by other
          properties below
     -->
     <maven.version>3.9.4</maven.version>
-    <java.version>${lvz.java.version}</java.version>
+    <java.version>${ast.java.version}</java.version>
     <java.source.version>${java.version}</java.source.version>
     <java.target.version>${java.version}</java.target.version>
-    <javac.args>${lvz.javac.args}</javac.args>
-    <javac.test.args>${lvz.javac.test.args}</javac.test.args>
+    <javac.args>${ast.javac.args}</javac.args>
+    <javac.test.args>${ast.javac.test.args}</javac.test.args>
 
     <!-- Make sure Maven encoding is UTF-8 by default -->
     <project.encoding>UTF-8</project.encoding>
@@ -228,7 +228,7 @@
                 </enforceBytecodeVersion>
                 <banCircularDependencies />
               </rules>
-              <skip>${lvz.enforcer.skip}</skip>
+              <skip>${ast.enforcer.skip}</skip>
             </configuration>
           </execution>
         </executions>
@@ -242,7 +242,7 @@
           <lineSeparator>\n</lineSeparator>
           <expandEmptyElements>false</expandEmptyElements>
           <keepBlankLines>true</keepBlankLines>
-          <verifyFail>${lvz.pom.fail}</verifyFail>
+          <verifyFail>${ast.pom.fail}</verifyFail>
         </configuration>
         <executions>
           <execution>
@@ -289,10 +289,10 @@
               <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
             </manifest>
             <manifestEntries>
-              <Automatic-Module-Name>${lvz.java.module.name}</Automatic-Module-Name>
-              <X-Build-Number>${lvz.build.number}</X-Build-Number>
-              <X-Build-Time>${lvz.build.time}</X-Build-Time>
-              <X-Build-Revision>${lvz.build.revision}</X-Build-Revision>
+              <Automatic-Module-Name>${ast.java.module.name}</Automatic-Module-Name>
+              <X-Build-Number>${ast.build.number}</X-Build-Number>
+              <X-Build-Time>${ast.build.time}</X-Build-Time>
+              <X-Build-Revision>${ast.build.revision}</X-Build-Revision>
             </manifestEntries>
           </archive>
         </configuration>
@@ -314,8 +314,8 @@
               <goal>analyze-only</goal>
             </goals>
             <configuration>
-              <failOnWarning>${lvz.dependency.fail}</failOnWarning>
-              <skip>${lvz.dependency.skip}</skip>
+              <failOnWarning>${ast.dependency.fail}</failOnWarning>
+              <skip>${ast.dependency.skip}</skip>
             </configuration>
           </execution>
         </executions>

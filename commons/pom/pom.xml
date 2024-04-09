@@ -18,16 +18,16 @@
   <name>Java Commons - Parent POM file</name>
 
   <properties>
-    <lvz.commons.groupId>${lvz.build.groupId}</lvz.commons.groupId>
-    <lvz.commons.version>1.0.0-SNAPSHOT</lvz.commons.version>
+    <ast.commons.groupId>${ast.build.groupId}</ast.commons.groupId>
+    <ast.commons.version>1.0.0-SNAPSHOT</ast.commons.version>
   </properties>
 
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>${lvz.commons.groupId}</groupId>
+        <groupId>${ast.commons.groupId}</groupId>
         <artifactId>bom</artifactId>
-        <version>${lvz.commons.version}</version>
+        <version>${ast.commons.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

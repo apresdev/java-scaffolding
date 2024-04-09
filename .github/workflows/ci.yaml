@@ -39,9 +39,9 @@ jobs:
       - name: Run Maven build
         run: ./mvnw -B clean install
           -Plow-concurrency
-          -Dlvz.build.number=${GITHUB_RUN_NUMBER}
-          -Dlvz.build.time=${NOW}
-          -Dlvz.build.revision=${GITHUB_SHA}
+          -Dast.build.number=${GITHUB_RUN_NUMBER}
+          -Dast.build.time=${NOW}
+          -Dast.build.revision=${GITHUB_SHA}
 
       - name: Test Report
         if: success() || failure()

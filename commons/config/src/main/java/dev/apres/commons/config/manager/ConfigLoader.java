@@ -33,8 +33,8 @@ import dev.apres.commons.util.Resources;
 /* default */ class ConfigLoader extends LogAwareSingleton {
 
   private static final String DEFAULT_CONFIGURATION = "config.yaml";
-  private static final String CONFIGURATION_PROPERTY = "lvz.config";
-  private static final String OVERRIDE_PROPERTY = "lvz.config.override";
+  private static final String CONFIGURATION_PROPERTY = "ast.config";
+  private static final String OVERRIDE_PROPERTY = "ast.config.override";
   private static final List<String> DEFAULT_OVERRIDE_PATTERNS = List.of(
       "{}-override{}",
       "{}-local{}",

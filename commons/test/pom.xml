@@ -14,7 +14,7 @@
   <name>Java Commons - Test</name>
 
   <properties>
-    <lvz.test.none.fail>false</lvz.test.none.fail>
+    <ast.test.none.fail>false</ast.test.none.fail>
   </properties>
 
   <dependencyManagement>
@@ -51,37 +51,37 @@
   </dependencyManagement>
   <dependencies>
     <dependency>
-      <groupId>${lvz.build.groupId}</groupId>
+      <groupId>${ast.build.groupId}</groupId>
       <artifactId>core</artifactId>
       <type>test-jar</type>
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>${lvz.build.groupId}</groupId>
+      <groupId>${ast.build.groupId}</groupId>
       <artifactId>model.api</artifactId>
       <type>test-jar</type>
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>${lvz.build.groupId}</groupId>
+      <groupId>${ast.build.groupId}</groupId>
       <artifactId>serde.api</artifactId>
       <type>test-jar</type>
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>${lvz.build.groupId}</groupId>
+      <groupId>${ast.build.groupId}</groupId>
       <artifactId>serde.jackson.common</artifactId>
       <type>test-jar</type>
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>${lvz.build.groupId}</groupId>
+      <groupId>${ast.build.groupId}</groupId>
       <artifactId>serde.jackson.yaml</artifactId>
       <type>test-jar</type>
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>${lvz.build.groupId}</groupId>
+      <groupId>${ast.build.groupId}</groupId>
       <artifactId>config</artifactId>
       <type>test-jar</type>
       <scope>compile</scope>
