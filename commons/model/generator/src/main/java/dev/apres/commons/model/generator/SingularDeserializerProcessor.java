@@ -23,7 +23,8 @@ import dev.apres.scaffolding.type.TypeWrapper;
 // processor to generate a Jackson deserializer able to read either a single value or a list into a list/set model property
 /* default */ final class SingularDeserializerProcessor implements DelegatePropertyProcessor {
 
-  private static final ClassName BASE_DESERIALIZER = ClassName.bestGuess("dev.apres.scaffolding.serde.jackson.helper.SingletonOrCollectionDeserializer");
+  private static final ClassName BASE_DESERIALIZER = ClassName
+      .bestGuess("dev.apres.scaffolding.serde.jackson.helper.SingletonOrCollectionDeserializer");
   private static final String INDENT = "  ";
 
   /* default */ static final SingularDeserializerProcessor INSTANCE = new SingularDeserializerProcessor();

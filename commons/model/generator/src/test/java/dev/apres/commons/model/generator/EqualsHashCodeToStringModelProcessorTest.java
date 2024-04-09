@@ -41,7 +41,10 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
               public abstract String str();
 
               @Override
-              @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#myToString()", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+              @Generated({
+                "dev.apres.scaffolding.model.generator.test.MyModel#myToString()",
+                "dev.apres.scaffolding.model.generator.ModelProcessor"
+              })
               public String toString() {
                 return MyModel.super.myToString()
               }
@@ -107,7 +110,10 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
               }
 
               @Override
-              @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#myHashCode()", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+              @Generated({
+                "dev.apres.scaffolding.model.generator.test.MyModel#myHashCode()",
+                "dev.apres.scaffolding.model.generator.ModelProcessor"
+              })
               public int hashCode() {
                 return MyModel.super.myHashCode()
               }

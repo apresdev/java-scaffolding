@@ -78,7 +78,7 @@
                     <!-- coverage is reached, however when the test runs on a system with little concurrency available, like github action, we are not
                          always testing the case where 2 threads try to set the value at the same time, and we end up with only 87% coverage
                      -->
-                    <exclude>dev.apres.scaffolding/concurrent/DoubleCheckLockReference*</exclude>
+                    <exclude>dev/apres/scaffolding/concurrent/DoubleCheckLockReference*</exclude>
                     <exclude>**/*_*Factory*</exclude>
                   </excludes>
                 </configuration>

@@ -29,7 +29,7 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
         List.of(new DataOperationsProcessor())
     ).failsToCompile()
         .withErrorContaining("Error copying " + Paths.get("").toAbsolutePath() + "/operations.yaml "
-                             + "to resource mem:///SOURCE_OUTPUT/dev.apres.scaffolding/rest/generator/test/operations.yaml");
+                             + "to resource mem:///SOURCE_OUTPUT/dev/apres/scaffolding/rest/generator/test/operations.yaml");
   }
 
   @Test
@@ -64,7 +64,7 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
                 })
                 @OpenApi(
                     spec = "openapi.json",
-                    queries = "dev.apres.scaffolding/rest/generator/test/test-operations.yaml",
+                    queries = "dev/apres/scaffolding/rest/generator/test/test-operations.yaml",
                     implementation = OpenApi.Implementation.JDBC,
                     operations = {
                       @OpenApi.Operation("myFirstOperation"),

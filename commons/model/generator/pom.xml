@@ -155,8 +155,8 @@
                      any other type. Keeping the test to avoid an unsafe cast, but we can't really test with something else without triggering a
                      compilation error
                  -->
-                <exclude>dev.apres.scaffolding/model/generator/SerdeProcessor*</exclude>
-                <exclude>dev.apres.scaffolding/model/generator/SingularDeserializerProcessor*</exclude>
+                <exclude>dev/apres/scaffolding/model/generator/SerdeProcessor*</exclude>
+                <exclude>dev/apres/scaffolding/model/generator/SingularDeserializerProcessor*</exclude>
               </excludes>
             </configuration>
           </execution>

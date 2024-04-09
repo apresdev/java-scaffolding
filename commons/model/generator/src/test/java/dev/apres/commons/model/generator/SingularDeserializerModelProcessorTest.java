@@ -63,7 +63,10 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
                 {}
                 public abstract class _MyModel_Model<{}, {}> implements MyModel<{}, {}> {
                   @Override
-                  @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#children", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+                  @Generated({
+                    "dev.apres.scaffolding.model.generator.test.MyModel#children",
+                    "dev.apres.scaffolding.model.generator.ModelProcessor"
+                  })
                   @Nonnull
                   @JsonProperty("children")
                   @JsonAlias({ "child" })
@@ -86,7 +89,10 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
 
                     {}
 
-                    @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#children()", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+                    @Generated({
+                      "dev.apres.scaffolding.model.generator.test.MyModel#children()",
+                      "dev.apres.scaffolding.model.generator.ModelProcessor"
+                    })
                     class _MyModel_children_Deserializer extends JsonDeserializer<List<MyParameterizedType<{}, {}>>> {
                       @Override
                       @SuppressWarnings({ "unchecked" })

@@ -356,13 +356,19 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                           .build();
 
                         @Override
-                        @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+                        @Generated({
+                          "dev.apres.scaffolding.model.generator.test.MyModel#str",
+                          "dev.apres.scaffolding.model.generator.ModelProcessor"
+                        })
                         @Nonnull
                         @JsonProperty("str")
                         public abstract String str();
 
                         @Override
-                        @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#any", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+                        @Generated({
+                          "dev.apres.scaffolding.model.generator.test.MyModel#any",
+                          "dev.apres.scaffolding.model.generator.ModelProcessor"
+                        })
                         @Nonnull
                         @Value.Lazy
                         @JsonIgnore

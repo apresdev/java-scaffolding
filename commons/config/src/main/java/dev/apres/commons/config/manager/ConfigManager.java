@@ -21,7 +21,8 @@ public interface ConfigManager {
    *
    * <p>If the property points to a configuration that is marked as read-only with
    * {@link dev.apres.scaffolding.model.annotation.Model.PropertyUsage#READ_ONLY}, or if it is a computed value
-   * ({@link dev.apres.scaffolding.model.annotation.Model.PropertyType#COMPUTED} or {@link dev.apres.scaffolding.model.annotation.Model.PropertyType#LAZY}),
+   * ({@link dev.apres.scaffolding.model.annotation.Model.PropertyType#COMPUTED} or
+   * {@link dev.apres.scaffolding.model.annotation.Model.PropertyType#LAZY}),
    * this will fail with a {@link dev.apres.scaffolding.config.ConfigurationException} as the value cannot be modified.
    *
    * <p>Note that any property resolution that happened on startup will not be re-applied after the modification of a property. If

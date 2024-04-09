@@ -97,7 +97,6 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 """
                 package dev.apres.scaffolding.rest.generator.test;
 
-                import io.javalin.http.Context;
                 import dev.apres.scaffolding.io.InputStreamSupplier;
                 import dev.apres.scaffolding.io.IoSuppliers;
                 import dev.apres.scaffolding.rest.javalin.data.EndpointParameter;
@@ -105,6 +104,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 import dev.apres.scaffolding.type.NumberType;
                 import dev.apres.scaffolding.type.SimpleType;
                 import dev.apres.scaffolding.util.Resources;
+                import io.javalin.http.Context;
                 import java.lang.Override;
                 import java.util.List;
                 import javax.annotation.processing.Generated;
@@ -338,7 +338,6 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 """
                 package dev.apres.scaffolding.rest.generator.test;
 
-                import io.javalin.http.Context;
                 import dev.apres.scaffolding.io.InputStreamSupplier;
                 import dev.apres.scaffolding.io.IoSuppliers;
                 import dev.apres.scaffolding.rest.javalin.data.EndpointParameter;
@@ -347,6 +346,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 import dev.apres.scaffolding.type.DateType;
                 import dev.apres.scaffolding.type.SimpleType;
                 import dev.apres.scaffolding.util.Resources;
+                import io.javalin.http.Context;
                 import java.lang.Override;
                 import java.util.List;
                 import javax.annotation.processing.Generated;
@@ -445,13 +445,13 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
         Messages.format("""
                         package dev.apres.scaffolding.rest.generator.test;
 
-                        import io.javalin.http.Context;
                         import dev.apres.scaffolding.io.InputStreamSupplier;
                         import dev.apres.scaffolding.io.IoSuppliers;
                         import dev.apres.scaffolding.rest.javalin.data.EndpointParameter;
                         import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint;
                         import dev.apres.scaffolding.type.NumberType;
                         import dev.apres.scaffolding.util.Resources;
+                        import io.javalin.http.Context;
                         import java.lang.Override;
                         import java.util.List;
                         import javax.annotation.processing.Generated;

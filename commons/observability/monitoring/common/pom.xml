@@ -144,7 +144,7 @@
                 <!-- Exclude Dagger factories -->
                 <exclude>**/*_*Factory*</exclude>
                 <!-- we're not testing logback metrics -->
-                <exclude>dev.apres.scaffolding/monitoring/LogMetricsBinder*</exclude>
+                <exclude>dev/apres/scaffolding/monitoring/LogMetricsBinder*</exclude>
               </excludes>
             </configuration>
           </execution>

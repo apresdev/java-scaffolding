@@ -239,7 +239,7 @@
       <property name="sortImportsInGroupAlphabetically" value="true" />
       <property name="separateLineBetweenGroups" value="true" />
       <!-- apres modification: add import group for all dev.apres packages -->
-      <property name="specialImportsRegExp" value="^io\.apres\." />
+      <property name="specialImportsRegExp" value="^dev\.apres\." />
       <!-- apres modification: organize imports with static, java, third-party, apres -->
       <property name="customImportOrderRules" value="STATIC###STANDARD_JAVA_PACKAGE###THIRD_PARTY_PACKAGE###SPECIAL_IMPORTS" />
       <property name="tokens" value="IMPORT, STATIC_IMPORT, PACKAGE_DEF" />

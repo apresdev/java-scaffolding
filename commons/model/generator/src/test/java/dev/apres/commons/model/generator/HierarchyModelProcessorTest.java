@@ -21,7 +21,10 @@ class HierarchyModelProcessorTest extends BaseModelProcessorTest {
           public abstract String str();
 
           @Override
-          @Generated({ "dev.apres.scaffolding.model.generator.test.MyTopLevelModel#topLevelStr", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+          @Generated({
+            "dev.apres.scaffolding.model.generator.test.MyTopLevelModel#topLevelStr",
+            "dev.apres.scaffolding.model.generator.ModelProcessor"
+          })
           @Nonnull
           @JsonProperty("topLevelStr")
           public abstract String topLevelStr();
@@ -70,7 +73,10 @@ class HierarchyModelProcessorTest extends BaseModelProcessorTest {
         @JsonSerialize
         public abstract class _MyModel_Model implements MyEnclosingClass.MyModel {
           @Override
-          @Generated({ "dev.apres.scaffolding.model.generator.test.MyEnclosingClass.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
+          @Generated({
+            "dev.apres.scaffolding.model.generator.test.MyEnclosingClass.MyModel#str",
+            "dev.apres.scaffolding.model.generator.ModelProcessor"
+          })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();

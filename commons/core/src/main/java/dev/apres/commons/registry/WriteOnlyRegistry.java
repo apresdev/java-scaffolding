@@ -19,7 +19,8 @@ interface WriteOnlyRegistry<K, V> {
   /**
    * Registers all the values in the provided map in the registry.
    *
-   * <p>If there is already a value registered for one of the keys, this will throw an {@link dev.apres.scaffolding.exception.InvalidArgumentException}.
+   * <p>If there is already a value registered for one of the keys, this will throw an
+   * {@link dev.apres.scaffolding.exception.InvalidArgumentException}.
    *
    * @param entries the entries to register
    */
