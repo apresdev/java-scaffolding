@@ -1,4 +1,4 @@
-package dev.apres.commons.property;
+package dev.apres.scaffolding.property;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -7,11 +7,11 @@ import javax.annotation.Nullable;
 
 import com.google.common.collect.Iterables;
 
-import dev.apres.commons.property.Dictionary.DictionaryBuilder;
-import dev.apres.commons.property.Dictionary.DictionaryIterator;
-import dev.apres.commons.property.Dictionary.DictionaryReader;
-import dev.apres.commons.property.Dictionary.DictionaryWriter;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.property.Dictionary.DictionaryBuilder;
+import dev.apres.scaffolding.property.Dictionary.DictionaryIterator;
+import dev.apres.scaffolding.property.Dictionary.DictionaryReader;
+import dev.apres.scaffolding.property.Dictionary.DictionaryWriter;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * Utility to access nested properties in hash maps.

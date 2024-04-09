@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.annotproc;
+package dev.apres.scaffolding.generator.annotproc;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

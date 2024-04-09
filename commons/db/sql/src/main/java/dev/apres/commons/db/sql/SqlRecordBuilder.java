@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import java.sql.SQLException;
 import javax.annotation.Nonnull;

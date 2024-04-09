@@ -1,9 +1,9 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model;
 
 @Model(ignore = { "str1", "str2" })
 public interface MyModelWithIgnoredProperties {

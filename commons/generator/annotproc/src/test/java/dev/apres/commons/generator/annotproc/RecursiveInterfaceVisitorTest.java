@@ -1,6 +1,6 @@
-package dev.apres.commons.generator.annotproc;
+package dev.apres.scaffolding.generator.annotproc;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
 
 class RecursiveInterfaceVisitorTest extends BaseTest implements TestUtilities {}

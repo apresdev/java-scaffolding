@@ -1,6 +1,6 @@
-package dev.apres.commons.generator.annotproc;
+package dev.apres.scaffolding.generator.annotproc;
 
-import dev.apres.commons.exception.TestParameterizedException;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.TestParameterizedException;
+import dev.apres.scaffolding.test.BaseTest;
 
 class ProcessorExceptionTest extends BaseTest implements TestParameterizedException {}

@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.generator;
+package dev.apres.scaffolding.rest.generator;
 
 import java.util.stream.Stream;
 import javax.annotation.processing.Generated;
@@ -16,9 +16,9 @@ import io.javalin.http.HandlerType;
 import io.javalin.router.Endpoint;
 import io.javalin.router.Endpoint.Companion.EndpointBuilder;
 
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.Messages;
 
 // generates a Dagger module binding the endpoint's path to its implementation
 /* default */ class DaggerModuleProcessor {

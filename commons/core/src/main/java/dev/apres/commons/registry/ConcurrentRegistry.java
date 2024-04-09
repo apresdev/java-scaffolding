@@ -1,4 +1,4 @@
-package dev.apres.commons.registry;
+package dev.apres.scaffolding.registry;
 
 import java.util.Map.Entry;
 import java.util.Set;

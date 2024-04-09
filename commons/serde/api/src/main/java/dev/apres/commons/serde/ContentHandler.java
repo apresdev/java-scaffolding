@@ -1,4 +1,4 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -8,8 +8,8 @@ import javax.annotation.Nonnull;
 
 import com.google.common.net.MediaType;
 
-import dev.apres.commons.date.Dates;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 /**
  * Shared behaviour for {@link Serializer} and {@link Deserializer}.

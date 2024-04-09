@@ -1,4 +1,4 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 import dagger.Binds;
 import dagger.Module;

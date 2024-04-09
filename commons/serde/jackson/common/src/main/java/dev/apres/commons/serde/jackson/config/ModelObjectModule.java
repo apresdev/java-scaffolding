@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.config;
+package dev.apres.scaffolding.serde.jackson.config;
 
 import java.lang.reflect.Modifier;
 import java.util.Map;
@@ -12,7 +12,7 @@ import com.fasterxml.jackson.databind.DeserializationConfig;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
-import dev.apres.commons.model.ModelNamingResolver;
+import dev.apres.scaffolding.model.ModelNamingResolver;
 
 @Singleton
 /* default */ class ModelObjectModule extends SimpleModule {

@@ -1,12 +1,12 @@
-package dev.apres.commons.serde.jackson.serializer;
+package dev.apres.scaffolding.serde.jackson.serializer;
 
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import dev.apres.commons.serde.SerializationContext;
-import dev.apres.commons.serde.Serializer.SerializedOutput;
-import dev.apres.commons.serde.jackson.serializer.JacksonSerializedOutput.JacksonBinarySerializedOutput;
+import dev.apres.scaffolding.serde.SerializationContext;
+import dev.apres.scaffolding.serde.Serializer.SerializedOutput;
+import dev.apres.scaffolding.serde.jackson.serializer.JacksonSerializedOutput.JacksonBinarySerializedOutput;
 
 /**
  * A binary serializer that doesn't support string output.

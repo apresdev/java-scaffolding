@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.javalin.admin;
+package dev.apres.scaffolding.rest.javalin.admin;
 
 import dagger.Module;
 import dagger.Provides;

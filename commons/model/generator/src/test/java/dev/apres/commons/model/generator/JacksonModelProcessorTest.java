@@ -1,8 +1,8 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class JacksonModelProcessorTest extends BaseModelProcessorTest {
 
@@ -15,16 +15,16 @@ class JacksonModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("my_str")
           public abstract String str();
         }
         """, defaultPackageAndImports(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model
@@ -40,7 +40,7 @@ class JacksonModelProcessorTest extends BaseModelProcessorTest {
   void testWithoutJackson() throws Exception {
     String expected = Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import java.lang.Override;
         import java.lang.String;
@@ -52,15 +52,15 @@ class JacksonModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           public abstract String str();
         }
         """, modelAnnotations(true, SAME, EMPTY, SECRET, false));
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model(jacksonIntegration = false)
@@ -81,16 +81,16 @@ class JacksonModelProcessorTest extends BaseModelProcessorTest {
         @JsonIgnoreProperties(ignoreUnknown = false, value = { "ignore1", "ignore2" })
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("my_str")
           public abstract String str();
         }
         """, packageAndImportsWithJsonIgnoreProperties(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model(ignore = { "ignore1", "ignore2" })
@@ -112,16 +112,16 @@ class JacksonModelProcessorTest extends BaseModelProcessorTest {
         @JsonIgnoreProperties(ignoreUnknown = true)
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("my_str")
           public abstract String str();
         }
         """, packageAndImportsWithJsonIgnoreProperties(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model(ignoreUnknown = true)
@@ -143,16 +143,16 @@ class JacksonModelProcessorTest extends BaseModelProcessorTest {
         @JsonIgnoreProperties(ignoreUnknown = true, value = { "ignore1", "ignore2" })
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("my_str")
           public abstract String str();
         }
         """, packageAndImportsWithJsonIgnoreProperties(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model(ignore = { "ignore1", "ignore2" }, ignoreUnknown = true)
@@ -166,7 +166,7 @@ class JacksonModelProcessorTest extends BaseModelProcessorTest {
 
   private String packageAndImportsWithJsonIgnoreProperties() {
     return """
-           package dev.apres.commons.model.generator.test;
+           package dev.apres.scaffolding.model.generator.test;
 
            import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
            import com.fasterxml.jackson.annotation.JsonProperty;

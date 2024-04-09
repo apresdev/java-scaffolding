@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import javax.annotation.Nonnull;
 

@@ -1,11 +1,11 @@
-package dev.apres.commons.test;
+package dev.apres.scaffolding.test;
 
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.opentest4j.AssertionFailedError;
 
-import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.scaffolding.log.LogAwareSingleton;
 
 public interface TestHelper extends TestReflection {
 

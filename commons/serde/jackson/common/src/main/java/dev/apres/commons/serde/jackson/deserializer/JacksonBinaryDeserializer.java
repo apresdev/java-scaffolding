@@ -1,5 +1,5 @@
-package dev.apres.commons.serde.jackson.deserializer;
+package dev.apres.scaffolding.serde.jackson.deserializer;
 
-import dev.apres.commons.serde.Deserializer.SerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.SerializedInput;
 
 public interface JacksonBinaryDeserializer<I extends SerializedInput> extends JacksonDeserializer<I> {}

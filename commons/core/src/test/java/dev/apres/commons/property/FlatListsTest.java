@@ -1,6 +1,6 @@
-package dev.apres.commons.property;
+package dev.apres.scaffolding.property;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
 
 class FlatListsTest extends BaseTest implements TestUtilities {}

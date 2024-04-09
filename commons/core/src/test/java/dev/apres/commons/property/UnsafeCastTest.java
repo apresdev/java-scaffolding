@@ -1,10 +1,10 @@
-package dev.apres.commons.property;
+package dev.apres.scaffolding.property;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
 
 class UnsafeCastTest extends BaseTest implements TestUtilities {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.annotproc;
+package dev.apres.scaffolding.generator.annotproc;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -30,11 +30,11 @@ import javax.tools.StandardLocation;
 
 import com.squareup.javapoet.ClassName;
 
-import dev.apres.commons.concurrent.LazyReference;
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.concurrent.LazyReference;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 // a wrapper around the annotation processor context provided by the compiler
 @SuppressWarnings({ "PMD.GuardLogStatement", "PMD.ExcessiveImports" })

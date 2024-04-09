@@ -1,4 +1,4 @@
-package dev.apres.commons.logging;
+package dev.apres.scaffolding.logging;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
@@ -6,8 +6,8 @@ import javax.annotation.Nullable;
 
 import org.slf4j.event.Level;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Property;
 
 @Model
 public interface LogConfig {

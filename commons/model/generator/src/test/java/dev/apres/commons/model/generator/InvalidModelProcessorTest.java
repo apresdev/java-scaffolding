@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -9,16 +9,16 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class InvalidModelProcessorTest extends BaseModelProcessorTest {
 
   @Test
   void testCompileModelClass() throws Exception {
     compile("""
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public class MyModel {
@@ -38,7 +38,7 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
             """
     ).failsToCompile()
         .withErrorCount(1)
-        .withErrorContaining("Model objects must be declared as an interface, can't process: dev.apres.commons.model.generator.test.MyModel");
+        .withErrorContaining("Model objects must be declared as an interface, can't process: dev.apres.scaffolding.model.generator.test.MyModel");
   }
 
   @ParameterizedTest
@@ -46,10 +46,10 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
   void testAnnotationOnNonModelProperty(String annotation, String method) throws Exception {
     compile(Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -68,7 +68,7 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorContaining(Messages.format(
             """
             {} only makes sense on public, non-static, no-arg method returning a non-void value. \
-            It makes no sense on dev.apres.commons.model.generator.test.MyModel#badMethod""",
+            It makes no sense on dev.apres.scaffolding.model.generator.test.MyModel#badMethod""",
             annotation
         ));
   }
@@ -78,9 +78,9 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
   void testComputedWithoutDefaultBody(String type) throws Exception {
     compile(Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
         import javax.annotation.Nonnull;
 
         @Model
@@ -94,16 +94,16 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              Computed model properties must be defined with a default method providing the computed value: \
-                             dev.apres.commons.model.generator.test.MyModel#str""");
+                             dev.apres.scaffolding.model.generator.test.MyModel#str""");
   }
 
   @Test
   void testIgnoreWithoutDefault() throws Exception {
     compile(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
         import javax.annotation.Nonnull;
 
         @Model
@@ -116,7 +116,7 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              Methods annotated with @ModelIgnore should have a default implementation: \
-                             dev.apres.commons.model.generator.test.MyModel#str()""");
+                             dev.apres.scaffolding.model.generator.test.MyModel#str()""");
   }
 
   @ParameterizedTest
@@ -124,10 +124,10 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
   void testInvalidModelMethodSignature(String annotation, String method, String error) throws Exception {
     compile(Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -150,10 +150,10 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
   void testModelAnnotationAndObjectAnnotation(String modelAnnotation, String objectAnnotation) throws Exception {
     compile(Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -169,7 +169,7 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              Model properties cannot be annotated with @Model.ToString, @Model.Equals or @Model.HashCode: \
-                             dev.apres.commons.model.generator.test.MyModel#str()""");
+                             dev.apres.scaffolding.model.generator.test.MyModel#str()""");
   }
 
   @ParameterizedTest
@@ -177,9 +177,9 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
   void testMultipleObjectAnnotations(String annotation, String method1, String method2, String name) throws Exception {
     compile(Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -195,7 +195,7 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
     ).failsToCompile()
         .withErrorCount(1)
         .withErrorContaining(Messages.format(
-            "dev.apres.commons.model.generator.test.MyModel: only one {} method can be provided per model object",
+            "dev.apres.scaffolding.model.generator.test.MyModel: only one {} method can be provided per model object",
             name
         ));
   }
@@ -204,10 +204,10 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
   void testAnyOnNonMapProperty() throws Exception {
     compile(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -222,18 +222,18 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              The any flag on @Property only makes sense on map properties with String keys and Object values, not: \
-                             dev.apres.commons.model.generator.test.MyModel#any() returning java.lang.String""");
+                             dev.apres.scaffolding.model.generator.test.MyModel#any() returning java.lang.String""");
   }
 
   @Test
   void testAnyOnMapPropertyWithNonStringKeys() throws Exception {
     compile(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import java.util.Map;
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -248,18 +248,18 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              The any flag on @Property only makes sense on map properties with String keys and Object values, not: \
-                             dev.apres.commons.model.generator.test.MyModel#any() returning java.util.Map<java.lang.Object,java.lang.Object""");
+                             dev.apres.scaffolding.model.generator.test.MyModel#any() returning java.util.Map<java.lang.Object,java.lang.Object""");
   }
 
   @Test
   void testAnyOnMapPropertyWithNonObjectValues() throws Exception {
     compile(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import java.util.Map;
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -274,18 +274,18 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              The any flag on @Property only makes sense on map properties with String keys and Object values, not: \
-                             dev.apres.commons.model.generator.test.MyModel#any() returning java.util.Map<java.lang.String,java.lang.String""");
+                             dev.apres.scaffolding.model.generator.test.MyModel#any() returning java.util.Map<java.lang.String,java.lang.String""");
   }
 
   @Test
   void testAnyOnParameterizedNonMapProperty() throws Exception {
     compile(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import java.util.List;
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -300,18 +300,18 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              The any flag on @Property only makes sense on map properties with String keys and Object values, not: \
-                             dev.apres.commons.model.generator.test.MyModel#any() returning java.util.List<java.lang.String""");
+                             dev.apres.scaffolding.model.generator.test.MyModel#any() returning java.util.List<java.lang.String""");
   }
 
   @Test
   void testMultipleAnyProperties() throws Exception {
     compile(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import java.util.Map;
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -330,7 +330,7 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
         .withErrorCount(1)
         .withErrorContaining("""
                              Only one property can be marked with any=true: \
-                             any1 and any2 marked in dev.apres.commons.model.generator.test.MyModel""");
+                             any1 and any2 marked in dev.apres.scaffolding.model.generator.test.MyModel""");
   }
 
   private static Stream<Arguments> annotationOnNonModelProperty() {
@@ -361,7 +361,7 @@ class InvalidModelProcessorTest extends BaseModelProcessorTest {
   }
 
   private static Stream<Arguments> invalidModelMethodSignature() {
-    String model = "dev.apres.commons.model.generator.test.MyModel: ";
+    String model = "dev.apres.scaffolding.model.generator.test.MyModel: ";
     String invalidToString = "invalid method signature annotated with @Model.ToString, expecting no arguments with String return type: ";
     String invalidEquals = "invalid method signature annotated with @Model.Equals, expecting a single Object argument and a boolean return type: ";
     String invalidHashCode = "invalid method signature annotated with @Model.HashCode, expecting no arguments with int return type: ";

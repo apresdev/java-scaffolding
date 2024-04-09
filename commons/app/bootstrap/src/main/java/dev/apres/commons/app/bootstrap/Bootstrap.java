@@ -1,4 +1,4 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 import java.util.function.Supplier;
 import java.util.logging.Level;
@@ -7,12 +7,12 @@ import java.util.logging.LogManager;
 import io.micrometer.core.instrument.Gauge;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.lifecycle.Initializable;
-import dev.apres.commons.logging.LogConfig;
-import dev.apres.commons.logging.LogConfigurator;
-import dev.apres.commons.sort.Sortable;
-import dev.apres.commons.version.Version;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.logging.LogConfig;
+import dev.apres.scaffolding.logging.LogConfigurator;
+import dev.apres.scaffolding.sort.Sortable;
+import dev.apres.scaffolding.version.Version;
 
 /**
  * Utility to bootstrap an application, given a Dagger dependency graph.

@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.Collection;
@@ -24,15 +24,15 @@ import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
 import com.squareup.javapoet.TypeVariableName;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.property.PropertyBasedObject;
-import dev.apres.commons.property.PropertyResolver;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.property.PropertyBasedObject;
+import dev.apres.scaffolding.property.PropertyResolver;
+import dev.apres.scaffolding.util.Loop;
 
 // processor to implement PropertyBasedObject, if enabled
 @SuppressWarnings("PMD.ExcessiveImports")

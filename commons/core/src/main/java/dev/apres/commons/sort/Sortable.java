@@ -1,4 +1,4 @@
-package dev.apres.commons.sort;
+package dev.apres.scaffolding.sort;
 
 import java.util.List;
 import javax.annotation.Nonnull;

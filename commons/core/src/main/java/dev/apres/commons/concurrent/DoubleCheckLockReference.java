@@ -1,12 +1,12 @@
-package dev.apres.commons.concurrent;
+package dev.apres.scaffolding.concurrent;
 
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.Null;
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 /* default */ class DoubleCheckLockReference<T> implements LazyReference<T> {
 

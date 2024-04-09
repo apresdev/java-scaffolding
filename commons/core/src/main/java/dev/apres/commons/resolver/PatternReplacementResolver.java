@@ -1,4 +1,4 @@
-package dev.apres.commons.resolver;
+package dev.apres.scaffolding.resolver;
 
 import java.util.List;
 import java.util.function.UnaryOperator;
@@ -9,8 +9,8 @@ import com.google.common.collect.Lists;
 import com.google.re2j.Matcher;
 import com.google.re2j.Pattern;
 
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 /**
  * {@link Resolver} based on pattern matching to find references to resolve, with an optional default value.

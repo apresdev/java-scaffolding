@@ -1,4 +1,4 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import javax.annotation.Nonnull;
 

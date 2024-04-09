@@ -1,8 +1,8 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class IgnoreModelProcessorTest extends BaseModelProcessorTest {
 
@@ -15,16 +15,16 @@ class IgnoreModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
         }
         """, defaultPackageAndImports(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model

@@ -1,4 +1,4 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -6,7 +6,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class SystemShutdownIntegrationTest extends BaseTest {
 

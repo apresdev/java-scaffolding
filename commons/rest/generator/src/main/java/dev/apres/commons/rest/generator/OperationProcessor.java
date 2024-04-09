@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.generator;
+package dev.apres.scaffolding.rest.generator;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -13,13 +13,13 @@ import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.parser.OpenAPIV3Parser;
 import io.swagger.v3.parser.core.models.ParseOptions;
 
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.annotproc.ProcessorException;
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.rest.javalin.data.QueryEndpoint.Type;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.annotproc.ProcessorException;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
+import dev.apres.scaffolding.util.Check;
 
 /* default */ class OperationProcessor {
 

@@ -1,9 +1,9 @@
-package dev.apres.commons.exception;
+package dev.apres.scaffolding.exception;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.message.Message;
+import dev.apres.scaffolding.message.Message;
 
 /**
  * Parameterized runtime exception that can be thrown for branches of code that are not expected to be invoked. This can for instance be used as

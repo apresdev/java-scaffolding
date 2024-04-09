@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.generator;
+package dev.apres.scaffolding.rest.generator;
 
 public @interface DataOperations {
 

@@ -1,12 +1,12 @@
-package dev.apres.commons.property;
+package dev.apres.scaffolding.property;
 
 import java.util.List;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.property.Dictionary.DictionaryWriter;
-import dev.apres.commons.property.MapPropertyResolver.FlatOptions;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.property.Dictionary.DictionaryWriter;
+import dev.apres.scaffolding.property.MapPropertyResolver.FlatOptions;
+import dev.apres.scaffolding.util.Check;
 
 // internal utility to help deal with flat lists
 /* default */ final class FlatLists {

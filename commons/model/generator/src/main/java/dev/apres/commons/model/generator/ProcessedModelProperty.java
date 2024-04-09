@@ -1,17 +1,17 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyType;
-import dev.apres.commons.model.annotation.Model.Secret;
-import dev.apres.commons.model.annotation.Model.Transient;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.model.annotation.Model.Secret;
+import dev.apres.scaffolding.model.annotation.Model.Transient;
+import dev.apres.scaffolding.util.Check;
 
 // wrapper around a processed model property
 public class ProcessedModelProperty {

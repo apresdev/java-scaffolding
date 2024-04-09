@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.lang.annotation.Annotation;
 import java.util.Optional;
@@ -7,12 +7,12 @@ import javax.lang.model.element.ExecutableElement;
 
 import com.google.common.collect.ImmutableSet;
 
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model.Equals;
-import dev.apres.commons.model.annotation.Model.HashCode;
-import dev.apres.commons.model.annotation.Model.Ignore;
-import dev.apres.commons.model.annotation.Model.ToString;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model.Equals;
+import dev.apres.scaffolding.model.annotation.Model.HashCode;
+import dev.apres.scaffolding.model.annotation.Model.Ignore;
+import dev.apres.scaffolding.model.annotation.Model.ToString;
+import dev.apres.scaffolding.util.Check;
 
 // visitor to find all model property candidates, it creates a GeneratedModelProperty for each property
 /* default */ class ModelVisitor extends BaseModelVisitor<GeneratedModelMethod, GeneratedModel> {

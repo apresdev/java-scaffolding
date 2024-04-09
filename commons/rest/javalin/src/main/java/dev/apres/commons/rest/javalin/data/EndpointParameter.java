@@ -1,6 +1,6 @@
-package dev.apres.commons.rest.javalin.data;
+package dev.apres.scaffolding.rest.javalin.data;
 
-import dev.apres.commons.type.ValueType;
+import dev.apres.scaffolding.type.ValueType;
 
 public record EndpointParameter(ParameterType type, String name, ValueType value, boolean required) {
 

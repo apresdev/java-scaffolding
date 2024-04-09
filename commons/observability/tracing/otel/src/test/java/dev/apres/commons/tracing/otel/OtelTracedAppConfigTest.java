@@ -1,10 +1,10 @@
-package dev.apres.commons.tracing.otel;
+package dev.apres.scaffolding.tracing.otel;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.test.BaseTest;
 
 class OtelTracedAppConfigTest extends BaseTest {
 

@@ -1,9 +1,9 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class ManyPropertiesModelProcessorTest extends BaseModelProcessorTest {
 
@@ -15,10 +15,10 @@ class ManyPropertiesModelProcessorTest extends BaseModelProcessorTest {
   void testManyProperties(int n) {
     StringBuilder source = new StringBuilder(1024);
     source.append("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
-                  import dev.apres.commons.property.PropertyBasedObject;
+                  import dev.apres.scaffolding.model.annotation.Model;
+                  import dev.apres.scaffolding.property.PropertyBasedObject;
                   import javax.annotation.Nonnull;
 
                   @Model
@@ -34,8 +34,8 @@ class ManyPropertiesModelProcessorTest extends BaseModelProcessorTest {
     compile(source(source.toString())).compilesWithoutError()
         .withNoteCount(1)
         .withNoteContaining("""
-                            Writing generated class dev.apres.commons.model.generator.test._MyModel_Model \
-                            for dev.apres.commons.model.generator.test.MyModel""");
+                            Writing generated class dev.apres.scaffolding.model.generator.test._MyModel_Model \
+                            for dev.apres.scaffolding.model.generator.test.MyModel""");
   }
 
 }

@@ -1,8 +1,8 @@
-package dev.apres.commons.tracing.otel;
+package dev.apres.scaffolding.tracing.otel;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.tracing.TracedAppConfig;
+import dev.apres.scaffolding.tracing.TracedAppConfig;
 
 public interface OtelTracedAppConfig extends TracedAppConfig {
 

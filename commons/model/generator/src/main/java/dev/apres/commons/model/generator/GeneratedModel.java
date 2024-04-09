@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -17,16 +17,16 @@ import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.TypeSpec;
 import com.squareup.javapoet.TypeSpec.Builder;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.annotproc.RecursiveInterfaceVisitor;
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.PluralDictionary;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.annotproc.RecursiveInterfaceVisitor;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.PluralDictionary;
+import dev.apres.scaffolding.util.Check;
 
 // wrapper around a generated class by the processor
 @SuppressWarnings("PMD.GuardLogStatement")

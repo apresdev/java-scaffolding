@@ -1,10 +1,10 @@
-package dev.apres.commons.rest;
+package dev.apres.scaffolding.rest;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.test.BaseTest;
 
 class RestAppConfigTest extends BaseTest {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import javax.inject.Qualifier;
 import javax.inject.Singleton;
@@ -7,8 +7,8 @@ import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.version.Version;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.version.Version;
 
 @Module
 public interface ConfigModule {

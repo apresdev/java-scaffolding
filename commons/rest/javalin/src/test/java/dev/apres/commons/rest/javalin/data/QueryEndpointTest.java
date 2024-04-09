@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.javalin.data;
+package dev.apres.scaffolding.rest.javalin.data;
 
 import java.util.List;
 import java.util.function.Function;
@@ -18,27 +18,27 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.db.DbConfig;
-import dev.apres.commons.db.sql.SqlDbConnector;
-import dev.apres.commons.db.sql.SqlDbConnectorFactory;
-import dev.apres.commons.db.sql.SqlQuery;
-import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
-import dev.apres.commons.db.sql.SqlRecord;
-import dev.apres.commons.db.sql.SqlRecordBuilder;
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.io.InputStreamSupplier;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.rest.javalin.TestRest;
-import dev.apres.commons.rest.javalin.data.EndpointParameter.ParameterType;
-import dev.apres.commons.rest.javalin.data.QueryEndpoint.Type;
-import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import dev.apres.commons.serde.jackson.yaml.DaggerYamlSerdeTest_YamlComponent;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.ArrayType;
-import dev.apres.commons.type.SimpleType;
-import dev.apres.commons.util.Resources;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.db.DbConfig;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.SqlDbConnectorFactory;
+import dev.apres.scaffolding.db.sql.SqlQuery;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.db.sql.SqlRecord;
+import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.io.InputStreamSupplier;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.rest.javalin.TestRest;
+import dev.apres.scaffolding.rest.javalin.data.EndpointParameter.ParameterType;
+import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
+import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.scaffolding.serde.jackson.yaml.DaggerYamlSerdeTest_YamlComponent;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.util.Resources;
 
 class QueryEndpointTest extends BaseTest implements TestRest, TestWithJacksonPolymorphism {
 

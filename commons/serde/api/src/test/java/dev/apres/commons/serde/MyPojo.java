@@ -1,4 +1,4 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import java.time.ZonedDateTime;
 import java.util.Objects;

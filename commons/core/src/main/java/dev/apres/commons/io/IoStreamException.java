@@ -1,10 +1,10 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.exception.ParameterizedRuntimeException;
-import dev.apres.commons.message.Message;
+import dev.apres.scaffolding.exception.ParameterizedRuntimeException;
+import dev.apres.scaffolding.message.Message;
 
 public class IoStreamException extends ParameterizedRuntimeException {
 

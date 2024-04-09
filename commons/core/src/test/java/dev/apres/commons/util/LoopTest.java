@@ -1,4 +1,4 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -17,11 +17,11 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
-import dev.apres.commons.util.Loop.IterableOption;
-import dev.apres.commons.util.Loop.MapOption;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
+import dev.apres.scaffolding.util.Loop.IterableOption;
+import dev.apres.scaffolding.util.Loop.MapOption;
 
 class LoopTest extends BaseTest implements TestUtilities {
 

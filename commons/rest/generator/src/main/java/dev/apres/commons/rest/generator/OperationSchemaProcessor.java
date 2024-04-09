@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.generator;
+package dev.apres.scaffolding.rest.generator;
 
 import java.util.Collection;
 import java.util.List;
@@ -20,16 +20,16 @@ import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.TypeSpec;
 import io.swagger.v3.oas.models.media.Schema;
 
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.rest.generator.OpenApi.Implementation;
-import dev.apres.commons.rest.generator.OpenApi.Operation;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.rest.generator.OpenApi.Implementation;
+import dev.apres.scaffolding.rest.generator.OpenApi.Operation;
+import dev.apres.scaffolding.util.Check;
 
 // generates a Java model from a JSON schema
 /* default */
@@ -39,7 +39,7 @@ class OperationSchemaProcessor {
   private static final String SCHEMA_SUFFIX = "_Schema";
   private static final String RESPONSE_PATTERN = "_{}_{}Response" + SCHEMA_SUFFIX;
   private static final String PROPERTY_PATTERN = "_{}_{}_{}" + SCHEMA_SUFFIX;
-  private static final String SQL_RECORD = "dev.apres.commons.db.sql.SqlRecord";
+  private static final String SQL_RECORD = "dev.apres.scaffolding.db.sql.SqlRecord";
 
   private final ProcessorContext context;
 

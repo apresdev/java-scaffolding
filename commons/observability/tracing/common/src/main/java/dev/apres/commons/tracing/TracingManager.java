@@ -1,4 +1,4 @@
-package dev.apres.commons.tracing;
+package dev.apres.scaffolding.tracing;
 
 import javax.annotation.Nonnull;
 

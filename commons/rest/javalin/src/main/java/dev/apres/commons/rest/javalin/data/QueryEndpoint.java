@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.javalin.data;
+package dev.apres.scaffolding.rest.javalin.data;
 
 import java.util.List;
 import java.util.Map;
@@ -10,23 +10,23 @@ import com.google.common.collect.Maps;
 import com.google.re2j.Pattern;
 import io.javalin.http.Context;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.db.sql.SqlDbConnector;
-import dev.apres.commons.db.sql.SqlDbConnectorFactory;
-import dev.apres.commons.db.sql.SqlQuery;
-import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
-import dev.apres.commons.db.sql.SqlRecordBuilder;
-import dev.apres.commons.io.InputStreamSupplier;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.UserMessage;
-import dev.apres.commons.resolver.PatternReplacementResolver;
-import dev.apres.commons.resolver.Resolver;
-import dev.apres.commons.rest.javalin.data.DataResponse.ApiStatus;
-import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.jackson.yaml.YamlModule.Yaml;
-import dev.apres.commons.type.ArrayType;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.SqlDbConnectorFactory;
+import dev.apres.scaffolding.db.sql.SqlQuery;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
+import dev.apres.scaffolding.io.InputStreamSupplier;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.resolver.PatternReplacementResolver;
+import dev.apres.scaffolding.resolver.Resolver;
+import dev.apres.scaffolding.rest.javalin.data.DataResponse.ApiStatus;
+import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.util.Check;
 
 public abstract class QueryEndpoint {
 

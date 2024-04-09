@@ -1,4 +1,4 @@
-package dev.apres.commons.unit;
+package dev.apres.scaffolding.unit;
 
 import java.time.Duration;
 import java.time.temporal.ChronoField;
@@ -14,7 +14,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class DurationUnitTest extends BaseTest {
 

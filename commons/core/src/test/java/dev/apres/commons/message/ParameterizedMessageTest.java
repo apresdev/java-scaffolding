@@ -1,4 +1,4 @@
-package dev.apres.commons.message;
+package dev.apres.scaffolding.message;
 
 import java.util.Optional;
 import java.util.function.Supplier;

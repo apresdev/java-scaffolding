@@ -5,13 +5,13 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>dev.apres.commons</groupId>
+    <groupId>dev.apres.scaffolding</groupId>
     <artifactId>serde.jackson</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>serde.jackson.json</artifactId>
-  <name>Java Commons - Serde - Jackson - JSON</name>
+  <name>Java Scaffolding - Serde - Jackson - JSON</name>
 
   <dependencies>
     <dependency>

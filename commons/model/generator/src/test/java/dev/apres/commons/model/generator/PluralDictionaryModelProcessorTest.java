@@ -1,8 +1,8 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
 
@@ -11,9 +11,9 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
     String expected = generatedSource(true, PUBLIC, SAME, "\"child:children\", \"person:people\"", SECRET);
     compileSimple(Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
         import javax.annotation.Nonnull;
 
         @Model
@@ -35,7 +35,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#children", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -43,10 +43,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImportsWithList(), modelAnnotations(true, SAME, "\"child:children\"", SECRET, true));
     compileSimple(Messages.format("""
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
                                   import java.util.List;
-                                  import dev.apres.commons.model.annotation.Model;
+                                  import dev.apres.scaffolding.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model
@@ -67,7 +67,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#children", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -75,10 +75,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImportsWithList(), modelAnnotations(true, SAME, "\"child:children\", \"person:people\"", SECRET, true));
     compileSimple(Messages.format("""
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
                                   import java.util.List;
-                                  import dev.apres.commons.model.annotation.Model;
+                                  import dev.apres.scaffolding.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model
@@ -100,7 +100,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#children", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -108,10 +108,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         }
         """, packageAndImportsWithList(), modelAnnotations(true, SAME, "\"person:people\", \"child:children\"", SECRET, true));
     compileSimple(Messages.format("""
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
                                   import java.util.List;
-                                  import dev.apres.commons.model.annotation.Model;
+                                  import dev.apres.scaffolding.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model
@@ -127,10 +127,10 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
   @Test
   void testPackagePluralDictionary() throws Exception {
     String source = """
-                    package dev.apres.commons.model.generator.test;
+                    package dev.apres.scaffolding.model.generator.test;
 
                     import java.util.List;
-                    import dev.apres.commons.model.annotation.Model;
+                    import dev.apres.scaffolding.model.annotation.Model;
                     import javax.annotation.Nonnull;
 
                     @Model
@@ -148,7 +148,7 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#children", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#children", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           @JsonAlias({ "child" })
@@ -163,9 +163,9 @@ class PluralDictionaryModelProcessorTest extends BaseModelProcessorTest {
             "package-info",
             """
             @Model.PluralDictionary({ "person:people", "man:men", "woman:women" })
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
             """
         ),
         source(source)

@@ -1,9 +1,9 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.db.DbConfig;
-import dev.apres.commons.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.DbConfig;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
 
 /**
  * Provides a {@link SqlDbConnector} implementation for a given config.

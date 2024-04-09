@@ -1,10 +1,10 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import javax.tools.JavaFileObject;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
 
@@ -48,9 +48,9 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
     JavaFileObject impl = javaFile(
         "MyImpl",
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
         import javax.annotation.Nonnull;
 
         @Model(typeIdentifier = "impl")
@@ -69,13 +69,13 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
             """
             {}
 
-            @Generated({ "dev.apres.commons.model.generator.test.MyImpl", "dev.apres.commons.model.generator.ModelProcessor" })
+            @Generated({ "dev.apres.scaffolding.model.generator.test.MyImpl", "dev.apres.scaffolding.model.generator.ModelProcessor" })
             {}
             {}
             @JsonSerialize
             abstract class _MyImpl_Model implements MyImpl {
               @Override
-              @Generated({ "dev.apres.commons.model.generator.test.MyImpl#str", "dev.apres.commons.model.generator.ModelProcessor" })
+              @Generated({ "dev.apres.scaffolding.model.generator.test.MyImpl#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
               @Nonnull
               @JsonProperty("str")
               public abstract String str();
@@ -87,8 +87,8 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
         .compilesWithoutError()
         .withWarningCount(3)
         .withWarningContaining("""
-                               Polymorphic type identifier specified for dev.apres.commons.model.generator.test.MyImpl, \
-                               but it doesn't implement any class annotated with dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo""")
+                               Polymorphic type identifier specified for dev.apres.scaffolding.model.generator.test.MyImpl, \
+                               but it doesn't implement any class annotated with dev.apres.scaffolding.serde.jackson.polymorphism.JacksonTypeInfo""")
         .and()
         .withNoteCount(1)
         .and()
@@ -102,9 +102,9 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
     JavaFileObject impl = javaFile(
         "MyImpl",
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model(typeIdentifier = "impl")
         interface MyImpl extends MyContract1, MyContract2 {}
@@ -126,9 +126,9 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
     JavaFileObject contract1 = javaFile(
         "MyContract1",
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
+        import dev.apres.scaffolding.serde.jackson.polymorphism.JacksonTypeInfo;
         import javax.annotation.Nonnull;
 
         @JacksonTypeInfo
@@ -142,7 +142,7 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
     JavaFileObject contract3 = javaFile(
         "MyContract3",
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
 
@@ -152,7 +152,7 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
     JavaFileObject nonPolymorphicContract = javaFile(
         "MyContract4",
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
 
@@ -162,9 +162,9 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
     JavaFileObject impl = javaFile(
         "MyImpl",
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model(typeIdentifier = "impl")
         interface MyImpl extends MyContract1, MyContract3, MyContract4 {}
@@ -183,9 +183,9 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
 
   private String contract(String name) {
     return Messages.format("""
-                           package dev.apres.commons.model.generator.test;
+                           package dev.apres.scaffolding.model.generator.test;
 
-                           import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
+                           import dev.apres.scaffolding.serde.jackson.polymorphism.JacksonTypeInfo;
                            import javax.annotation.Nonnull;
 
                            @JacksonTypeInfo
@@ -202,9 +202,9 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
 
   private String modelInterface(String typeIdentifier, int impl) {
     return Messages.format("""
-                           package dev.apres.commons.model.generator.test;
+                           package dev.apres.scaffolding.model.generator.test;
 
-                           import dev.apres.commons.model.annotation.Model;
+                           import dev.apres.scaffolding.model.annotation.Model;
 
                            @Model(typeIdentifier = "{}")
                            interface MyImpl{} extends MyContract {}
@@ -216,13 +216,13 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
         """
         {}
 
-        @Generated({ "dev.apres.commons.model.generator.test.MyImpl{}", "dev.apres.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.scaffolding.model.generator.test.MyImpl{}", "dev.apres.scaffolding.model.generator.ModelProcessor" })
         {}
         {}
         @JsonSerialize
         abstract class _MyImpl{}_Model implements MyImpl{} {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyContract#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyContract#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
@@ -233,15 +233,15 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
   private String daggerModule(int impl) {
     return Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import dagger.Module;
         import dagger.Provides;
         import dagger.multibindings.IntoSet;
-        import dev.apres.commons.serde.polymorphism.PolymorphicBinding;
+        import dev.apres.scaffolding.serde.polymorphism.PolymorphicBinding;
         import javax.annotation.processing.Generated;
 
-        @Generated({ "dev.apres.commons.model.generator.test.MyImpl{}", "dev.apres.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.scaffolding.model.generator.test.MyImpl{}", "dev.apres.scaffolding.model.generator.ModelProcessor" })
         @Module
         public interface _MyImpl{}_Module {
 
@@ -261,19 +261,19 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
         """
         {}
 
-        @Generated({ "dev.apres.commons.model.generator.test.MyImpl", "dev.apres.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.scaffolding.model.generator.test.MyImpl", "dev.apres.scaffolding.model.generator.ModelProcessor" })
         {}
         {}
         @JsonSerialize
         abstract class _MyImpl_Model implements MyImpl {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyContract1#str1", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyContract1#str1", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str1")
           public abstract String str1();
 
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyContract2#str2", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyContract2#str2", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str2")
           public abstract String str2();
@@ -283,15 +283,15 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
 
   private String multipleContractsModule() {
     return """
-           package dev.apres.commons.model.generator.test;
+           package dev.apres.scaffolding.model.generator.test;
 
            import dagger.Module;
            import dagger.Provides;
            import dagger.multibindings.IntoSet;
-           import dev.apres.commons.serde.polymorphism.PolymorphicBinding;
+           import dev.apres.scaffolding.serde.polymorphism.PolymorphicBinding;
            import javax.annotation.processing.Generated;
 
-           @Generated({ "dev.apres.commons.model.generator.test.MyImpl", "dev.apres.commons.model.generator.ModelProcessor" })
+           @Generated({ "dev.apres.scaffolding.model.generator.test.MyImpl", "dev.apres.scaffolding.model.generator.ModelProcessor" })
            @Module
            public interface _MyImpl_Module {
 

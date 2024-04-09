@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,21 +15,21 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import dev.apres.commons.config.ConfigurationException;
-import dev.apres.commons.config.manager.TestInheritedAppConfig.TestInheritedConfig;
-import dev.apres.commons.date.Dates;
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.jackson.DefaultJacksonModule;
-import dev.apres.commons.serde.jackson.converter.JacksonConverterModule;
-import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import dev.apres.commons.serde.jackson.yaml.YamlModule;
-import dev.apres.commons.serde.jackson.yaml.YamlModule.Yaml;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.config.ConfigurationException;
+import dev.apres.scaffolding.config.manager.TestInheritedAppConfig.TestInheritedConfig;
+import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
+import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
+import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.scaffolding.serde.jackson.yaml.YamlModule;
+import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 

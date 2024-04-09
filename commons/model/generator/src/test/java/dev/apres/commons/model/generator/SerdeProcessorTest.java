@@ -1,6 +1,6 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
 
 class SerdeProcessorTest extends BaseTest implements TestUtilities {}

@@ -1,4 +1,4 @@
-package dev.apres.commons.range;
+package dev.apres.scaffolding.range;
 
 import java.util.Comparator;
 import java.util.List;
@@ -7,14 +7,14 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.Splitter;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.flags.Flags;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.range.Range.Inclusion;
-import dev.apres.commons.type.TypeException;
-import dev.apres.commons.type.ValueAndType;
-import dev.apres.commons.type.ValueType;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.flags.Flags;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.range.Range.Inclusion;
+import dev.apres.scaffolding.type.TypeException;
+import dev.apres.scaffolding.type.ValueAndType;
+import dev.apres.scaffolding.type.ValueType;
+import dev.apres.scaffolding.util.Check;
 
 public final class Ranges {
 

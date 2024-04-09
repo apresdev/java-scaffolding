@@ -1,4 +1,4 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.util.Iterator;
 import java.util.List;
@@ -8,7 +8,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class CloseableIteratorTest extends BaseTest {
 

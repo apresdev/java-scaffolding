@@ -1,4 +1,4 @@
-package dev.apres.commons.monitoring;
+package dev.apres.scaffolding.monitoring;
 
 import java.util.List;
 import java.util.Set;
@@ -21,12 +21,12 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.monitoring.MonitoringConfig.JvmMonitoringConfig;
-import dev.apres.commons.monitoring.MonitoringConfig.SystemMonitoringConfig;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.monitoring.MonitoringConfig.JvmMonitoringConfig;
+import dev.apres.scaffolding.monitoring.MonitoringConfig.SystemMonitoringConfig;
+import dev.apres.scaffolding.test.BaseTest;
 
 class MicrometerMonitoringManagerTest extends BaseTest {
 

@@ -1,13 +1,13 @@
-package dev.apres.commons.serde.polymorphism;
+package dev.apres.scaffolding.serde.polymorphism;
 
 import javax.annotation.Nonnull;
 
 import org.immutables.value.Value;
 import org.immutables.value.Value.Immutable;
 
-import dev.apres.commons.immutable.ModelStyle;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.immutable.ModelStyle;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 /**
  * Binds an implementation type to a contract (an interface) and a serialization type identifier, so that the right implementation can be discovered

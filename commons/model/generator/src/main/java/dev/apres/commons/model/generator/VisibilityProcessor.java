@@ -1,9 +1,9 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import javax.annotation.Nonnull;
 import javax.lang.model.element.Modifier;
 
-import dev.apres.commons.model.annotation.Model.Visibility;
+import dev.apres.scaffolding.model.annotation.Model.Visibility;
 
 // internal processor to set the visibility of the generated type
 /* default */ final class VisibilityProcessor implements DelegateTypeProcessor {

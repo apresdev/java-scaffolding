@@ -1,4 +1,4 @@
-package dev.apres.commons.app.cli;
+package dev.apres.scaffolding.app.cli;
 
 import java.util.concurrent.Callable;
 

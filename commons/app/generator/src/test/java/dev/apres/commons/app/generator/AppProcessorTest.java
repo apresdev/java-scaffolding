@@ -1,4 +1,4 @@
-package dev.apres.commons.app.generator;
+package dev.apres.scaffolding.app.generator;
 
 import java.util.List;
 import javax.tools.JavaFileObject;
@@ -6,9 +6,9 @@ import javax.tools.JavaFileObject;
 import com.google.testing.compile.CompileTester;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.generator.annotproc.TestAnnotationProcessor;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.generator.annotproc.TestAnnotationProcessor;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.test.BaseTest;
 
 class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
@@ -17,9 +17,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(javaFile(
         "MyAppComponent",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.app.bootstrap.App;
+        import dev.apres.scaffolding.app.bootstrap.App;
 
         @App
         class MyAppComponent {}
@@ -27,7 +27,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     ))
         .failsToCompile()
         .withErrorContaining("App components must be declared as an interface, can't process: "
-                             + "dev.apres.commons.app.generator.test.MyAppComponent");
+                             + "dev.apres.scaffolding.app.generator.test.MyAppComponent");
   }
 
   @Test
@@ -35,9 +35,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(javaFile(
         "MyConfig",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.app.bootstrap.App;
+        import dev.apres.scaffolding.app.bootstrap.App;
 
         @App.Config
         class MyConfig extends AppConfig {}
@@ -45,7 +45,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     ))
         .failsToCompile()
         .withErrorContaining("App Configs must be declared as an interface extending AppConfig, can't process: "
-                             + "dev.apres.commons.app.generator.test.MyConfig");
+                             + "dev.apres.scaffolding.app.generator.test.MyConfig");
   }
 
   @Test
@@ -53,9 +53,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(javaFile(
         "MyConfig",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.app.bootstrap.App;
+        import dev.apres.scaffolding.app.bootstrap.App;
 
         @App.Config
         interface MyConfig {}
@@ -63,7 +63,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     ))
         .failsToCompile()
         .withErrorContaining("App Configs must be declared as an interface extending AppConfig, can't process: "
-                             + "dev.apres.commons.app.generator.test.MyConfig");
+                             + "dev.apres.scaffolding.app.generator.test.MyConfig");
   }
 
   @Test
@@ -72,7 +72,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyModule",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             interface MyModule {}
             """
@@ -80,9 +80,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyAppComponent",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
+            import dev.apres.scaffolding.app.bootstrap.App;
 
             @App(modules = { MyModule.class })
             interface MyAppComponent {}
@@ -90,7 +90,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         )
     )
         .failsToCompile()
-        .withErrorContaining("dev.apres.commons.app.generator.test.MyModule is not annotated with dagger.Module");
+        .withErrorContaining("dev.apres.scaffolding.app.generator.test.MyModule is not annotated with dagger.Module");
   }
 
   @Test
@@ -98,9 +98,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(javaFile(
         "MyAppComponent",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.app.bootstrap.App;
+        import dev.apres.scaffolding.app.bootstrap.App;
 
         @App
         interface MyAppComponent {}
@@ -111,11 +111,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyAppComponent_App",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Component;
-            import dev.apres.commons.app.bootstrap.BootstrapComponent;
-            import dev.apres.commons.app.bootstrap.BootstrapModule;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
             import javax.inject.Singleton;
 
             @Singleton
@@ -130,9 +130,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(javaFile(
         "MyAppComponent",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.app.bootstrap.App;
+        import dev.apres.scaffolding.app.bootstrap.App;
 
         @App
         interface MyAppComponent {
@@ -150,11 +150,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyAppComponent_App",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Component;
-            import dev.apres.commons.app.bootstrap.BootstrapComponent;
-            import dev.apres.commons.app.bootstrap.BootstrapModule;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
             import javax.inject.Singleton;
 
             @Singleton
@@ -174,9 +174,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(javaFile(
         "MyAppComponent",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.app.bootstrap.App;
+        import dev.apres.scaffolding.app.bootstrap.App;
 
         @App
         interface MyAppComponent {
@@ -191,11 +191,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyAppComponent_App",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Component;
-            import dev.apres.commons.app.bootstrap.BootstrapComponent;
-            import dev.apres.commons.app.bootstrap.BootstrapModule;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
             import javax.inject.Singleton;
 
             @Singleton
@@ -212,9 +212,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(javaFile(
         "MyAppComponent",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.app.bootstrap.App;
+        import dev.apres.scaffolding.app.bootstrap.App;
 
         @App
         public interface MyAppComponent {}
@@ -225,11 +225,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyAppComponent_App",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Component;
-            import dev.apres.commons.app.bootstrap.BootstrapComponent;
-            import dev.apres.commons.app.bootstrap.BootstrapModule;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
             import javax.inject.Singleton;
 
             @Singleton
@@ -247,9 +247,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyAppComponent",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
+            import dev.apres.scaffolding.app.bootstrap.App;
 
             @App(modules = { MyModule1.class, MyModule2.class })
             interface MyAppComponent {}
@@ -261,11 +261,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyAppComponent_App",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Component;
-            import dev.apres.commons.app.bootstrap.BootstrapComponent;
-            import dev.apres.commons.app.bootstrap.BootstrapModule;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
             import javax.inject.Singleton;
 
             @Singleton
@@ -282,9 +282,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyAppComponent",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
+            import dev.apres.scaffolding.app.bootstrap.App;
 
             @App(config = MyConfig.class)
             interface MyAppComponent {}
@@ -297,11 +297,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
             javaFile(
                 "_MyAppComponent_App",
                 """
-                package dev.apres.commons.app.generator.test;
+                package dev.apres.scaffolding.app.generator.test;
 
                 import dagger.Component;
-                import dev.apres.commons.app.bootstrap.BootstrapComponent;
-                import dev.apres.commons.app.bootstrap.BootstrapModule;
+                import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+                import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
                 import javax.inject.Singleton;
 
                 @Singleton
@@ -322,9 +322,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyAppComponent",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
+            import dev.apres.scaffolding.app.bootstrap.App;
 
             @App(modules = { MyModule1.class, MyModule2.class })
             interface MyAppComponent {}
@@ -336,11 +336,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyAppComponent_App",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Component;
-            import dev.apres.commons.app.bootstrap.BootstrapComponent;
-            import dev.apres.commons.app.bootstrap.BootstrapModule;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+            import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
             import javax.inject.Singleton;
 
             @Singleton
@@ -356,10 +356,10 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
-            import dev.apres.commons.config.AppConfig;
+            import dev.apres.scaffolding.app.bootstrap.App;
+            import dev.apres.scaffolding.config.AppConfig;
 
             @App.Config
             interface MyConfig extends AppConfig {}
@@ -377,10 +377,10 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
-            import dev.apres.commons.config.AppConfig;
+            import dev.apres.scaffolding.app.bootstrap.App;
+            import dev.apres.scaffolding.config.AppConfig;
 
             @App.Config
             interface MyConfig extends AppConfig {}
@@ -389,9 +389,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyAppComponent",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
+            import dev.apres.scaffolding.app.bootstrap.App;
 
             @App(config = MyConfig.class)
             interface MyAppComponent {}
@@ -405,11 +405,11 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
             javaFile(
                 "_MyAppComponent_App",
                 """
-                package dev.apres.commons.app.generator.test;
+                package dev.apres.scaffolding.app.generator.test;
 
                 import dagger.Component;
-                import dev.apres.commons.app.bootstrap.BootstrapComponent;
-                import dev.apres.commons.app.bootstrap.BootstrapModule;
+                import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+                import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
                 import javax.inject.Singleton;
 
                 @Singleton
@@ -427,9 +427,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "ChildConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface ChildConfig extends Config {}
             """
@@ -437,9 +437,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "ParentConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface ParentConfig extends Config {
               ChildConfig child();
@@ -449,7 +449,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "OtherConfig1",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             interface OtherConfig1 extends ParentConfig {}
             """
@@ -457,9 +457,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "OtherConfig2",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface OtherConfig2 extends Config {
               OtherConfig3 other3();
@@ -469,9 +469,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "OtherConfig3",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface OtherConfig3 extends Config {}
             """
@@ -479,10 +479,10 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
-            import dev.apres.commons.config.AppConfig;
+            import dev.apres.scaffolding.app.bootstrap.App;
+            import dev.apres.scaffolding.config.AppConfig;
 
             @App.Config
             interface MyConfig extends AppConfig {
@@ -498,12 +498,12 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyConfig_Module",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Module;
             import dagger.Provides;
-            import dev.apres.commons.config.AppConfig;
-            import dev.apres.commons.config.manager.ConfigManager;
+            import dev.apres.scaffolding.config.AppConfig;
+            import dev.apres.scaffolding.config.manager.ConfigManager;
             import java.lang.Class;
             import javax.inject.Singleton;
 
@@ -557,9 +557,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "RecursiveConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface RecursiveConfig extends Config {
               RecursiveConfig parent();
@@ -569,10 +569,10 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
-            import dev.apres.commons.config.AppConfig;
+            import dev.apres.scaffolding.app.bootstrap.App;
+            import dev.apres.scaffolding.config.AppConfig;
 
             @App.Config
             interface MyConfig extends AppConfig {
@@ -586,12 +586,12 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyConfig_Module",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Module;
             import dagger.Provides;
-            import dev.apres.commons.config.AppConfig;
-            import dev.apres.commons.config.manager.ConfigManager;
+            import dev.apres.scaffolding.config.AppConfig;
+            import dev.apres.scaffolding.config.manager.ConfigManager;
             import java.lang.Class;
             import javax.inject.Singleton;
 
@@ -627,9 +627,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "OtherConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface OtherConfig extends Config {}
             """
@@ -637,10 +637,10 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
-            import dev.apres.commons.config.AppConfig;
+            import dev.apres.scaffolding.app.bootstrap.App;
+            import dev.apres.scaffolding.config.AppConfig;
 
             @App.Config
             interface MyConfig extends AppConfig {
@@ -652,7 +652,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     )
         .failsToCompile()
         .withErrorContaining(
-            "Config type 'dev.apres.commons.app.generator.test.OtherConfig' already provided, add @Qualifier annotations to distinguish them");
+            "Config type 'dev.apres.scaffolding.app.generator.test.OtherConfig' already provided, add @Qualifier annotations to distinguish them");
   }
 
   @Test
@@ -661,9 +661,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "OtherConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface OtherConfig extends Config {}
             """
@@ -671,10 +671,10 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
-            import dev.apres.commons.config.AppConfig;
+            import dev.apres.scaffolding.app.bootstrap.App;
+            import dev.apres.scaffolding.config.AppConfig;
             import javax.inject.Qualifier;
 
             @App.Config
@@ -700,12 +700,12 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyConfig_Module",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Module;
             import dagger.Provides;
-            import dev.apres.commons.config.AppConfig;
-            import dev.apres.commons.config.manager.ConfigManager;
+            import dev.apres.scaffolding.config.AppConfig;
+            import dev.apres.scaffolding.config.manager.ConfigManager;
             import java.lang.Class;
             import javax.inject.Singleton;
 
@@ -756,9 +756,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "OtherConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface OtherConfig extends Config {}
             """
@@ -766,9 +766,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "GenericConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.Config;
+            import dev.apres.scaffolding.config.Config;
 
             interface GenericConfig extends Config {
 
@@ -780,7 +780,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "SpecificConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             interface SpecificConfig extends GenericConfig {}
             """
@@ -788,9 +788,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "ParentConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.config.AppConfig;
+            import dev.apres.scaffolding.config.AppConfig;
 
             interface ParentConfig extends AppConfig {
 
@@ -802,7 +802,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "CustomConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             interface CustomConfig extends ParentConfig {
 
@@ -815,9 +815,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         javaFile(
             "MyConfig",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
-            import dev.apres.commons.app.bootstrap.App;
+            import dev.apres.scaffolding.app.bootstrap.App;
 
             @App.Config
             interface MyConfig extends CustomConfig {}
@@ -829,12 +829,12 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .generatesSources(javaFile(
             "_MyConfig_Module",
             """
-            package dev.apres.commons.app.generator.test;
+            package dev.apres.scaffolding.app.generator.test;
 
             import dagger.Module;
             import dagger.Provides;
-            import dev.apres.commons.config.AppConfig;
-            import dev.apres.commons.config.manager.ConfigManager;
+            import dev.apres.scaffolding.config.AppConfig;
+            import dev.apres.scaffolding.config.manager.ConfigManager;
             import java.lang.Class;
             import javax.inject.Singleton;
 
@@ -888,7 +888,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     return javaFile(
         "MyModule" + n,
         Messages.format("""
-                        package dev.apres.commons.app.generator.test;
+                        package dev.apres.scaffolding.app.generator.test;
 
                         import dagger.Module;
 
@@ -902,9 +902,9 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     return javaFile(
         "MyConfig",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
-        import dev.apres.commons.config.AppConfig;
+        import dev.apres.scaffolding.config.AppConfig;
 
         interface MyConfig extends AppConfig {}
         """
@@ -915,12 +915,12 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
     return javaFile(
         "_MyConfig_Module",
         """
-        package dev.apres.commons.app.generator.test;
+        package dev.apres.scaffolding.app.generator.test;
 
         import dagger.Module;
         import dagger.Provides;
-        import dev.apres.commons.config.AppConfig;
-        import dev.apres.commons.config.manager.ConfigManager;
+        import dev.apres.scaffolding.config.AppConfig;
+        import dev.apres.scaffolding.config.manager.ConfigManager;
         import java.lang.Class;
         import javax.inject.Singleton;
 

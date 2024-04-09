@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -6,11 +6,11 @@ import java.util.Map.Entry;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 
-import dev.apres.commons.config.Config;
-import dev.apres.commons.config.common.InheritedConfig;
-import dev.apres.commons.merge.MergeStrategy;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.config.Config;
+import dev.apres.scaffolding.config.common.InheritedConfig;
+import dev.apres.scaffolding.merge.MergeStrategy;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 /* default */ class InheritedConfigResolver {
 

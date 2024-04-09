@@ -1,4 +1,4 @@
-package dev.apres.commons.tracing.otel;
+package dev.apres.scaffolding.tracing.otel;
 
 import java.util.Set;
 import javax.annotation.Nonnull;
@@ -16,10 +16,10 @@ import io.opentelemetry.sdk.trace.SpanProcessor;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
 import io.opentelemetry.semconv.ResourceAttributes;
 
-import dev.apres.commons.lifecycle.Terminable;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.tracing.otel.OtelTracingConfig.OtelConfig;
+import dev.apres.scaffolding.lifecycle.Terminable;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.tracing.otel.OtelTracingConfig.OtelConfig;
 
 @Singleton
 /* default */ class DefaultOpenTelemetryConfigurator implements OpenTelemetryConfigurator, Terminable {

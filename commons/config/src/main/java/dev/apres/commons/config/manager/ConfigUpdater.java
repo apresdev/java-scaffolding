@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.util.List;
 import java.util.Map.Entry;
@@ -6,15 +6,15 @@ import java.util.Objects;
 
 import com.google.common.collect.Lists;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.Config;
-import dev.apres.commons.config.ConfigChangedEvent;
-import dev.apres.commons.config.ConfigurationException;
-import dev.apres.commons.config.common.SystemConfig;
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.property.Property;
-import dev.apres.commons.pubsub.NotifyOnChangedValuePublisher;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.Config;
+import dev.apres.scaffolding.config.ConfigChangedEvent;
+import dev.apres.scaffolding.config.ConfigurationException;
+import dev.apres.scaffolding.config.common.SystemConfig;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.property.Property;
+import dev.apres.scaffolding.pubsub.NotifyOnChangedValuePublisher;
 
 /* default */ class ConfigUpdater {
 

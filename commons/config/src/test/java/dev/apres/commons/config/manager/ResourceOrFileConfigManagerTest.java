@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.AfterEach;
@@ -8,15 +8,15 @@ import org.mockito.Mock;
 import org.mockito.MockedConstruction;
 import org.mockito.stubbing.Answer;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.EmptyAppConfig;
-import dev.apres.commons.config._EmptyAppConfig;
-import dev.apres.commons.config.common._SystemConfig;
-import dev.apres.commons.property.Property;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.version.Version;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.EmptyAppConfig;
+import dev.apres.scaffolding.config._EmptyAppConfig;
+import dev.apres.scaffolding.config.common._SystemConfig;
+import dev.apres.scaffolding.property.Property;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.version.Version;
 
 class ResourceOrFileConfigManagerTest extends BaseTest {
 

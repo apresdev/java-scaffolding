@@ -1,10 +1,10 @@
-package dev.apres.commons.serde.jackson;
+package dev.apres.scaffolding.serde.jackson;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import org.immutables.value.Value.Immutable;
 
-import dev.apres.commons.immutable.ModelStyle;
-import dev.apres.commons.serde.MyImmutable;
+import dev.apres.scaffolding.immutable.ModelStyle;
+import dev.apres.scaffolding.serde.MyImmutable;
 
 @Immutable
 @JsonSerialize

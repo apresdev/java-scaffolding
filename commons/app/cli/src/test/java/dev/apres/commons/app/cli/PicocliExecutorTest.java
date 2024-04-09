@@ -1,4 +1,4 @@
-package dev.apres.commons.app.cli;
+package dev.apres.scaffolding.app.cli;
 
 import java.io.IOException;
 
@@ -13,8 +13,8 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.IFactory;
 import picocli.CommandLine.Option;
 
-import dev.apres.commons.app.cli.PicocliExecutor.LogWriter;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.app.cli.PicocliExecutor.LogWriter;
+import dev.apres.scaffolding.test.BaseTest;
 
 class PicocliExecutorTest extends BaseTest {
 

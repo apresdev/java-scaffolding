@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.generator;
+package dev.apres.scaffolding.rest.generator;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -19,14 +19,14 @@ import com.squareup.javapoet.TypeName;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.parameters.Parameter;
 
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.rest.generator.OpenApi.Operation;
-import dev.apres.commons.type.ArrayType;
-import dev.apres.commons.type.DateType;
-import dev.apres.commons.type.NumberType;
-import dev.apres.commons.type.SimpleType;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.rest.generator.OpenApi.Operation;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.DateType;
+import dev.apres.scaffolding.type.NumberType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.util.Check;
 
 @SuppressWarnings("PMD.UseConcurrentHashMap")
 /* default */ final class JsonSchemaToJava {

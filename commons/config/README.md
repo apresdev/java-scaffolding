@@ -3,12 +3,12 @@
 This module provides base configuration model objects and logic to load them from configuration files so that they can be injected where needed as
 Java model objects, without ever needing to reference a property by its name, which can be error-prone and annoying.
 
-Applications should define a top-level [`AppConfig`](src/main/java/dev/apres/commons/config/AppConfig.java), with all the configuration needed, which
+Applications should define a top-level [`AppConfig`](src/main/java/dev.apres.scaffolding/config/AppConfig.java), with all the configuration needed, which
 can be as simple or as complex as needed. The top-level configuration may have properties that are themselves nested
-[`Config`](src/main/java/dev/apres/commons/config/Config.java) model objects.
+[`Config`](src/main/java/dev.apres.scaffolding/config/Config.java) model objects.
 
-Then by adding the [`ConfigModule`](src/main/java/dev/apres/commons/config/manager/ConfigModule.java) to the Dagger graph, invoking `config()` on
-the [`ConfigManager`](src/main/java/dev/apres/commons/config/manager/ConfigManager.java) will provide the top-level configuration model object
+Then by adding the [`ConfigModule`](src/main/java/dev.apres.scaffolding/config/manager/ConfigModule.java) to the Dagger graph, invoking `config()` on
+the [`ConfigManager`](src/main/java/dev.apres.scaffolding/config/manager/ConfigManager.java) will provide the top-level configuration model object
 deserialized from the `config.yaml` file.
 
 The configuration file name can be controlled with the `ast.config` system property. There can also be "override" configuration files specified as a
@@ -43,7 +43,7 @@ The base `Config` model object doesn't define any properties, however it extends
 
 * `PropertyBasedObject`, meaning that any property can be accessed by its name, provided that implementation use the `@Model` annotation
 * `Publisher`, meaning that services can subscribe to changes to the configuration. When modifying the config through `ConfigManager#update`, a
-  [`ConfigChangedEvent`](src/main/java/dev/apres/commons/config/ConfigChangedEvent.java) will be published to all subscribers with the new
+  [`ConfigChangedEvent`](src/main/java/dev.apres.scaffolding/config/ConfigChangedEvent.java) will be published to all subscribers with the new
   configuration object, and the list of properties that were updated
 
 The `AppConfig`, expects a few properties that all applications should define:

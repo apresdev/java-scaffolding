@@ -1,4 +1,4 @@
-package dev.apres.commons.monitoring;
+package dev.apres.scaffolding.monitoring;
 
 import java.util.List;
 import java.util.Set;
@@ -12,11 +12,11 @@ import io.micrometer.core.instrument.Metrics;
 import io.micrometer.core.instrument.Tag;
 import io.micrometer.core.instrument.composite.CompositeMeterRegistry;
 
-import dev.apres.commons.lifecycle.Terminable;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.lifecycle.Terminable;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.util.Loop;
 
 @Singleton
 /* default */ class MicrometerMonitoringManager extends LogAwareSingleton implements MonitoringManager, Terminable {

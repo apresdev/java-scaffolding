@@ -1,4 +1,4 @@
 @ModelStyle
-package dev.apres.commons.message;
+package dev.apres.scaffolding.message;
 
-import dev.apres.commons.immutable.ModelStyle;
+import dev.apres.scaffolding.immutable.ModelStyle;

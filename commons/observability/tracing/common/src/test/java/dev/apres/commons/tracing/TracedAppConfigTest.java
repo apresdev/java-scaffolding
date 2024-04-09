@@ -1,10 +1,10 @@
-package dev.apres.commons.tracing;
+package dev.apres.scaffolding.tracing;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.test.BaseTest;
 
 class TracedAppConfigTest extends BaseTest {
 

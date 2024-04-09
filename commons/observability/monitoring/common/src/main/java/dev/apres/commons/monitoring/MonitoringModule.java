@@ -1,4 +1,4 @@
-package dev.apres.commons.monitoring;
+package dev.apres.scaffolding.monitoring;
 
 import java.util.Set;
 

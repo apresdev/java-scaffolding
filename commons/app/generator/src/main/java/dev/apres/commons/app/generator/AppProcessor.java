@@ -1,4 +1,4 @@
-package dev.apres.commons.app.generator;
+package dev.apres.scaffolding.app.generator;
 
 import java.util.Collection;
 import java.util.Set;
@@ -17,15 +17,15 @@ import com.google.auto.service.AutoService;
 import com.google.common.collect.Sets;
 import com.squareup.javapoet.ClassName;
 
-import dev.apres.commons.app.bootstrap.App;
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.app.bootstrap.App;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.SimpleMessage;
 
-@SupportedAnnotationTypes({ "dev.apres.commons.app.bootstrap.App", "dev.apres.commons.app.bootstrap.App.Config" })
+@SupportedAnnotationTypes({ "dev.apres.scaffolding.app.bootstrap.App", "dev.apres.scaffolding.app.bootstrap.App.Config" })
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 @AutoService(Processor.class)
 @SuppressWarnings("PMD.GuardLogStatement")

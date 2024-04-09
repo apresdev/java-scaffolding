@@ -1,4 +1,4 @@
-package dev.apres.commons.tracing.otel;
+package dev.apres.scaffolding.tracing.otel;
 
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.sdk.OpenTelemetrySdk;

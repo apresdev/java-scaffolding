@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.java;
+package dev.apres.scaffolding.generator.java;
 
 import java.lang.annotation.Annotation;
 import javax.annotation.Nonnull;

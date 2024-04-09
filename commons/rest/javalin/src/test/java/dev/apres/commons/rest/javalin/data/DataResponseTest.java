@@ -1,11 +1,11 @@
-package dev.apres.commons.rest.javalin.data;
+package dev.apres.scaffolding.rest.javalin.data;
 
 import java.util.List;
 
-import dev.apres.commons.model.annotation.TestGeneratedModelObject;
-import dev.apres.commons.rest.javalin.data.DataResponse.ApiStatus;
-import dev.apres.commons.serde.jackson.yaml.TestYamlSerializable;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
+import dev.apres.scaffolding.rest.javalin.data.DataResponse.ApiStatus;
+import dev.apres.scaffolding.serde.jackson.yaml.TestYamlSerializable;
+import dev.apres.scaffolding.test.BaseTest;
 
 class DataResponseTest extends BaseTest implements TestYamlSerializable<DataResponse<?>>, TestGeneratedModelObject<DataResponse<?>> {
 

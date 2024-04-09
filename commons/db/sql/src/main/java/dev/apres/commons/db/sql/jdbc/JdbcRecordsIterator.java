@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,10 +8,10 @@ import java.util.NoSuchElementException;
 import java.util.function.Function;
 import javax.sql.DataSource;
 
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.db.sql.SqlQuery;
-import dev.apres.commons.db.sql.SqlRecordBuilder;
-import dev.apres.commons.io.CloseableIterator;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.SqlQuery;
+import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
+import dev.apres.scaffolding.io.CloseableIterator;
 
 /**
  * An iterator over the results of a query, closing the result set, statement and connection when the iterator is closed.

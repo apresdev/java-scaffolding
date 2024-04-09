@@ -1,12 +1,12 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import javax.annotation.Nonnull;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
-import dev.apres.commons.io.InputStreamSupplier;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.io.InputStreamSupplier;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 /**
  * A deserializer able to read content from a stream, array of bytes, or a string and convert it into a Java Object.

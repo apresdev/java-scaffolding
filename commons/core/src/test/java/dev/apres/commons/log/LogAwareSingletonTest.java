@@ -1,4 +1,4 @@
-package dev.apres.commons.log;
+package dev.apres.scaffolding.log;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
@@ -6,10 +6,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.event.Level;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.message.UserMessage;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.test.BaseTest;
 
 class LogAwareSingletonTest extends BaseTest {
 
@@ -26,9 +26,9 @@ class LogAwareSingletonTest extends BaseTest {
     UnsupportedBranchException ex = Assertions.assertThrows(UnsupportedBranchException.class, () -> new MyLogAwareSingleton());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .startsWith("Trying to create an instance of class dev.apres.commons.log.LogAwareSingletonTest$MyLogAwareSingleton, "
+        .startsWith("Trying to create an instance of class dev.apres.scaffolding.log.LogAwareSingletonTest$MyLogAwareSingleton, "
                     + "which is meant to be a singleton, but another instance has already been created at\n"
-                    + "  dev.apres.commons.log.LogAwareSingletonTest$MyLogAwareSingleton.<init>");
+                    + "  dev.apres.scaffolding.log.LogAwareSingletonTest$MyLogAwareSingleton.<init>");
   }
 
   @Test

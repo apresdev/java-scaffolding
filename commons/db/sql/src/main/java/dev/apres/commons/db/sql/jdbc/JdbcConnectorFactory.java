@@ -1,16 +1,16 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import dev.apres.commons.db.DbConfig;
-import dev.apres.commons.db.sql.SqlDbConnector;
-import dev.apres.commons.db.sql.SqlDbConnectorFactory;
-import dev.apres.commons.registry.ClassRegistry;
-import dev.apres.commons.registry.ConcurrentClassRegistry;
-import dev.apres.commons.registry.ServiceFactory;
+import dev.apres.scaffolding.db.DbConfig;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.SqlDbConnectorFactory;
+import dev.apres.scaffolding.registry.ClassRegistry;
+import dev.apres.scaffolding.registry.ConcurrentClassRegistry;
+import dev.apres.scaffolding.registry.ServiceFactory;
 
 @Singleton
 /* default */ class JdbcConnectorFactory extends ServiceFactory<DbConfig, SqlDbConnector> implements SqlDbConnectorFactory {

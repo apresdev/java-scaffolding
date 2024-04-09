@@ -1,11 +1,11 @@
-package dev.apres.commons.concurrent;
+package dev.apres.scaffolding.concurrent;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.Null;
+import dev.apres.scaffolding.Null;
 
 class DoubleCheckLockOperationTest extends BaseLazyReferenceTest<Null> {
 

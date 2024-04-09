@@ -1,6 +1,6 @@
-package dev.apres.commons.config.common;
+package dev.apres.scaffolding.config.common;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class InheritedConfigTest extends BaseTest {
 

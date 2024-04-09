@@ -1,11 +1,11 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.message.Message;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.message.Message;
 
 /**
  * Utility to help check conditions and throw exceptions when they are not met.

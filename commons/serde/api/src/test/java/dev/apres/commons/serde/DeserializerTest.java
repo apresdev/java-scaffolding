@@ -1,20 +1,20 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import java.io.ByteArrayInputStream;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.io.InputStreamSupplier;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
-import dev.apres.commons.serde.Deserializer.SerializedInput;
-import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.MockDeserializer.Deserialized;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.io.InputStreamSupplier;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.SerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.MockDeserializer.Deserialized;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 // dummy tests for code coverage only
 class DeserializerTest extends BaseTest {

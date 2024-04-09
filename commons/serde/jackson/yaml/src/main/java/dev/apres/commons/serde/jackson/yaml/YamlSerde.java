@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.yaml;
+package dev.apres.scaffolding.serde.jackson.yaml;
 
 import java.util.Map;
 import java.util.Set;
@@ -10,10 +10,10 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator.Feature;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 import com.google.common.net.MediaType;
 
-import dev.apres.commons.serde.SerializationContext;
-import dev.apres.commons.serde.jackson.JacksonSerde;
-import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
-import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.scaffolding.serde.SerializationContext;
+import dev.apres.scaffolding.serde.jackson.JacksonSerde;
+import dev.apres.scaffolding.serde.jackson.config.JacksonConfigurator;
+import dev.apres.scaffolding.serde.jackson.deserializer.JacksonDeserializer;
 
 @Singleton
 /* default */ class YamlSerde extends JacksonSerde {

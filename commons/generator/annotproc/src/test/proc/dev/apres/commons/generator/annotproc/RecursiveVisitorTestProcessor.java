@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.annotproc;
+package dev.apres.scaffolding.generator.annotproc;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -19,9 +19,9 @@ import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
 
-@SupportedAnnotationTypes("dev.apres.commons.generator.annotproc.ProcTestAnnot")
+@SupportedAnnotationTypes("dev.apres.scaffolding.generator.annotproc.ProcTestAnnot")
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 public class RecursiveVisitorTestProcessor extends AbstractProcessor {
 

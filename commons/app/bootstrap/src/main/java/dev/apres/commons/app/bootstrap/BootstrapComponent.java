@@ -1,12 +1,12 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 import java.util.Set;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.lifecycle.Initializable;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.logging.LogConfigurator;
-import dev.apres.commons.monitoring.MonitoringManager;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.logging.LogConfigurator;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 
 /**
  * Base Dagger component to extend to bootstrap an application with {@link Bootstrap}.

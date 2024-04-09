@@ -1,9 +1,9 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Equals;
-import dev.apres.commons.model.annotation.Model.HashCode;
-import dev.apres.commons.model.annotation.Model.ToString;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Equals;
+import dev.apres.scaffolding.model.annotation.Model.HashCode;
+import dev.apres.scaffolding.model.annotation.Model.ToString;
 
 @Model
 public interface MyCustomModel extends MyString {

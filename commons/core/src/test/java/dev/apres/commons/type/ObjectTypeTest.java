@@ -1,10 +1,10 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestModelObject;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestModelObject;
 
 class ObjectTypeTest extends BaseTest implements TestModelObject<ObjectType> {
 
@@ -18,7 +18,7 @@ class ObjectTypeTest extends BaseTest implements TestModelObject<ObjectType> {
 
   @Test
   void testName() throws Exception {
-    Truth.assertThat(instances().instance1().name()).isEqualTo("dev.apres.commons.type.ObjectTypeTest$MyObject");
+    Truth.assertThat(instances().instance1().name()).isEqualTo("dev.apres.scaffolding.type.ObjectTypeTest$MyObject");
   }
 
   @Test

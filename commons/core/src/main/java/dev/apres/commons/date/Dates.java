@@ -1,4 +1,4 @@
-package dev.apres.commons.date;
+package dev.apres.scaffolding.date;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -13,9 +13,9 @@ import java.util.Locale;
 import java.util.TimeZone;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.registry.ConcurrentRegistry;
-import dev.apres.commons.registry.Registry;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.registry.ConcurrentRegistry;
+import dev.apres.scaffolding.registry.Registry;
 
 /**
  * Utility to work with dates.

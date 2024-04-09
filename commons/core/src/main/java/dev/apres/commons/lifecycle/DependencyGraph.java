@@ -1,4 +1,4 @@
-package dev.apres.commons.lifecycle;
+package dev.apres.scaffolding.lifecycle;
 
 import java.util.List;
 

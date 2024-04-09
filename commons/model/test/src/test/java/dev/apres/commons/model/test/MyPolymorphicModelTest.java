@@ -1,17 +1,17 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.test.MyPolymorphicModel.MyContract1;
-import dev.apres.commons.model.test.MyPolymorphicModel.MyContract2;
-import dev.apres.commons.model.test.MyPolymorphicModel.MyImpl1;
-import dev.apres.commons.model.test.MyPolymorphicModel.MyImpl2;
-import dev.apres.commons.model.test.MyPolymorphicModel.MyImpl3;
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.test.MyPolymorphicModel.MyContract1;
+import dev.apres.scaffolding.model.test.MyPolymorphicModel.MyContract2;
+import dev.apres.scaffolding.model.test.MyPolymorphicModel.MyImpl1;
+import dev.apres.scaffolding.model.test.MyPolymorphicModel.MyImpl2;
+import dev.apres.scaffolding.model.test.MyPolymorphicModel.MyImpl3;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.test.BaseTest;
 
 class MyPolymorphicModelTest extends BaseTest implements BaseMyModelTest {
 

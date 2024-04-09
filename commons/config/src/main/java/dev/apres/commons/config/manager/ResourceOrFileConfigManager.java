@@ -1,18 +1,18 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import dev.apres.commons.concurrent.LazyReference;
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.manager.ConfigModule.Config;
-import dev.apres.commons.property.Property;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.jackson.yaml.YamlModule.Yaml;
-import dev.apres.commons.version.Version;
+import dev.apres.scaffolding.concurrent.LazyReference;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.manager.ConfigModule.Config;
+import dev.apres.scaffolding.property.Property;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.scaffolding.version.Version;
 
 @Singleton
 /* default */ class ResourceOrFileConfigManager implements ConfigManager {

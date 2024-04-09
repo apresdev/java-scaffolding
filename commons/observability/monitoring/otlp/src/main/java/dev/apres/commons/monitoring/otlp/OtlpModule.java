@@ -1,4 +1,4 @@
-package dev.apres.commons.monitoring.otlp;
+package dev.apres.scaffolding.monitoring.otlp;
 
 import javax.inject.Singleton;
 

@@ -1,13 +1,13 @@
-package dev.apres.commons.serde.jackson.smile;
+package dev.apres.scaffolding.serde.jackson.smile;
 
 import javax.inject.Qualifier;
 
 import dagger.Binds;
 import dagger.Module;
 
-import dev.apres.commons.serde.Deserializer;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.Serializer;
+import dev.apres.scaffolding.serde.Deserializer;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.Serializer;
 
 @Module
 public interface SmileModule {

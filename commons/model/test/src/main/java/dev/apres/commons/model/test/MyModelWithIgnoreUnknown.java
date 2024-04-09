@@ -1,8 +1,8 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model;
 
 @Model(ignoreUnknown = true)
 public interface MyModelWithIgnoreUnknown {

@@ -1,9 +1,9 @@
-package dev.apres.commons.monitoring;
+package dev.apres.scaffolding.monitoring;
 
 import java.util.Set;
 
-import dev.apres.commons.config.TestConfig;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.config.TestConfig;
+import dev.apres.scaffolding.test.BaseTest;
 
 class MonitoringConfigTest extends BaseTest implements TestConfig<MonitoringConfig> {
 

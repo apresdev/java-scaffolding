@@ -1,10 +1,10 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
 
 @SuppressWarnings("PMD.InstantiationToGetClass")
 class ClassesTest extends BaseTest implements TestUtilities {

@@ -1,14 +1,14 @@
-package dev.apres.commons.serde.jackson.deserializer;
+package dev.apres.scaffolding.serde.jackson.deserializer;
 
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import dev.apres.commons.serde.DeserializationContext;
-import dev.apres.commons.serde.Deserializer.SerializedInput;
+import dev.apres.scaffolding.serde.DeserializationContext;
+import dev.apres.scaffolding.serde.Deserializer.SerializedInput;
 
 /**
- * Deserializer for a given {@link dev.apres.commons.serde.Deserializer.SerializedInput}.
+ * Deserializer for a given {@link dev.apres.scaffolding.serde.Deserializer.SerializedInput}.
  *
  * @param <I> the type of the serialized input
  */

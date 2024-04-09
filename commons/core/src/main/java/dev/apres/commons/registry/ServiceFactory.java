@@ -1,9 +1,9 @@
-package dev.apres.commons.registry;
+package dev.apres.scaffolding.registry;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.lifecycle.Initializable;
-import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.log.LogAwareSingleton;
 
 /**
  * Factory caching services (or any type of objects) based on a key, building a new instance if the key is not already in the cache.

@@ -1,4 +1,4 @@
-package dev.apres.commons.logging.log4j2;
+package dev.apres.scaffolding.logging.log4j2;
 
 import java.lang.reflect.Field;
 import java.util.Optional;
@@ -18,15 +18,15 @@ import org.apache.logging.log4j.core.util.ShutdownCallbackRegistry;
 import org.apache.logging.slf4j.Log4jLogger;
 import org.slf4j.Logger;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.log.Logs;
-import dev.apres.commons.log.Logs.FirstLogger;
-import dev.apres.commons.logging.LogConfigurator;
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Resources;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.log.Logs;
+import dev.apres.scaffolding.log.Logs.FirstLogger;
+import dev.apres.scaffolding.logging.LogConfigurator;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Resources;
 
 @Singleton
 /* default */ class Log4j2Configurator implements LogConfigurator {

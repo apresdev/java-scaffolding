@@ -1,11 +1,11 @@
-package dev.apres.commons.db.sql.hsqldb;
+package dev.apres.scaffolding.db.sql.hsqldb;
 
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import dev.apres.commons.db.sql.jdbc.BaseJdbcConnectorProvider;
-import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.scaffolding.db.sql.jdbc.BaseJdbcConnectorProvider;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
 
 @Singleton
 /* default */ class HsqlDbConnectorProvider extends BaseJdbcConnectorProvider<HsqlDbConfig> {

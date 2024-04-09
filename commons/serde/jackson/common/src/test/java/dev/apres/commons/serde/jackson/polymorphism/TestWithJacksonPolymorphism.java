@@ -1,8 +1,8 @@
-package dev.apres.commons.serde.jackson.polymorphism;
+package dev.apres.scaffolding.serde.jackson.polymorphism;
 
 import org.junit.jupiter.api.AfterEach;
 
-import dev.apres.commons.test.TestRegistries;
+import dev.apres.scaffolding.test.TestRegistries;
 
 public interface TestWithJacksonPolymorphism extends TestRegistries {
 

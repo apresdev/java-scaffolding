@@ -1,15 +1,15 @@
-package dev.apres.commons.config;
+package dev.apres.scaffolding.config;
 
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyUsage;
-import dev.apres.commons.model.annotation.Model.Transient;
-import dev.apres.commons.property.PropertyBasedObject;
-import dev.apres.commons.pubsub.NotifyOnChangedValuePublisher;
-import dev.apres.commons.pubsub.Publisher;
-import dev.apres.commons.pubsub.Subscriber;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyUsage;
+import dev.apres.scaffolding.model.annotation.Model.Transient;
+import dev.apres.scaffolding.property.PropertyBasedObject;
+import dev.apres.scaffolding.pubsub.NotifyOnChangedValuePublisher;
+import dev.apres.scaffolding.pubsub.Publisher;
+import dev.apres.scaffolding.pubsub.Subscriber;
 
 /**
  * Marker interface for a model object holding configuration data, able to notify subscribers when the configuration is changed.

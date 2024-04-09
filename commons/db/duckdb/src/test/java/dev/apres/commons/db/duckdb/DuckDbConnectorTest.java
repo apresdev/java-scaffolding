@@ -1,4 +1,4 @@
-package dev.apres.commons.db.duckdb;
+package dev.apres.scaffolding.db.duckdb;
 
 import java.nio.file.Path;
 import java.util.UUID;
@@ -6,9 +6,9 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.io.TempDir;
 
-import dev.apres.commons.db.sql.SqlDbConnector;
-import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
-import dev.apres.commons.db.sql.jdbc.BaseJdbcConnectorTest;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.db.sql.jdbc.BaseJdbcConnectorTest;
 
 class DuckDbConnectorTest extends BaseJdbcConnectorTest<DuckDbConfig> {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.model;
+package dev.apres.scaffolding.model;
 
 import dagger.Binds;
 import dagger.Module;

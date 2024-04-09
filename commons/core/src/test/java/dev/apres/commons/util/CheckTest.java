@@ -1,14 +1,14 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.message.Message;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
 
 class CheckTest extends BaseTest implements TestUtilities {
 

@@ -1,11 +1,11 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestModelObject;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestModelObject;
 
 class EnumTypeTest extends BaseTest implements TestModelObject<EnumType<?>> {
 
@@ -27,7 +27,7 @@ class EnumTypeTest extends BaseTest implements TestModelObject<EnumType<?>> {
 
   @Test
   void testName() throws Exception {
-    Truth.assertThat(instances().instance1().name()).isEqualTo("dev.apres.commons.type.EnumTypeTest$Enum1");
+    Truth.assertThat(instances().instance1().name()).isEqualTo("dev.apres.scaffolding.type.EnumTypeTest$Enum1");
   }
 
   @Test

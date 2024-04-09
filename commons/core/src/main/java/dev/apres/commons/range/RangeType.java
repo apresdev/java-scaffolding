@@ -1,11 +1,11 @@
-package dev.apres.commons.range;
+package dev.apres.scaffolding.range;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.flags.Flags;
-import dev.apres.commons.range.Range.Inclusion;
-import dev.apres.commons.type.ValueType;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.flags.Flags;
+import dev.apres.scaffolding.range.Range.Inclusion;
+import dev.apres.scaffolding.type.ValueType;
 
 /**
  * A {@link ValueType} to represent {@link Range} values.

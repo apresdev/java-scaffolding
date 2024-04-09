@@ -7,7 +7,7 @@
   <!-- POM file to inherit -->
 
   <parent>
-    <groupId>dev.apres.commons</groupId>
+    <groupId>dev.apres.scaffolding</groupId>
     <artifactId>project</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../../build/project</relativePath>
@@ -15,7 +15,7 @@
 
   <artifactId>pom</artifactId>
   <packaging>pom</packaging>
-  <name>Java Commons - Parent POM file</name>
+  <name>Java Scaffolding - Parent POM file</name>
 
   <properties>
     <ast.commons.groupId>${ast.build.groupId}</ast.commons.groupId>

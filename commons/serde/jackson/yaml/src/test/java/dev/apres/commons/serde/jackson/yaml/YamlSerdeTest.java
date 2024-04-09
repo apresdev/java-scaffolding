@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.yaml;
+package dev.apres.scaffolding.serde.jackson.yaml;
 
 import java.util.List;
 import javax.inject.Singleton;
@@ -6,9 +6,9 @@ import javax.inject.Singleton;
 import dagger.Component;
 import org.junit.jupiter.api.BeforeEach;
 
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.jackson.TestJacksonSerde;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.jackson.TestJacksonSerde;
+import dev.apres.scaffolding.test.BaseTest;
 
 class YamlSerdeTest extends BaseTest implements TestJacksonSerde {
 
@@ -261,9 +261,9 @@ class YamlSerdeTest extends BaseTest implements TestJacksonSerde {
   public String polymorphicMapWithoutBinding() {
     return """
            ---
-           type1: !<dev.apres.commons.serde.jackson.MyContractWithoutBindingImpl1>
+           type1: !<dev.apres.scaffolding.serde.jackson.MyContractWithoutBindingImpl1>
              str: "value1"
-           type2: !<dev.apres.commons.serde.jackson.MyContractWithoutBindingImpl2>
+           type2: !<dev.apres.scaffolding.serde.jackson.MyContractWithoutBindingImpl2>
              str: "value2"
            """;
   }

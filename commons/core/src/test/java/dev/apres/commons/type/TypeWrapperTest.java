@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.util.List;
 import java.util.Map;
@@ -7,9 +7,9 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.immutable.TestImmutable;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.immutable.TestImmutable;
+import dev.apres.scaffolding.test.BaseTest;
 
 class TypeWrapperTest extends BaseTest implements TestImmutable<TypeWrapper> {
 

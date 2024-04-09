@@ -1,11 +1,11 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.db.sql.jdbc.JdbcConfig;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConfig;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
 
 /**
  * Base config for connecting to a SQL database, optionally secured with a username and password.

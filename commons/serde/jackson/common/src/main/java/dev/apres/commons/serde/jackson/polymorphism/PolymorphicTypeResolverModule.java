@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.polymorphism;
+package dev.apres.scaffolding.serde.jackson.polymorphism;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -8,9 +8,9 @@ import com.fasterxml.jackson.databind.DeserializationConfig;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
-import dev.apres.commons.registry.AtomicReferenceSingletonRegistry;
-import dev.apres.commons.registry.SingletonRegistry;
-import dev.apres.commons.serde.polymorphism.PolymorphicResolver;
+import dev.apres.scaffolding.registry.AtomicReferenceSingletonRegistry;
+import dev.apres.scaffolding.registry.SingletonRegistry;
+import dev.apres.scaffolding.serde.polymorphism.PolymorphicResolver;
 
 @Singleton
 /* default */ class PolymorphicTypeResolverModule extends SimpleModule {

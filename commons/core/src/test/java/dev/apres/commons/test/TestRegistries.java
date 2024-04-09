@@ -1,8 +1,8 @@
-package dev.apres.commons.test;
+package dev.apres.scaffolding.test;
 
 import java.util.concurrent.atomic.AtomicReference;
 
-import dev.apres.commons.registry.SingletonRegistry;
+import dev.apres.scaffolding.registry.SingletonRegistry;
 
 public interface TestRegistries extends TestReflection {
 

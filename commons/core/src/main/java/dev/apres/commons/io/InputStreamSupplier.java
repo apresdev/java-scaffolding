@@ -1,4 +1,4 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,7 +7,7 @@ import javax.annotation.Nonnull;
 import com.google.common.collect.ImmutableList;
 import com.google.common.io.ByteStreams;
 
-import dev.apres.commons.Defaults;
+import dev.apres.scaffolding.Defaults;
 
 /**
  * Supplier for an {@link InputStream}.

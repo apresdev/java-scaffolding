@@ -1,6 +1,6 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
-import dev.apres.commons.exception.TestParameterizedException;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.TestParameterizedException;
+import dev.apres.scaffolding.test.BaseTest;
 
 class SerdeExceptionTest extends BaseTest implements TestParameterizedException {}

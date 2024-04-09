@@ -1,7 +1,7 @@
-package dev.apres.commons.config;
+package dev.apres.scaffolding.config;
 
-import dev.apres.commons.model.annotation.TestGeneratedModelObject;
-import dev.apres.commons.serde.jackson.yaml.TestYamlSerializable;
+import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
+import dev.apres.scaffolding.serde.jackson.yaml.TestYamlSerializable;
 
 public interface TestConfig<T> extends TestGeneratedModelObject<T>, TestYamlSerializable<T> {
 

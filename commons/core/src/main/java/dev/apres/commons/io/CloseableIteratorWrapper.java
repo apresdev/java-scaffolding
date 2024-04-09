@@ -1,4 +1,4 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicBoolean;

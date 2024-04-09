@@ -1,13 +1,13 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.util.List;
 
 import com.google.common.base.Joiner;
 import com.google.common.collect.Lists;
 
-import dev.apres.commons.config.ConfigurationException;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.config.ConfigurationException;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 /* default */ class LoopDetector {
 

@@ -1,8 +1,8 @@
-package dev.apres.commons.rest;
+package dev.apres.scaffolding.rest;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.AppConfig;
+import dev.apres.scaffolding.config.AppConfig;
 
 public interface RestAppConfig extends AppConfig {
 

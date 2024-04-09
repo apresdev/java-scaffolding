@@ -1,4 +1,4 @@
-package dev.apres.commons.resolver;
+package dev.apres.scaffolding.resolver;
 
 import java.util.function.Function;
 import javax.annotation.Nonnull;

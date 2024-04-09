@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.nio.charset.StandardCharsets;
 import java.time.ZonedDateTime;
@@ -8,8 +8,8 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.test.BaseTest;
 
 class SimpleTypeTest extends BaseTest {
 

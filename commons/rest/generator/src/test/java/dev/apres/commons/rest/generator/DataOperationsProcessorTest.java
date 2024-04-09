@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.generator;
+package dev.apres.scaffolding.rest.generator;
 
 import java.nio.file.Paths;
 import java.util.List;
@@ -6,9 +6,9 @@ import javax.tools.StandardLocation;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.generator.annotproc.TestAnnotationProcessor;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.generator.annotproc.TestAnnotationProcessor;
+import dev.apres.scaffolding.test.BaseTest;
 
 class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
@@ -16,9 +16,9 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
   void testProcessMissingOperations() throws Exception {
     compile(
         javaFile("MyOperations", """
-                                 package dev.apres.commons.rest.generator.test;
+                                 package dev.apres.scaffolding.rest.generator.test;
 
-                                 import dev.apres.commons.rest.generator.DataOperations;
+                                 import dev.apres.scaffolding.rest.generator.DataOperations;
 
                                  @DataOperations(
                                      operations = "operations.yaml",
@@ -29,16 +29,16 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
         List.of(new DataOperationsProcessor())
     ).failsToCompile()
         .withErrorContaining("Error copying " + Paths.get("").toAbsolutePath() + "/operations.yaml "
-                             + "to resource mem:///SOURCE_OUTPUT/dev/apres/commons/rest/generator/test/operations.yaml");
+                             + "to resource mem:///SOURCE_OUTPUT/dev.apres.scaffolding/rest/generator/test/operations.yaml");
   }
 
   @Test
   void testProcess() throws Exception {
     compile(
         javaFile("MyOperations", """
-                                 package dev.apres.commons.rest.generator.test;
+                                 package dev.apres.scaffolding.rest.generator.test;
 
-                                 import dev.apres.commons.rest.generator.DataOperations;
+                                 import dev.apres.scaffolding.rest.generator.DataOperations;
 
                                  @DataOperations(
                                      operations = "src/test/resources/test-operations.yaml",
@@ -53,18 +53,18 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
             javaFile(
                 "_MyOperations_DataOperations",
                 """
-                package dev.apres.commons.rest.generator.test;
+                package dev.apres.scaffolding.rest.generator.test;
 
-                import dev.apres.commons.rest.generator.OpenApi;
+                import dev.apres.scaffolding.rest.generator.OpenApi;
                 import javax.annotation.processing.Generated;
 
                 @Generated({
-                  "dev.apres.commons.rest.generator.test.MyOperations",
-                  "dev.apres.commons.rest.generator.DataOperationsProcessor"
+                  "dev.apres.scaffolding.rest.generator.test.MyOperations",
+                  "dev.apres.scaffolding.rest.generator.DataOperationsProcessor"
                 })
                 @OpenApi(
                     spec = "openapi.json",
-                    queries = "dev/apres/commons/rest/generator/test/test-operations.yaml",
+                    queries = "dev.apres.scaffolding/rest/generator/test/test-operations.yaml",
                     implementation = OpenApi.Implementation.JDBC,
                     operations = {
                       @OpenApi.Operation("myFirstOperation"),
@@ -77,7 +77,7 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
             )
         )
         .and()
-        .generatesFileNamed(StandardLocation.SOURCE_OUTPUT, "dev.apres.commons.rest.generator.test", "test-operations.yaml")
+        .generatesFileNamed(StandardLocation.SOURCE_OUTPUT, "dev.apres.scaffolding.rest.generator.test", "test-operations.yaml")
         .withStringContents(Defaults.DEFAULT_CHARSET, """
                                                       ---
                                                       db: test

@@ -1,4 +1,4 @@
-package dev.apres.commons.app.generator;
+package dev.apres.scaffolding.app.generator;
 
 import java.util.Optional;
 import javax.inject.Singleton;
@@ -17,17 +17,17 @@ import com.squareup.javapoet.TypeSpec;
 import dagger.Component;
 import dagger.Module;
 
-import dev.apres.commons.app.bootstrap.App;
-import dev.apres.commons.app.bootstrap.App.Builder;
-import dev.apres.commons.app.bootstrap.BootstrapComponent;
-import dev.apres.commons.app.bootstrap.BootstrapModule;
-import dev.apres.commons.generator.annotproc.AnnotationClassArrayValue;
-import dev.apres.commons.generator.annotproc.AnnotationClassValue;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.app.bootstrap.App;
+import dev.apres.scaffolding.app.bootstrap.App.Builder;
+import dev.apres.scaffolding.app.bootstrap.BootstrapComponent;
+import dev.apres.scaffolding.app.bootstrap.BootstrapModule;
+import dev.apres.scaffolding.generator.annotproc.AnnotationClassArrayValue;
+import dev.apres.scaffolding.generator.annotproc.AnnotationClassValue;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 /* default */ final class ComponentGenerator {
 

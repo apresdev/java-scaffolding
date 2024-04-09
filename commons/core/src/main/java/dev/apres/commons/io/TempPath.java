@@ -1,4 +1,4 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -8,7 +8,7 @@ import java.nio.file.Paths;
 
 import com.google.common.base.StandardSystemProperty;
 
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 /**
  * Wrapper around a temporary path that will be deleted when closed.

@@ -1,7 +1,7 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Visibility;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Visibility;
 
 @Model(visibility = Visibility.PACKAGE)
 public interface MyPrivateModel extends MyString {}

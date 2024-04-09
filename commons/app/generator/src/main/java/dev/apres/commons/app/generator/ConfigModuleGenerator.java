@@ -1,4 +1,4 @@
-package dev.apres.commons.app.generator;
+package dev.apres.scaffolding.app.generator;
 
 import java.util.Collection;
 import java.util.List;
@@ -25,12 +25,12 @@ import com.squareup.javapoet.WildcardTypeName;
 import dagger.Module;
 import dagger.Provides;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.Config;
-import dev.apres.commons.config.manager.ConfigManager;
-import dev.apres.commons.generator.annotproc.BaseElementVisitor;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.JavaPoet;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.Config;
+import dev.apres.scaffolding.config.manager.ConfigManager;
+import dev.apres.scaffolding.generator.annotproc.BaseElementVisitor;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.JavaPoet;
 
 /* default */ final class ConfigModuleGenerator {
 

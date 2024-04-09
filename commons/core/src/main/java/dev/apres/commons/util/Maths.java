@@ -1,4 +1,4 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;

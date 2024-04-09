@@ -1,8 +1,8 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.io.OutputStreamSupplier;
+import dev.apres.scaffolding.io.OutputStreamSupplier;
 
 /**
  * A serializer able to write a Java object into an array of bytes, a string or append the serialized to a data stream.

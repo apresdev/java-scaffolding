@@ -1,4 +1,4 @@
-package dev.apres.commons.registry;
+package dev.apres.scaffolding.registry;
 
 import javax.annotation.Nonnull;
 
@@ -6,9 +6,9 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.lifecycle.Initializable;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.test.BaseTest;
 
 class ServiceFactoryTest extends BaseTest {
 

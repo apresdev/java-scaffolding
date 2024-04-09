@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import javax.inject.Singleton;
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.util.List;
 import java.util.Map;
@@ -6,12 +6,12 @@ import java.util.Map;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestModelObject;
-import dev.apres.commons.type.ObjectType;
-import dev.apres.commons.type.SimpleType;
-import dev.apres.commons.type.StructType;
-import dev.apres.commons.type.StructType.Attribute;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestModelObject;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.type.StructType;
+import dev.apres.scaffolding.type.StructType.Attribute;
 
 class StructAsObjectTest extends BaseTest implements TestModelObject<StructAsObject> {
 
@@ -26,7 +26,7 @@ class StructAsObjectTest extends BaseTest implements TestModelObject<StructAsObj
 
   @Test
   void testName() throws Exception {
-    Truth.assertThat(instances().instance1().name()).isEqualTo("dev.apres.commons.db.sql.jdbc.StructAsObjectTest$MyPojo");
+    Truth.assertThat(instances().instance1().name()).isEqualTo("dev.apres.scaffolding.db.sql.jdbc.StructAsObjectTest$MyPojo");
   }
 
   @Test

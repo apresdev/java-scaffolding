@@ -1,4 +1,4 @@
-package dev.apres.commons.logging;
+package dev.apres.scaffolding.logging;
 
 import java.time.ZonedDateTime;
 import java.util.Map;
@@ -7,8 +7,8 @@ import javax.annotation.Nullable;
 
 import org.slf4j.event.Level;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.pubsub.Event;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.pubsub.Event;
 
 @Model
 public interface LoggingEvent extends Event {

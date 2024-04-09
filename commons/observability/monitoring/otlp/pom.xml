@@ -5,13 +5,13 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>dev.apres.commons</groupId>
+    <groupId>dev.apres.scaffolding</groupId>
     <artifactId>observability.monitoring</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>observability.monitoring.otlp</artifactId>
-  <name>Java Commons - Observability - Monitoring - OpenTelemetry Protocol</name>
+  <name>Java Scaffolding - Observability - Monitoring - OpenTelemetry Protocol</name>
 
   <dependencies>
     <dependency>

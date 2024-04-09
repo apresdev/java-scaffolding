@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.io.IOException;
 import java.util.function.Function;
@@ -16,9 +16,9 @@ import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
 import com.squareup.javapoet.TypeSpec.Builder;
 
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.message.Messages;
 
 // utility for processors generating a Jackson serializer or deserializer
 /* default */ final class SerdeProcessor {

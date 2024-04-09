@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -10,8 +10,8 @@ import javax.annotation.Nonnull;
 
 import com.google.re2j.Pattern;
 
-import dev.apres.commons.date.Dates;
-import dev.apres.commons.util.Maths;
+import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.util.Maths;
 
 /**
  * {@link ValueType} for any number type.

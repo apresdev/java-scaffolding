@@ -1,8 +1,8 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
 
@@ -10,7 +10,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   void testGenericModel() throws Exception {
     String expected = Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -23,7 +23,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model<T extends MyType> implements MyModel<T> {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#myType", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#myType", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("myType")
           public abstract T myType();
@@ -33,16 +33,16 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
     );
     compile(
         javaFile("MyType", """
-                           package dev.apres.commons.model.generator.test;
+                           package dev.apres.scaffolding.model.generator.test;
 
                            record MyType(String a, int b) {}
                            """),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import javax.annotation.Nonnull;
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel<T extends MyType> {
@@ -62,7 +62,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   void testGenericModelMultipleParameters() throws Exception {
     String expected = Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -75,13 +75,13 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model<K extends MyKey, V extends MyValue> implements MyModel<K, V> {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#key", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#key", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("key")
           public abstract K key();
 
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#value", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#value", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("value")
           public abstract V value();
@@ -91,21 +91,21 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
     );
     compile(
         javaFile("MyKey", """
-                          package dev.apres.commons.model.generator.test;
+                          package dev.apres.scaffolding.model.generator.test;
 
                           interface MyKey {}
                           """),
         javaFile("MyValue", """
-                            package dev.apres.commons.model.generator.test;
+                            package dev.apres.scaffolding.model.generator.test;
 
                             interface MyValue {}
                             """),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import javax.annotation.Nonnull;
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel<K extends MyKey, V extends MyValue> {
@@ -128,7 +128,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   void testGenericModelMultipleBounds() throws Exception {
     String expected = Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -141,7 +141,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model<T extends MyType1 & MyType2> implements MyModel<T> {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#myType", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#myType", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("myType")
           public abstract T myType();
@@ -151,21 +151,21 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
     );
     compile(
         javaFile("MyType1", """
-                            package dev.apres.commons.model.generator.test;
+                            package dev.apres.scaffolding.model.generator.test;
 
                             interface MyType1 {}
                             """),
         javaFile("MyType2", """
-                            package dev.apres.commons.model.generator.test;
+                            package dev.apres.scaffolding.model.generator.test;
 
                             interface MyType2 {}
                             """),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import javax.annotation.Nonnull;
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel<T extends MyType1 & MyType2> {
@@ -185,7 +185,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   void testGenericParentModelGenericType() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
                                   import java.lang.Number;
                                   import java.util.Map;
@@ -196,10 +196,10 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
                                   """),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import javax.annotation.Nonnull;
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel extends MyParentModel<Integer> {}
@@ -214,7 +214,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   void testMultipleGenericParentModel() throws Exception {
     compile(
         javaFile("MyGrandParentModel", """
-                                       package dev.apres.commons.model.generator.test;
+                                       package dev.apres.scaffolding.model.generator.test;
 
                                        import java.util.Map;
 
@@ -223,7 +223,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
                                        }
                                        """),
         javaFile("MyParentModel", """
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
                                   import java.lang.Number;
                                   import java.util.Map;
@@ -232,10 +232,10 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
                                   """),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import javax.annotation.Nonnull;
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel extends MyParentModel<Integer> {}
@@ -250,7 +250,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   void testConflictingGenericParentModel() throws Exception {
     compile(
         javaFile("MyGrandParentModel", """
-                                       package dev.apres.commons.model.generator.test;
+                                       package dev.apres.scaffolding.model.generator.test;
 
                                        import java.util.Map;
 
@@ -259,7 +259,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
                                        }
                                        """),
         javaFile("MyParentModel", """
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
                                   import java.lang.Number;
                                   import java.util.Map;
@@ -268,10 +268,10 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
                                   """),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import javax.annotation.Nonnull;
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel extends MyParentModel<String> {}
@@ -286,7 +286,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   void testGenericParentModel() throws Exception {
     compile(
         javaFile("MyParentModel", """
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
                                   interface MyParentModel<T> {
                                     T children();
@@ -294,11 +294,11 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
                                   """),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import java.util.Map;
             import javax.annotation.Nonnull;
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel extends MyParentModel<Map<String, Integer>> {}
@@ -312,7 +312,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
   private String genericParent(String declaredIn) {
     return Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -328,7 +328,7 @@ class ParameterizedModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.{}#children", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.{}#children", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("children")
           public abstract Map<String, Integer> children();

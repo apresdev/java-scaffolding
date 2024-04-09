@@ -1,4 +1,4 @@
-package dev.apres.commons.db.duckdb;
+package dev.apres.scaffolding.db.duckdb;
 
 import java.nio.file.Path;
 
@@ -7,9 +7,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import dev.apres.commons.concurrent.TestExecutorService;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.SimpleType;
+import dev.apres.scaffolding.concurrent.TestExecutorService;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.SimpleType;
 
 class DuckDbConnectorConcurrencyTest extends BaseTest {
 

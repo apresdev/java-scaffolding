@@ -1,4 +1,4 @@
-package dev.apres.commons.db.generator;
+package dev.apres.scaffolding.db.generator;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -21,17 +21,17 @@ import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.TypeName;
 
-import dev.apres.commons.db.sql.SqlRecord;
-import dev.apres.commons.db.sql.jdbc.StructAsObject;
-import dev.apres.commons.generator.annotproc.ParameterizedTypes;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.model.generator.ProcessedModelProperty;
-import dev.apres.commons.type.ArrayType;
-import dev.apres.commons.type.DateType;
-import dev.apres.commons.type.EnumType;
-import dev.apres.commons.type.NumberType;
-import dev.apres.commons.type.ObjectType;
-import dev.apres.commons.type.SimpleType;
+import dev.apres.scaffolding.db.sql.SqlRecord;
+import dev.apres.scaffolding.db.sql.jdbc.StructAsObject;
+import dev.apres.scaffolding.generator.annotproc.ParameterizedTypes;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.model.generator.ProcessedModelProperty;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.DateType;
+import dev.apres.scaffolding.type.EnumType;
+import dev.apres.scaffolding.type.NumberType;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.SimpleType;
 
 @SuppressWarnings({ "PMD.CouplingBetweenObjects", "PMD.ExcessiveImports" })
 /* default */ class SqlColumn {

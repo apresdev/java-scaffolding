@@ -1,6 +1,6 @@
-package dev.apres.commons.config;
+package dev.apres.scaffolding.config;
 
-import dev.apres.commons.exception.TestParameterizedException;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.TestParameterizedException;
+import dev.apres.scaffolding.test.BaseTest;
 
 class ConfigurationExceptionTest extends BaseTest implements TestParameterizedException {}

@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;

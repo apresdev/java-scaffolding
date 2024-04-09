@@ -1,11 +1,11 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.Null;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.test.BaseTest;
 
 class NullTypeTest extends BaseTest {
 

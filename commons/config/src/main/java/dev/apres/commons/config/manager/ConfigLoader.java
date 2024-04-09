@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,22 +13,22 @@ import com.google.common.base.Splitter;
 import com.google.common.collect.Lists;
 import io.github.classgraph.Resource;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.ConfigurationException;
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.io.InputStreamSupplier;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.merge.MergeStrategy;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.jackson.yaml.TypeIdentifierPreservingValue;
-import dev.apres.commons.type.TypeWrapper;
-import dev.apres.commons.util.Loop;
-import dev.apres.commons.util.Resources;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.ConfigurationException;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.io.InputStreamSupplier;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.merge.MergeStrategy;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.jackson.yaml.TypeIdentifierPreservingValue;
+import dev.apres.scaffolding.type.TypeWrapper;
+import dev.apres.scaffolding.util.Loop;
+import dev.apres.scaffolding.util.Resources;
 
 /* default */ class ConfigLoader extends LogAwareSingleton {
 

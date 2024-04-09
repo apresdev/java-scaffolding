@@ -1,4 +1,4 @@
-package dev.apres.commons.lifecycle;
+package dev.apres.scaffolding.lifecycle;
 
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -9,9 +9,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.concurrent.TestExecutorService;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.concurrent.TestExecutorService;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.test.BaseTest;
 
 class TopologicalSortTerminatorTest extends BaseTest {
 

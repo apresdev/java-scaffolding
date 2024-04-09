@@ -5,14 +5,14 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>dev.apres.commons</groupId>
+    <groupId>dev.apres.scaffolding</groupId>
     <artifactId>commons</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>app</artifactId>
   <packaging>pom</packaging>
-  <name>Java Commons - App</name>
+  <name>Java Scaffolding - App</name>
 
   <modules>
     <module>bootstrap</module>

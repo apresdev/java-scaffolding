@@ -1,6 +1,6 @@
 # Model Objects
 
-This module provides a [`Model`](api/src/main/java/dev/apres/commons/model/annotation/Model.java) annotation, along with an annotation processor to
+This module provides a [`Model`](api/src/main/java/dev.apres.scaffolding/model/annotation/Model.java) annotation, along with an annotation processor to
 generate model objects from simple interfaces.
 
 It is an abstraction on top of the [Immutables](https://immutables.github.io/) library to simplify the integration with other modules in this project.
@@ -73,7 +73,7 @@ interface MyModel {
 
 ## Access to properties by their name
 
-If the model interface also implements [`PropertyBasedObject`](../core/src/main/java/dev/apres/commons/property/PropertyBasedObject.java), then the
+If the model interface also implements [`PropertyBasedObject`](../core/src/main/java/dev.apres.scaffolding/property/PropertyBasedObject.java), then the
 generated model object will implement the interface to provide access to the properties by their name:
 
 ```java
@@ -104,12 +104,12 @@ MyModel newObj2 = obj.with("int", 3);
 ## Serialization
 
 When Jackson is in the classpath and `jacksonIntegration` is enabled, serialization of model objects with a
-[`Serializer`](../serde/api/src/main/java/dev/apres/commons/serde/Serializer.java) will be transparent. Deserialization will also be provided that
-the [`ImmutableModelModule`](api/src/main/java/dev/apres/commons/model/ImmutableModelModule.java) is in the dagger graph, which is the case by
+[`Serializer`](../serde/api/src/main/java/dev.apres.scaffolding/serde/Serializer.java) will be transparent. Deserialization will also be provided that
+the [`ImmutableModelModule`](api/src/main/java/dev.apres.scaffolding/model/ImmutableModelModule.java) is in the dagger graph, which is the case by
 default when using `DefaultJacksonModule`.
 
 To deal with polymorphic type, the
-[`JacksonTypeInfo`](../serde/jackson/common/src/main/java/dev/apres/commons/serde/jackson/polymorphism/JacksonTypeInfo.java) annotation needs to be
+[`JacksonTypeInfo`](../serde/jackson/common/src/main/java/dev.apres.scaffolding/serde/jackson/polymorphism/JacksonTypeInfo.java) annotation needs to be
 set on the parent type. Sub models can then specify the `typeIdentifier` property of the `@Model` annotation to provide the type identifier to use for
 serialization.
 
@@ -120,8 +120,8 @@ be added to the Dagger graph.
 
 ## Test
 
-The [`TestGeneratedModelObject`](api/src/test/java/dev/apres/commons/model/annotation/TestGeneratedModelObject.java) interface provides a testing
-behaviour on top of [`TestImmutable`](../core/src/test/java/dev/apres/commons/immutable/TestImmutable.java):
+The [`TestGeneratedModelObject`](api/src/test/java/dev.apres.scaffolding/model/annotation/TestGeneratedModelObject.java) interface provides a testing
+behaviour on top of [`TestImmutable`](../core/src/test/java/dev.apres.scaffolding/immutable/TestImmutable.java):
 
 ```java
 class MyModelTest extends BaseTest implements TestGeneratedModelObject<MyModel> {

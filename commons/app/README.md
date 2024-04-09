@@ -52,7 +52,7 @@ TODO: opentelemetry
 ### Code generators
 
 To help generate the right Dagger component and modules, the `app.generator` maven module can be added to the compile classpath, which will generate a
-Dagger component for interfaces annotated with [`App`](bootstrap/src/main/java/dev/apres/commons/app/bootstrap/App.java).
+Dagger component for interfaces annotated with [`App`](bootstrap/src/main/java/dev.apres.scaffolding/app/bootstrap/App.java).
 
 The above example can then be simplified to:
 

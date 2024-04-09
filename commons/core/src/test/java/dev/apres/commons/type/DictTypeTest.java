@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.math.BigDecimal;
 import java.util.Map;
@@ -7,8 +7,8 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestModelObject;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestModelObject;
 
 class DictTypeTest extends BaseTest implements TestModelObject<DictType> {
 

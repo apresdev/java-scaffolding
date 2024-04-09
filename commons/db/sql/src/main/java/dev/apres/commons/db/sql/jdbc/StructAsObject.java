@@ -1,11 +1,11 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.type.ObjectType;
-import dev.apres.commons.type.StructType;
-import dev.apres.commons.type.ValueType;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.StructType;
+import dev.apres.scaffolding.type.ValueType;
 
 public record StructAsObject(StructType struct, ObjectType object) implements ValueType {
 

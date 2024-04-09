@@ -1,10 +1,10 @@
-package dev.apres.commons.serde.jackson.yaml;
+package dev.apres.scaffolding.serde.jackson.yaml;
 
 import dagger.Module;
 
-import dev.apres.commons.date.DatesModule;
-import dev.apres.commons.serde.jackson.DefaultJacksonModule;
-import dev.apres.commons.serde.jackson.JacksonSerdeTestModule;
+import dev.apres.scaffolding.date.DatesModule;
+import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
+import dev.apres.scaffolding.serde.jackson.JacksonSerdeTestModule;
 
 @Module(
     includes = {

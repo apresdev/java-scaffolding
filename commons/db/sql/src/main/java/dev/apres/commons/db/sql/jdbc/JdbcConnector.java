@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,19 +14,19 @@ import io.micrometer.observation.ObservationRegistry;
 import net.ttddyy.dsproxy.support.ProxyDataSourceBuilder;
 import net.ttddyy.observation.tracing.DataSourceObservationListener;
 
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.db.sql.SqlDbConfig;
-import dev.apres.commons.db.sql.SqlDbConnector;
-import dev.apres.commons.db.sql.SqlQuery;
-import dev.apres.commons.db.sql.SqlRecordBuilder;
-import dev.apres.commons.io.CloseableIterator;
-import dev.apres.commons.lifecycle.Initializable;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.tracing.TracingManager;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.SqlDbConfig;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.SqlQuery;
+import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
+import dev.apres.scaffolding.io.CloseableIterator;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.tracing.TracingManager;
 
 /**
  * Base {@link SqlDbConnector} using JDBC to connect to the database.

@@ -1,9 +1,9 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import java.sql.SQLException;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.type.ValueType;
+import dev.apres.scaffolding.type.ValueType;
 
 /**
  * Reads the result of a SQL query.

@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson;
+package dev.apres.scaffolding.serde.jackson;
 
 import java.util.Map;
 import java.util.Set;
@@ -11,12 +11,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
-import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
-import dev.apres.commons.serde.jackson.serializer.JacksonBinarySerializer;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.jackson.config.JacksonConfigurator;
+import dev.apres.scaffolding.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.scaffolding.serde.jackson.serializer.JacksonBinarySerializer;
+import dev.apres.scaffolding.test.BaseTest;
 
 class JacksonBinarySerdeTest extends BaseTest {
 

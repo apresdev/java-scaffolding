@@ -1,11 +1,11 @@
-package dev.apres.commons.resolver;
+package dev.apres.scaffolding.resolver;
 
 import com.google.common.truth.Truth;
 import com.google.re2j.Pattern;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class RegexResolverTest extends BaseTest {
 

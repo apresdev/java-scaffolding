@@ -1,11 +1,11 @@
-package dev.apres.commons.model;
+package dev.apres.scaffolding.model;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.MyImmutable.MyInnerImmutable;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.MyImmutable.MyInnerImmutable;
+import dev.apres.scaffolding.test.BaseTest;
 
 @SuppressWarnings("PMD.ClassNamingConventions")
 class ImmutableModelNamingResolverTest extends BaseTest {

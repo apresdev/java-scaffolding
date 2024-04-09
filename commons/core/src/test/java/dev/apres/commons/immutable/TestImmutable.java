@@ -1,4 +1,4 @@
-package dev.apres.commons.immutable;
+package dev.apres.scaffolding.immutable;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -13,8 +13,8 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.Null;
-import dev.apres.commons.test.TestModelObject;
+import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.test.TestModelObject;
 
 public interface TestImmutable<T> extends TestModelObject<T> {
 

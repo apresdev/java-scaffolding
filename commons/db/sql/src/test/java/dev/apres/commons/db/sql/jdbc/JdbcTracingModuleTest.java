@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import com.google.common.truth.Truth;
 import io.micrometer.tracing.Tracer;
@@ -9,7 +9,7 @@ import net.ttddyy.observation.tracing.ResultSetTracingObservationHandler;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class JdbcTracingModuleTest extends BaseTest {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -18,16 +18,16 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.db.sql.SqlDbConnector;
-import dev.apres.commons.db.sql.SqlQuery;
-import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
-import dev.apres.commons.db.sql._TestSqlConfig;
-import dev.apres.commons.db.sql.hsqldb.HsqlDbConfig;
-import dev.apres.commons.db.sql.hsqldb.HsqlDbConnectorProvider_Factory;
-import dev.apres.commons.db.sql.hsqldb._HsqlDbConfig;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.type.SimpleType;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.SqlQuery;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.db.sql._TestSqlConfig;
+import dev.apres.scaffolding.db.sql.hsqldb.HsqlDbConfig;
+import dev.apres.scaffolding.db.sql.hsqldb.HsqlDbConnectorProvider_Factory;
+import dev.apres.scaffolding.db.sql.hsqldb._HsqlDbConfig;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.type.SimpleType;
 
 class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
 

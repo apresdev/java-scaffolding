@@ -1,9 +1,9 @@
-package dev.apres.commons.logging.log4j2;
+package dev.apres.scaffolding.logging.log4j2;
 
 import dagger.Binds;
 import dagger.Module;
 
-import dev.apres.commons.logging.LogConfigurator;
+import dev.apres.scaffolding.logging.LogConfigurator;
 
 @Module
 public interface Log4j2Module {

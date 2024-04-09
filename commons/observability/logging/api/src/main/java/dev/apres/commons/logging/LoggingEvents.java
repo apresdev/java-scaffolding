@@ -1,8 +1,8 @@
-package dev.apres.commons.logging;
+package dev.apres.scaffolding.logging;
 
-import dev.apres.commons.pubsub.Publisher;
-import dev.apres.commons.registry.AtomicReferenceSingletonRegistry;
-import dev.apres.commons.registry.SingletonRegistry;
+import dev.apres.scaffolding.pubsub.Publisher;
+import dev.apres.scaffolding.registry.AtomicReferenceSingletonRegistry;
+import dev.apres.scaffolding.registry.SingletonRegistry;
 
 public final class LoggingEvents {
 

@@ -1,11 +1,11 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.time.temporal.TemporalAccessor;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.util.Maths;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.util.Maths;
 
 /**
  * Enum for simple Java types.

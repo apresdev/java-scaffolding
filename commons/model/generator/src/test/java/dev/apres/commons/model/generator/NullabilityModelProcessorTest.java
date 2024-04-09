@@ -1,10 +1,10 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class NullabilityModelProcessorTest extends BaseModelProcessorTest {
 
@@ -17,16 +17,16 @@ class NullabilityModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nullable
           @JsonProperty("str")
           public abstract String str();
         }
         """, defaultPackageAndImports(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nullable;
 
                   @Model
@@ -46,16 +46,16 @@ class NullabilityModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
         }
         """, defaultPackageAndImports(), defaultGeneratedModelAnnotations());
     compile("""
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel {
@@ -67,7 +67,7 @@ class NullabilityModelProcessorTest extends BaseModelProcessorTest {
         .withWarningContaining(NO_PROC_FOR_ANNOT)
         .and()
         .withWarningContaining("""
-                               dev.apres.commons.model.generator.test.MyModel#str() doesn't define @Nonnull or @Nullable, \
+                               dev.apres.scaffolding.model.generator.test.MyModel#str() doesn't define @Nonnull or @Nullable, \
                                it is recommended to explicitly declare it for all model properties. Assuming @Nonnull""")
         .and()
         .and()
@@ -90,7 +90,7 @@ class NullabilityModelProcessorTest extends BaseModelProcessorTest {
   void testNonNullPrimitives(String primitive) throws Exception {
     String expected = Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -103,15 +103,15 @@ class NullabilityModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#primitive", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#primitive", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @JsonProperty("primitive")
           public abstract {} primitive();
         }
         """, defaultGeneratedModelAnnotations(), primitive);
     compile(Messages.format("""
-                            package dev.apres.commons.model.generator.test;
+                            package dev.apres.scaffolding.model.generator.test;
 
-                            import dev.apres.commons.model.annotation.Model;
+                            import dev.apres.scaffolding.model.annotation.Model;
                             import javax.annotation.Nullable;
 
                             @Model

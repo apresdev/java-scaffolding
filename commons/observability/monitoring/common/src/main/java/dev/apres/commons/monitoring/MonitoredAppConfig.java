@@ -1,8 +1,8 @@
-package dev.apres.commons.monitoring;
+package dev.apres.scaffolding.monitoring;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.AppConfig;
+import dev.apres.scaffolding.config.AppConfig;
 
 public interface MonitoredAppConfig extends AppConfig {
 

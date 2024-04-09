@@ -1,4 +1,4 @@
-package dev.apres.commons.logging.log4j2;
+package dev.apres.scaffolding.logging.log4j2;
 
 import java.util.List;
 
@@ -17,10 +17,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
 
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.ToppologicalSortTerminator_Factory;
-import dev.apres.commons.logging.LoggingEvent;
-import dev.apres.commons.logging.LoggingEvents;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.ToppologicalSortTerminator_Factory;
+import dev.apres.scaffolding.logging.LoggingEvent;
+import dev.apres.scaffolding.logging.LoggingEvents;
 
 class Log4j2ConfiguratorLoggerIntegrationTest {
 

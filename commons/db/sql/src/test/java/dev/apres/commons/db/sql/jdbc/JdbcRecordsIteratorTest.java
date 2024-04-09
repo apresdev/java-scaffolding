@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -15,11 +15,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.db.sql.SqlQuery;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.SimpleType;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.SqlQuery;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.SimpleType;
 
 class JdbcRecordsIteratorTest extends BaseTest {
 

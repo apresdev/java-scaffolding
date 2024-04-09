@@ -1,4 +1,4 @@
-package dev.apres.commons.date;
+package dev.apres.scaffolding.date;
 
 import java.time.Clock;
 import java.time.ZoneId;

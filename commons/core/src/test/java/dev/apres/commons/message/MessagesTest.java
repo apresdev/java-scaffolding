@@ -1,4 +1,4 @@
-package dev.apres.commons.message;
+package dev.apres.scaffolding.message;
 
 import java.util.List;
 import java.util.Optional;
@@ -7,7 +7,7 @@ import java.util.function.Supplier;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.test.TestUtilities;
 
 class MessagesTest implements TestUtilities {
 
@@ -52,7 +52,7 @@ class MessagesTest implements TestUtilities {
         .startsWith("""
                     message with param
                     java.lang.Exception: error
-                      at dev.apres.commons.message.MessagesTest.testFormatWithException(\
+                      at dev.apres.scaffolding.message.MessagesTest.testFormatWithException(\
                     """);
   }
 

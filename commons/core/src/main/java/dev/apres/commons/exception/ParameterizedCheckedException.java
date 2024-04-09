@@ -1,10 +1,10 @@
-package dev.apres.commons.exception;
+package dev.apres.scaffolding.exception;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 /**
  * Generic checked exception that implements {@link ParameterizedException}.

@@ -1,9 +1,9 @@
-package dev.apres.commons.concurrent;
+package dev.apres.scaffolding.concurrent;
 
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.Null;
+import dev.apres.scaffolding.Null;
 
 /**
  * Wrapper around a reference, whose value is computed and invoked exactly once in a concurrent environment, without incurring synchronization costs

@@ -1,10 +1,10 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class NamePatternModelProcessorTest extends BaseModelProcessorTest {
 
@@ -12,9 +12,9 @@ class NamePatternModelProcessorTest extends BaseModelProcessorTest {
   void testNameWithUnderscore() throws Exception {
     String source = Messages.format(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
         import javax.annotation.Nonnull;
 
         @Model(modelNamePattern = "_MyModel_Model")
@@ -30,7 +30,7 @@ class NamePatternModelProcessorTest extends BaseModelProcessorTest {
             """
             {}
 
-            @Generated({ "dev.apres.commons.model.generator.test._MyModel_Suffix", "dev.apres.commons.model.generator.ModelProcessor" })
+            @Generated({ "dev.apres.scaffolding.model.generator.test._MyModel_Suffix", "dev.apres.scaffolding.model.generator.ModelProcessor" })
             @Value.Immutable(
                 lazyhash = true
             )
@@ -49,7 +49,7 @@ class NamePatternModelProcessorTest extends BaseModelProcessorTest {
             @JsonSerialize
             public abstract class _MyModel_Model implements _MyModel_Suffix {
               @Override
-              @Generated({ "dev.apres.commons.model.generator.test._MyModel_Suffix#str", "dev.apres.commons.model.generator.ModelProcessor" })
+              @Generated({ "dev.apres.scaffolding.model.generator.test._MyModel_Suffix#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
               @Nonnull
               @JsonProperty("str")
               public abstract String str();

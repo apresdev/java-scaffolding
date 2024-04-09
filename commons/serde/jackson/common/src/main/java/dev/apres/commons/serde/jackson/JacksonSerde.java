@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson;
+package dev.apres.scaffolding.serde.jackson;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,17 +11,17 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.net.MediaType;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.registry.ClassRegistry;
-import dev.apres.commons.registry.ConcurrentClassRegistry;
-import dev.apres.commons.serde.DeserializationContext;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.SerializationContext;
-import dev.apres.commons.serde.jackson.config.JacksonConfigurator;
-import dev.apres.commons.serde.jackson.deserializer.JacksonDeserializer;
-import dev.apres.commons.serde.jackson.serializer.JacksonSerializer;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.registry.ClassRegistry;
+import dev.apres.scaffolding.registry.ConcurrentClassRegistry;
+import dev.apres.scaffolding.serde.DeserializationContext;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.SerializationContext;
+import dev.apres.scaffolding.serde.jackson.config.JacksonConfigurator;
+import dev.apres.scaffolding.serde.jackson.deserializer.JacksonDeserializer;
+import dev.apres.scaffolding.serde.jackson.serializer.JacksonSerializer;
+import dev.apres.scaffolding.util.Check;
 
 /**
  * Base Jackson serde class that can be extended to support different media type (JSON, YAML, XML, ...).

@@ -1,4 +1,4 @@
-package dev.apres.commons.model.annotation;
+package dev.apres.scaffolding.model.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Inherited;
@@ -116,16 +116,16 @@ public @interface Model {
     /**
      * Indicates that the property cannot be accessed, other than through the regular Java APIs.
      *
-     * <p>Specifically, the property will not be accessed through the {@link dev.apres.commons.property.PropertyBasedObject} APIs.
+     * <p>Specifically, the property will not be accessed through the {@link dev.apres.scaffolding.property.PropertyBasedObject} APIs.
      */
     NONE,
 
     /**
      * Indicates that the property can only be read, not updated.
      *
-     * <p>For model objects implementing {@link dev.apres.commons.property.PropertyBasedObject}, this means that the property will be available
-     * through the {@link dev.apres.commons.property.PropertyBasedObject#get(String)} method, but not through
-     * {@link dev.apres.commons.property.PropertyBasedObject#with(String, Object)}.
+     * <p>For model objects implementing {@link dev.apres.scaffolding.property.PropertyBasedObject}, this means that the property will be available
+     * through the {@link dev.apres.scaffolding.property.PropertyBasedObject#get(String)} method, but not through
+     * {@link dev.apres.scaffolding.property.PropertyBasedObject#with(String, Object)}.
      */
     READ_ONLY
 
@@ -225,7 +225,7 @@ public @interface Model {
     PropertyType type() default PropertyType.STANDARD;
 
     /**
-     * Defines how the property can be used, mainly through the {@link dev.apres.commons.property.PropertyBasedObject} APIs.
+     * Defines how the property can be used, mainly through the {@link dev.apres.scaffolding.property.PropertyBasedObject} APIs.
      */
     PropertyUsage usage() default PropertyUsage.READ_WRITE;
 

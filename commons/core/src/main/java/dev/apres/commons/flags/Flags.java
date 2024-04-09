@@ -1,4 +1,4 @@
-package dev.apres.commons.flags;
+package dev.apres.scaffolding.flags;
 
 import javax.annotation.Nonnull;
 

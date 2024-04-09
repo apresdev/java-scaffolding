@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.javalin;
+package dev.apres.scaffolding.rest.javalin;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -16,11 +16,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.rest._RestConfig;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.rest._RestConfig;
+import dev.apres.scaffolding.test.BaseTest;
 
 class JavalinRestServerTest extends BaseTest {
 

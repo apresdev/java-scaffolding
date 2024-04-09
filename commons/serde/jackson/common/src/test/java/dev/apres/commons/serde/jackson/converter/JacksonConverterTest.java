@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.converter;
+package dev.apres.scaffolding.serde.jackson.converter;
 
 import java.util.Map;
 import javax.inject.Singleton;
@@ -8,22 +8,22 @@ import dagger.Component;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.date.DatesModule;
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.serde.MyContract;
-import dev.apres.commons.serde.MyImmutable;
-import dev.apres.commons.serde.MyPojo;
-import dev.apres.commons.serde.MyRecord;
-import dev.apres.commons.serde.jackson.DefaultJacksonModule;
-import dev.apres.commons.serde.jackson.JacksonSerdeTestModule;
-import dev.apres.commons.serde.jackson.MyContractImpl1;
-import dev.apres.commons.serde.jackson.MyJacksonContract;
-import dev.apres.commons.serde.jackson.MyJacksonImmutable;
-import dev.apres.commons.serde.jackson._MyJacksonImmutable;
-import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.date.DatesModule;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.serde.MyContract;
+import dev.apres.scaffolding.serde.MyImmutable;
+import dev.apres.scaffolding.serde.MyPojo;
+import dev.apres.scaffolding.serde.MyRecord;
+import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
+import dev.apres.scaffolding.serde.jackson.JacksonSerdeTestModule;
+import dev.apres.scaffolding.serde.jackson.MyContractImpl1;
+import dev.apres.scaffolding.serde.jackson.MyJacksonContract;
+import dev.apres.scaffolding.serde.jackson.MyJacksonImmutable;
+import dev.apres.scaffolding.serde.jackson._MyJacksonImmutable;
+import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 class JacksonConverterTest extends BaseTest implements TestDates, TestWithJacksonPolymorphism {
 

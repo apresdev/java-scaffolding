@@ -1,12 +1,12 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.common.InheritedConfig;
-import dev.apres.commons.model.annotation.Model;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.common.InheritedConfig;
+import dev.apres.scaffolding.model.annotation.Model;
 
 @Model
 public interface TestInheritedAppConfig extends AppConfig {

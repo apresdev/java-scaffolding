@@ -1,14 +1,14 @@
-package dev.apres.commons.db.duckdb;
+package dev.apres.scaffolding.db.duckdb;
 
 import java.util.TimeZone;
 import javax.annotation.Nonnull;
 
 import com.zaxxer.hikari.HikariConfig;
 
-import dev.apres.commons.db.sql.jdbc.JdbcConnector;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.unit.ByteUnit;
-import dev.apres.commons.unit.UnitQuantity;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.unit.ByteUnit;
+import dev.apres.scaffolding.unit.UnitQuantity;
 
 /* default */ class DuckDbConnector extends JdbcConnector<DuckDbConfig> {
 

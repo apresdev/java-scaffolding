@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -8,12 +8,12 @@ import javax.annotation.Nonnull;
 
 import com.google.common.collect.ImmutableList;
 
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.io.CloseableIterator;
-import dev.apres.commons.lifecycle.Terminable;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.type.NumberType;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.io.CloseableIterator;
+import dev.apres.scaffolding.lifecycle.Terminable;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.type.NumberType;
 
 /**
  * A connector to access data in a SQL database.

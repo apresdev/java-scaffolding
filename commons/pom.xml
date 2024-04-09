@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>dev.apres.commons</groupId>
+    <groupId>dev.apres.scaffolding</groupId>
     <artifactId>project</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <relativePath>../build/project</relativePath>
@@ -13,7 +13,7 @@
 
   <artifactId>commons</artifactId>
   <packaging>pom</packaging>
-  <name>Java Commons - Modules</name>
+  <name>Java Scaffolding - Modules</name>
 
   <modules>
     <module>core</module>
@@ -141,18 +141,18 @@
 
                 <!-- May be required as a transitive test dependencies -->
                 <ignoredUnusedDeclaredDependency>com.google.dagger:dagger</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:core</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:model.api</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:serde.api</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:serde.jackson.common</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:serde.jackson.yaml</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:config</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:core</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:model.api</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.api</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.jackson.common</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.jackson.yaml</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:config</ignoredUnusedDeclaredDependency>
 
                 <!-- Needed for the annotation processor -->
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:model.generator</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:db.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:model.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:db.generator</ignoredUnusedDeclaredDependency>
                 <!-- May be used for the logging configuration -->
-                <ignoredUnusedDeclaredDependency>dev.apres.commons:observability.logging.log4j2</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:observability.logging.log4j2</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>org.apache.logging.log4j:log4j-core</ignoredUnusedDeclaredDependency>
               </ignoredUnusedDeclaredDependencies>
               <ignoredNonTestScopedDependencies>
@@ -167,9 +167,9 @@
                 <!-- Even if it is only used in test, it cannot be scoped as test as it is most likely a transitive compile dependency -->
                 <ignoreNonTestScopedDependency>javax.inject:javax.inject</ignoreNonTestScopedDependency>
                 <ignoreNonTestScopedDependency>com.fasterxml.jackson.core:jackson-databind</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>dev.apres.commons:core</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>dev.apres.commons:serde.api</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>dev.apres.commons:model.api</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>dev.apres.scaffolding:core</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>dev.apres.scaffolding:serde.api</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>dev.apres.scaffolding:model.api</ignoreNonTestScopedDependency>
               </ignoredNonTestScopedDependencies>
             </configuration>
           </execution>

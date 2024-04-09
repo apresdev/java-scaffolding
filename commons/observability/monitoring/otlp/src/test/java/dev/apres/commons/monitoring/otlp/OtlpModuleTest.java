@@ -1,4 +1,4 @@
-package dev.apres.commons.monitoring.otlp;
+package dev.apres.scaffolding.monitoring.otlp;
 
 import java.net.InetSocketAddress;
 import java.util.Random;
@@ -11,9 +11,9 @@ import io.opentelemetry.proto.metrics.v1.Metric;
 import io.opentelemetry.proto.metrics.v1.MetricsData;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.unit.DurationUnit;
-import dev.apres.commons.unit.UnitQuantity;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.unit.DurationUnit;
+import dev.apres.scaffolding.unit.UnitQuantity;
 
 class OtlpModuleTest extends BaseTest {
 

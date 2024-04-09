@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.yaml;
+package dev.apres.scaffolding.serde.jackson.yaml;
 
 import java.util.List;
 import java.util.Map;
@@ -7,10 +7,10 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.scaffolding.test.BaseTest;
 
 class TypeIdentifierPreservingDeserializerTest extends BaseTest implements TestWithJacksonPolymorphism {
 

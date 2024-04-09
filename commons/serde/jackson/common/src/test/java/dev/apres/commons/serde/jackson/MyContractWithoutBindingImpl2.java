@@ -1,3 +1,3 @@
-package dev.apres.commons.serde.jackson;
+package dev.apres.scaffolding.serde.jackson;
 
 record MyContractWithoutBindingImpl2(String str) implements MyContractWithoutBinding {}

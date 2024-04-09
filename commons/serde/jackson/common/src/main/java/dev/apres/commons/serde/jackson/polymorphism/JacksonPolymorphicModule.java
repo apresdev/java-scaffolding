@@ -1,11 +1,11 @@
-package dev.apres.commons.serde.jackson.polymorphism;
+package dev.apres.scaffolding.serde.jackson.polymorphism;
 
 import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.IntoSet;
 
-import dev.apres.commons.serde.polymorphism.PolymorphicBinding;
-import dev.apres.commons.serde.polymorphism.PolymorphicModule;
+import dev.apres.scaffolding.serde.polymorphism.PolymorphicBinding;
+import dev.apres.scaffolding.serde.polymorphism.PolymorphicModule;
 
 /**
  * Dagger module to register the Jackson {@link PolymorphicTypeResolverModule} to dynamically resolve polymorphic types based on the

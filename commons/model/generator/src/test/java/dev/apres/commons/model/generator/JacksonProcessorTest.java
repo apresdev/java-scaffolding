@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import javax.lang.model.element.TypeElement;
 
@@ -8,11 +8,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.test.BaseTest;
 
 class JacksonProcessorTest extends BaseTest {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import javax.inject.Singleton;
 
@@ -7,16 +7,16 @@ import io.micrometer.observation.ObservationRegistry;
 import io.micrometer.observation.ObservationRegistry.ObservationConfig;
 import org.mockito.Mock;
 
-import dev.apres.commons.date.DatesModule;
-import dev.apres.commons.db.sql.TestSqlDbConnector;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.serde.jackson.DefaultJacksonModule;
-import dev.apres.commons.serde.jackson.converter.JacksonConverterModule;
-import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.tracing.TracingManager;
+import dev.apres.scaffolding.date.DatesModule;
+import dev.apres.scaffolding.db.sql.TestSqlDbConnector;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
+import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
+import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.tracing.TracingManager;
 
 public abstract class BaseJdbcConnectorTest<C extends JdbcConfig> extends BaseTest implements TestSqlDbConnector, TestWithJacksonPolymorphism {
 

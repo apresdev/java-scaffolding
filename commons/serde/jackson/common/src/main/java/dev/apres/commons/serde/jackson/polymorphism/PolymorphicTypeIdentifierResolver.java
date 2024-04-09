@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.polymorphism;
+package dev.apres.scaffolding.serde.jackson.polymorphism;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -10,16 +10,16 @@ import com.fasterxml.jackson.databind.DatabindContext;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.jsontype.impl.TypeIdResolverBase;
 
-import dev.apres.commons.serde.polymorphism.PolymorphicResolver;
-import dev.apres.commons.util.Classes;
+import dev.apres.scaffolding.serde.polymorphism.PolymorphicResolver;
+import dev.apres.scaffolding.util.Classes;
 
 /**
  * {@link com.fasterxml.jackson.databind.jsontype.TypeIdResolver} used to resolve implementation types and type identifiers for polymorphic (de)
- * serialization using a {@link dev.apres.commons.serde.polymorphism.PolymorphicResolver}.
+ * serialization using a {@link dev.apres.scaffolding.serde.polymorphism.PolymorphicResolver}.
  *
  * <p>Unfortunately this needs to be instantiated by Jackson based on the value provided with
  * {@link com.fasterxml.jackson.databind.annotation.JsonTypeIdResolver}. This means that the
- * {@link dev.apres.commons.serde.polymorphism.PolymorphicResolver} cannot be injected by dependency injection, instead we rely on a static
+ * {@link dev.apres.scaffolding.serde.polymorphism.PolymorphicResolver} cannot be injected by dependency injection, instead we rely on a static
  * singleton
  */
 

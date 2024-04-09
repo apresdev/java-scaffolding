@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.util.List;
 import java.util.Map;
@@ -10,11 +10,11 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import org.immutables.value.Value;
 import org.immutables.value.Value.Immutable;
 
-import dev.apres.commons.immutable.ModelStyle;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.immutable.ModelStyle;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * Wrapper around a Java Class and its potential type parameters.

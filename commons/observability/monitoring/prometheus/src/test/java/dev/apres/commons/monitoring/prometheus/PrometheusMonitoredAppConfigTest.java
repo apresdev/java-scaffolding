@@ -1,10 +1,10 @@
-package dev.apres.commons.monitoring.prometheus;
+package dev.apres.scaffolding.monitoring.prometheus;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.test.BaseTest;
 
 class PrometheusMonitoredAppConfigTest extends BaseTest {
 

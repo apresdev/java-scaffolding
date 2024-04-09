@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson;
+package dev.apres.scaffolding.serde.jackson;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -10,19 +10,19 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.exception.ParameterizedExceptionSubject;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
-import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.MyContract;
-import dev.apres.commons.serde.MyImmutable;
-import dev.apres.commons.serde.MyPojo;
-import dev.apres.commons.serde.SerdeException;
-import dev.apres.commons.serde.SerializationContext;
-import dev.apres.commons.serde.TestSerde;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.exception.ParameterizedExceptionSubject;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.MyContract;
+import dev.apres.scaffolding.serde.MyImmutable;
+import dev.apres.scaffolding.serde.MyPojo;
+import dev.apres.scaffolding.serde.SerdeException;
+import dev.apres.scaffolding.serde.SerializationContext;
+import dev.apres.scaffolding.serde.TestSerde;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 public interface TestJacksonSerde extends TestSerde, TestJacksonSerdeSupport {
 
@@ -133,7 +133,7 @@ public interface TestJacksonSerde extends TestSerde, TestJacksonSerdeSupport {
     );
     Truth.assertThat(ex)
         .hasMessageThat()
-        .startsWith("Error deserializing dev.apres.commons.serde.jackson.TestJacksonSerde$1@");
+        .startsWith("Error deserializing dev.apres.scaffolding.serde.jackson.TestJacksonSerde$1@");
     ParameterizedExceptionSubject.assertThat(ex)
         .hasUserMessageThat()
         .isEqualTo(badStreamError());
@@ -150,7 +150,7 @@ public interface TestJacksonSerde extends TestSerde, TestJacksonSerdeSupport {
         .isEqualTo("Error deserializing " + string());
     ParameterizedExceptionSubject.assertThat(ex)
         .hasUserMessageThat()
-        .isEqualTo("Cannot construct instance of `dev.apres.commons.serde.MyContract` (no Creators, like default constructor, exist): "
+        .isEqualTo("Cannot construct instance of `dev.apres.scaffolding.serde.MyContract` (no Creators, like default constructor, exist): "
                    + "abstract types either need to be mapped to concrete types, have custom deserializer, or contain additional type information");
   }
 
@@ -165,7 +165,7 @@ public interface TestJacksonSerde extends TestSerde, TestJacksonSerdeSupport {
         .isEqualTo("Error deserializing " + string());
     ParameterizedExceptionSubject.assertThat(ex)
         .hasUserMessageThat()
-        .isEqualTo("Cannot construct instance of `dev.apres.commons.serde.MyPojo` (although at least one Creator exists): "
+        .isEqualTo("Cannot construct instance of `dev.apres.scaffolding.serde.MyPojo` (although at least one Creator exists): "
                    + "no String-argument constructor/factory method to deserialize from String value ('string')");
   }
 

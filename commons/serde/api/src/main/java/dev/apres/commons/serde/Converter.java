@@ -1,8 +1,8 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 /**
  * Converts a Java object from one type to another.

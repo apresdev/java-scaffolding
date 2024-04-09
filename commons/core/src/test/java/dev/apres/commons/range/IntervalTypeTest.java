@@ -1,4 +1,4 @@
-package dev.apres.commons.range;
+package dev.apres.scaffolding.range;
 
 import java.time.LocalDate;
 import java.util.stream.Stream;
@@ -9,11 +9,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.range.Range.Inclusion;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.ValueAndType;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.range.Range.Inclusion;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.ValueAndType;
 
 class IntervalTypeTest extends BaseTest {
 

@@ -1,6 +1,6 @@
-package dev.apres.commons.exception;
+package dev.apres.scaffolding.exception;
 
-import dev.apres.commons.message.Message;
+import dev.apres.scaffolding.message.Message;
 
 class MyCheckedException extends ParameterizedCheckedException {
 

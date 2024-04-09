@@ -1,4 +1,4 @@
-package dev.apres.commons.unit;
+package dev.apres.scaffolding.unit;
 
 enum ByteBase {
 

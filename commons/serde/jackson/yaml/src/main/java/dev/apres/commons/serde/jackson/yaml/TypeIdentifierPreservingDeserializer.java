@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.yaml;
+package dev.apres.scaffolding.serde.jackson.yaml;
 
 import java.io.IOException;
 import java.util.List;
@@ -11,9 +11,9 @@ import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.google.common.collect.ImmutableMap;
 
-import dev.apres.commons.serde.jackson.JacksonHelper;
-import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.serde.jackson.JacksonHelper;
+import dev.apres.scaffolding.serde.jackson.polymorphism.JacksonTypeInfo;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 public class TypeIdentifierPreservingDeserializer extends JsonDeserializer<Object> {
 

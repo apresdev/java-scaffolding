@@ -1,10 +1,10 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.registry.ConcurrentRegistry;
-import dev.apres.commons.registry.Registry;
+import dev.apres.scaffolding.registry.ConcurrentRegistry;
+import dev.apres.scaffolding.registry.Registry;
 
 public final class Classes {
 

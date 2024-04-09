@@ -1,10 +1,10 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
 
@@ -12,10 +12,10 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
   void testOverrideToString() throws Exception {
     compileSimple(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -35,13 +35,13 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
             {}
             public abstract class _MyModel_Model implements MyModel {
               @Override
-              @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+              @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
               @Nonnull
               @JsonProperty("str")
               public abstract String str();
 
               @Override
-              @Generated({ "dev.apres.commons.model.generator.test.MyModel#myToString()", "dev.apres.commons.model.generator.ModelProcessor" })
+              @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#myToString()", "dev.apres.scaffolding.model.generator.ModelProcessor" })
               public String toString() {
                 return MyModel.super.myToString()
               }
@@ -56,10 +56,10 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
   void testOverrideEqualsAndHashCode() throws Exception {
     compileSimple(
         """
-        package dev.apres.commons.model.generator.test;
+        package dev.apres.scaffolding.model.generator.test;
 
         import javax.annotation.Nonnull;
-        import dev.apres.commons.model.annotation.Model;
+        import dev.apres.scaffolding.model.annotation.Model;
 
         @Model
         public interface MyModel {
@@ -79,7 +79,7 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
         """,
         Messages.format(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
             import com.fasterxml.jackson.annotation.JsonProperty;
             import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -94,20 +94,20 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
             {}
             public abstract class _MyModel_Model implements MyModel {
               @Override
-              @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+              @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
               @Nonnull
               @JsonProperty("str")
               public abstract String str();
 
               @Override
-              @Generated({ "dev.apres.commons.model.generator.test.MyModel#myEquals(java.lang.Object)", \
-            "dev.apres.commons.model.generator.ModelProcessor" })
+              @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#myEquals(java.lang.Object)", \
+            "dev.apres.scaffolding.model.generator.ModelProcessor" })
               public boolean equals(Object other) {
                 return MyModel.super.myEquals(other)
               }
 
               @Override
-              @Generated({ "dev.apres.commons.model.generator.test.MyModel#myHashCode()", "dev.apres.commons.model.generator.ModelProcessor" })
+              @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#myHashCode()", "dev.apres.scaffolding.model.generator.ModelProcessor" })
               public int hashCode() {
                 return MyModel.super.myHashCode()
               }
@@ -136,9 +136,9 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
   )
   void testEqualsOrHashCode(String method) throws Exception {
     compile(Messages.format("""
-                            package dev.apres.commons.model.generator.test;
+                            package dev.apres.scaffolding.model.generator.test;
 
-                            import dev.apres.commons.model.annotation.Model;
+                            import dev.apres.scaffolding.model.annotation.Model;
 
                             @Model
                             public interface MyModel {
@@ -149,7 +149,7 @@ class EqualsHashCodeToStringModelProcessorTest extends BaseModelProcessorTest {
         .withWarningCount(3)
         .withWarningContaining("""
                                equals and hashCode methods should always be overridden together to respect their contract, \
-                               only one of them is overridden in dev.apres.commons.model.generator.test.MyModel""");
+                               only one of them is overridden in dev.apres.scaffolding.model.generator.test.MyModel""");
   }
 
 }

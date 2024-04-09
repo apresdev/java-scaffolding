@@ -1,4 +1,4 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,11 +14,11 @@ import com.google.common.reflect.ClassPath.ResourceInfo;
 import com.google.re2j.Pattern;
 import io.github.classgraph.Resource;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.concurrent.LazyReference;
-import dev.apres.commons.io.StreamWrapper.InputStreamWrapper;
-import dev.apres.commons.io.StreamWrapper.OutputStreamWrapper;
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.concurrent.LazyReference;
+import dev.apres.scaffolding.io.StreamWrapper.InputStreamWrapper;
+import dev.apres.scaffolding.io.StreamWrapper.OutputStreamWrapper;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 /**
  * Utility to create {@link InputStreamSupplier} and {@link OutputStreamSupplier}.

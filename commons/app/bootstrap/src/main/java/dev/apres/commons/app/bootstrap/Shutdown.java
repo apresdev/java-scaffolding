@@ -1,4 +1,4 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 /**
  * Denotes a service able to shut down the process.

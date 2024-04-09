@@ -1,4 +1,4 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import java.lang.reflect.Modifier;
 
@@ -6,14 +6,14 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.annotation.TestGeneratedModelObject;
-import dev.apres.commons.model.test.MyParameterizedModel.MyListOfParameterizedModels;
-import dev.apres.commons.model.test.MySecrets.MySecret;
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.SerializationContext;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
+import dev.apres.scaffolding.model.test.MyParameterizedModel.MyListOfParameterizedModels;
+import dev.apres.scaffolding.model.test.MySecrets.MySecret;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.SerializationContext;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 class MyModelTest extends BaseTest implements TestGeneratedModelObject<MyModel>, BaseMyModelTest {
 

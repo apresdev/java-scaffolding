@@ -1,4 +1,4 @@
-package dev.apres.commons.log;
+package dev.apres.scaffolding.log;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -7,8 +7,8 @@ import javax.annotation.Nonnull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import dev.apres.commons.concurrent.LazyReference;
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.concurrent.LazyReference;
+import dev.apres.scaffolding.message.Messages;
 
 /**
  * Utility to access loggers.

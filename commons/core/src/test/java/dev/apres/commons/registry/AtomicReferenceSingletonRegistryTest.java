@@ -1,12 +1,12 @@
-package dev.apres.commons.registry;
+package dev.apres.scaffolding.registry;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.test.BaseTest;
 
 class AtomicReferenceSingletonRegistryTest extends BaseTest {
 

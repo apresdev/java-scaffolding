@@ -1,9 +1,9 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Transient;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Transient;
 
 @Model
 public interface MyTransientModel extends MyString {

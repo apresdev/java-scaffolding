@@ -1,9 +1,9 @@
-package dev.apres.commons.model.annotation;
+package dev.apres.scaffolding.model.annotation;
 
 import nl.jqno.equalsverifier.Warning;
 import nl.jqno.equalsverifier.api.SingleTypeEqualsVerifierApi;
 
-import dev.apres.commons.immutable.TestImmutable;
+import dev.apres.scaffolding.immutable.TestImmutable;
 
 public interface TestGeneratedModelObject<T> extends TestImmutable<T> {
 

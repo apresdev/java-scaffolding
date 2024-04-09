@@ -1,6 +1,6 @@
-package dev.apres.commons.db;
+package dev.apres.scaffolding.db;
 
-import dev.apres.commons.exception.TestParameterizedException;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.TestParameterizedException;
+import dev.apres.scaffolding.test.BaseTest;
 
 class DbExceptionTest extends BaseTest implements TestParameterizedException {}

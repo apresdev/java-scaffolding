@@ -1,9 +1,9 @@
-package dev.apres.commons.concurrent;
+package dev.apres.scaffolding.concurrent;
 
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
 
 /* default */ class ComputedReference<T> implements LazyReference<T> {
 

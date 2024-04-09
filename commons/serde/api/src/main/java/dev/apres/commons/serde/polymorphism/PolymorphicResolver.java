@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.polymorphism;
+package dev.apres.scaffolding.serde.polymorphism;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;

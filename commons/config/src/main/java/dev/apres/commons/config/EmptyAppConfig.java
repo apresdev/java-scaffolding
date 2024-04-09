@@ -1,6 +1,6 @@
-package dev.apres.commons.config;
+package dev.apres.scaffolding.config;
 
-import dev.apres.commons.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model;
 
 /**
  * An empty configuration for applications that do not need any configuration.

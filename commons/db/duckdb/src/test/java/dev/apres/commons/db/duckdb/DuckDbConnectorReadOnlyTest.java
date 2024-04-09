@@ -1,4 +1,4 @@
-package dev.apres.commons.db.duckdb;
+package dev.apres.scaffolding.db.duckdb;
 
 import java.nio.file.Path;
 
@@ -8,10 +8,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.SimpleType;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.SimpleType;
 
 class DuckDbConnectorReadOnlyTest extends BaseTest {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.db.generator;
+package dev.apres.scaffolding.db.generator;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -21,15 +21,15 @@ import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
 
-import dev.apres.commons.db.sql.SqlRecordReader;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.annotproc.RecursiveInterfaceVisitor;
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.model.generator.BaseModelVisitor;
-import dev.apres.commons.model.generator.ProcessedModelProperty;
-import dev.apres.commons.type.StructType;
-import dev.apres.commons.type.StructType.Attribute;
+import dev.apres.scaffolding.db.sql.SqlRecordReader;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.annotproc.RecursiveInterfaceVisitor;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.model.generator.BaseModelVisitor;
+import dev.apres.scaffolding.model.generator.ProcessedModelProperty;
+import dev.apres.scaffolding.type.StructType;
+import dev.apres.scaffolding.type.StructType.Attribute;
 
 /* default */ class RecordBuilderProcessor {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.java;
+package dev.apres.scaffolding.generator.java;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -16,9 +16,9 @@ import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.JavaFile;
 import com.squareup.javapoet.TypeSpec;
 
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 // utility to help with code generation using javapoet
 public final class JavaPoet {

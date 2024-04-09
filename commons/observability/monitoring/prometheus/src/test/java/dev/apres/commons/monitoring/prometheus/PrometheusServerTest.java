@@ -1,4 +1,4 @@
-package dev.apres.commons.monitoring.prometheus;
+package dev.apres.scaffolding.monitoring.prometheus;
 
 import java.io.IOException;
 import java.net.ConnectException;
@@ -21,12 +21,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.config.ConfigurationException;
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.config.ConfigurationException;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.test.BaseTest;
 
 class PrometheusServerTest extends BaseTest {
 

@@ -1,10 +1,10 @@
-package dev.apres.commons.monitoring.otlp;
+package dev.apres.scaffolding.monitoring.otlp;
 
 import com.google.common.truth.Truth;
 import io.micrometer.registry.otlp.OtlpConfig;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class OtlpMonitoringConfigTest extends BaseTest {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.test;
+package dev.apres.scaffolding.test;
 
 import java.util.List;
 import java.util.Set;
@@ -11,7 +11,7 @@ import nl.jqno.equalsverifier.EqualsVerifier;
 import nl.jqno.equalsverifier.api.SingleTypeEqualsVerifierApi;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 /**
  * Tests to make sure that model objects properly implement {@link Object#equals(Object)}, {@link Object#hashCode()} and {@link Object#toString()}.

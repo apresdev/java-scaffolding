@@ -1,14 +1,14 @@
-package dev.apres.commons.db.duckdb;
+package dev.apres.scaffolding.db.duckdb;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.db.sql.jdbc.JdbcConfig;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyType;
-import dev.apres.commons.unit.ByteUnit;
-import dev.apres.commons.unit.UnitQuantity;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConfig;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.unit.ByteUnit;
+import dev.apres.scaffolding.unit.UnitQuantity;
 
 @Model(typeIdentifier = "duckdb")
 public interface DuckDbConfig extends JdbcConfig {

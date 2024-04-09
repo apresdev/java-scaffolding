@@ -1,10 +1,10 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.Defaults;
+import dev.apres.scaffolding.Defaults;
 
 /**
  * Supplier for an {@link OutputStream}.

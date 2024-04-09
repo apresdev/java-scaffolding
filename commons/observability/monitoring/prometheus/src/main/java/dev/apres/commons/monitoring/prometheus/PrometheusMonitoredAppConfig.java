@@ -1,8 +1,8 @@
-package dev.apres.commons.monitoring.prometheus;
+package dev.apres.scaffolding.monitoring.prometheus;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.monitoring.MonitoredAppConfig;
+import dev.apres.scaffolding.monitoring.MonitoredAppConfig;
 
 public interface PrometheusMonitoredAppConfig extends MonitoredAppConfig {
 

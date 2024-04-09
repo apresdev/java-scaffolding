@@ -1,10 +1,10 @@
-package dev.apres.commons.message;
+package dev.apres.scaffolding.message;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.immutable.TestImmutable;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.immutable.TestImmutable;
+import dev.apres.scaffolding.test.BaseTest;
 
 class UserMessageTest extends BaseTest implements TestImmutable<UserMessage> {
 

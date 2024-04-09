@@ -1,13 +1,13 @@
-package dev.apres.commons.monitoring;
+package dev.apres.scaffolding.monitoring;
 
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.Config;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
+import dev.apres.scaffolding.config.Config;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.serde.jackson.polymorphism.JacksonTypeInfo;
 
 @Model
 @JacksonTypeInfo(defaultImplementation = MonitoringConfig.class)

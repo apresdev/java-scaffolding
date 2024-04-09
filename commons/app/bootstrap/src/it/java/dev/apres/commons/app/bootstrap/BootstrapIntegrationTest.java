@@ -1,4 +1,4 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -21,17 +21,17 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.app.bootstrap.BootstrapModule.NoConfigModule;
-import dev.apres.commons.lifecycle.Initializable;
-import dev.apres.commons.log.Logs;
-import dev.apres.commons.logging.LoggingEvent;
-import dev.apres.commons.logging.LoggingEvents;
-import dev.apres.commons.logging.log4j2.Log4j2Module;
-import dev.apres.commons.logging.log4j2.PubSubAppender;
-import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import dev.apres.commons.sort.Sortable;
-import dev.apres.commons.test.TestHelper;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.app.bootstrap.BootstrapModule.NoConfigModule;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.log.Logs;
+import dev.apres.scaffolding.logging.LoggingEvent;
+import dev.apres.scaffolding.logging.LoggingEvents;
+import dev.apres.scaffolding.logging.log4j2.Log4j2Module;
+import dev.apres.scaffolding.logging.log4j2.PubSubAppender;
+import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.scaffolding.sort.Sortable;
+import dev.apres.scaffolding.test.TestHelper;
+import dev.apres.scaffolding.util.Loop;
 
 class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphism {
 

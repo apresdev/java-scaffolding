@@ -1,4 +1,4 @@
-package dev.apres.commons.db.generator;
+package dev.apres.scaffolding.db.generator;
 
 import java.util.Set;
 import javax.annotation.processing.AbstractProcessor;
@@ -12,17 +12,17 @@ import javax.lang.model.element.TypeElement;
 
 import com.google.auto.service.AutoService;
 
-import dev.apres.commons.db.sql.SqlRecord;
-import dev.apres.commons.db.sql.SqlRecordBuilder;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model;
+import dev.apres.scaffolding.db.sql.SqlRecord;
+import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model;
 
 /**
  * Annotation processor providing a {@link SqlRecordBuilder} from a model object annotated with {@link SqlRecord}.
  */
-@SupportedAnnotationTypes("dev.apres.commons.db.sql.SqlRecord")
+@SupportedAnnotationTypes("dev.apres.scaffolding.db.sql.SqlRecord")
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 @AutoService(Processor.class)
 public class SqlRecordProcessor extends AbstractProcessor {

@@ -1,4 +1,4 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -7,7 +7,7 @@ import java.io.OutputStream;
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.concurrent.LazyReference;
+import dev.apres.scaffolding.concurrent.LazyReference;
 
 /* default */ class StreamWrapper<S extends Closeable> implements StreamSupplier<S> {
 

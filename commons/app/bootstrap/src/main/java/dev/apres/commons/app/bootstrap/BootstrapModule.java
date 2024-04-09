@@ -1,4 +1,4 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 import java.util.Set;
 import javax.inject.Singleton;
@@ -7,19 +7,19 @@ import dagger.Module;
 import dagger.Provides;
 import dagger.multibindings.Multibinds;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.EmptyAppConfig;
-import dev.apres.commons.config.manager.ConfigManager;
-import dev.apres.commons.config.manager.ConfigModule;
-import dev.apres.commons.date.DatesModule;
-import dev.apres.commons.lifecycle.Initializable;
-import dev.apres.commons.lifecycle.TerminatorModule;
-import dev.apres.commons.monitoring.MonitoringConfig;
-import dev.apres.commons.monitoring.MonitoringModule;
-import dev.apres.commons.monitoring._MonitoringConfig;
-import dev.apres.commons.serde.jackson.DefaultJacksonModule;
-import dev.apres.commons.serde.jackson.converter.JacksonConverterModule;
-import dev.apres.commons.serde.jackson.yaml.YamlModule;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.EmptyAppConfig;
+import dev.apres.scaffolding.config.manager.ConfigManager;
+import dev.apres.scaffolding.config.manager.ConfigModule;
+import dev.apres.scaffolding.date.DatesModule;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.lifecycle.TerminatorModule;
+import dev.apres.scaffolding.monitoring.MonitoringConfig;
+import dev.apres.scaffolding.monitoring.MonitoringModule;
+import dev.apres.scaffolding.monitoring._MonitoringConfig;
+import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
+import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
+import dev.apres.scaffolding.serde.jackson.yaml.YamlModule;
 
 /**
  * Dagger module with the minimal dependencies required to bootstrap an application with {@link Bootstrap}.

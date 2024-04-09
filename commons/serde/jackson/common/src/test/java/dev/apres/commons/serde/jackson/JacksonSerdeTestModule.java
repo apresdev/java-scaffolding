@@ -1,10 +1,10 @@
-package dev.apres.commons.serde.jackson;
+package dev.apres.scaffolding.serde.jackson;
 
 import dagger.Module;
 import dagger.Provides;
 import dagger.multibindings.IntoSet;
 
-import dev.apres.commons.serde.polymorphism.PolymorphicBinding;
+import dev.apres.scaffolding.serde.polymorphism.PolymorphicBinding;
 
 @Module
 public interface JacksonSerdeTestModule {

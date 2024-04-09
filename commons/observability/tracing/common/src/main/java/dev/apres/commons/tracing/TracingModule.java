@@ -1,4 +1,4 @@
-package dev.apres.commons.tracing;
+package dev.apres.scaffolding.tracing;
 
 import java.util.Set;
 
@@ -15,7 +15,7 @@ import io.micrometer.observation.ObservationPredicate;
 import io.micrometer.tracing.Tracer;
 import io.micrometer.tracing.handler.TracingAwareMeterObservationHandler;
 
-import dev.apres.commons.monitoring.MonitoringManager;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 
 @Module
 public interface TracingModule {

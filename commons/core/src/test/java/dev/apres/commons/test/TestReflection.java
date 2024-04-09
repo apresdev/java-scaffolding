@@ -1,4 +1,4 @@
-package dev.apres.commons.test;
+package dev.apres.scaffolding.test;
 
 @SuppressWarnings("PMD.UseVarargs")
 public interface TestReflection {

@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -15,8 +15,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.test.BaseTest;
 
 class DateTypeTest extends BaseTest implements TestDates {
 

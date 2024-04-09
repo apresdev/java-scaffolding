@@ -1,10 +1,10 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.exception.ParameterizedRuntimeException;
-import dev.apres.commons.message.Message;
+import dev.apres.scaffolding.exception.ParameterizedRuntimeException;
+import dev.apres.scaffolding.message.Message;
 
 public class SerdeException extends ParameterizedRuntimeException {
 

@@ -1,11 +1,11 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.util.EnumSet;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 /**
  * {@link ValueType} for any {@link Enum}.

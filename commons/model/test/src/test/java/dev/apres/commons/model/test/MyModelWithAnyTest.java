@@ -1,14 +1,14 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import java.util.Map;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.model.annotation.TestGeneratedModelObject;
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.test.BaseTest;
 
 class MyModelWithAnyTest extends BaseTest implements TestGeneratedModelObject<MyModelWithAny>, BaseMyModelTest {
 

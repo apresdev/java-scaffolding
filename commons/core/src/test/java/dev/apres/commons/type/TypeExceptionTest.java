@@ -1,6 +1,6 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
-import dev.apres.commons.exception.TestParameterizedException;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.TestParameterizedException;
+import dev.apres.scaffolding.test.BaseTest;
 
 class TypeExceptionTest extends BaseTest implements TestParameterizedException {}

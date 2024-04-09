@@ -1,4 +1,4 @@
-package dev.apres.commons.registry;
+package dev.apres.scaffolding.registry;
 
 import javax.annotation.Nonnull;
 
@@ -33,7 +33,7 @@ public interface ClassRegistry<V> extends WriteOnlyRegistry<Class<?>, V> {
    *
    * <p>If a value is found, then it is registered under the requested key so that the next lookup doesn't need to iterate through the entries.
    *
-   * <p>If no value can be found, an {@link dev.apres.commons.exception.InvalidArgumentException} is thrown
+   * <p>If no value can be found, an {@link dev.apres.scaffolding.exception.InvalidArgumentException} is thrown
    *
    * @param type the type to lookup
    * @return the value registered for the type

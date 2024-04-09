@@ -1,11 +1,11 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.test.BaseTest;
 
 class MyModelWithIgnoreUnknownTest extends BaseTest implements BaseMyModelTest {
 

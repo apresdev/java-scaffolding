@@ -1,4 +1,4 @@
-package dev.apres.commons.unit;
+package dev.apres.scaffolding.unit;
 
 import java.math.BigDecimal;
 import java.util.stream.Stream;
@@ -13,11 +13,11 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestModelObject;
-import dev.apres.commons.unit.UnitQuantityTest.DistanceUnit;
-import dev.apres.commons.util.Maths;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestModelObject;
+import dev.apres.scaffolding.unit.UnitQuantityTest.DistanceUnit;
+import dev.apres.scaffolding.util.Maths;
 
 class UnitQuantityTest extends BaseTest implements TestModelObject<UnitQuantity<DistanceUnit>> {
 

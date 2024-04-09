@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.annotproc;
+package dev.apres.scaffolding.generator.annotproc;
 
 import java.util.List;
 import java.util.Set;
@@ -12,7 +12,7 @@ import javax.lang.model.element.TypeElement;
 
 import com.google.common.collect.Lists;
 
-@SupportedAnnotationTypes("dev.apres.commons.generator.annotproc.ProcTestAnnot")
+@SupportedAnnotationTypes("dev.apres.scaffolding.generator.annotproc.ProcTestAnnot")
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 public class ProcTestProcessor extends AbstractProcessor {
 

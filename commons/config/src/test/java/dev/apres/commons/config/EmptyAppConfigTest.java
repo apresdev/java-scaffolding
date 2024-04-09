@@ -1,4 +1,4 @@
-package dev.apres.commons.config;
+package dev.apres.scaffolding.config;
 
 import java.util.List;
 import java.util.Map;
@@ -7,8 +7,8 @@ import com.google.common.collect.Lists;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.config.common._SystemConfig;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.config.common._SystemConfig;
+import dev.apres.scaffolding.test.BaseTest;
 
 class EmptyAppConfigTest extends BaseTest implements TestConfig<EmptyAppConfig> {
 

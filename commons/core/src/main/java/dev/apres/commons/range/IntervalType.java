@@ -1,14 +1,14 @@
-package dev.apres.commons.range;
+package dev.apres.scaffolding.range;
 
 import java.time.temporal.TemporalAccessor;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.flags.Flags;
-import dev.apres.commons.range.Range.Inclusion;
-import dev.apres.commons.type.DateType;
-import dev.apres.commons.type.ValueAndType;
+import dev.apres.scaffolding.flags.Flags;
+import dev.apres.scaffolding.range.Range.Inclusion;
+import dev.apres.scaffolding.type.DateType;
+import dev.apres.scaffolding.type.ValueAndType;
 
 /**
  * A {@link RangeType} for {@link TemporalAccessor}.

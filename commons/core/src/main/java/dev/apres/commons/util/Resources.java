@@ -1,4 +1,4 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -10,9 +10,9 @@ import io.github.classgraph.ScanResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import dev.apres.commons.concurrent.LazyReference;
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.concurrent.LazyReference;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 /**
  * Utility to help find resources in the classpath.

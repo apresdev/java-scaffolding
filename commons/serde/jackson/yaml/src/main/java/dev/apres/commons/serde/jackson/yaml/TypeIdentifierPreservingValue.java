@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.yaml;
+package dev.apres.scaffolding.serde.jackson.yaml;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 

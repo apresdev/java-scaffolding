@@ -7,14 +7,14 @@
   <!-- POM file to reference all 3rd party libraries used -->
 
   <parent>
-    <groupId>dev.apres.commons</groupId>
+    <groupId>dev.apres.scaffolding</groupId>
     <artifactId>parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>thirdparty.bom</artifactId>
   <packaging>pom</packaging>
-  <name>Java Commons - Third Party BOM</name>
+  <name>Java Scaffolding - Third Party BOM</name>
 
   <properties>
     <maven.plugin.api.version>3.9.6</maven.plugin.api.version>

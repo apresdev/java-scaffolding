@@ -1,4 +1,4 @@
-package dev.apres.commons.property;
+package dev.apres.scaffolding.property;
 
 import java.util.List;
 import java.util.Map;
@@ -8,7 +8,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Maps;
 
-import dev.apres.commons.Null;
+import dev.apres.scaffolding.Null;
 
 // helper to build a list of unknown size, with elements potentially out of order
 /* default */ class MapList {

@@ -1,6 +1,6 @@
-package dev.apres.commons.config;
+package dev.apres.scaffolding.config;
 
-import dev.apres.commons.pubsub.Event;
+import dev.apres.scaffolding.pubsub.Event;
 
 /**
  * An {@link Event} tracking a change in configuration.

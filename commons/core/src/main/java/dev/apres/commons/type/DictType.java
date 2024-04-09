@@ -1,13 +1,13 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.util.Map;
 import java.util.Map.Entry;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * {@link ValueType} to represent a dictionary ({@link Map}), where the keys and values are themselves of a given {@link ValueType}.

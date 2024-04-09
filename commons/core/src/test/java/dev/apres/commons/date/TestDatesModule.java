@@ -1,4 +1,4 @@
-package dev.apres.commons.date;
+package dev.apres.scaffolding.date;
 
 import javax.inject.Singleton;
 

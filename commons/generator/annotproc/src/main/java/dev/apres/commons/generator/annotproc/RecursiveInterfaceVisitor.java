@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.annotproc;
+package dev.apres.scaffolding.generator.annotproc;
 
 import java.util.List;
 import java.util.Map;
@@ -12,8 +12,8 @@ import javax.lang.model.type.TypeVariable;
 
 import com.google.common.collect.ImmutableMap;
 
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 public final class RecursiveInterfaceVisitor {
 

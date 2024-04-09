@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.polymorphism;
+package dev.apres.scaffolding.serde.polymorphism;
 
 import java.util.Map;
 import java.util.Optional;
@@ -10,9 +10,9 @@ import javax.inject.Singleton;
 
 import com.google.common.collect.Maps;
 
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.ModelNamingResolver;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.ModelNamingResolver;
+import dev.apres.scaffolding.util.Check;
 
 @Singleton
 /* default */ class PolymorphicBindingRegistry implements PolymorphicResolver {

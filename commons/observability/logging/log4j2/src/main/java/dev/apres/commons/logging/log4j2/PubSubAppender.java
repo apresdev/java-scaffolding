@@ -1,4 +1,4 @@
-package dev.apres.commons.logging.log4j2;
+package dev.apres.scaffolding.logging.log4j2;
 
 import java.io.Serializable;
 import java.time.Instant;
@@ -16,12 +16,12 @@ import org.apache.logging.log4j.core.config.plugins.Plugin;
 import org.apache.logging.log4j.core.config.plugins.PluginBuilderFactory;
 import org.apache.logging.log4j.spi.StandardLevel;
 
-import dev.apres.commons.date.Dates;
-import dev.apres.commons.logging.LoggingEvent;
-import dev.apres.commons.logging.LoggingEvents;
-import dev.apres.commons.logging._LoggingEvent;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.pubsub.BasePublisher;
+import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.logging.LoggingEvent;
+import dev.apres.scaffolding.logging.LoggingEvents;
+import dev.apres.scaffolding.logging._LoggingEvent;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.pubsub.BasePublisher;
 
 @Plugin(
     name = "pubsub",

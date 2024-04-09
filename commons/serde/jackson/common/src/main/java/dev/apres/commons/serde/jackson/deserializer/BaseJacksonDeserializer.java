@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.deserializer;
+package dev.apres.scaffolding.serde.jackson.deserializer;
 
 import java.util.function.Supplier;
 
@@ -9,13 +9,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.google.re2j.Pattern;
 
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.message.UserMessage;
-import dev.apres.commons.serde.DeserializationContext;
-import dev.apres.commons.serde.Deserializer.SerializedInput;
-import dev.apres.commons.serde.SerdeException;
-import dev.apres.commons.serde.jackson.JacksonHelper;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.serde.DeserializationContext;
+import dev.apres.scaffolding.serde.Deserializer.SerializedInput;
+import dev.apres.scaffolding.serde.SerdeException;
+import dev.apres.scaffolding.serde.jackson.JacksonHelper;
 
 /* default */ abstract class BaseJacksonDeserializer<I extends SerializedInput> extends JacksonHelper implements JacksonDeserializer<I> {
 

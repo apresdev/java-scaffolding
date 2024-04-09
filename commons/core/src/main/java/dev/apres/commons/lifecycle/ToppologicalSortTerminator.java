@@ -1,4 +1,4 @@
-package dev.apres.commons.lifecycle;
+package dev.apres.scaffolding.lifecycle;
 
 import java.util.List;
 import java.util.Map;
@@ -11,15 +11,15 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
-import dev.apres.commons.Null;
-import dev.apres.commons.concurrent.LazyReference;
-import dev.apres.commons.log.LogAwareSingleton;
+import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.concurrent.LazyReference;
+import dev.apres.scaffolding.log.LogAwareSingleton;
 
 // terminator that will terminate registered services in the reverse order they have been registered, after applying the other priority constraints
 
 /**
  * {@link Terminator} that will first order the {@link Terminable} in reverse order they were registered within each
- * {@link dev.apres.commons.lifecycle.Terminator.Priority}. Then it will apply the constraints between them as best as it can, ignoring cycles.
+ * {@link dev.apres.scaffolding.lifecycle.Terminator.Priority}. Then it will apply the constraints between them as best as it can, ignoring cycles.
  */
 @Singleton
 /* default */ class ToppologicalSortTerminator extends LogAwareSingleton implements Terminator {

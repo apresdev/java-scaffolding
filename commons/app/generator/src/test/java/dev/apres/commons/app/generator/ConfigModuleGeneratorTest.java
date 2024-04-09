@@ -1,6 +1,6 @@
-package dev.apres.commons.app.generator;
+package dev.apres.scaffolding.app.generator;
 
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
 
 class ConfigModuleGeneratorTest extends BaseTest implements TestUtilities {}

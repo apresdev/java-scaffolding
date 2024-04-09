@@ -1,9 +1,9 @@
-package dev.apres.commons.rest.javalin;
+package dev.apres.scaffolding.rest.javalin;
 
 import com.google.common.truth.Truth;
 import okhttp3.Response;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 public interface TestRest {
 

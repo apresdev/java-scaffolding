@@ -1,11 +1,11 @@
-package dev.apres.commons.db.postgres;
+package dev.apres.scaffolding.db.postgres;
 
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import dev.apres.commons.db.sql.jdbc.BaseJdbcConnectorProvider;
-import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.scaffolding.db.sql.jdbc.BaseJdbcConnectorProvider;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
 
 @Singleton
 /* default */ class PostgresConnectorProvider extends BaseJdbcConnectorProvider<PostgresConfig> {

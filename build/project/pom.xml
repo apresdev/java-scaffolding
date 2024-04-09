@@ -7,20 +7,20 @@
   <!-- POM file that projects should inherit as the parent POM -->
 
   <parent>
-    <groupId>dev.apres.commons</groupId>
+    <groupId>dev.apres.scaffolding</groupId>
     <artifactId>build</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>project</artifactId>
   <packaging>pom</packaging>
-  <name>Java Commons - Build - Project Parent POM</name>
+  <name>Java Scaffolding - Build - Project Parent POM</name>
 
   <properties>
-    <!-- To be overridden by every project with the actual Java Commons version used -->
+    <!-- To be overridden by every project with the actual Java Scaffolding version used -->
     <ast.commons.version>${project.version}</ast.commons.version>
 
-    <ast.build.groupId>dev.apres.commons</ast.build.groupId>
+    <ast.build.groupId>dev.apres.scaffolding</ast.build.groupId>
 
     <!-- Unit and integration test properties -->
     <ast.test.skip>false</ast.test.skip>
@@ -586,7 +586,7 @@
         <artifactId>maven-assembly-plugin</artifactId>
         <dependencies>
           <dependency>
-            <groupId>dev.apres.commons</groupId>
+            <groupId>dev.apres.scaffolding</groupId>
             <artifactId>assembly</artifactId>
             <version>${ast.commons.version}</version>
           </dependency>

@@ -1,8 +1,8 @@
-package dev.apres.commons.monitoring.otlp;
+package dev.apres.scaffolding.monitoring.otlp;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.monitoring.MonitoredAppConfig;
+import dev.apres.scaffolding.monitoring.MonitoredAppConfig;
 
 public interface OtlpMonitoredAppConfig extends MonitoredAppConfig {
 

@@ -1,11 +1,11 @@
-package dev.apres.commons.serde.jackson.serializer;
+package dev.apres.scaffolding.serde.jackson.serializer;
 
 import javax.annotation.Nonnull;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import dev.apres.commons.serde.SerializationContext;
-import dev.apres.commons.serde.Serializer.SerializedOutput;
+import dev.apres.scaffolding.serde.SerializationContext;
+import dev.apres.scaffolding.serde.Serializer.SerializedOutput;
 
 /**
  * Jackson serializer producing a {@link SerializedOutput} using the given {@link ObjectMapper}.

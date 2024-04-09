@@ -1,4 +1,4 @@
-package dev.apres.commons.merge;
+package dev.apres.scaffolding.merge;
 
 import java.util.Map;
 import java.util.Map.Entry;

@@ -1,4 +1,4 @@
-package dev.apres.commons.message;
+package dev.apres.scaffolding.message;
 
 import java.util.List;
 import java.util.Optional;
@@ -10,8 +10,8 @@ import com.google.common.base.Joiner;
 import org.slf4j.helpers.FormattingTuple;
 import org.slf4j.helpers.MessageFormatter;
 
-import dev.apres.commons.Null;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * Utility to work with {@link Message}.

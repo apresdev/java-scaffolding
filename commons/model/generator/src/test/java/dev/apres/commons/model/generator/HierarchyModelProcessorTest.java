@@ -1,8 +1,8 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class HierarchyModelProcessorTest extends BaseModelProcessorTest {
 
@@ -15,13 +15,13 @@ class HierarchyModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
 
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyTopLevelModel#topLevelStr", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyTopLevelModel#topLevelStr", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("topLevelStr")
           public abstract String topLevelStr();
@@ -31,9 +31,9 @@ class HierarchyModelProcessorTest extends BaseModelProcessorTest {
         javaFile(
             "MyTopLevelModel",
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model.PluralDictionary({ "person:people" })
             public interface MyTopLevelModel {
@@ -43,9 +43,9 @@ class HierarchyModelProcessorTest extends BaseModelProcessorTest {
         ),
         source(
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model
             public interface MyModel extends MyTopLevelModel {
@@ -64,13 +64,13 @@ class HierarchyModelProcessorTest extends BaseModelProcessorTest {
         """
         {}
 
-        @Generated({ "dev.apres.commons.model.generator.test.MyEnclosingClass.MyModel", "dev.apres.commons.model.generator.ModelProcessor" })
+        @Generated({ "dev.apres.scaffolding.model.generator.test.MyEnclosingClass.MyModel", "dev.apres.scaffolding.model.generator.ModelProcessor" })
         {}
         {}
         @JsonSerialize
         public abstract class _MyModel_Model implements MyEnclosingClass.MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyEnclosingClass.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyEnclosingClass.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @JsonProperty("str")
           public abstract String str();
@@ -84,9 +84,9 @@ class HierarchyModelProcessorTest extends BaseModelProcessorTest {
         javaFile(
             "MyEnclosingClass",
             """
-            package dev.apres.commons.model.generator.test;
+            package dev.apres.scaffolding.model.generator.test;
 
-            import dev.apres.commons.model.annotation.Model;
+            import dev.apres.scaffolding.model.annotation.Model;
 
             @Model.PluralDictionary({ "person:people" })
             public interface MyEnclosingClass {

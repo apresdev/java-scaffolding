@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -20,22 +20,22 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
-import dev.apres.commons.db.sql.jdbc.StructAsObject;
-import dev.apres.commons.io.CloseableIterator;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.type.ArrayType;
-import dev.apres.commons.type.DateType;
-import dev.apres.commons.type.EnumType;
-import dev.apres.commons.type.NumberType;
-import dev.apres.commons.type.ObjectType;
-import dev.apres.commons.type.SimpleType;
-import dev.apres.commons.type.StructType;
-import dev.apres.commons.type.StructType.Attribute;
-import dev.apres.commons.type.StructType.Struct;
-import dev.apres.commons.type.ValueType;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.db.sql.jdbc.StructAsObject;
+import dev.apres.scaffolding.io.CloseableIterator;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.DateType;
+import dev.apres.scaffolding.type.EnumType;
+import dev.apres.scaffolding.type.NumberType;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.type.StructType;
+import dev.apres.scaffolding.type.StructType.Attribute;
+import dev.apres.scaffolding.type.StructType.Struct;
+import dev.apres.scaffolding.type.ValueType;
 
 public interface TestSqlDbConnector extends TestDates {
 

@@ -1,4 +1,4 @@
-package dev.apres.commons.model.test;
+package dev.apres.scaffolding.model.test;
 
 import java.util.List;
 import java.util.Map;
@@ -8,10 +8,10 @@ import javax.annotation.Nullable;
 import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableList;
 
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Ignore;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Ignore;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
 
 @Model
 public interface MyModel extends MyBaseModel {

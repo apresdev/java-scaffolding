@@ -1,11 +1,11 @@
-package dev.apres.commons.log;
+package dev.apres.scaffolding.log;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.slf4j.Logger;
 import org.slf4j.event.Level;
 
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.UserMessage;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.UserMessage;
 
 /**
  * Simple wrapper around a logger providing shortcuts to log messages at different log levels.

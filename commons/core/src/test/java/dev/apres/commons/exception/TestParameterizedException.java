@@ -1,4 +1,4 @@
-package dev.apres.commons.exception;
+package dev.apres.scaffolding.exception;
 
 import java.lang.reflect.Constructor;
 
@@ -6,12 +6,12 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.flags.Flags;
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.message.UserMessage;
-import dev.apres.commons.test.TestHelper;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.flags.Flags;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.test.TestHelper;
 
 public interface TestParameterizedException extends TestHelper {
 

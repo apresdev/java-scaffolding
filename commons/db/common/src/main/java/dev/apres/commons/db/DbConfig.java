@@ -1,10 +1,10 @@
-package dev.apres.commons.db;
+package dev.apres.scaffolding.db;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.common.InheritedConfig;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.serde.jackson.polymorphism.JacksonTypeInfo;
+import dev.apres.scaffolding.config.common.InheritedConfig;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.serde.jackson.polymorphism.JacksonTypeInfo;
 
 /**
  * Marker interface to denote a database configuration.

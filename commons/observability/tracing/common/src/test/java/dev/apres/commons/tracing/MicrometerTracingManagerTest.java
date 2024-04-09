@@ -1,4 +1,4 @@
-package dev.apres.commons.tracing;
+package dev.apres.scaffolding.tracing;
 
 import java.util.Map;
 import java.util.Set;
@@ -29,7 +29,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 @SuppressWarnings("PMD.JUnitAssertionsShouldIncludeMessage")
 class MicrometerTracingManagerTest extends BaseTest {

@@ -1,11 +1,11 @@
-package dev.apres.commons.concurrent;
+package dev.apres.scaffolding.concurrent;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 abstract class BaseLazyReferenceTest<T> extends BaseTest {
 

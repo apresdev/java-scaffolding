@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.config;
+package dev.apres.scaffolding.serde.jackson.config;
 
 import java.util.Set;
 import javax.annotation.Nonnull;

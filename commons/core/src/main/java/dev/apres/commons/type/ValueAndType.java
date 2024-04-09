@@ -1,4 +1,4 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import java.util.List;
 import java.util.Optional;
@@ -8,9 +8,9 @@ import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableList;
 
-import dev.apres.commons.Null;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * A wrapper around a value and its {@link ValueType} discovered at runtime.

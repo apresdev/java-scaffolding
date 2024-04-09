@@ -1,8 +1,8 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class LazyHashModelProcessorTest extends BaseModelProcessorTest {
 
@@ -10,9 +10,9 @@ class LazyHashModelProcessorTest extends BaseModelProcessorTest {
   void testNoLazyHash() throws Exception {
     String expected = generatedSource(false, PUBLIC, SAME, EMPTY, SECRET);
     compileSimple(Messages.format("""
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
-                                  import dev.apres.commons.model.annotation.Model;
+                                  import dev.apres.scaffolding.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model(lazyHash= false)

@@ -1,4 +1,4 @@
-package dev.apres.commons.date;
+package dev.apres.scaffolding.date;
 
 import java.time.Instant;
 import java.time.ZonedDateTime;
@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class DatesTest extends BaseTest implements TestDates {
 

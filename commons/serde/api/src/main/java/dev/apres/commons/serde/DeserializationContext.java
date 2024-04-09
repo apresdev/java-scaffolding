@@ -1,4 +1,4 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -6,8 +6,8 @@ import javax.annotation.Nonnull;
 
 import org.immutables.value.Value.Immutable;
 
-import dev.apres.commons.serde.ContentHandler.ContentContext;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.serde.ContentHandler.ContentContext;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 /**
  * Context to control the deserialization behaviour.

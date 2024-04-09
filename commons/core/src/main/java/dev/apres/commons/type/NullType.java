@@ -1,8 +1,8 @@
-package dev.apres.commons.type;
+package dev.apres.scaffolding.type;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.Null;
+import dev.apres.scaffolding.Null;
 
 /**
  * Marker for a null value, whose type cannot be inferred.

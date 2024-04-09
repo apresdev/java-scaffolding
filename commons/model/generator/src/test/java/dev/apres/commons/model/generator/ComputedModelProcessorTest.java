@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.util.stream.Stream;
 
@@ -6,7 +6,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class ComputedModelProcessorTest extends BaseModelProcessorTest {
 
@@ -26,7 +26,7 @@ class ComputedModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @Value.{}
           public String str() {
@@ -35,9 +35,9 @@ class ComputedModelProcessorTest extends BaseModelProcessorTest {
         }
         """, defaultPackageAndImports(!STANDARD.equals(type)), defaultGeneratedModelAnnotations(), annotation);
     compileSimple(Messages.format("""
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
-                                  import dev.apres.commons.model.annotation.Model;
+                                  import dev.apres.scaffolding.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model
@@ -61,7 +61,7 @@ class ComputedModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @Value.{}
           {}
@@ -71,9 +71,9 @@ class ComputedModelProcessorTest extends BaseModelProcessorTest {
         }
         """, defaultPackageAndImports(true), defaultGeneratedModelAnnotations(), annotation, auxiliary);
     compileSimple(Messages.format("""
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
-                                  import dev.apres.commons.model.annotation.Model;
+                                  import dev.apres.scaffolding.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model

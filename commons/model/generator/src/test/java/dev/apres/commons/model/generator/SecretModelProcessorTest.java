@@ -1,8 +1,8 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
+import dev.apres.scaffolding.message.Messages;
 
 class SecretModelProcessorTest extends BaseModelProcessorTest {
 
@@ -15,7 +15,7 @@ class SecretModelProcessorTest extends BaseModelProcessorTest {
         {}
         public abstract class _MyModel_Model implements MyModel {
           @Override
-          @Generated({ "dev.apres.commons.model.generator.test.MyModel#str", "dev.apres.commons.model.generator.ModelProcessor" })
+          @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
           @Value.Redacted
           @JsonProperty("str")
@@ -23,9 +23,9 @@ class SecretModelProcessorTest extends BaseModelProcessorTest {
         }
         """, defaultPackageAndImports(), defaultGeneratedModelAnnotations());
     compileSimple("""
-                  package dev.apres.commons.model.generator.test;
+                  package dev.apres.scaffolding.model.generator.test;
 
-                  import dev.apres.commons.model.annotation.Model;
+                  import dev.apres.scaffolding.model.annotation.Model;
                   import javax.annotation.Nonnull;
 
                   @Model
@@ -41,9 +41,9 @@ class SecretModelProcessorTest extends BaseModelProcessorTest {
   void testSecretMask() throws Exception {
     String expected = generatedSource(true, PUBLIC, SAME, EMPTY, "<secret>");
     compileSimple(Messages.format("""
-                                  package dev.apres.commons.model.generator.test;
+                                  package dev.apres.scaffolding.model.generator.test;
 
-                                  import dev.apres.commons.model.annotation.Model;
+                                  import dev.apres.scaffolding.model.annotation.Model;
                                   import javax.annotation.Nonnull;
 
                                   @Model(secretMask= "<secret>")

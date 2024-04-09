@@ -1,13 +1,13 @@
-package dev.apres.commons.version;
+package dev.apres.scaffolding.version;
 
 import com.google.common.truth.Truth;
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestModelObject;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestModelObject;
 
 class VersionTest extends BaseTest implements TestModelObject<Version>, TestDates {
 

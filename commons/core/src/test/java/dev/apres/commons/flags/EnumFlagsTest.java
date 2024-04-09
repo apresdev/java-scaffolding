@@ -1,11 +1,11 @@
-package dev.apres.commons.flags;
+package dev.apres.scaffolding.flags;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.flags.EnumFlagsTest.TestFlag;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestModelObject;
+import dev.apres.scaffolding.flags.EnumFlagsTest.TestFlag;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestModelObject;
 
 class EnumFlagsTest extends BaseTest implements TestModelObject<Flags<TestFlag>> {
 

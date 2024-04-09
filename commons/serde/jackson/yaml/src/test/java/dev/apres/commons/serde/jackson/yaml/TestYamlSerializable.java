@@ -1,10 +1,10 @@
-package dev.apres.commons.serde.jackson.yaml;
+package dev.apres.scaffolding.serde.jackson.yaml;
 
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.TestSerializable;
-import dev.apres.commons.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.TestSerializable;
+import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
 
 public interface TestYamlSerializable<T> extends TestSerializable<T>, TestDates, TestWithJacksonPolymorphism {
 

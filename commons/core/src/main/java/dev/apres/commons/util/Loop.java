@@ -1,4 +1,4 @@
-package dev.apres.commons.util;
+package dev.apres.scaffolding.util;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -18,8 +18,8 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.flags.Flags;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.flags.Flags;
 
 /**
  * Utility for simple map/filter operations on iterables and maps without using Java's stream API, which is much slower than a regular loop.

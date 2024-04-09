@@ -1,11 +1,11 @@
-package dev.apres.commons.serde.polymorphism;
+package dev.apres.scaffolding.serde.polymorphism;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.immutable.TestImmutable;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.immutable.TestImmutable;
+import dev.apres.scaffolding.test.BaseTest;
 
 class PolymorphicBindingTest extends BaseTest implements TestImmutable<PolymorphicBinding> {
 

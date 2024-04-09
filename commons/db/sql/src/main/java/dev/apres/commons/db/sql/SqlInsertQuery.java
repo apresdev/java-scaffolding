@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -7,9 +7,9 @@ import java.util.List;
 import com.google.common.base.Joiner;
 import com.google.common.collect.Lists;
 
-import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * Utility to build a SQL insert query for multiple records.

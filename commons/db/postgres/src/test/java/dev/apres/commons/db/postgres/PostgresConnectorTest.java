@@ -1,13 +1,13 @@
-package dev.apres.commons.db.postgres;
+package dev.apres.scaffolding.db.postgres;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-import dev.apres.commons.db.sql.SqlDbConnector;
-import dev.apres.commons.db.sql.jdbc.BaseJdbcConnectorTest;
-import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.jdbc.BaseJdbcConnectorTest;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
 
 class PostgresConnectorTest extends BaseJdbcConnectorTest<PostgresConfig> {
 

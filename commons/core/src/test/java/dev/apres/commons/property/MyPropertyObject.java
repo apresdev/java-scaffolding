@@ -1,4 +1,4 @@
-package dev.apres.commons.property;
+package dev.apres.scaffolding.property;
 
 import java.util.List;
 import java.util.Map;

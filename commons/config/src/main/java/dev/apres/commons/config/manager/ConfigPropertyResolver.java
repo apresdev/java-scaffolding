@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.util.Map;
 import java.util.Map.Entry;
@@ -10,13 +10,13 @@ import com.google.common.collect.ImmutableMap;
 import com.google.re2j.Matcher;
 import com.google.re2j.Pattern;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.property.MapPropertyResolver;
-import dev.apres.commons.property.Property;
-import dev.apres.commons.property.PropertyResolver;
-import dev.apres.commons.resolver.PatternReplacementResolver;
-import dev.apres.commons.resolver.Resolver;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.property.MapPropertyResolver;
+import dev.apres.scaffolding.property.Property;
+import dev.apres.scaffolding.property.PropertyResolver;
+import dev.apres.scaffolding.resolver.PatternReplacementResolver;
+import dev.apres.scaffolding.resolver.Resolver;
+import dev.apres.scaffolding.util.Loop;
 
 /* default */ class ConfigPropertyResolver implements Resolver {
 

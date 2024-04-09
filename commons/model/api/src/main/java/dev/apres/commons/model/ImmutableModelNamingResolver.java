@@ -1,11 +1,11 @@
-package dev.apres.commons.model;
+package dev.apres.scaffolding.model;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import dev.apres.commons.util.Classes;
+import dev.apres.scaffolding.util.Classes;
 
 @Singleton
 /* default */ class ImmutableModelNamingResolver implements ModelNamingResolver {

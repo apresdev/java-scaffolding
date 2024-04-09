@@ -1,11 +1,11 @@
-package dev.apres.commons.message;
+package dev.apres.scaffolding.message;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * A message that can be parameterized given a pattern.

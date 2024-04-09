@@ -1,4 +1,4 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -32,17 +32,17 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.date.TestDates;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.io.OutputStreamSupplier;
-import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
-import dev.apres.commons.serde.Deserializer.SerializedInput;
-import dev.apres.commons.serde.Deserializer.StreamSerializedInput;
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.serde.Serializer.SerializedOutput;
-import dev.apres.commons.type.TypeWrapper;
-import dev.apres.commons.util.Loop;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.date.TestDates;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.io.OutputStreamSupplier;
+import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.SerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.Serializer.SerializedOutput;
+import dev.apres.scaffolding.type.TypeWrapper;
+import dev.apres.scaffolding.util.Loop;
 
 @TestInstance(Lifecycle.PER_CLASS)
 public interface TestSerde extends TestDates {

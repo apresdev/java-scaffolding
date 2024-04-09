@@ -1,6 +1,6 @@
-package dev.apres.commons.lifecycle;
+package dev.apres.scaffolding.lifecycle;
 
-import dev.apres.commons.sort.Sortable;
+import dev.apres.scaffolding.sort.Sortable;
 
 /**
  * Denotes a service that can be initialized.

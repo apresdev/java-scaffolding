@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.sql.Array;
 import java.sql.ResultSet;
@@ -15,16 +15,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
-import dev.apres.commons.db.DbException;
-import dev.apres.commons.serde.Converter;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.type.ArrayType;
-import dev.apres.commons.type.NumberType;
-import dev.apres.commons.type.ObjectType;
-import dev.apres.commons.type.SimpleType;
-import dev.apres.commons.type.StructType;
-import dev.apres.commons.type.StructType.Attribute;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.NumberType;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.type.StructType;
+import dev.apres.scaffolding.type.StructType.Attribute;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 class JdbcRecordReaderTest extends BaseTest {
 

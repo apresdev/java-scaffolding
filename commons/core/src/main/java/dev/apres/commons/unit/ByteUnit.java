@@ -1,9 +1,9 @@
-package dev.apres.commons.unit;
+package dev.apres.scaffolding.unit;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-import dev.apres.commons.util.Maths;
+import dev.apres.scaffolding.util.Maths;
 
 /**
  * Enum of units to express an amount of bytes.

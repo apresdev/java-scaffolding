@@ -1,10 +1,10 @@
-package dev.apres.commons.logging;
+package dev.apres.scaffolding.logging;
 
 import org.slf4j.event.Level;
 
-import dev.apres.commons.model.annotation.TestGeneratedModelObject;
-import dev.apres.commons.serde.jackson.yaml.TestYamlSerializable;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
+import dev.apres.scaffolding.serde.jackson.yaml.TestYamlSerializable;
+import dev.apres.scaffolding.test.BaseTest;
 
 class LoggingEventTest extends BaseTest implements TestYamlSerializable<LoggingEvent>, TestGeneratedModelObject<LoggingEvent> {
 

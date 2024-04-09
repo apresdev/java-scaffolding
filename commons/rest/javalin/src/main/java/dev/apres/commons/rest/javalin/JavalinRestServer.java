@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.javalin;
+package dev.apres.scaffolding.rest.javalin;
 
 import java.util.Set;
 import java.util.function.Consumer;
@@ -10,11 +10,11 @@ import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.router.Endpoint;
 
-import dev.apres.commons.lifecycle.Terminator;
-import dev.apres.commons.lifecycle.Terminator.Priority;
-import dev.apres.commons.log.LogAwareSingleton;
-import dev.apres.commons.rest.RestConfig;
-import dev.apres.commons.rest.RestServer;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.rest.RestConfig;
+import dev.apres.scaffolding.rest.RestServer;
 
 @Singleton
 /* default */ class JavalinRestServer extends LogAwareSingleton implements RestServer {

@@ -1,12 +1,12 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import java.util.Map;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.config.TestConfig;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.config.TestConfig;
+import dev.apres.scaffolding.test.BaseTest;
 
 @SuppressWarnings("unchecked")
 class SqlDbConfigTest extends BaseTest implements TestConfig<TestSqlConfig> {

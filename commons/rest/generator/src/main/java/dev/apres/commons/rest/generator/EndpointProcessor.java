@@ -1,4 +1,4 @@
-package dev.apres.commons.rest.generator;
+package dev.apres.scaffolding.rest.generator;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -14,15 +14,15 @@ import com.squareup.javapoet.TypeSpec;
 import io.javalin.http.Context;
 import io.swagger.v3.oas.models.parameters.Parameter;
 
-import dev.apres.commons.generator.java.JavaPoet;
-import dev.apres.commons.generator.java.ProcessedType;
-import dev.apres.commons.io.InputStreamSupplier;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.rest.javalin.data.EndpointParameter;
-import dev.apres.commons.rest.javalin.data.EndpointParameter.ParameterType;
-import dev.apres.commons.rest.javalin.data.QueryEndpoint;
-import dev.apres.commons.rest.javalin.data.QueryEndpoint.Type;
-import dev.apres.commons.util.Resources;
+import dev.apres.scaffolding.generator.java.JavaPoet;
+import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.io.InputStreamSupplier;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.rest.javalin.data.EndpointParameter;
+import dev.apres.scaffolding.rest.javalin.data.EndpointParameter.ParameterType;
+import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint;
+import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
+import dev.apres.scaffolding.util.Resources;
 
 // generates an implementation of QueryEndpoint reading queries to execute from the configured YAML file
 /* default */ class EndpointProcessor {

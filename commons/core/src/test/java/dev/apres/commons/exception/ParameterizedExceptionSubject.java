@@ -1,4 +1,4 @@
-package dev.apres.commons.exception;
+package dev.apres.scaffolding.exception;
 
 import javax.annotation.Nonnull;
 
@@ -7,8 +7,8 @@ import com.google.common.truth.StringSubject;
 import com.google.common.truth.Subject;
 import com.google.common.truth.Truth;
 
-import dev.apres.commons.message.Message;
-import dev.apres.commons.message.UserMessage;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.UserMessage;
 
 public final class ParameterizedExceptionSubject extends Subject {
 

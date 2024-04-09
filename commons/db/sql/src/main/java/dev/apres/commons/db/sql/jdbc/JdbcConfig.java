@@ -1,10 +1,10 @@
-package dev.apres.commons.db.sql.jdbc;
+package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.db.DbConfig;
-import dev.apres.commons.model.annotation.Model.Property;
+import dev.apres.scaffolding.db.DbConfig;
+import dev.apres.scaffolding.model.annotation.Model.Property;
 
 /**
  * Base config for a JDBC-backed connector.

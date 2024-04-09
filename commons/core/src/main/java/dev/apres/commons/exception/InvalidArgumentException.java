@@ -1,9 +1,9 @@
-package dev.apres.commons.exception;
+package dev.apres.scaffolding.exception;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.message.Message;
+import dev.apres.scaffolding.message.Message;
 
 /**
  * Generic parameterized runtime exception when an invalid argument, parameter or assertion is provided.

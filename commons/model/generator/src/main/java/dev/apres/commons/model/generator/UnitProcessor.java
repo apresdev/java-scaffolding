@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.util.function.Function;
 import javax.annotation.Nonnull;
@@ -10,8 +10,8 @@ import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeName;
 
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.unit.UnitQuantity;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.unit.UnitQuantity;
 
 // processor to provide special (de)serialization for UnitQuantity properties
 // it generates a custom serializer and deserializer and adds the required Jackson annotations

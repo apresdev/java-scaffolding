@@ -1,9 +1,9 @@
-package dev.apres.commons.lifecycle;
+package dev.apres.scaffolding.lifecycle;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class InitializableTest extends BaseTest {
 

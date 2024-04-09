@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson;
+package dev.apres.scaffolding.serde.jackson;
 
 import java.util.Map;
 import java.util.Set;
@@ -14,11 +14,11 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.Spy;
 
-import dev.apres.commons.serde.Serde;
-import dev.apres.commons.serde.SerdeException;
-import dev.apres.commons.serde.SerializationContext;
-import dev.apres.commons.serde.jackson.JacksonSerdeTest.TestJacksonSerde;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.SerdeException;
+import dev.apres.scaffolding.serde.SerializationContext;
+import dev.apres.scaffolding.serde.jackson.JacksonSerdeTest.TestJacksonSerde;
+import dev.apres.scaffolding.test.BaseTest;
 
 class JacksonSerdeMockTest extends BaseTest {
 

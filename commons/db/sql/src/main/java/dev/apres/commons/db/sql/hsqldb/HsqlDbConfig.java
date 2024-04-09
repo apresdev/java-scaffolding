@@ -1,11 +1,11 @@
-package dev.apres.commons.db.sql.hsqldb;
+package dev.apres.scaffolding.db.sql.hsqldb;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.db.sql.jdbc.JdbcConfig;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConfig;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
 
 @Model(typeIdentifier = "hsqldb")
 public interface HsqlDbConfig extends JdbcConfig {

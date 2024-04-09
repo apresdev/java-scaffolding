@@ -1,4 +1,4 @@
-package dev.apres.commons.generator.java;
+package dev.apres.scaffolding.generator.java;
 
 import javax.lang.model.element.Name;
 import javax.lang.model.element.PackageElement;
@@ -13,7 +13,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class ProcessedTypeTest extends BaseTest {
 
@@ -46,7 +46,7 @@ class ProcessedTypeTest extends BaseTest {
 
   @Test
   void testName() throws Exception {
-    Truth.assertThat(processed.name().toString()).isEqualTo("dev.apres.commons.generator.java.ProcessedTypeTest.MyType");
+    Truth.assertThat(processed.name().toString()).isEqualTo("dev.apres.scaffolding.generator.java.ProcessedTypeTest.MyType");
   }
 
   @Test

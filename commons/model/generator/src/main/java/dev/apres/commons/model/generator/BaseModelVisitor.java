@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.lang.annotation.Annotation;
 import java.util.Set;
@@ -6,17 +6,17 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.Modifier;
 import javax.lang.model.type.TypeKind;
 
-import dev.apres.commons.generator.annotproc.BaseElementVisitor;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model.Equals;
-import dev.apres.commons.model.annotation.Model.HashCode;
-import dev.apres.commons.model.annotation.Model.Ignore;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.Secret;
-import dev.apres.commons.model.annotation.Model.ToString;
-import dev.apres.commons.model.annotation.Model.Transient;
-import dev.apres.commons.property.PropertyBasedObject;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.generator.annotproc.BaseElementVisitor;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model.Equals;
+import dev.apres.scaffolding.model.annotation.Model.HashCode;
+import dev.apres.scaffolding.model.annotation.Model.Ignore;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.Secret;
+import dev.apres.scaffolding.model.annotation.Model.ToString;
+import dev.apres.scaffolding.model.annotation.Model.Transient;
+import dev.apres.scaffolding.property.PropertyBasedObject;
+import dev.apres.scaffolding.util.Check;
 
 public class BaseModelVisitor<R, C> extends BaseElementVisitor<R, C> {
 

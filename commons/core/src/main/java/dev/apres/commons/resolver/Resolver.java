@@ -1,9 +1,9 @@
-package dev.apres.commons.resolver;
+package dev.apres.scaffolding.resolver;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 /**
  * Simple interface to resolve a string with references in it, along with behaviour to apply when a reference is missing.

@@ -1,8 +1,8 @@
-package dev.apres.commons.db.sql.hsqldb;
+package dev.apres.scaffolding.db.sql.hsqldb;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
 
 /* default */ class HsqlDbConnector extends JdbcConnector<HsqlDbConfig> {
 

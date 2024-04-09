@@ -1,4 +1,4 @@
-package dev.apres.commons.tracing.otel;
+package dev.apres.scaffolding.tracing.otel;
 
 import java.util.Map;
 import javax.inject.Singleton;
@@ -21,18 +21,18 @@ import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.slf4j.MDC;
 
-import dev.apres.commons.lifecycle.TerminatorModule;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.monitoring.MonitoringConfig;
-import dev.apres.commons.monitoring.MonitoringModule;
-import dev.apres.commons.monitoring._MonitoringConfig;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.tracing.TracingManager;
-import dev.apres.commons.tracing.TracingModule;
-import dev.apres.commons.tracing.otel.OtelModule.OtelSlf4jListenerModule;
-import dev.apres.commons.tracing.otel.OtelModule.OtelTracerModule;
-import dev.apres.commons.tracing.otel.OtelModule.OtelW3cPropagatorsModule;
-import dev.apres.commons.tracing.otel.OtelTracingConfig.OtelConfig;
+import dev.apres.scaffolding.lifecycle.TerminatorModule;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.monitoring.MonitoringConfig;
+import dev.apres.scaffolding.monitoring.MonitoringModule;
+import dev.apres.scaffolding.monitoring._MonitoringConfig;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.tracing.TracingManager;
+import dev.apres.scaffolding.tracing.TracingModule;
+import dev.apres.scaffolding.tracing.otel.OtelModule.OtelSlf4jListenerModule;
+import dev.apres.scaffolding.tracing.otel.OtelModule.OtelTracerModule;
+import dev.apres.scaffolding.tracing.otel.OtelModule.OtelW3cPropagatorsModule;
+import dev.apres.scaffolding.tracing.otel.OtelTracingConfig.OtelConfig;
 
 @SuppressWarnings("try")
 class OpenTelemetryIntegrationTest extends BaseTest {

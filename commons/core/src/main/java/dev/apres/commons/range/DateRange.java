@@ -1,13 +1,13 @@
-package dev.apres.commons.range;
+package dev.apres.scaffolding.range;
 
 import java.time.ZonedDateTime;
 import java.time.temporal.TemporalAccessor;
 import java.util.Comparator;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.flags.EnumFlags;
-import dev.apres.commons.flags.Flags;
-import dev.apres.commons.type.DateType;
+import dev.apres.scaffolding.flags.EnumFlags;
+import dev.apres.scaffolding.flags.Flags;
+import dev.apres.scaffolding.type.DateType;
 
 /**
  * A {@link Range} for {@link TemporalAccessor} (dates or times).

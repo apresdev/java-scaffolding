@@ -1,4 +1,4 @@
-package dev.apres.commons.app.bootstrap;
+package dev.apres.scaffolding.app.bootstrap;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.inject.Inject;
@@ -7,7 +7,7 @@ import javax.inject.Singleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import dev.apres.commons.exception.InvalidArgumentException;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
 
 @Singleton
 /* default */ class SystemShutdown implements Shutdown {

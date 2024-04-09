@@ -1,4 +1,4 @@
-package dev.apres.commons.unit;
+package dev.apres.scaffolding.unit;
 
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -16,16 +16,16 @@ import com.google.common.collect.Lists;
 import com.google.re2j.Matcher;
 import com.google.re2j.Pattern;
 
-import dev.apres.commons.exception.InvalidArgumentException;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.message.ParameterizedMessage;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.registry.ConcurrentRegistry;
-import dev.apres.commons.registry.Registry;
-import dev.apres.commons.util.Check;
-import dev.apres.commons.util.Classes;
-import dev.apres.commons.util.Loop;
-import dev.apres.commons.util.Maths;
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.ParameterizedMessage;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.registry.ConcurrentRegistry;
+import dev.apres.scaffolding.registry.Registry;
+import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Classes;
+import dev.apres.scaffolding.util.Loop;
+import dev.apres.scaffolding.util.Maths;
 
 /**
  * A quantity expressed in a given unit.

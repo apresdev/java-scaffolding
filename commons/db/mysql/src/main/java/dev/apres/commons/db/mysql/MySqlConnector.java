@@ -1,8 +1,8 @@
-package dev.apres.commons.db.mysql;
+package dev.apres.scaffolding.db.mysql;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
 
 /* default */ class MySqlConnector extends JdbcConnector<MySqlConfig> {
 

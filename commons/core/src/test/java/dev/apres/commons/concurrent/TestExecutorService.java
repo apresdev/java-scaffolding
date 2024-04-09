@@ -1,4 +1,4 @@
-package dev.apres.commons.concurrent;
+package dev.apres.scaffolding.concurrent;
 
 import java.util.List;
 import java.util.concurrent.AbstractExecutorService;

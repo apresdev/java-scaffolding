@@ -1,4 +1,4 @@
-package dev.apres.commons.pubsub;
+package dev.apres.scaffolding.pubsub;
 
 import java.util.List;
 import javax.annotation.Nonnull;

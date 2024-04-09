@@ -1,4 +1,4 @@
 @ModelStyle
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
-import dev.apres.commons.immutable.ModelStyle;
+import dev.apres.scaffolding.immutable.ModelStyle;

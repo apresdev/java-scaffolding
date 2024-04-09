@@ -1,10 +1,10 @@
-package dev.apres.commons.lifecycle;
+package dev.apres.scaffolding.lifecycle;
 
 import java.util.List;
 
 import com.google.common.collect.Lists;
 
-import dev.apres.commons.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 
 // wrapper around the priority and constraints requested for a terminable
 /* default */ class TerminableRequest {

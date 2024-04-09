@@ -1,8 +1,8 @@
-package dev.apres.commons.tracing;
+package dev.apres.scaffolding.tracing;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.AppConfig;
+import dev.apres.scaffolding.config.AppConfig;
 
 public interface TracedAppConfig extends AppConfig {
 

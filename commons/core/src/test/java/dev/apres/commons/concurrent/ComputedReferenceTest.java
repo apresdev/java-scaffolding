@@ -1,11 +1,11 @@
-package dev.apres.commons.concurrent;
+package dev.apres.scaffolding.concurrent;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
 
 class ComputedReferenceTest extends BaseLazyReferenceTest<String> {
 

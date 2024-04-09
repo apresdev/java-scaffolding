@@ -1,8 +1,8 @@
-package dev.apres.commons.logging;
+package dev.apres.scaffolding.logging;
 
 import org.slf4j.event.Level;
 
-import dev.apres.commons.lifecycle.Terminable;
+import dev.apres.scaffolding.lifecycle.Terminable;
 
 /**
  * Configures and manages the logging framework.

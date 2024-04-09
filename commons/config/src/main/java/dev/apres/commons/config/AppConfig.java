@@ -1,20 +1,20 @@
-package dev.apres.commons.config;
+package dev.apres.scaffolding.config;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.common.EnvConfig;
-import dev.apres.commons.config.common.SystemConfig;
-import dev.apres.commons.config.common._EnvConfig;
-import dev.apres.commons.config.common._SystemConfig;
-import dev.apres.commons.date.Dates;
-import dev.apres.commons.logging.LogConfig;
-import dev.apres.commons.logging._LogConfig;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyType;
-import dev.apres.commons.model.annotation.Model.PropertyUsage;
-import dev.apres.commons.model.annotation.Model.Transient;
+import dev.apres.scaffolding.config.common.EnvConfig;
+import dev.apres.scaffolding.config.common.SystemConfig;
+import dev.apres.scaffolding.config.common._EnvConfig;
+import dev.apres.scaffolding.config.common._SystemConfig;
+import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.logging.LogConfig;
+import dev.apres.scaffolding.logging._LogConfig;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.model.annotation.Model.PropertyUsage;
+import dev.apres.scaffolding.model.annotation.Model.Transient;
 
 /**
  * Top-level configuration model object for a runnable application, which may contain sub-configuration objects.

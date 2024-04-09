@@ -1,4 +1,4 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 /**
  * Denotes a model object that can be built from a SQL record.

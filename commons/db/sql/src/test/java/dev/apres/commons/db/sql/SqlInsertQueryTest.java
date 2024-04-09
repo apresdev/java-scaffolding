@@ -1,11 +1,11 @@
-package dev.apres.commons.db.sql;
+package dev.apres.scaffolding.db.sql;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.db.sql.SqlQuery.SqlParameter;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.test.BaseTest;
 
 class SqlInsertQueryTest extends BaseTest {
 

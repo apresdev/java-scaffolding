@@ -1,4 +1,4 @@
-package dev.apres.commons.merge;
+package dev.apres.scaffolding.merge;
 
 import java.util.Map;
 
@@ -6,7 +6,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.test.BaseTest;
 
 class OverrideMergeStrategyTest extends BaseTest {
 

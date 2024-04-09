@@ -1,4 +1,4 @@
-package dev.apres.commons.config.manager;
+package dev.apres.scaffolding.config.manager;
 
 import java.util.List;
 import java.util.Map;
@@ -9,14 +9,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.config.AppConfig;
-import dev.apres.commons.config.ConfigChangedEvent;
-import dev.apres.commons.config.ConfigurationException;
-import dev.apres.commons.config.common._SystemConfig;
-import dev.apres.commons.config.manager.TestAppConfig.NestedConfig;
-import dev.apres.commons.property.Property;
-import dev.apres.commons.pubsub.Subscriber;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.ConfigChangedEvent;
+import dev.apres.scaffolding.config.ConfigurationException;
+import dev.apres.scaffolding.config.common._SystemConfig;
+import dev.apres.scaffolding.config.manager.TestAppConfig.NestedConfig;
+import dev.apres.scaffolding.property.Property;
+import dev.apres.scaffolding.pubsub.Subscriber;
+import dev.apres.scaffolding.test.BaseTest;
 
 @SuppressWarnings("deprecation")
 class ConfigUpdaterTest extends BaseTest {

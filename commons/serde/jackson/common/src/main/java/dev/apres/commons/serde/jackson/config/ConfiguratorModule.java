@@ -1,4 +1,4 @@
-package dev.apres.commons.serde.jackson.config;
+package dev.apres.scaffolding.serde.jackson.config;
 
 import java.util.Set;
 
@@ -7,7 +7,7 @@ import dagger.Module;
 import dagger.multibindings.IntoSet;
 import dagger.multibindings.Multibinds;
 
-import dev.apres.commons.model.ModelNamingResolver;
+import dev.apres.scaffolding.model.ModelNamingResolver;
 
 public interface ConfiguratorModule {
 
@@ -68,7 +68,7 @@ public interface ConfiguratorModule {
   /**
    * Dagger module to configure Jackson to ignore null and empty values by default.
    *
-   * <p>The behaviour can be overridden via {@link dev.apres.commons.serde.SerializationContext#withIncludeNulls(boolean)}.
+   * <p>The behaviour can be overridden via {@link dev.apres.scaffolding.serde.SerializationContext#withIncludeNulls(boolean)}.
    */
   @Module
   interface NonEmptyConfiguratorModule {

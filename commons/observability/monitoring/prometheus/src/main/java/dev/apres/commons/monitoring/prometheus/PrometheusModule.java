@@ -1,4 +1,4 @@
-package dev.apres.commons.monitoring.prometheus;
+package dev.apres.scaffolding.monitoring.prometheus;
 
 import javax.inject.Singleton;
 
@@ -10,7 +10,7 @@ import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.prometheus.PrometheusMeterRegistry;
 import io.micrometer.prometheus.PrometheusRenameFilter;
 
-import dev.apres.commons.lifecycle.Initializable;
+import dev.apres.scaffolding.lifecycle.Initializable;
 
 @Module
 public interface PrometheusModule {

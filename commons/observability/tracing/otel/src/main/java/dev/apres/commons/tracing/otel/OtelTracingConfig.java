@@ -1,14 +1,14 @@
-package dev.apres.commons.tracing.otel;
+package dev.apres.scaffolding.tracing.otel;
 
 import java.util.Set;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.config.Config;
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.model.annotation.Model;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.tracing.TracingConfig;
-import dev.apres.commons.version.Version;
+import dev.apres.scaffolding.config.Config;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.tracing.TracingConfig;
+import dev.apres.scaffolding.version.Version;
 
 @Model
 public interface OtelTracingConfig extends TracingConfig {

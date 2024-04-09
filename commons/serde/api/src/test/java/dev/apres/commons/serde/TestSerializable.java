@@ -1,13 +1,13 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.message.Messages;
-import dev.apres.commons.serde.Deserializer.ByteSerializedInput;
-import dev.apres.commons.serde.Deserializer.StringSerializedInput;
-import dev.apres.commons.test.TestModelObject;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.test.TestModelObject;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 public interface TestSerializable<T> extends TestModelObject<T> {
 

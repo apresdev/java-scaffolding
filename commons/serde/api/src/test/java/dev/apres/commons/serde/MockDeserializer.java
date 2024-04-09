@@ -1,12 +1,12 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import java.io.IOException;
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.type.TypeWrapper;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.type.TypeWrapper;
 
 class MockDeserializer extends MockContentHandler implements Deserializer {
 

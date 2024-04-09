@@ -1,4 +1,4 @@
-package dev.apres.commons.logging.log4j2;
+package dev.apres.scaffolding.logging.log4j2;
 
 import java.util.stream.Stream;
 
@@ -18,8 +18,8 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
 
-import dev.apres.commons.exception.UnsupportedBranchException;
-import dev.apres.commons.log.Logs;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
+import dev.apres.scaffolding.log.Logs;
 
 // complete tests in Log4j2ConfiguratorLoggerIntegrationTest
 // this is only testing failure cases and logic to set the config file to use
@@ -108,7 +108,7 @@ class Log4j2ConfiguratorTest extends BaseLog4j2ConfiguratorTest {
   private void assertErrorMessage(String message, String logger) {
     Truth.assertThat(message).contains("the logger instance type is '" + logger);
     Truth.assertThat(message).contains("rather than 'class org.apache.logging.log4j.core.async.AsyncLogger'");
-    Truth.assertThat(message).contains("No loggers were requested through class dev.apres.commons.log.Logs.");
+    Truth.assertThat(message).contains("No loggers were requested through class dev.apres.scaffolding.log.Logs.");
   }
 
   private static Stream<Arguments> levels() {

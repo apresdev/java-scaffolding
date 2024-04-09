@@ -1,9 +1,9 @@
-package dev.apres.commons.rest.javalin.data;
+package dev.apres.scaffolding.rest.javalin.data;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model;
 
 @Model
 public interface DataResponse<T> {

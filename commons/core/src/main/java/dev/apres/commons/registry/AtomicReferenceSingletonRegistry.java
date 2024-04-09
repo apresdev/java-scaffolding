@@ -1,9 +1,9 @@
-package dev.apres.commons.registry;
+package dev.apres.scaffolding.registry;
 
 import java.util.concurrent.atomic.AtomicReference;
 
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 
 /**
  * {@link SingletonRegistry} based on an {@link java.util.concurrent.atomic.AtomicReference}.

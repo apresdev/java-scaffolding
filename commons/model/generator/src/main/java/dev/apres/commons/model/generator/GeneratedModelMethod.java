@@ -1,4 +1,4 @@
-package dev.apres.commons.model.generator;
+package dev.apres.scaffolding.model.generator;
 
 import java.util.List;
 import java.util.Map;
@@ -13,15 +13,15 @@ import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.MethodSpec.Builder;
 import com.squareup.javapoet.TypeName;
 
-import dev.apres.commons.generator.annotproc.ParameterizedTypes;
-import dev.apres.commons.generator.annotproc.ProcessorContext;
-import dev.apres.commons.message.SimpleMessage;
-import dev.apres.commons.model.annotation.Model.Equals;
-import dev.apres.commons.model.annotation.Model.HashCode;
-import dev.apres.commons.model.annotation.Model.Property;
-import dev.apres.commons.model.annotation.Model.PropertyUsage;
-import dev.apres.commons.model.annotation.Model.ToString;
-import dev.apres.commons.util.Check;
+import dev.apres.scaffolding.generator.annotproc.ParameterizedTypes;
+import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.annotation.Model.Equals;
+import dev.apres.scaffolding.model.annotation.Model.HashCode;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyUsage;
+import dev.apres.scaffolding.model.annotation.Model.ToString;
+import dev.apres.scaffolding.util.Check;
 
 // wrapper around a generated model property
 /* default */ class GeneratedModelMethod {

@@ -1,4 +1,4 @@
-package dev.apres.commons.io;
+package dev.apres.scaffolding.io;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -21,10 +21,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.test.BaseTest;
-import dev.apres.commons.test.TestUtilities;
-import dev.apres.commons.util.Resources;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.TestUtilities;
+import dev.apres.scaffolding.util.Resources;
 
 class IoSuppliersTest extends BaseTest implements TestUtilities {
 

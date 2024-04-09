@@ -1,8 +1,8 @@
-package dev.apres.commons.db.postgres;
+package dev.apres.scaffolding.db.postgres;
 
 import javax.annotation.Nonnull;
 
-import dev.apres.commons.db.sql.jdbc.JdbcConnector;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
 
 /* default */ class PostgresConnector extends JdbcConnector<PostgresConfig> {
 

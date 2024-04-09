@@ -1,10 +1,10 @@
-package dev.apres.commons.property;
+package dev.apres.scaffolding.property;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.commons.message.SimpleMessage;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 // just a place to put all the somewhat unsafe cast we do
 /* default */ final class UnsafeCast {

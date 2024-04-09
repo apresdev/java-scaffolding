@@ -1,4 +1,4 @@
-package dev.apres.commons.serde;
+package dev.apres.scaffolding.serde;
 
 import java.io.ByteArrayOutputStream;
 
@@ -6,11 +6,11 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.Defaults;
-import dev.apres.commons.io.IoSuppliers;
-import dev.apres.commons.io.OutputStreamSupplier;
-import dev.apres.commons.serde.Serializer.SerializedOutput;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.io.OutputStreamSupplier;
+import dev.apres.scaffolding.serde.Serializer.SerializedOutput;
+import dev.apres.scaffolding.test.BaseTest;
 
 // dummy tests for code coverage only
 class SerializerTest extends BaseTest {

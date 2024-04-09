@@ -1,4 +1,4 @@
-package dev.apres.commons;
+package dev.apres.scaffolding;
 
 import javax.annotation.Nullable;
 

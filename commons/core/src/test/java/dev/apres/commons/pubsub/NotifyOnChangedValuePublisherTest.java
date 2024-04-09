@@ -1,4 +1,4 @@
-package dev.apres.commons.pubsub;
+package dev.apres.scaffolding.pubsub;
 
 import java.util.List;
 import java.util.function.BiFunction;
@@ -9,8 +9,8 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.commons.concurrent.TestExecutorService;
-import dev.apres.commons.test.BaseTest;
+import dev.apres.scaffolding.concurrent.TestExecutorService;
+import dev.apres.scaffolding.test.BaseTest;
 
 class NotifyOnChangedValuePublisherTest extends BaseTest {
 
