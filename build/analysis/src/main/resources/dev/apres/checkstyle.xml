@@ -5,7 +5,7 @@
 
 <!--
     Based on https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/google_checks.xml
-    Additions at the bottom, or modifications commented with 'lavyzon'
+    Additions at the bottom, or modifications commented with 'apres'
 -->
 
 <module name="Checker">
@@ -77,7 +77,7 @@
     </module>
     <module name="RightCurly">
       <property name="id" value="RightCurlyAlone" />
-      <!-- lavyzon modification: 'alone' doesn't allow 'void noop() {}' -->
+      <!-- apres modification: 'alone' doesn't allow 'void noop() {}' -->
       <property name="option" value="alone_or_singleline" />
       <property name="tokens" value="CLASS_DEF, METHOD_DEF, CTOR_DEF, LITERAL_FOR, LITERAL_WHILE, STATIC_INIT,
                     INSTANCE_INIT, ANNOTATION_DEF, ENUM_DEF, INTERFACE_DEF, RECORD_DEF,
@@ -125,7 +125,7 @@
                     STATIC_INIT, INSTANCE_INIT, METHOD_DEF, CTOR_DEF, VARIABLE_DEF, RECORD_DEF,
                     COMPACT_CTOR_DEF" />
       <property name="allowNoEmptyLineBetweenFields" value="true" />
-      <!-- lavyzon: do not allow multiple empty lines -->
+      <!-- apres: do not allow multiple empty lines -->
       <property name="allowMultipleEmptyLines" value="false" />
     </module>
     <module name="SeparatorWrap">
@@ -231,16 +231,16 @@
                     RECORD_COMPONENT_DEF" />
     </module>
     <module name="NoWhitespaceBeforeCaseDefaultColon" />
-    <!-- lavyzon modification: do not group methods with the same name, in favour of ordering them based on visibility
+    <!-- apres modification: do not group methods with the same name, in favour of ordering them based on visibility
     <module name="OverloadMethodsDeclarationOrder" />
     -->
     <module name="VariableDeclarationUsageDistance" />
     <module name="CustomImportOrder">
       <property name="sortImportsInGroupAlphabetically" value="true" />
       <property name="separateLineBetweenGroups" value="true" />
-      <!-- lavyzon modification: add import group for all dev.apres packages -->
-      <property name="specialImportsRegExp" value="^io\.lavyzon\." />
-      <!-- lavyzon modification: organize imports with static, java, third-party, lavyzon -->
+      <!-- apres modification: add import group for all dev.apres packages -->
+      <property name="specialImportsRegExp" value="^io\.apres\." />
+      <!-- apres modification: organize imports with static, java, third-party, apres -->
       <property name="customImportOrderRules" value="STATIC###STANDARD_JAVA_PACKAGE###THIRD_PARTY_PACKAGE###SPECIAL_IMPORTS" />
       <property name="tokens" value="IMPORT, STATIC_IMPORT, PACKAGE_DEF" />
     </module>
@@ -295,7 +295,7 @@
       <property name="allowedAnnotations" value="Override, Test" />
       <property name="tokens" value="METHOD_DEF, CTOR_DEF, ANNOTATION_FIELD_DEF, COMPACT_CTOR_DEF" />
     </module>
-    <!-- lavyzon modification: do not require Javadoc
+    <!-- apres modification: do not require Javadoc
     <module name="MissingJavadocMethod">
       <property name="scope" value="public" />
       <property name="minLineCount" value="2" />
@@ -340,7 +340,7 @@
       <property name="influenceFormat" value="1" />
     </module>
 
-    <!-- lavyzon additions -->
+    <!-- apres additions -->
     <module name="MissingOverride" />
     <module name="com.github.sevntu.checkstyle.checks.coding.CustomDeclarationOrderCheck">
       <property name="customDeclarationOrder" value="
@@ -405,7 +405,7 @@
     </module>
   </module>
 
-  <!-- lavyzon additions -->
+  <!-- apres additions -->
   <module name="NewlineAtEndOfFileCheck" />
 
 </module>

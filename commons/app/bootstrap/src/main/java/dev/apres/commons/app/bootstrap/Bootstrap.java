@@ -35,7 +35,7 @@ public final class Bootstrap {
 
     Version version = Version.loadFor(Bootstrap.class);
     Gauge.builder("lvz.info", () -> 1L)
-        .description("Lavyzon version info")
+        .description("Apres version info")
         .tag("semver", version.semver())
         .tag("revision", version.revision())
         .tag("build", version.build())

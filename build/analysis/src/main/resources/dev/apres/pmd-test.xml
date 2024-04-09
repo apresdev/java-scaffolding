@@ -4,7 +4,7 @@
          name="Default Maven PMD Plugin Ruleset"
          xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 http://pmd.sourceforge.net/ruleset_2_0_0.xsd">
 
-  <description>lavyzon PMD rule set for test code</description>
+  <description>apres PMD rule set for test code</description>
 
   <!-- https://docs.pmd-code.org/latest/pmd_rules_java_bestpractices.html -->
   <rule ref="category/java/bestpractices.xml">
