@@ -49,13 +49,16 @@ still require a significant amount of time to properly configure and integrate w
 to integrate with existing code and maintain over time.
 
 One example is [Jersey](https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest31x/index.html), probably the most used JAX-RS
-implementation is great, however it relies on HK2 for dependency injection, good luck if you're using anything else! It also still requires to figure
+implementation, however it relies on HK2 for dependency injection, good luck if you're using anything else! It also still requires to figure
 out how to integrate with a servlet container, which needs to be done right.
 
-We're trying to make it easier, by providing boilerplate code to expose REST APIs with Jersey, while still using Dagger for dependency injection. And
-we also provide the integration with an embedded [Jetty HTTP server](https://eclipse.dev/jetty/) as the servlet container.
+There are libraries like [Javalin](https://javalin.io/) providing a much simpler way to configure REST endpoints, however it is not a JAX-RS 
+implementation. Although it comes with sane defaults that are easy to override, it still requires to take time to implement common logic for all 
+endpoints.
 
-See [rest](commons/rest) for more details. **TODO**
+We're trying to make it easier, by providing boilerplate code to expose REST APIs, while still using Dagger for dependency injection. 
+
+See [rest](commons/rest) for more details.
 
 ## Debugging
 
@@ -126,13 +129,12 @@ See [core](commons/core) for more details on how we try to make unit testing a l
 
 TODO:
 
-* log aspect
-* open telemetry + context
-* monitoring + aspect
+* log/monitoring aspects
+* context
+* aspect
 * archetypes
-* rest
+* rest / auth
 * http client
-* cli app
 * examples
 * integration test
 * redis cache
@@ -142,7 +144,6 @@ TODO:
 * Open API test harness
 * Open API spec generation?
 * generate markdown doc from javadoc or something to avoid duplication between javadoc and readme?
-* custom ORM: model object with methods to load from a ResultSet
 * retry/backoff logic
 * hierarchical content manager?
 * config from URL as content?
