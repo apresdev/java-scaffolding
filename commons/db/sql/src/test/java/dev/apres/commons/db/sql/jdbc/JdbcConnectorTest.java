@@ -1,0 +1,190 @@
+package dev.apres.scaffolding.db.sql.jdbc;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.util.List;
+import javax.sql.DataSource;
+
+import com.google.common.collect.Lists;
+import com.google.common.truth.Truth;
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+import net.ttddyy.dsproxy.listener.ChainListener;
+import net.ttddyy.dsproxy.listener.CompositeMethodListener;
+import net.ttddyy.dsproxy.proxy.ProxyConfig;
+import net.ttddyy.dsproxy.support.ProxyDataSource;
+import net.ttddyy.observation.tracing.DataSourceObservationListener;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.db.sql.SqlQuery;
+import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
+import dev.apres.scaffolding.db.sql._TestSqlConfig;
+import dev.apres.scaffolding.db.sql.hsqldb.HsqlDbConfig;
+import dev.apres.scaffolding.db.sql.hsqldb.HsqlDbConnectorProvider_Factory;
+import dev.apres.scaffolding.db.sql.hsqldb._HsqlDbConfig;
+import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.type.SimpleType;
+
+class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
+
+  private JdbcConnector<?> connector;
+
+  @BeforeEach
+  void beforeEach() throws Exception {
+    connector = connector(HsqlDbConnectorProvider_Factory.newInstance(), _HsqlDbConfig.builder().name("test").build());
+  }
+
+  @Override
+  public SqlDbConnector connector() {
+    return connector;
+  }
+
+  @Test
+  void testExecuteError() throws Exception {
+    Assertions.assertThrows(DbException.class, () -> connector.execute("bad SQL"));
+  }
+
+  @Test
+  void testQueryError() throws Exception {
+    Assertions.assertThrows(DbException.class, () -> connector.query("bad SQL", r -> r.read(1, SimpleType.STRING)));
+  }
+
+  @Test
+  void testInitWithUsernameAndPassword() throws Exception {
+    setField(connector, JdbcConfig.class, _TestSqlConfig.builder()
+        .name("test")
+        .protocol("testql")
+        .host("localhost")
+        .username("test")
+        .password("secret")
+        .build());
+    List<HikariConfig> configs = constructionMock(HikariConfig.class).constructed();
+    Connection connection = mock(Connection.class);
+    PreparedStatement statement = mock(PreparedStatement.class);
+    constructionMock(HikariDataSource.class, (instance, context) -> {
+      when(instance.getConnection()).thenReturn(connection);
+      when(connection.prepareStatement(anyString())).thenReturn(statement);
+    });
+    connector.init();
+    Truth.assertThat(configs).hasSize(1);
+    HikariConfig config = configs.get(0);
+    verify(config).setUsername("test");
+    verify(config).setPassword("secret");
+  }
+
+  @Test
+  void testInitTracing() throws Exception {
+    DataSource ds = getField(connector, DataSource.class);
+    Truth.assertThat(ds).isInstanceOf(ProxyDataSource.class);
+    ProxyDataSource proxyDataSource = (ProxyDataSource) ds;
+    Truth.assertThat(proxyDataSource.getDataSource()).isInstanceOf(HikariDataSource.class);
+    ProxyConfig proxyConfig = getField(proxyDataSource, ProxyConfig.class);
+
+    ChainListener queryListener = proxyConfig.getQueryListener();
+    Truth.assertThat(queryListener.getListeners()).hasSize(1);
+    Truth.assertThat(queryListener.getListeners().get(0)).isInstanceOf(DataSourceObservationListener.class);
+
+    CompositeMethodListener methodListener = proxyConfig.getMethodListener();
+    Truth.assertThat(methodListener.getListeners()).hasSize(1);
+    Truth.assertThat(methodListener.getListeners().get(0)).isInstanceOf(DataSourceObservationListener.class);
+
+    Truth.assertThat(proxyConfig.isResultSetProxyEnabled()).isTrue();
+  }
+
+  @Test
+  void testInitWithoutTracing() throws Exception {
+    afterEachJacksonPolymorphism();
+    connector = LogAwareSingleton.build(() -> {
+      BaseJdbcConnectorProvider<HsqlDbConfig> provider = HsqlDbConnectorProvider_Factory.newInstance();
+      provider.configure(terminator, null, DaggerBaseJdbcConnectorTest_JacksonComponent.create().converter());
+      return (JdbcConnector<?>) provider.provide(_HsqlDbConfig.builder().name("test").build());
+    });
+    connector.init();
+    DataSource ds = getField(connector, DataSource.class);
+    Truth.assertThat(ds).isInstanceOf(HikariDataSource.class);
+  }
+
+  @Test
+  void testTerminateNotInitialized() throws Exception {
+    afterEachJacksonPolymorphism();
+    connector = LogAwareSingleton.build(() -> {
+      BaseJdbcConnectorProvider<HsqlDbConfig> provider = HsqlDbConnectorProvider_Factory.newInstance();
+      configure(provider);
+      return (JdbcConnector<?>) provider.provide(_HsqlDbConfig.builder().name("test").build());
+    });
+    Assertions.assertDoesNotThrow(() -> connector.terminate());
+    connector.init();
+  }
+
+  @Test
+  void testQuery() throws Exception {
+    createTableAndInsert();
+    List<String> records = Lists.newArrayList();
+    connector.query(
+        "SELECT * FROM t",
+        r -> r.read(1, SimpleType.STRING),
+        r -> records.add((String) r)
+    );
+    Truth.assertThat(records).containsExactly("a", "b", "c");
+  }
+
+  @Test
+  void testCountTable() throws Exception {
+    createTableAndInsert();
+    Truth.assertThat(connector.count("t")).isEqualTo(3L);
+  }
+
+  @Test
+  void testCountQuery() throws Exception {
+    createTableAndInsert();
+    Truth.assertThat(connector.count(new SqlQuery("SELECT count(*) FROM t WHERE a > ?", SqlParameter.string("a")))).isEqualTo(2L);
+  }
+
+  @Test
+  void testGetOne() throws Exception {
+    createTableAndInsert();
+    Truth.assertThat((String) connector.get(
+        new SqlQuery("SELECT * FROM t WHERE a = ?", SqlParameter.string("a")),
+        r -> r.read(1, SimpleType.STRING)
+    )).isEqualTo("a");
+  }
+
+  @Test
+  void testGetOneNotParameterized() throws Exception {
+    createTableAndInsert();
+    Truth.assertThat((String) connector.get(
+        "SELECT * FROM t WHERE a = 'a'",
+        r -> r.read(1, SimpleType.STRING)
+    )).isEqualTo("a");
+  }
+
+  @Test
+  void testGetMultiple() throws Exception {
+    createTableAndInsert();
+    DbException ex = Assertions.assertThrows(DbException.class, () -> connector.get(
+        "SELECT * FROM t",
+        r -> r.read(1, SimpleType.STRING)
+    ));
+    Truth.assertThat(ex).hasMessageThat().startsWith("Multiple records found for query");
+  }
+
+  @Test
+  void testGetNone() throws Exception {
+    createTableAndInsert();
+    DbException ex = Assertions.assertThrows(DbException.class, () -> connector.get(
+        new SqlQuery("SELECT * FROM t WHERE a = ?", SqlParameter.string("x")),
+        r -> r.read(1, SimpleType.STRING)
+    ));
+    Truth.assertThat(ex).hasMessageThat().startsWith("No records found for query");
+  }
+
+  private void createTableAndInsert() {
+    connector.execute("CREATE TABLE t (a VARCHAR(20))");
+    connector.execute("INSERT INTO t VALUES ('a'),('b'),('c')");
+  }
+
+}

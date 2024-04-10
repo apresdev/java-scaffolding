@@ -1,0 +1,156 @@
+package dev.apres.scaffolding.db.sql.jdbc;
+
+import java.sql.Array;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.sql.Struct;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import javax.annotation.Nonnull;
+
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.Lists;
+
+import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.SqlRecordReader;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.StructType;
+import dev.apres.scaffolding.type.TypeWrapper;
+import dev.apres.scaffolding.type.ValueType;
+import dev.apres.scaffolding.util.Check;
+
+/**
+ * {@link SqlRecordReader} for a JDBC {@link ResultSet}.
+ */
+/* default */ class JdbcRecordReader implements SqlRecordReader {
+
+  private static final int ARRAY_VALUE_INDEX = 2;
+
+  private final Converter converter;
+  private final Map<String, Integer> nameIndex;
+  private final ResultSet resultSet;
+  private final AtomicInteger metadataReadUntil = new AtomicInteger();
+  private List<String> columns;
+
+  /* default */ JdbcRecordReader(Converter converter, ResultSet resultSet) {
+    super();
+    this.converter = converter;
+    this.resultSet = resultSet;
+    this.nameIndex = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+  }
+
+  @Override
+  public <T> T read(@Nonnull String name, @Nonnull ValueType type) throws SQLException {
+    return read(index(name), type);
+  }
+
+  @Override
+  public <T> T read(int index, @Nonnull ValueType type) throws SQLException {
+    if (type instanceof ArrayType arrayType) {
+      return readArray(index, arrayType);
+    }
+    if (type instanceof StructType structType) {
+      return readStruct(index, structType);
+    }
+    if (type instanceof StructAsObject structAsObject) {
+      StructType.Struct struct = readStruct(index, structAsObject.struct());
+      return struct == null ? null : converter.convert(struct.asMap(), TypeWrapper.of(structAsObject.javaType()));
+    }
+    Object value = resultSet.getObject(index);
+    if (value instanceof Date date) {
+      value = Dates.INSTANCE.fromEpochMs(date.getTime());
+    }
+    return type.cast(value);
+  }
+
+  @Override
+  public int columnCount() throws SQLException {
+    return resultSet.getMetaData().getColumnCount();
+  }
+
+  @Override
+  public Iterable<String> columns() throws SQLException {
+    int count = resultSet.getMetaData().getColumnCount();
+    if (count > metadataReadUntil.get()) {
+      ImmutableList.Builder<String> builder = ImmutableList.builder();
+      int i;
+      for (i = 1; i <= count; i++) {
+        String name = resultSet.getMetaData().getColumnName(i);
+        builder.add(name);
+        nameIndex.put(name, i);
+      }
+      metadataReadUntil.set(i);
+      columns = builder.build();
+    } else {
+      columns = List.copyOf(nameIndex.keySet());
+    }
+    return columns;
+  }
+
+  private <T> T readArray(int index, @Nonnull ArrayType type) throws SQLException {
+    Array array = resultSet.getArray(index);
+    if (array == null) {
+      return null;
+    }
+    List<Object> elements = Lists.newArrayList();
+    try (ResultSet arrayResultSet = array.getResultSet()) {
+      SqlRecordReader arrayReader = new JdbcRecordReader(converter, arrayResultSet);
+      while (arrayResultSet.next()) {
+        Object value = arrayReader.read(ARRAY_VALUE_INDEX, type.elementType());
+        elements.add(value);
+      }
+    }
+    return type.cast(elements);
+  }
+
+  private <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
+    Object value = resultSet.getObject(index);
+    if (value == null) {
+      return null;
+    }
+    Check.that(value instanceof Struct)
+        .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);
+    Struct sqlStruct = (Struct) value;
+    List<Object> attributes = Arrays.asList(sqlStruct.getAttributes());
+    return type.cast(new StructType.Struct(type, attributes));
+  }
+
+  private int index(String name) {
+    Integer index = nameIndex.get(name);
+    if (index == null) {
+      synchronized (nameIndex) {
+        index = nameIndex.get(name);
+        if (index == null) {
+          index = columnIndex(name);
+        }
+      }
+    }
+    return index;
+  }
+
+  private int columnIndex(String name) {
+    try {
+      ResultSetMetaData metaData = resultSet.getMetaData();
+      // read until we find the column we're looking for, put in the cache everything we find until then
+      for (int i = metadataReadUntil.incrementAndGet(); i <= metaData.getColumnCount(); i = metadataReadUntil.incrementAndGet()) {
+        String columName = metaData.getColumnName(i);
+        nameIndex.put(columName, i);
+        if (name.equalsIgnoreCase(columName)) {
+          return i;
+        }
+      }
+    } catch (SQLException e) {
+      throw new DbException(SimpleMessage.of("Error looking for column names '{}'", name), e);
+    }
+    throw new DbException(SimpleMessage.of("Column name '{}' not found", name));
+  }
+
+}

@@ -1,0 +1,19 @@
+---
+process: test
+server: localhost
+cfg: !<cfg1>
+  str: a
+list:
+  - !<cfg1>
+    str: 1
+  - !<cfg2>
+    str: 2
+    child: !<cfg1>
+      str: 3
+map:
+  a: !<cfg1>
+    str: a
+  b: !<cfg2>
+    str: b
+    child: !<cfg1>
+      str: c

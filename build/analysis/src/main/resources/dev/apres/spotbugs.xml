@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- https://find-sec-bugs.github.io/bugs.htm -->
+<FindBugsFilter>
+  <!-- Exclude generated classes, starting with '_' by convention -->
+  <Match>
+    <Class name="~_.*" />
+  </Match>
+  <Match>
+    <Bug pattern="CRLF_INJECTION_LOGS" />
+  </Match>
+  <Match>
+    <BUg pattern="SE_NO_SERIALVERSIONID" />
+  </Match>
+</FindBugsFilter>

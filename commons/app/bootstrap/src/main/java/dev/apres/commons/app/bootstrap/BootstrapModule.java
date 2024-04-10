@@ -1,0 +1,70 @@
+package dev.apres.scaffolding.app.bootstrap;
+
+import java.util.Set;
+import javax.inject.Singleton;
+
+import dagger.Module;
+import dagger.Provides;
+import dagger.multibindings.Multibinds;
+
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.EmptyAppConfig;
+import dev.apres.scaffolding.config.manager.ConfigManager;
+import dev.apres.scaffolding.config.manager.ConfigModule;
+import dev.apres.scaffolding.date.DatesModule;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.lifecycle.TerminatorModule;
+import dev.apres.scaffolding.monitoring.MonitoringConfig;
+import dev.apres.scaffolding.monitoring.MonitoringModule;
+import dev.apres.scaffolding.monitoring._MonitoringConfig;
+import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
+import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
+import dev.apres.scaffolding.serde.jackson.yaml.YamlModule;
+
+/**
+ * Dagger module with the minimal dependencies required to bootstrap an application with {@link Bootstrap}.
+ */
+@Module(
+    includes = {
+        DatesModule.class,
+        DefaultJacksonModule.class,
+        JacksonConverterModule.class,
+        YamlModule.class,
+        ConfigModule.class,
+        MonitoringModule.class,
+        TerminatorModule.class,
+        SystemShutdownModule.class
+    }
+)
+public interface BootstrapModule {
+
+  @Multibinds
+  Set<Initializable> bootstrapables();
+
+  @Provides
+  @Singleton
+  static AppConfig provideAppConfig(ConfigManager configManager) {
+    return configManager.config();
+  }
+
+  /**
+   * Module to include in the dagger graph when there are no app-specific configuration and {@link EmptyAppConfig} should be used.
+   */
+  @Module
+  interface NoConfigModule {
+
+    @Provides
+    @Singleton
+    static Class<? extends AppConfig> provideAppConfigClass() {
+      return EmptyAppConfig.class;
+    }
+
+    @Provides
+    @Singleton
+    static MonitoringConfig provideMonitoringConfig() {
+      return _MonitoringConfig.builder().build();
+    }
+
+  }
+
+}

@@ -1,0 +1,50 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: none
+      checks: write # needed for the surefire report
+      contents: read
+      deployments: none
+      id-token: none
+      issues: none
+      discussions: none
+      packages: none
+      pages: none
+      pull-requests: none
+      repository-projects: none
+      security-events: none
+      statuses: none
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: 17
+          distribution: temurin
+          architecture: x64
+
+      - name: Set current date as build variable
+        run: echo "NOW=$(date +'%Y-%m-%dT%H:%M:%S')" >> $GITHUB_ENV
+
+      - name: Run Maven build
+        run: ./mvnw -B clean install
+          -Plow-concurrency
+          -Dast.build.number=${GITHUB_RUN_NUMBER}
+          -Dast.build.time=${NOW}
+          -Dast.build.revision=${GITHUB_SHA}
+
+      - name: Test Report
+        if: success() || failure()
+        uses: scacap/action-surefire-report@v1
+        with:
+          report_paths: '**/*-reports/TEST-*.xml'

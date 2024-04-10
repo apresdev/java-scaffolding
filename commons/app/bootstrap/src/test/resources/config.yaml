@@ -1,0 +1,9 @@
+---
+process: test
+server: localhost
+log:
+  julLevel: ${system.jul_level:finest}
+  root: ${system.root_level:trace}
+  loggers:
+    dev.apres.test1: debug
+    dev.apres.test2: error

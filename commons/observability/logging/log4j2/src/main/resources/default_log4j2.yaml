@@ -1,0 +1,37 @@
+---
+Configuration:
+  Properties:
+    property:
+      - name: log.level
+        value: trace
+      - name: log.console.level
+        value: trace
+      - name: log.pubsub.level
+        value: trace
+      - name: log.appender
+        value: console
+
+  Appenders:
+    Console:
+      - name: console
+        PatternLayout:
+          pattern: "%d %-5p %-32c{1.} %m%n"
+      - name: json_console
+        JsonTemplateLayout:
+          eventTemplateUri: classpath:log4j2_json_layout.json
+    PubSub:
+      - name: pubsub
+
+  Loggers:
+    logger:
+      - name: dev.apres
+        additivity: true
+        level: ${sys:log.level}
+
+    Root:
+      level: warn
+      AppenderRef:
+        - ref: ${sys:log.appender}
+          level: ${sys:log.console.level}
+        - ref: pubsub
+          level: ${sys:log.pubsub.level}

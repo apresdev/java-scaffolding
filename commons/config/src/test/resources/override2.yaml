@@ -1,0 +1,4 @@
+---
+process: override2
+vars:
+  var2: 2

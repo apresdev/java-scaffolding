@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- POM file that projects should inherit as the parent POM -->
+
+  <parent>
+    <groupId>dev.apres.scaffolding</groupId>
+    <artifactId>build</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>project</artifactId>
+  <packaging>pom</packaging>
+  <name>Java Scaffolding - Build - Project Parent POM</name>
+
+  <properties>
+    <!-- To be overridden by every project with the actual Java Scaffolding version used -->
+    <ast.commons.version>${project.version}</ast.commons.version>
+
+    <ast.build.groupId>dev.apres.scaffolding</ast.build.groupId>
+
+    <!-- Unit and integration test properties -->
+    <ast.test.skip>false</ast.test.skip>
+    <ast.test.unit.skip>${ast.test.skip}</ast.test.unit.skip>
+    <ast.test.int.skip>${ast.test.skip}</ast.test.int.skip>
+    <ast.test.none.fail>${ast.analysis.fail}</ast.test.none.fail>
+    <!-- Ignore test failures, also controlled through ast.analysis.fail/ast.analysis.ignore,
+         see profiles 'ignore-analysis' and 'negate-analysis-flag'
+    -->
+    <ast.test.ignore>false</ast.test.ignore>
+    <!-- Number of forks (JVM) to run in parallel -->
+    <ast.test.forks>1</ast.test.forks>
+    <!-- Number of times tests should be re-run if failing (for flaky tests) -->
+    <ast.test.rerun>0</ast.test.rerun>
+    <ast.test.timeout.sec>60</ast.test.timeout.sec>
+    <ast.test.args />
+    <ast.test.heap.mb>1024</ast.test.heap.mb>
+
+    <!-- Code coverage thresholds -->
+    <ast.coverage.line>0.95</ast.coverage.line>
+    <ast.coverage.branch>0.90</ast.coverage.branch>
+    <ast.coverage.missed>0</ast.coverage.missed>
+    <!-- Fail build if thresholds are not met -->
+    <ast.coverage.fail>${ast.analysis.fail}</ast.coverage.fail>
+    <!-- Skip code coverage -->
+    <ast.coverage.skip>${ast.analysis.skip}</ast.coverage.skip>
+
+    <!-- By default, skip assembly plugin, only needed for deployable modules -->
+    <ast.assembly.skip>true</ast.assembly.skip>
+
+    <!-- Properties below this shouldn't need to be overridden, they reference the properties above prefixed with 'ast' -->
+
+    <!-- Surefire and failsafe configuration for unit and integration test -->
+    <surefire.skip>${ast.test.unit.skip}</surefire.skip>
+    <surefire.fail.none>${ast.test.none.fail}</surefire.fail.none>
+    <!-- Run in a deterministic order to avoid random failures -->
+    <surefire.run.order>alphabetical</surefire.run.order>
+    <surefire.fork.count>${ast.test.forks}</surefire.fork.count>
+    <surefire.thread.count>1</surefire.thread.count>
+    <surefire.reuse.forks>true</surefire.reuse.forks>
+    <surefire.rerun>${ast.test.rerun}</surefire.rerun>
+    <surefire.timeout.sec>${ast.test.timeout.sec}</surefire.timeout.sec>
+    <surefire.args>
+      ${ast.test.args}
+      -Xmx${ast.test.heap.mb}m
+    </surefire.args>
+
+    <failsafe.skip>${ast.test.int.skip}</failsafe.skip>
+    <failsafe.args>${surefire.args}</failsafe.args>
+    <failsafe.run.order>${surefire.run.order}</failsafe.run.order>
+    <failsafe.ea>true</failsafe.ea>
+    <failsafe.reuse.forks>true</failsafe.reuse.forks>
+    <failsafe.timeout.sec>${ast.test.timeout.sec}</failsafe.timeout.sec>
+
+    <!-- Ignore failed test -->
+    <maven.test.failure.ignore>${ast.test.ignore}</maven.test.failure.ignore>
+
+    <!-- Jacoco configuration for code coverage -->
+    <jacoco.skip>${ast.coverage.skip}</jacoco.skip>
+    <jacoco.data.dir>${project.build.directory}/coverage-reports</jacoco.data.dir>
+    <jacoco.unit.data.file>${jacoco.data.dir}/jacoco-unit.exec</jacoco.unit.data.file>
+    <jacoco.unit.report.dir>${project.reporting.outputDirectory}/jacoco-unit</jacoco.unit.report.dir>
+    <jacoco.int.data.file>${jacoco.data.dir}/jacoco-int.exec</jacoco.int.data.file>
+    <jacoco.int.report.dir>${project.reporting.outputDirectory}/jacoco-int</jacoco.int.report.dir>
+    <jacoco.data.file>${jacoco.data.dir}/jacoco.exec</jacoco.data.file>
+    <jacoco.check.line>${ast.coverage.line}</jacoco.check.line>
+    <jacoco.check.branch>${ast.coverage.branch}</jacoco.check.branch>
+    <jacoco.check.missed>${ast.coverage.missed}</jacoco.check.missed>
+    <jacoco.check.fail>${ast.coverage.fail}</jacoco.check.fail>
+
+    <!-- SpotBugs configuration -->
+    <spotbugs.plugin.version>4.8.3.1</spotbugs.plugin.version>
+    <spotbugs.version>4.8.3</spotbugs.version>
+    <findsecbugs.plugin.version>1.13.0</findsecbugs.plugin.version>
+    <spotbugs.fail>${ast.analysis.fail}</spotbugs.fail>
+    <spotbugs.skip>${ast.analysis.skip}</spotbugs.skip>
+
+    <!-- PMD configuration -->
+    <pmd.plugin.version>3.21.2</pmd.plugin.version>
+    <pmd.version>6.55.0</pmd.version>
+    <pmd.fail>${ast.analysis.fail}</pmd.fail>
+    <pmd.skip>${ast.analysis.skip}</pmd.skip>
+
+    <!-- CheckStyle configuration -->
+    <checkstyle.plugin.version>3.3.1</checkstyle.plugin.version>
+    <checkstyle.version>10.14.2</checkstyle.version>
+    <checkstyle.sevntu.version>1.44.1</checkstyle.sevntu.version>
+    <checkstyle.fail>${ast.analysis.fail}</checkstyle.fail>
+    <checkstyle.skip>${ast.analysis.skip}</checkstyle.skip>
+
+    <!-- Assembly plugin configuration -->
+    <assembly.skip>${ast.assembly.skip}</assembly.skip>
+    <assembly.lib.dir>opt/${project.artifactId}/lib</assembly.lib.dir>
+    <assembly.binaries.input.dir>bin</assembly.binaries.input.dir>
+    <assembly.binaries.output.dir>opt/${project.artifactId}/bin</assembly.binaries.output.dir>
+
+    <errorprone.version>2.26.1</errorprone.version>
+    <exec.plugin.version>3.2.0</exec.plugin.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-annotations</artifactId>
+        <version>${spotbugs.version}</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.google.errorprone</groupId>
+        <artifactId>error_prone_annotations</artifactId>
+        <version>${errorprone.version}</version>
+        <scope>provided</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs-annotations</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.google.errorprone</groupId>
+      <artifactId>error_prone_annotations</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- Static code analysis plugin -->
+        <plugin>
+          <groupId>com.github.spotbugs</groupId>
+          <artifactId>spotbugs-maven-plugin</artifactId>
+          <version>${spotbugs.plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-pmd-plugin</artifactId>
+          <version>${pmd.plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-checkstyle-plugin</artifactId>
+          <version>${checkstyle.plugin.version}</version>
+        </plugin>
+
+        <!-- Maven exec plugin -->
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>${exec.plugin.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <!-- Add src/it/java as a test source folder for Integration tests -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>add-integration-test-sources</id>
+            <goals>
+              <goal>add-test-source</goal>
+            </goals>
+            <phase>generate-test-sources</phase>
+            <configuration>
+              <sources>
+                <source>src/it/java</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Configure test coverage with Jacoco for unit and integration tests -->
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>prepare-coverage-unit-test</id>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+            <configuration>
+              <skip>${jacoco.skip}</skip>
+              <destFile>${jacoco.unit.data.file}</destFile>
+            </configuration>
+          </execution>
+          <execution>
+            <id>report-coverage-unit-test</id>
+            <goals>
+              <goal>report</goal>
+            </goals>
+            <phase>test</phase>
+            <configuration>
+              <skip>${jacoco.skip}</skip>
+              <dataFile>${jacoco.unit.data.file}</dataFile>
+              <outputDirectory>${jacoco.unit.report.dir}</outputDirectory>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>prepare-coverage-integration-test</id>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+            <phase>pre-integration-test</phase>
+            <configuration>
+              <skip>${jacoco.skip}</skip>
+              <destFile>${jacoco.int.data.file}</destFile>
+            </configuration>
+          </execution>
+          <execution>
+            <id>report-coverage-integration-test</id>
+            <goals>
+              <goal>report</goal>
+            </goals>
+            <phase>post-integration-test</phase>
+            <configuration>
+              <skip>${jacoco.skip}</skip>
+              <dataFile>${jacoco.int.data.file}</dataFile>
+              <outputDirectory>${jacoco.int.report.dir}</outputDirectory>
+            </configuration>
+          </execution>
+
+          <!-- merge unit and integration test coverage reports -->
+          <execution>
+            <id>merge-coverage-test</id>
+            <goals>
+              <goal>merge</goal>
+            </goals>
+            <phase>verify</phase>
+            <configuration>
+              <skip>${jacoco.skip}</skip>
+              <fileSets>
+                <fileSet>
+                  <directory>${jacoco.data.dir}</directory>
+                  <includes>
+                    <include>jacoco-*.exec/</include>
+                  </includes>
+                </fileSet>
+              </fileSets>
+              <destFile>${jacoco.data.file}</destFile>
+            </configuration>
+          </execution>
+          <!-- Check coverage thresholds -->
+          <execution>
+            <id>coverage-check</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+            <configuration>
+              <skip>${jacoco.skip}</skip>
+              <dataFile>${jacoco.data.file}</dataFile>
+              <excludes>
+                <!-- Exclude generated files, which by convention start with '_' (underscore) -->
+                <exclude>**/_*</exclude>
+                <!-- Exclude Dagger factories -->
+                <exclude>**/*_*Factory*</exclude>
+                <exclude>**/*Module_Provide*Factory</exclude>
+              </excludes>
+              <rules>
+                <rule>
+                  <element>CLASS</element>
+                  <limits>
+                    <limit>
+                      <counter>LINE</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>${jacoco.check.line}</minimum>
+                    </limit>
+                    <limit>
+                      <counter>BRANCH</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>${jacoco.check.branch}</minimum>
+                    </limit>
+                  </limits>
+                </rule>
+                <rule>
+                  <element>BUNDLE</element>
+                  <limits>
+                    <limit>
+                      <counter>CLASS</counter>
+                      <value>MISSEDCOUNT</value>
+                      <maximum>${jacoco.check.missed}</maximum>
+                    </limit>
+                  </limits>
+                </rule>
+              </rules>
+              <haltOnFailure>${jacoco.check.fail}</haltOnFailure>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Surefire and failsafe configuration for unit/integration tests -->
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <argLine>@{argLine} ${surefire.args}</argLine>
+          <testSourceDirectory>src/test/java</testSourceDirectory>
+          <runOrder>${surefire.run.order}</runOrder>
+          <forkCount>${surefire.fork.count}</forkCount>
+          <threadCount>${surefire.thread.count}</threadCount>
+          <reuseForks>${surefire.reuse.forks}</reuseForks>
+          <forkedProcessTimeoutInSeconds>${surefire.timeout.sec}</forkedProcessTimeoutInSeconds>
+          <failIfNoTests>${surefire.fail.none}</failIfNoTests>
+          <rerunFailingTestsCount>${surefire.rerun}</rerunFailingTestsCount>
+          <skipTests>${surefire.skip}</skipTests>
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+          <excludes>
+            <exclude>**/*IntegrationTest.java</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>integration-test</id>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+            <configuration>
+              <argLine>@{argLine} ${failsafe.args}</argLine>
+              <runOrder>${failsafe.run.order}</runOrder>
+              <reuseForks>${failsafe.reuse.forks}</reuseForks>
+              <enableAssertions>${failsafe.ea}</enableAssertions>
+              <forkedProcessTimeoutInSeconds>${failsafe.timeout.sec}</forkedProcessTimeoutInSeconds>
+              <skipTests>${failsafe.skip}</skipTests>
+              <includes>
+                <include>**/*IntegrationTest.java</include>
+              </includes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Static code analysis with SpotBugs, PMD and CheckStyle -->
+      <!-- SpotBugs configuration -->
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+        <configuration>
+          <skip>${spotbugs.skip}</skip>
+          <effort>Max</effort>
+          <threshold>Low</threshold>
+          <failOnError>${spotbugs.fail}</failOnError>
+          <excludeFilterFile>dev/apres/spotbugs.xml</excludeFilterFile>
+          <xmlOutput>true</xmlOutput>
+          <plugins>
+            <plugin>
+              <groupId>com.h3xstream.findsecbugs</groupId>
+              <artifactId>findsecbugs-plugin</artifactId>
+              <version>${findsecbugs.plugin.version}</version>
+            </plugin>
+          </plugins>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>${ast.build.groupId}</groupId>
+            <artifactId>analysis</artifactId>
+            <version>${ast.commons.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs</artifactId>
+            <version>${spotbugs.version}</version>
+          </dependency>
+        </dependencies>
+        <executions>
+          <execution>
+            <id>spotbugs-analyze</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- PMD configuration -->
+      <plugin>
+        <artifactId>maven-pmd-plugin</artifactId>
+        <configuration>
+          <skip>${pmd.skip}</skip>
+          <failOnViolation>${pmd.fail}</failOnViolation>
+          <printFailingErrors>true</printFailingErrors>
+          <verbose>false</verbose>
+          <linkXRef>false</linkXRef>
+          <failurePriority>5</failurePriority>
+          <rulesets>
+            <ruleset>dev/apres/pmd.xml</ruleset>
+          </rulesets>
+          <excludes>
+            <!-- Generated immutable classes -->
+            <exclude>**/_*.java</exclude>
+
+            <!-- Dagger-generated classes -->
+            <!-- constructors with @Inject -->
+            <exclude>**/*_Factory.java</exclude>
+            <!-- Static @Provides methods in dagger module, assuming method name matches 'provide*' and module name matches '*Module' -->
+            <exclude>**/*Module_Provide*Factory.java</exclude>
+            <!-- Bind to map with class key -->
+            <exclude>**/*Module_Bind*MapKey.java</exclude>
+            <!-- Dagger generated code for @Inject on methods -->
+            <exclude>**/*_MembersInjector.java</exclude>
+            <!-- Dagger components annotated with @Component assuming '*Component' naming convention or generated with @App -->
+            <exclude>**/Dagger*_*Component*.java</exclude>
+          </excludes>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>${ast.build.groupId}</groupId>
+            <artifactId>analysis</artifactId>
+            <version>${ast.commons.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>net.sourceforge.pmd</groupId>
+            <artifactId>pmd-core</artifactId>
+            <version>${pmd.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>net.sourceforge.pmd</groupId>
+            <artifactId>pmd-java</artifactId>
+            <version>${pmd.version}</version>
+          </dependency>
+        </dependencies>
+        <executions>
+          <execution>
+            <id>pmd-analyze</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+          <execution>
+            <id>pmd-analyze-test</id>
+            <goals>
+              <goal>pmd</goal>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+            <configuration>
+              <targetDirectory>${project.build.directory}/pmd-test/</targetDirectory>
+              <includeTests>true</includeTests>
+              <excludeRoots>
+                <excludeRoot>${basedir}/src/main/java</excludeRoot>
+              </excludeRoots>
+              <rulesets>
+                <ruleset>dev/apres/pmd-test.xml</ruleset>
+              </rulesets>
+            </configuration>
+          </execution>
+          <execution>
+            <id>cpd-check</id>
+            <goals>
+              <goal>cpd-check</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- CheckStyle configuration -->
+      <plugin>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <configuration>
+          <skip>${checkstyle.skip}</skip>
+          <configLocation>dev/apres/checkstyle.xml</configLocation>
+          <suppressionsLocation>dev/apres/checkstyle-suppressions.xml</suppressionsLocation>
+          <includeTestSourceDirectory>true</includeTestSourceDirectory>
+          <sourceDirectories>
+            <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
+            <sourceDirectory>${project.build.testSourceDirectory}</sourceDirectory>
+          </sourceDirectories>
+          <failOnViolation>${checkstyle.fail}</failOnViolation>
+          <violationSeverity>info</violationSeverity>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>${ast.build.groupId}</groupId>
+            <artifactId>analysis</artifactId>
+            <version>${ast.commons.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>com.puppycrawl.tools</groupId>
+            <artifactId>checkstyle</artifactId>
+            <version>${checkstyle.version}</version>
+          </dependency>
+          <dependency>
+            <groupId>com.github.sevntu-checkstyle</groupId>
+            <artifactId>sevntu-checks</artifactId>
+            <version>${checkstyle.sevntu.version}</version>
+          </dependency>
+        </dependencies>
+        <executions>
+          <execution>
+            <id>checkstyle-analyze</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Configure JAR plugin to exclude *-local.yaml files, which are expected to be configuration files for local (dev) environment -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <excludes>
+            <exclude>**/*-local.yaml</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+      <!-- Generate a JAR with sources, also excluding the *-local.yaml config files -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <configuration>
+          <excludes>
+            <exclude>**/*-local.yaml</exclude>
+          </excludes>
+        </configuration>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals>
+              <goal>jar-no-fork</goal>
+              <goal>test-jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Configure dependency plugin to ignore some dependencies -->
+      <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>dependency-analyze</id>
+            <configuration>
+              <ignoredUnusedDeclaredDependencies>
+                <!-- Always included for convenience, but as provided, so it won't end up in the runtime classpath -->
+                <ignoredUnusedDeclaredDependency>com.github.spotbugs:spotbugs-annotations</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>com.google.errorprone:error_prone_annotations</ignoredUnusedDeclaredDependency>
+              </ignoredUnusedDeclaredDependencies>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Configure assembly plugin with the common assembly descriptor -->
+      <plugin>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <dependencies>
+          <dependency>
+            <groupId>dev.apres.scaffolding</groupId>
+            <artifactId>assembly</artifactId>
+            <version>${ast.commons.version}</version>
+          </dependency>
+        </dependencies>
+        <executions>
+          <execution>
+            <id>build-assembly</id>
+            <goals>
+              <goal>single</goal>
+            </goals>
+            <phase>package</phase>
+            <configuration>
+              <!-- By default, we skip the assembly plugin, should only be enabled for deployable modules -->
+              <skipAssembly>${ast.assembly.skip}</skipAssembly>
+              <descriptorRefs>
+                <descriptorRef>common-assembly</descriptorRef>
+              </descriptorRefs>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <!-- Profile to set ast.analysis.fail=false and ast.test.ignore=true when ast.analysis.ignore is set -->
+      <id>ignore-analysis</id>
+      <activation>
+        <property>
+          <name>ast.analysis.ignore</name>
+        </property>
+      </activation>
+      <properties>
+        <ast.analysis.fail>false</ast.analysis.fail>
+        <ast.test.ignore>true</ast.test.ignore>
+      </properties>
+    </profile>
+    <profile>
+      <!-- Profile to set ast.test.none.fail=false when ast.test.ignore is set -->
+      <id>ignore-test</id>
+      <activation>
+        <property>
+          <name>ast.test.ignore</name>
+        </property>
+      </activation>
+      <properties>
+        <ast.test.none.fail>false</ast.test.none.fail>
+      </properties>
+    </profile>
+    <profile>
+      <!-- Profile to set ast.dependency.fail=false when ast.dependency.ignore is set -->
+      <id>ignore-dependency</id>
+      <activation>
+        <property>
+          <name>ast.dependency.ignore</name>
+        </property>
+      </activation>
+      <properties>
+        <ast.dependency.fail>false</ast.dependency.fail>
+      </properties>
+    </profile>
+    <profile>
+      <!-- Profile to set ast.coverage.fail=false when ast.coverage.ignore is set -->
+      <id>ignore-coverage</id>
+      <activation>
+        <property>
+          <name>ast.coverage.ignore</name>
+        </property>
+      </activation>
+      <properties>
+        <ast.coverage.fail>false</ast.coverage.fail>
+      </properties>
+    </profile>
+    <!-- Profiles to set ast.pom.fail to Warn or Stop based on ast.analysis.fail -->
+    <profile>
+      <id>analysis-pom-stop</id>
+      <activation>
+        <property>
+          <name>ast.analysis.fail</name>
+          <value>true</value>
+        </property>
+      </activation>
+      <properties>
+        <ast.pom.fail>Stop</ast.pom.fail>
+      </properties>
+    </profile>
+    <profile>
+      <id>analysis-pom-warn</id>
+      <activation>
+        <property>
+          <name>ast.analysis.fail</name>
+          <value>false</value>
+        </property>
+      </activation>
+      <properties>
+        <ast.pom.fail>Warn</ast.pom.fail>
+      </properties>
+    </profile>
+    <profile>
+      <id>ignore-pom-warn</id>
+      <activation>
+        <property>
+          <name>ast.analysis.ignore</name>
+        </property>
+      </activation>
+      <properties>
+        <ast.pom.fail>Warn</ast.pom.fail>
+      </properties>
+    </profile>
+  </profiles>
+
+</project>
