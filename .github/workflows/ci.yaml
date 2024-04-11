@@ -16,7 +16,7 @@ jobs:
       id-token: none
       issues: none
       discussions: none
-      packages: none
+      packages: write
       pages: none
       pull-requests: none
       repository-projects: none
@@ -37,11 +37,14 @@ jobs:
         run: echo "NOW=$(date +'%Y-%m-%dT%H:%M:%S')" >> $GITHUB_ENV
 
       - name: Run Maven build
-        run: ./mvnw -B clean install
+        run: ./mvnw -B clean deploy
           -Plow-concurrency
+          -Pgithub-packages
           -Dast.build.number=${GITHUB_RUN_NUMBER}
           -Dast.build.time=${NOW}
           -Dast.build.revision=${GITHUB_SHA}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Test Report
         if: success() || failure()
