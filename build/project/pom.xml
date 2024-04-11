@@ -575,6 +575,12 @@
                 <!-- Always included for convenience, but as provided, so it won't end up in the runtime classpath -->
                 <ignoredUnusedDeclaredDependency>com.github.spotbugs:spotbugs-annotations</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>com.google.errorprone:error_prone_annotations</ignoredUnusedDeclaredDependency>
+                <!-- ignore annotation processors -->
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:model.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:db.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:rest.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:app.generator</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>com.google.dagger:dagger-compiler</ignoredUnusedDeclaredDependency>
               </ignoredUnusedDeclaredDependencies>
             </configuration>
           </execution>
