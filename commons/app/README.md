@@ -41,7 +41,7 @@ This will:
 * redirect `java.util.logging` (JUL) logs to SLF4J
 * load the Dagger graph
 * configure the logging framework (see [logging](../logging/README.md))
-* register the [Terminator](../core/README.md#Terminator) as a shutdown hook
+* register the [Terminator](../core/README.md#terminator) as a shutdown hook
 * load the configuration from the YAML files into the `MyConfig` Java model object provided, see [config](../config/README.md)
 * invoke the `init` method on all `Initializable`s registered in the Dagger graph. For instance if there is an HTTP server in the Dagger graph, it
   should be bound into the `Initializable` set, so that it is started by this bootstrap logic. Given that `Initializable` extends `Sortable`, the
