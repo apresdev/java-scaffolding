@@ -180,6 +180,42 @@ public interface TestSqlDbConnector extends TestDates {
   }
 
   @Test
+  default void testStructWithArrayAsObject() throws Exception {
+    if (supportsStruct()) {
+      connector().execute("CREATE TABLE t (a VARCHAR(20), b VARCHAR(20), c INTEGER)");
+      SqlInsertQuery insert = new SqlInsertQuery("t");
+      insert.add(SqlParameter.string("a"), SqlParameter.string("b1"), SqlParameter.string("1"));
+      insert.add(SqlParameter.string("a"), SqlParameter.string("b2"), SqlParameter.string("2"));
+      connector().execute(insert.query());
+
+      StructType innerStruct = new StructType(new Attribute("k1", SimpleType.STRING), new Attribute("k2", NumberType.INT));
+      ObjectType innerPojo = new ObjectType(MyStructPojo.class);
+      StructType struct = new StructType(
+          new Attribute("str", SimpleType.STRING),
+          new Attribute("pojos", new ArrayType(new StructAsObject(innerStruct, innerPojo)))
+      );
+      ObjectType pojo = new ObjectType(MyStructWithArrayPojo.class);
+      ValueType obj = new StructAsObject(struct, pojo);
+      List<Object> records = connector().list(
+          """
+          SELECT { 'str': a, 'pojos': pojos }
+          FROM (
+            SELECT
+              a,
+              list({'k1': b, 'k2': c}) AS pojos
+            FROM t
+            GROUP BY a
+          )
+          """,
+          reader -> reader.read(1, obj)
+      );
+      Truth.assertThat(records).containsExactly(
+          new MyStructWithArrayPojo("a", List.of(new MyStructPojo("b1", 1), new MyStructPojo("b2", 2)))
+      );
+    }
+  }
+
+  @Test
   default void testQueryMultipleColumns() throws Exception {
     connector().execute("CREATE TABLE t (a VARCHAR(20), b INTEGER, c BOOLEAN, d TIMESTAMP)");
     SqlInsertQuery insert = new SqlInsertQuery("t");
@@ -511,5 +547,7 @@ public interface TestSqlDbConnector extends TestDates {
   record MyRecord(String str, Number num, Boolean bool, ZonedDateTime date) {}
 
   record MyStructPojo(String k1, int k2) {}
+
+  record MyStructWithArrayPojo(String str, List<MyStructPojo> pojos) {}
 
 }
