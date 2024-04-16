@@ -5,7 +5,6 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Struct;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -100,6 +99,10 @@ import dev.apres.scaffolding.util.Check;
     if (array == null) {
       return null;
     }
+    return readArray(array, type);
+  }
+
+  private <T> T readArray(@Nonnull Array array, @Nonnull ArrayType type) throws SQLException {
     List<Object> elements = Lists.newArrayList();
     try (ResultSet arrayResultSet = array.getResultSet()) {
       SqlRecordReader arrayReader = new JdbcRecordReader(converter, arrayResultSet);
@@ -119,7 +122,19 @@ import dev.apres.scaffolding.util.Check;
     Check.that(value instanceof Struct)
         .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);
     Struct sqlStruct = (Struct) value;
-    List<Object> attributes = Arrays.asList(sqlStruct.getAttributes());
+    List<Object> attributes = Lists.newArrayList();
+    int idx = 0;
+    for (Object attribute : sqlStruct.getAttributes()) {
+      if (attribute instanceof Array array) {
+        ValueType arrayType = type.attributes().get(idx).type();
+        Check.that(arrayType instanceof ArrayType)
+            .otherwise(() -> SimpleMessage.of("Can't read SQL array as {}", arrayType));
+        attributes.add(readArray(array, (ArrayType) arrayType));
+      } else {
+        attributes.add(attribute);
+      }
+      idx++;
+    }
     return type.cast(new StructType.Struct(type, attributes));
   }
 
