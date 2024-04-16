@@ -67,7 +67,7 @@ public abstract class QueryEndpoint {
   }
 
   @Inject
-    /* default */ void configure(@Nonnull @Yaml Serde serde, @Nonnull SqlDbConnectorFactory factory, @Nonnull AppConfig config) {
+  /* default */ void configure(@Nonnull @Yaml Serde serde, @Nonnull SqlDbConnectorFactory factory, @Nonnull AppConfig config) {
     Operations spec = serde.deserialize(new StreamSerializedInput(queries()), Operations.class);
     operations = spec.operations();
     connector = factory.connector(config.get(spec.db()));

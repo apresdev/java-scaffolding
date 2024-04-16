@@ -21,6 +21,22 @@
             "$ref": "#/components/responses/ListMyDataResponse"
           }
         }
+      },
+      "post": {
+        "operationId": "searchMyData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/LimitParameter"
+          },
+          {
+            "$ref": "#/components/parameters/OffsetParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListMyDataResponse"
+          }
+        }
       }
     },
     "/my-data/{myId}": {

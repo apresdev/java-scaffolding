@@ -83,6 +83,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     compile(
         myApi("""
               @OpenApi.Operation("listMyData"),
+              @OpenApi.Operation("searchMyData"),
               @OpenApi.Operation("getMyData")
               """),
         List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor())
@@ -91,6 +92,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
         .and()
         .generatesSources(
             myDataSchema("listMyData"),
+            myDataSchema("searchMyData"),
             myDataSchema("getMyData"),
             javaFile(
                 "_MyApi_Endpoint",
@@ -134,6 +136,13 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                       ), _MyApi_ListMyDataResponse_Schema_SqlRecordBuilder::buildByName);
                   }
 
+                  void searchMyData(Context context) {
+                    execute(context, "searchMyData", QueryEndpoint.Type.LIST, List.of(
+                        new EndpointParameter(EndpointParameter.ParameterType.QUERY, "limit", NumberType.BIG_INTEGER, false),
+                        new EndpointParameter(EndpointParameter.ParameterType.QUERY, "offset", NumberType.BIG_INTEGER, false)
+                      ), _MyApi_SearchMyDataResponse_Schema_SqlRecordBuilder::buildByName);
+                  }
+
                   void getMyData(Context context) {
                     execute(context, "getMyData", QueryEndpoint.Type.GET, List.of(
                         new EndpointParameter(EndpointParameter.ParameterType.PATH, "myId", SimpleType.UUID, true)
@@ -164,6 +173,11 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                   @IntoSet
                   static Endpoint provideListMyDataEndpoint(_MyApi_Endpoint endpoint) {
                     return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/my-data").handler(endpoint::listMyData);
+                  }
+                  @Provides
+                  @IntoSet
+                  static Endpoint provideSearchMyDataEndpoint(_MyApi_Endpoint endpoint) {
+                    return new Endpoint.Companion.EndpointBuilder(HandlerType.POST, "/my-data").handler(endpoint::searchMyData);
                   }
                   @Provides
                   @IntoSet

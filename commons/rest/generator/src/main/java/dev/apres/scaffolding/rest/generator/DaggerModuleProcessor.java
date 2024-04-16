@@ -39,7 +39,7 @@ import dev.apres.scaffolding.message.Messages;
         .addAnnotation(ClassName.get(Module.class));
   }
 
-  /* default */ void process(OpenApi.Operation operation, String path, ClassName endpoint) {
+  /* default */ void process(OpenApi.Operation operation, String path, ClassName endpoint, HandlerType method) {
     generated.addMethod(MethodSpec.methodBuilder(Messages.format(
             "provide{}Endpoint",
             CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation.value())
@@ -50,9 +50,10 @@ import dev.apres.scaffolding.message.Messages;
                             .returns(ClassName.get(Endpoint.class))
                             .addParameter(endpoint, "endpoint")
                             .addStatement(
-                                "return new $T($T.GET, $S).handler(endpoint::$L)",
+                                "return new $T($T.$L, $S).handler(endpoint::$L)",
                                 ClassName.get(EndpointBuilder.class),
                                 ClassName.get(HandlerType.class),
+                                method,
                                 path,
                                 operation.value()
                             )

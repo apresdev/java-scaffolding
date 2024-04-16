@@ -2,10 +2,12 @@ package dev.apres.scaffolding.rest.generator;
 
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.function.Function;
 import javax.lang.model.element.TypeElement;
 
 import com.google.common.collect.ImmutableMap;
 import com.squareup.javapoet.ClassName;
+import io.javalin.http.HandlerType;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
@@ -23,8 +25,13 @@ import dev.apres.scaffolding.util.Check;
 
 /* default */ class OperationProcessor {
 
-  private static final String DATA_KEY = "data";
+  // todo add validation for input parameters
 
+  private static final String DATA_KEY = "data";
+  private static final Map<HandlerType, Function<PathItem, Operation>> METHODS = Map.of(
+      HandlerType.GET, PathItem::getGet,
+      HandlerType.POST, PathItem::getPost
+  );
   private final ProcessorContext context;
   private final OperationSchemaProcessor schemaProcessor;
   private final ParseOptions options;
@@ -63,7 +70,7 @@ import dev.apres.scaffolding.util.Check;
       // generate the endpoint implementation
       endpoint.process(operationId, model, dataSchema.type(), pathOperation.operation().getParameters());
       // map the endpoint path to the implementation in the dagger module
-      daggerModule.process(operation, pathOperation.path(), endpoint.name());
+      daggerModule.process(operation, pathOperation.path(), endpoint.name(), pathOperation.method());
     }
 
     JavaPoet.writeGenerated(context.filer(), context::info, context::error, endpoint.generated(), endpoint.name(), processedType);
@@ -87,8 +94,12 @@ import dev.apres.scaffolding.util.Check;
     ImmutableMap.Builder<String, PathOperation> byOperation = ImmutableMap.builder();
     for (Entry<String, PathItem> entry : paths.entrySet()) {
       String path = entry.getKey();
-      for (Operation operation : entry.getValue().readOperations()) {
-        byOperation.put(operation.getOperationId(), new PathOperation(path, operation));
+      PathItem pathItem = entry.getValue();
+      for (Entry<HandlerType, Function<PathItem, Operation>> method : METHODS.entrySet()) {
+        Operation operation = method.getValue().apply(pathItem);
+        if (operation != null) {
+          byOperation.put(operation.getOperationId(), new PathOperation(path, operation, method.getKey()));
+        }
       }
     }
     return byOperation.build();
@@ -117,7 +128,7 @@ import dev.apres.scaffolding.util.Check;
     return new DataSchema(properties, type);
   }
 
-  private record PathOperation(String path, Operation operation) {}
+  private record PathOperation(String path, Operation operation, HandlerType method) {}
 
   private record DataSchema(Schema<?> schema, Type type) {}
 
