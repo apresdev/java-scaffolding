@@ -33,14 +33,11 @@ import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.rest.javalin.TestRest;
 import dev.apres.scaffolding.rest.javalin.data.EndpointParameter.ParameterType;
 import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
-import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
-import dev.apres.scaffolding.serde.jackson.yaml.DaggerYamlSerdeTest_YamlComponent;
-import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.type.ArrayType;
 import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.util.Resources;
 
-class QueryEndpointTest extends BaseTest implements TestRest, TestWithJacksonPolymorphism {
+class QueryEndpointTest extends TestRest {
 
   @Mock
   private SqlDbConnectorFactory factory;
@@ -60,10 +57,10 @@ class QueryEndpointTest extends BaseTest implements TestRest, TestWithJacksonPol
     endpoint = new TestEndpoint();
     when(config.get("test")).thenReturn(dbConfig);
     when(factory.connector(dbConfig)).thenReturn(connector);
-    endpoint.configure(DaggerYamlSerdeTest_YamlComponent.create().yamlSerde(), factory, config);
+    endpoint.configure(yaml(), factory, config);
 
     recordBuilder = _MyData_SqlRecordBuilder::buildByName;
-    app = Javalin.create();
+    app = createJavalinApp();
   }
 
   @ParameterizedTest

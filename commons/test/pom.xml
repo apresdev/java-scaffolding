@@ -15,6 +15,7 @@
 
   <properties>
     <ast.test.none.fail>false</ast.test.none.fail>
+    <ast.dependency.skip>true</ast.dependency.skip>
   </properties>
 
   <dependencyManagement>
@@ -43,6 +44,13 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>serde.jackson</artifactId>
+        <version>${project.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>rest</artifactId>
         <version>${project.version}</version>
         <type>pom</type>
         <scope>import</scope>
@@ -86,6 +94,12 @@
       <type>test-jar</type>
       <scope>compile</scope>
     </dependency>
+    <dependency>
+      <groupId>${ast.build.groupId}</groupId>
+      <artifactId>rest.javalin</artifactId>
+      <type>test-jar</type>
+      <scope>compile</scope>
+    </dependency>
 
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -111,6 +125,11 @@
       <groupId>nl.jqno.equalsverifier</groupId>
       <artifactId>equalsverifier</artifactId>
       <scope>compile</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>com.squareup.okhttp3</groupId>
+      <artifactId>okhttp</artifactId>
     </dependency>
   </dependencies>
 

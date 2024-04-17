@@ -12,11 +12,13 @@ import io.javalin.router.Endpoint;
 import dev.apres.scaffolding.rest.RestModule;
 import dev.apres.scaffolding.rest.RestServer;
 import dev.apres.scaffolding.rest.javalin.admin.AdminModule;
+import dev.apres.scaffolding.rest.javalin.serde.JavalinSerdeModule;
 
 @Module(
     includes = {
         RestModule.class,
-        AdminModule.class
+        AdminModule.class,
+        JavalinSerdeModule.class
     }
 )
 public interface JavalinModule {
