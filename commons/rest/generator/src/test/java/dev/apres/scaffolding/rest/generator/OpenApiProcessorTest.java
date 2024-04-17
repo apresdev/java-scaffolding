@@ -320,16 +320,16 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 interface _MyApi_ListMyNestedResponse_Schema {
                   @Model.Property(name = "nested")
                   @Nullable
-                  _MyApi_ListMyNested_nested_Schema nested();
+                  _MyApi_ListMyNested_Nested_Schema nested();
 
                   @Model.Property(name = "list")
                   @Nonnull
-                  List<_MyApi_ListMyNested_list_Schema> list();
+                  List<_MyApi_ListMyNested_List_Schema> list();
                 }
                 """
             ),
-            myDataSchema("ListMyNested_nested", "listMyNested"),
-            myDataSchema("ListMyNested_list", "listMyNested"),
+            myDataSchema("ListMyNested_Nested", "listMyNested"),
+            myDataSchema("ListMyNested_List", "listMyNested"),
             myEndpoint("listMyNested"),
             myModule("listMyNested", "my-nested")
         );
