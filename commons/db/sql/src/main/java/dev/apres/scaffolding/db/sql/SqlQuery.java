@@ -127,6 +127,12 @@ public record SqlQuery(@Nonnull String sql, @Nonnull List<SqlParameter<?>> param
      */
     @Nonnull
     public static SqlParameter<Object> object(@Nullable Object value) {
+      if (value instanceof TemporalAccessor temporalAccessor) {
+        return timestamp(temporalAccessor);
+      }
+      if (value instanceof Number number) {
+        return number(number);
+      }
       return new SqlParameter<>(value, PreparedStatement::setObject);
     }
 

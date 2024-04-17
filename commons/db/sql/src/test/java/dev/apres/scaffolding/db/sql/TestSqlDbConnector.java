@@ -380,7 +380,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "INTEGER",
-            List.of(SqlParameter.number(1), SqlParameter.number(2), SqlParameter.number(null)),
+            List.of(SqlParameter.object(1), SqlParameter.object(2), SqlParameter.object(null)),
             SimpleType.NUMBER,
             List.of(
                 new SqlRecord(1),
@@ -390,7 +390,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "TIMESTAMP",
-            List.of(SqlParameter.timestamp(MOCK_ZDT.truncatedTo(ChronoUnit.SECONDS)), SqlParameter.timestamp(null)),
+            List.of(SqlParameter.object(MOCK_ZDT.truncatedTo(ChronoUnit.SECONDS)), SqlParameter.object(null)),
             SimpleType.DATE_TIME,
             List.of(
                 new SqlRecord(MOCK_ZDT.truncatedTo(ChronoUnit.SECONDS)),
@@ -401,7 +401,7 @@ public interface TestSqlDbConnector extends TestDates {
         // numeric types
         .add(Arguments.of(
             "INTEGER",
-            List.of(SqlParameter.number(1), SqlParameter.number(2), SqlParameter.number(null)),
+            List.of(SqlParameter.object(1), SqlParameter.object(2), SqlParameter.object(null)),
             NumberType.INT,
             List.of(
                 new SqlRecord(1),
@@ -411,7 +411,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "INTEGER",
-            List.of(SqlParameter.number(1), SqlParameter.number(2), SqlParameter.number(null)),
+            List.of(SqlParameter.object(1), SqlParameter.object(2), SqlParameter.object(null)),
             NumberType.LONG,
             List.of(
                 new SqlRecord(1L),
@@ -421,7 +421,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "REAL",
-            List.of(SqlParameter.number(1.2f), SqlParameter.number(3.4f), SqlParameter.number(null)),
+            List.of(SqlParameter.object(1.2f), SqlParameter.object(3.4f), SqlParameter.object(null)),
             NumberType.FLOAT,
             List.of(
                 new SqlRecord(1.2f),
@@ -431,7 +431,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "DOUBLE PRECISION",
-            List.of(SqlParameter.number(1.2), SqlParameter.number(3.4), SqlParameter.number(null)),
+            List.of(SqlParameter.object(1.2), SqlParameter.object(3.4), SqlParameter.object(null)),
             NumberType.DOUBLE,
             List.of(
                 new SqlRecord(1.2),
@@ -441,7 +441,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "DOUBLE PRECISION",
-            List.of(SqlParameter.number(1.2), SqlParameter.number(3.4), SqlParameter.number(null)),
+            List.of(SqlParameter.object(1.2), SqlParameter.object(3.4), SqlParameter.object(null)),
             NumberType.BIG_DECIMAL,
             List.of(
                 new SqlRecord(BigDecimal.valueOf(1.2)),
@@ -451,7 +451,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "SMALLINT",
-            List.of(SqlParameter.number((short) 1), SqlParameter.number((short) 2), SqlParameter.number(null)),
+            List.of(SqlParameter.object((short) 1), SqlParameter.object((short) 2), SqlParameter.object(null)),
             NumberType.SHORT,
             List.of(
                 new SqlRecord((short) 1),
@@ -461,7 +461,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "BIGINT",
-            List.of(SqlParameter.number(Long.MAX_VALUE), SqlParameter.number(Long.MIN_VALUE), SqlParameter.number(null)),
+            List.of(SqlParameter.object(Long.MAX_VALUE), SqlParameter.object(Long.MIN_VALUE), SqlParameter.object(null)),
             NumberType.LONG,
             List.of(
                 new SqlRecord(Long.MAX_VALUE),
@@ -472,9 +472,9 @@ public interface TestSqlDbConnector extends TestDates {
         .add(Arguments.of(
             "NUMERIC(32)",
             List.of(
-                SqlParameter.number(BigInteger.valueOf(Long.MAX_VALUE)),
-                SqlParameter.number(BigInteger.valueOf(Long.MIN_VALUE)),
-                SqlParameter.number(null)
+                SqlParameter.object(BigInteger.valueOf(Long.MAX_VALUE)),
+                SqlParameter.object(BigInteger.valueOf(Long.MIN_VALUE)),
+                SqlParameter.object(null)
             ),
             NumberType.BIG_INTEGER,
             List.of(
@@ -485,7 +485,7 @@ public interface TestSqlDbConnector extends TestDates {
         ))
         .add(Arguments.of(
             "DECIMAL(11, 10)",
-            List.of(SqlParameter.number(BigDecimal.valueOf(1.234_567_89)), SqlParameter.number(null)),
+            List.of(SqlParameter.object(BigDecimal.valueOf(1.234_567_89)), SqlParameter.object(null)),
             NumberType.BIG_DECIMAL,
             List.of(
                 new SqlRecord(BigDecimal.valueOf(1.234_567_89)),
