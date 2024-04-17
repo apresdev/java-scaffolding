@@ -8,7 +8,11 @@ public interface TestWithJacksonPolymorphism extends TestRegistries {
 
   @AfterEach
   default void afterEachJacksonPolymorphism() throws Exception {
-    clearRegistry(PolymorphicTypeResolverModule.class);
+    clearPolymorphicRegistry();
+  }
+
+  static void clearPolymorphicRegistry() throws Exception {
+    TestRegistries.clearRegistry(PolymorphicTypeResolverModule.class);
   }
 
 }

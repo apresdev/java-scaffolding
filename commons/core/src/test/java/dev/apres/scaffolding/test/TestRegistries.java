@@ -6,9 +6,9 @@ import dev.apres.scaffolding.registry.SingletonRegistry;
 
 public interface TestRegistries extends TestReflection {
 
-  default void clearRegistry(Class<?> type) throws Exception {
-    SingletonRegistry<?> registry = getField(type, SingletonRegistry.class);
-    AtomicReference<?> reference = getField(registry, AtomicReference.class);
+  static void clearRegistry(Class<?> type) throws Exception {
+    SingletonRegistry<?> registry = Reflections.getField(type, SingletonRegistry.class);
+    AtomicReference<?> reference = Reflections.getField(registry, AtomicReference.class);
     reference.set(null);
   }
 

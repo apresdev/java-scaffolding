@@ -15,7 +15,7 @@ public interface TestHelper extends TestReflection {
 
   @AfterEach
   default void afterEachTestHelper() throws Exception {
-    getField(LogAwareSingleton.class, Map.class).clear();
+    clearSingletonRegistry();
   }
 
   default <T> Class<? extends T> inferTestedClass() {
@@ -31,6 +31,11 @@ public interface TestHelper extends TestReflection {
     } catch (ClassNotFoundException e) {
       throw new AssertionFailedError("Can't infer tested class for " + testClassName, e);
     }
+  }
+
+  static void clearSingletonRegistry() throws Exception {
+    Map<?, ?> map = Reflections.getField(LogAwareSingleton.class, Map.class);
+    map.clear();
   }
 
 }
