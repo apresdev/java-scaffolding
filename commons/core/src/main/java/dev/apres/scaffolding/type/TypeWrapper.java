@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.type;
 
+import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nonnull;
@@ -63,7 +64,7 @@ public abstract class TypeWrapper {
   }
 
   @Value.Check
-  /* default */ void validate() {
+    /* default */ void validate() {
     Class<?> baseType = baseType();
     if (Object.class.equals(baseType)) {
       expectParameters(0);
@@ -95,6 +96,21 @@ public abstract class TypeWrapper {
   }
 
   /**
+   * Creates a simple type.
+   *
+   * @param baseType the type
+   * @return the type wrapper representing the parameterized type
+   */
+  @Nonnull
+  public static TypeWrapper of(@Nonnull Type baseType) {
+    assertClass(baseType);
+    return _TypeWrapper
+        .builder()
+        .baseType((Class<?>) baseType)
+        .build();
+  }
+
+  /**
    * Creates a simple parameterized type with simple parameters.
    *
    * @param baseType the parameterized type
@@ -119,6 +135,17 @@ public abstract class TypeWrapper {
   @Nonnull
   public static TypeWrapperBuilder builder(@Nonnull Class<?> baseType) {
     return new TypeWrapperBuilder(baseType);
+  }
+
+  @Nonnull
+  public static TypeWrapperBuilder builder(@Nonnull Type baseType) {
+    assertClass(baseType);
+    return builder((Class<?>) baseType);
+  }
+
+  private static void assertClass(Type type) {
+    Check.that(type instanceof Class<?>)
+        .otherwise(() -> SimpleMessage.of("Invalid java type: {}, only java.lang.Class is supported", type));
   }
 
   public static class TypeWrapperBuilder {

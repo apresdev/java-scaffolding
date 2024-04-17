@@ -1,5 +1,7 @@
 package dev.apres.scaffolding.type;
 
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 import java.util.List;
 import java.util.Map;
 
@@ -62,6 +64,18 @@ class TypeWrapperTest extends BaseTest implements TestImmutable<TypeWrapper> {
     Truth.assertThat(ex)
         .hasMessageThat()
         .isEqualTo("Invalid number of parameters for class java.lang.Object, expecting 0, got 1");
+  }
+
+  @Test
+  void testBuilderWithType() throws Exception {
+    Type type = Object.class;
+    Truth.assertThat(TypeWrapper.builder(type).build())
+        .isEqualTo(TypeWrapper.of(Object.class));
+  }
+
+  @Test
+  void testInvalidType() throws Exception {
+    Assertions.assertThrows(InvalidArgumentException.class, () -> TypeWrapper.builder(mock(ParameterizedType.class)));
   }
 
 }
