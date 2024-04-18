@@ -1,25 +1,25 @@
-package dev.apres.scaffolding.rest.javalin.data;
+package dev.apres.scaffolding.rest.javalin;
 
 import java.util.List;
 
 import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
-import dev.apres.scaffolding.rest.javalin.data.DataResponse.ApiStatus;
+import dev.apres.scaffolding.rest.javalin.ApiResponse.ApiStatus;
 import dev.apres.scaffolding.serde.jackson.yaml.TestYamlSerializable;
 import dev.apres.scaffolding.test.BaseTest;
 
-class DataResponseTest extends BaseTest implements TestYamlSerializable<DataResponse<?>>, TestGeneratedModelObject<DataResponse<?>> {
+class ApiResponseTest extends BaseTest implements TestYamlSerializable<ApiResponse<?>>, TestGeneratedModelObject<ApiResponse<?>> {
 
   @Override
-  public InstanceWrapper<DataResponse<?>> instances() {
+  public InstanceWrapper<ApiResponse<?>> instances() {
     return new InstanceWrapper<>(
-        () -> _DataResponse.builder()
+        () -> _ApiResponse.builder()
             .status(ApiStatus.success)
             .metadata(_Metadata.builder()
                           .total(12L)
                           .build())
             .data(List.of("a", "b", "c"))
             .build(),
-        _DataResponse.builder()
+        _ApiResponse.builder()
             .status(ApiStatus.failure)
             .data("error")
             .build()

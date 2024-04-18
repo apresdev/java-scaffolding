@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.rest.javalin;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -33,8 +34,9 @@ import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.rest.RestConfig;
 import dev.apres.scaffolding.rest.RestServer;
 import dev.apres.scaffolding.rest._RestConfig;
-import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.SerdeException;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.json.JsonModule.Json;
 import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
@@ -45,6 +47,7 @@ import dev.apres.scaffolding.type.TypeWrapper;
 
 public abstract class TestRest extends BaseTest implements TestDates, TestWithJacksonPolymorphism {
 
+  private static final byte[] EMPTY_BYTES = new byte[0];
   private TestRestComponent restComponent;
   private RestServer restServer;
   private HttpClient httpClient;
@@ -61,6 +64,10 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
         ImmutableSet.<Endpoint>builder()
             .addAll(restComponent.endpoints())
             .addAll(endpoints())
+            .build(),
+        ImmutableSet.<Consumer<Javalin>>builder()
+            .addAll(restComponent.appConsumers())
+            .addAll(appConsumers())
             .build()
     );
     restServer.register(restComponent.terminator());
@@ -75,15 +82,7 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected Javalin createJavalinApp() {
-    Javalin app = Javalin.create(cfg -> {
-      for (Consumer<JavalinConfig> configConsumer : restComponent.configConsumers()) {
-        configConsumer.accept(cfg);
-      }
-    });
-    for (Endpoint endpoint : restComponent.endpoints()) {
-      app.addEndpoint(endpoint);
-    }
-    return app;
+    return JavalinRestServer.create(restComponent.configConsumers(), restComponent.endpoints(), restComponent.appConsumers());
   }
 
   protected RestConfig restConfig() {
@@ -95,6 +94,10 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected Set<Endpoint> endpoints() {
+    return Set.of();
+  }
+
+  protected Set<Consumer<Javalin>> appConsumers() {
     return Set.of();
   }
 
@@ -135,10 +138,15 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected <T> BodySubscriber<T> deserializedBody(TypeWrapper type) {
-    return BodySubscribers.mapping(streamBody(), inputStream -> json().deserialize(
-        new StreamSerializedInput(IoSuppliers.from(inputStream)),
-        type
-    ));
+    return BodySubscribers.mapping(streamBody(), inputStream -> {
+      byte[] data = EMPTY_BYTES;
+      try {
+        data = IoSuppliers.from(inputStream).readAsBytes();
+        return json().deserialize(new ByteSerializedInput(data), type);
+      } catch (SerdeException | IOException e) {
+        throw new AssertionError("Error deserializing response body: " + new String(data, Defaults.DEFAULT_CHARSET), e);
+      }
+    });
   }
 
   protected <T> HttpResponse<T> request(String path, BodySubscriber<T> bodySubscriber) throws Exception {
@@ -183,6 +191,8 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     Set<Consumer<JavalinConfig>> configConsumers();
 
     Set<Endpoint> endpoints();
+
+    Set<Consumer<Javalin>> appConsumers();
 
     Terminator terminator();
 
