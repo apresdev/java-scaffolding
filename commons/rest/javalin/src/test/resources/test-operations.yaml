@@ -1,18 +1,22 @@
 ---
 db: test
+vars:
+  cols: col1, col2
+  table: table
 operations:
   testList:
-    columns: col1, col2
+    columns: ${cols}
     source: |
-      FROM table
-      WHERE col3 = ${param}
+      FROM ${table}
+      WHERE col3 = ?{param}
+      LIMIT ?{limit}
   testGet:
-    columns: col1, col2
+    columns: ${cols}
     source: |
-      FROM table
-      WHERE id = ${id}
+      FROM ${table}
+      WHERE id = ?{id}
   testListIn:
-    columns: col1, col2
+    columns: ${cols}
     source: |
-      FROM table
-      WHERE col3 IN (${param})
+      FROM ${table}
+      WHERE col3 IN (?{param})

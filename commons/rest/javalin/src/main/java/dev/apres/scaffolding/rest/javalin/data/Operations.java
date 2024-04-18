@@ -5,6 +5,10 @@ import javax.annotation.Nonnull;
 
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.resolver.PatternReplacementResolver;
+import dev.apres.scaffolding.resolver.Resolver;
+import dev.apres.scaffolding.util.Loop;
 
 @Model
 public interface Operations {
@@ -14,6 +18,26 @@ public interface Operations {
   String db();
 
   @Nonnull
+  @Property(alias = "vars")
+  Map<String, String> variables();
+
+  @Nonnull
   Map<String, QueryOperation> operations();
+
+  @Nonnull
+  @Property(type = PropertyType.COMPUTED)
+  default Map<String, QueryOperation> resolvedOperations() {
+    Resolver resolver = new PatternReplacementResolver('$', '{', '}', ':', key -> variables().get(key));
+    return Loop.map(operations(), operation -> resolve(resolver, operation));
+  }
+
+  private QueryOperation resolve(Resolver resolver, QueryOperation operation) {
+    return _QueryOperation
+        .builder()
+        .from(operation)
+        .columns((String) resolver.resolve(operation.columns(), Resolver.PRESERVE))
+        .source((String) resolver.resolve(operation.source(), Resolver.PRESERVE))
+        .build();
+  }
 
 }

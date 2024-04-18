@@ -6,7 +6,6 @@ import java.util.stream.Stream;
 import javax.annotation.Nullable;
 
 import io.javalin.Javalin;
-import io.javalin.http.HttpStatus;
 import io.javalin.testtools.HttpClient;
 import io.javalin.testtools.JavalinTest;
 import io.javalin.testtools.TestConfig;
@@ -20,13 +19,13 @@ import org.mockito.Mock;
 
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.db.DbConfig;
+import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.SqlDbConnector;
 import dev.apres.scaffolding.db.sql.SqlDbConnectorFactory;
 import dev.apres.scaffolding.db.sql.SqlQuery;
 import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
 import dev.apres.scaffolding.db.sql.SqlRecord;
 import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
-import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.io.IoSuppliers;
 import dev.apres.scaffolding.model.annotation.Model;
@@ -34,6 +33,7 @@ import dev.apres.scaffolding.rest.javalin.TestRest;
 import dev.apres.scaffolding.rest.javalin.data.EndpointParameter.ParameterType;
 import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
 import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.NumberType;
 import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.util.Resources;
 
@@ -65,7 +65,7 @@ class QueryEndpointTest extends TestRest {
 
   @ParameterizedTest
   @MethodSource("parameters")
-  void testExecuteList(EndpointParameter parameter, Function<HttpClient, Response> call) throws Exception {
+  void testExecuteList(EndpointParameter parameter, Integer limit, Function<HttpClient, Response> call) throws Exception {
     MyData record1 = _MyData.builder().col1("a").col2("b").build();
     MyData record2 = _MyData.builder().col1("c").build();
     when(connector.list(new SqlQuery("""
@@ -73,23 +73,26 @@ class QueryEndpointTest extends TestRest {
                                        col1, col2
                                      FROM table
                                      WHERE col3 = ?
+                                     LIMIT ?
 
-                                     """, SqlParameter.object("val")), recordBuilder))
+                                     """, SqlParameter.object("val"), SqlParameter.object(limit)), recordBuilder))
         .thenReturn(List.of(record1, record2));
     when(connector.count(new SqlQuery("""
                                       SELECT count(*)
                                       FROM table
                                       WHERE col3 = ?
+                                      LIMIT ?
 
-                                      """, SqlParameter.object("val"))))
+                                      """, SqlParameter.object("val"), SqlParameter.object(limit))))
         .thenReturn(12L);
 
-    app.get("/test", ctx -> endpoint.execute(ctx, "testList", Type.LIST, List.of(parameter), recordBuilder));
+    EndpointParameter limitParameter = new EndpointParameter(ParameterType.QUERY, "limit", NumberType.INT, false);
+    app.get("/test", ctx -> endpoint.execute(ctx, "testList", Type.LIST, List.of(parameter, limitParameter), recordBuilder));
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
       Response response = call.apply(client);
       assertResponse(response, 200,
                      """
-                     {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c","col2":null}]}\
+                     {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c"}]}\
                      """
       );
     });
@@ -113,7 +116,7 @@ class QueryEndpointTest extends TestRest {
       Response response = client.get("/test/id1");
       assertResponse(response, 200,
                      """
-                     {"status":"success","metadata":null,"data":{"col1":"a","col2":"b"}}\
+                     {"status":"success","data":{"col1":"a","col2":"b"}}\
                      """
       );
     });
@@ -123,13 +126,12 @@ class QueryEndpointTest extends TestRest {
   void testExecuteListMissingParameter() throws Exception {
     EndpointParameter parameter = new EndpointParameter(ParameterType.QUERY, "param", SimpleType.STRING, true);
     app.get("/test", ctx -> endpoint.execute(ctx, "testList", Type.LIST, List.of(parameter), recordBuilder));
-    app.exception(InvalidArgumentException.class, (exception, ctx) -> {
-      ctx.status(HttpStatus.BAD_REQUEST);
-      ctx.json(exception.getMessage());
-    });
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
       Response response = client.get("/test");
-      assertResponse(response, 400, "Missing required parameter 'param' in QUERY");
+      assertResponse(response, 400, """
+                                    {"status":"failure",\
+                                    "data":[{"description":"Missing required parameter 'param' in QUERY","message":"missing_parameter"}]}\
+                                    """);
     });
     verifyNoInteractions(connector);
   }
@@ -163,7 +165,7 @@ class QueryEndpointTest extends TestRest {
       Response response = client.get("/test?param=val1&param=val2&param=val3");
       assertResponse(response, 200,
                      """
-                     {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c","col2":null}]}\
+                     {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c"}]}\
                      """
       );
     });
@@ -198,7 +200,25 @@ class QueryEndpointTest extends TestRest {
       Response response = client.get("/test?param=val1");
       assertResponse(response, 200,
                      """
-                     {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c","col2":null}]}\
+                     {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c"}]}\
+                     """
+      );
+    });
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  void testExecuteException() throws Exception {
+    when(connector.get(any(SqlQuery.class), any(SqlRecordBuilder.class)))
+        .thenThrow(new DbException("db error"));
+
+    EndpointParameter parameter = new EndpointParameter(ParameterType.PATH, "id", SimpleType.STRING, true);
+    app.get("/test/{id}", ctx -> endpoint.execute(ctx, "testGet", Type.GET, List.of(parameter), recordBuilder));
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      Response response = client.get("/test/id1");
+      assertResponse(response, 500,
+                     """
+                     {"status":"failure","data":[{"description":"Error fetching data from the database","message":"db_error"}]}\
                      """
       );
     });
@@ -208,14 +228,17 @@ class QueryEndpointTest extends TestRest {
     return Stream.<Arguments>builder()
         .add(Arguments.of(
             new EndpointParameter(ParameterType.QUERY, "param", SimpleType.STRING, true),
-            (Function<HttpClient, Response>) client -> client.get("/test?param=val")
+            10,
+            (Function<HttpClient, Response>) client -> client.get("/test?param=val&limit=10")
         ))
         .add(Arguments.of(
             new EndpointParameter(ParameterType.HEADER, "param", SimpleType.STRING, true),
+            null,
             (Function<HttpClient, Response>) client -> client.get("/test", req -> req.header("param", "val"))
         ))
         .add(Arguments.of(
             new EndpointParameter(ParameterType.COOKIE, "param", SimpleType.STRING, true),
+            null,
             (Function<HttpClient, Response>) client -> client.get("/test", req -> req.header("Cookie", "param=val"))
         ))
         .build();
