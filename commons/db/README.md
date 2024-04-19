@@ -14,7 +14,7 @@ SQL-specific data types. And the [`SqlInsertQuery`](sql/src/main/java/dev.apres.
 records in a prepared statement.
 
 Results are read using a [`DbRecordBuilder`], which also hides some of the SQL-specific data types by using instead a
-[`ValueType`](../core/README.md#Value-Type).
+[`ValueType`](../core/README.md#value-type).
 
 The JDBC implementation relies on [HikariCP](https://github.com/brettwooldridge/HikariCP) for the connection pooling.
 

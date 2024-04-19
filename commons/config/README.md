@@ -19,8 +19,8 @@ Configuration files will first be deserialized into a temporary structure that w
 
 * look for other configuration files to load listed under the `include` or `includes` property, which can be defined as a comma-separated list, or an
   actual list
-* merge all configuration using the `AppendMergeStrategy`, see [merge](../core/README.md#Merge)
-* resolve all references in the configuration using the `${property:default}` notation, see [resolvers](../core/README.md#Resolvers). Resolution is
+* merge all configuration using the `AppendMergeStrategy`, see [merge](../core/README.md#merge)
+* resolve all references in the configuration using the `${property:default}` notation, see [resolvers](../core/README.md#resolvers). Resolution is
   recursive and will actually happen twice:
   * first against the properties found in the temporary structure
   * then against the properties found once the config is converted to the target Java model object. This means that if the model objects define
@@ -30,7 +30,7 @@ Configuration files will first be deserialized into a temporary structure that w
 Configuration files can either be a resource in the classpath, or a file on the file system.
 
 Before loading the configuration, the following system properties are set, using the information found in the JAR of the top-level `AppConfig`
-provided (see [version](../core/README.md#Version)). Those can be referenced in other parts of the configuration as needed:
+provided (see [version](../core/README.md#version)). Those can be referenced in other parts of the configuration as needed:
 
 * `X-Build-Semver`: the version provided by the `Implementation-Version` manifest attribute
 * `X-Build-Number`: the build number provided by the `X-Build-Number` manifest attribute
@@ -58,6 +58,6 @@ The `AppConfig`, expects a few properties that all applications should define:
 * `identifier`: a computed value that provides a somewhat unique identifier for the instance of the process using the `process`, `server` and time
   when the value is computed.
 
-If Java configuration objects use the `@Model` annotation, then they can easily include a `UnitQuantity` (see [merge](../core/README.md#Units)),
+If Java configuration objects use the `@Model` annotation, then they can easily include a `UnitQuantity` (see [merge](../core/README.md#units)),
 without having to worry about deserialization. The model generator will generate a deserializer so that something like `1 day` will be deserialized in
 the right `UnitQuantity` object.

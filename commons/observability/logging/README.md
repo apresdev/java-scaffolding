@@ -23,7 +23,7 @@ Include the [`Log4j2Module`](log4j2/src/main/java/dev.apres.scaffolding/logging/
   * `default_log4j2.yaml` provided by this module as a fallback
 * configure Log4j2 to use async loggers for better performance
 * disable the default shutdown hook to make sure that the log manager is alive during the shutdown process and logs still reach their destination. The
-  log manager still needs to be shutdown, which can be done by registering it with the [`Terminator`](../../core/README.md#Terminator) as the last
+  log manager still needs to be shutdown, which can be done by registering it with the [`Terminator`](../../core/README.md#terminator) as the last
   priority.
 
 Note that if a logger was requested before loading `Log4j2Configurator`, it will fail. This needs to be done as early as possible in the startup of
