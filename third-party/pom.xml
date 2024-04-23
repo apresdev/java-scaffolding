@@ -42,7 +42,7 @@
     <opentelemetry.proto.version>1.1.0-alpha</opentelemetry.proto.version>
     <opentelemetry.semconv.version>1.23.1-alpha</opentelemetry.semconv.version>
     <micrometer.version>1.12.4</micrometer.version>
-    <micrometer.tracing.version>1.2.4</micrometer.tracing.version>
+    <micrometer.tracing.version>1.2.5</micrometer.tracing.version>
     <micrometer.datasource.version>1.0.3</micrometer.datasource.version>
     <datasource.proxy.version>1.10</datasource.proxy.version>
 
