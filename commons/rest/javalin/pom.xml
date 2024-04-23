@@ -40,6 +40,10 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>serde.jackson.json</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>config</artifactId>
     </dependency>
     <dependency>
@@ -95,6 +99,10 @@
       <groupId>com.google.re2j</groupId>
       <artifactId>re2j</artifactId>
     </dependency>
+    <dependency>
+      <groupId>io.github.classgraph</groupId>
+      <artifactId>classgraph</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>io.javalin</groupId>
@@ -142,11 +150,6 @@
     <dependency>
       <groupId>com.squareup.okhttp3</groupId>
       <artifactId>okhttp</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>io.github.classgraph</groupId>
-      <artifactId>classgraph</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

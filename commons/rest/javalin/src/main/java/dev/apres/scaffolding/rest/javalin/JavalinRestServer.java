@@ -22,6 +22,7 @@ import dev.apres.scaffolding.rest.RestServer;
   private final RestConfig config;
   private final Set<Consumer<JavalinConfig>> configConsumers;
   private final Set<Endpoint> endpoints;
+  private final Set<Consumer<Javalin>> appConsumers;
 
   private Javalin server;
 
@@ -29,20 +30,19 @@ import dev.apres.scaffolding.rest.RestServer;
   /* default */ JavalinRestServer(
       RestConfig config,
       Set<Consumer<JavalinConfig>> configConsumers,
-      Set<Endpoint> endpoints
+      Set<Endpoint> endpoints,
+      Set<Consumer<Javalin>> appConsumers
   ) {
     super();
     this.config = config;
     this.configConsumers = configConsumers;
     this.endpoints = endpoints;
+    this.appConsumers = appConsumers;
   }
 
   @Override
   public void init() {
-    server = Javalin.create(this::configure);
-    for (Endpoint endpoint : endpoints) {
-      server.addEndpoint(endpoint);
-    }
+    server = create(configConsumers, endpoints, appConsumers);
     server.start(config.port());
     log().info("Started HTTP server on port {}", server.port());
   }
@@ -60,7 +60,22 @@ import dev.apres.scaffolding.rest.RestServer;
     terminator.register(this, Priority.HIGH);
   }
 
-  private void configure(JavalinConfig javalinConfig) {
+  /* default */ static Javalin create(
+      Iterable<? extends Consumer<JavalinConfig>> configConsumers,
+      Iterable<? extends Endpoint> endpoints,
+      Iterable<? extends Consumer<Javalin>> appConsumers
+  ) {
+    Javalin app = Javalin.create(cfg -> configure(cfg, configConsumers));
+    for (Endpoint endpoint : endpoints) {
+      app.addEndpoint(endpoint);
+    }
+    for (Consumer<Javalin> appConsumer : appConsumers) {
+      appConsumer.accept(app);
+    }
+    return app;
+  }
+
+  private static void configure(JavalinConfig javalinConfig, Iterable<? extends Consumer<JavalinConfig>> configConsumers) {
     for (Consumer<JavalinConfig> configConsumer : configConsumers) {
       configConsumer.accept(javalinConfig);
     }

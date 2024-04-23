@@ -136,6 +136,27 @@ class JdbcRecordReaderTest extends BaseTest {
   }
 
   @Test
+  void testReadStructWithArrayAsObject() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(sqlStruct);
+    when(sqlStruct.getAttributes()).thenReturn(new Object[] { "a", sqlArray });
+
+    when(sqlArray.getResultSet()).thenReturn(resultSet);
+    when(resultSet.next()).thenReturn(true, true, true, false);
+    when(resultSet.getObject(2)).thenReturn(1, 2, 3);
+
+    when(converter.convert(argThat(map -> {
+      Truth.assertThat(((Map<?, ?>) map).get("str")).isEqualTo("a");
+      Truth.assertThat((Collection<?>) ((Map<?, ?>) map).get("nums")).containsExactly(1, 2, 3);
+      return true;
+    }), eq(TypeWrapper.of(MyPojoWithArray.class))))
+        .thenReturn(new MyPojoWithArray("a", List.of(1, 2, 3)));
+    StructType structType = new StructType(new Attribute("str", SimpleType.STRING), new Attribute("nums", new ArrayType(NumberType.INT)));
+    ObjectType objectType = new ObjectType(MyPojoWithArray.class);
+    MyPojoWithArray pojo = reader.read(1, new StructAsObject(structType, objectType));
+    Truth.assertThat(pojo).isEqualTo(new MyPojoWithArray("a", List.of(1, 2, 3)));
+  }
+
+  @Test
   void testColumnCount() throws Exception {
     when(resultSetMetaData.getColumnCount()).thenReturn(3);
     Truth.assertThat(reader.columnCount()).isEqualTo(3);
@@ -169,5 +190,7 @@ class JdbcRecordReaderTest extends BaseTest {
   }
 
   private record MyPojo(String a, int b) {}
+
+  private record MyPojoWithArray(String str, List<Integer> nums) {}
 
 }

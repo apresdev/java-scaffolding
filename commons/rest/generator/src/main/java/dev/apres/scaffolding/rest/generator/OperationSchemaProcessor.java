@@ -105,16 +105,23 @@ class OperationSchemaProcessor {
   }
 
   private MethodSpec property(ProcessedType<OpenApi> processedType, Operation operation, String name, Schema<?> schema, Collection<String> required) {
-    MethodSpec.Builder method = MethodSpec.methodBuilder(CaseFormat.LOWER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, name))
+    MethodSpec.Builder method = MethodSpec.methodBuilder(camelName(name, CaseFormat.LOWER_CAMEL))
         .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT)
         .addAnnotation(JavaPoet.annotation(Property.class, CodeBlock.of("name = $S", name)))
-        .returns(JsonSchemaToJava.convert(this, processedType, operation, name, schema));
+        .returns(JsonSchemaToJava.convert(this, processedType, operation, camelName(name, CaseFormat.UPPER_CAMEL), schema));
     if (required.contains(name) || JsonSchemaToJava.ARRAY_TYPE.equals(schema.getType())) {
       method.addAnnotation(Nonnull.class);
     } else {
       method.addAnnotation(Nullable.class);
     }
     return method.build();
+  }
+
+  private String camelName(String name, CaseFormat caseFormat) {
+    if (name.indexOf('_') != -1) {
+      return CaseFormat.LOWER_UNDERSCORE.to(caseFormat, name);
+    }
+    return CaseFormat.LOWER_CAMEL.to(caseFormat, name);
   }
 
   private List<String> required(Schema<?> schema) {

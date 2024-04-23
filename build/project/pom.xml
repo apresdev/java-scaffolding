@@ -605,6 +605,8 @@
                 <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:rest.generator</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:app.generator</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>com.google.dagger:dagger-compiler</ignoredUnusedDeclaredDependency>
+                <!-- ignore apres test module -->
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:test</ignoredUnusedDeclaredDependency>
               </ignoredUnusedDeclaredDependencies>
             </configuration>
           </execution>

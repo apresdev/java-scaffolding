@@ -1,4 +1,4 @@
-package dev.apres.scaffolding.rest.javalin.data;
+package dev.apres.scaffolding.rest.javalin;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 import dev.apres.scaffolding.model.annotation.Model;
 
 @Model
-public interface DataResponse<T> {
+public interface ApiResponse<T> {
 
   enum ApiStatus {
     success, failure

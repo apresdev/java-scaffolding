@@ -6,17 +6,22 @@ import java.util.function.Consumer;
 import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.Multibinds;
+import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.router.Endpoint;
 
 import dev.apres.scaffolding.rest.RestModule;
 import dev.apres.scaffolding.rest.RestServer;
 import dev.apres.scaffolding.rest.javalin.admin.AdminModule;
+import dev.apres.scaffolding.rest.javalin.error.JavalinExceptionModule;
+import dev.apres.scaffolding.rest.javalin.serde.JavalinSerdeModule;
 
 @Module(
     includes = {
         RestModule.class,
-        AdminModule.class
+        AdminModule.class,
+        JavalinSerdeModule.class,
+        JavalinExceptionModule.class
     }
 )
 public interface JavalinModule {
@@ -25,9 +30,12 @@ public interface JavalinModule {
   RestServer bindJavalinRestServer(JavalinRestServer restServer);
 
   @Multibinds
-  Set<Consumer<JavalinConfig>> multiBindRestConfigConsumers();
+  Set<Consumer<JavalinConfig>> multiBindJavalinConfigConsumers();
 
   @Multibinds
   Set<Endpoint> multiBindEndpoints();
+
+  @Multibinds
+  Set<Consumer<Javalin>> multiBindJavalinAppConsumers();
 
 }

@@ -167,9 +167,11 @@
                 <!-- Even if it is only used in test, it cannot be scoped as test as it is most likely a transitive compile dependency -->
                 <ignoreNonTestScopedDependency>javax.inject:javax.inject</ignoreNonTestScopedDependency>
                 <ignoreNonTestScopedDependency>com.fasterxml.jackson.core:jackson-databind</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>io.github.classgraph:classgraph</ignoreNonTestScopedDependency>
                 <ignoreNonTestScopedDependency>dev.apres.scaffolding:core</ignoreNonTestScopedDependency>
                 <ignoreNonTestScopedDependency>dev.apres.scaffolding:serde.api</ignoreNonTestScopedDependency>
                 <ignoreNonTestScopedDependency>dev.apres.scaffolding:model.api</ignoreNonTestScopedDependency>
+                <ignoreNonTestScopedDependency>dev.apres.scaffolding:serde.jackson.common</ignoreNonTestScopedDependency>
               </ignoredNonTestScopedDependencies>
             </configuration>
           </execution>
