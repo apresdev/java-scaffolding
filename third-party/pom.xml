@@ -67,7 +67,7 @@
     <truth.version>1.4.2</truth.version>
     <mockito.version>5.11.0</mockito.version>
     <assertj.version>3.25.3</assertj.version>
-    <equalsverifier.version>3.16</equalsverifier.version>
+    <equalsverifier.version>3.16.1</equalsverifier.version>
     <compile-testing.version>0.21.0</compile-testing.version>
     <testcontainers.version>1.19.7</testcontainers.version>
 
