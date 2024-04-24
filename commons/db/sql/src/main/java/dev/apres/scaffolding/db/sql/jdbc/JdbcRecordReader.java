@@ -94,10 +94,11 @@ import dev.apres.scaffolding.util.Check;
     return columns;
   }
 
+  @SuppressWarnings("unchecked")
   private <T> T readArray(int index, @Nonnull ArrayType type) throws SQLException {
     Array array = resultSet.getArray(index);
     if (array == null) {
-      return null;
+      return (T) List.of();
     }
     return readArray(array, type);
   }
