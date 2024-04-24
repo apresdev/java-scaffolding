@@ -14,6 +14,7 @@ import dev.apres.scaffolding.db.sql.SqlDbConnectorFactory;
 import dev.apres.scaffolding.db.sql.SqlQuery;
 import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
 import dev.apres.scaffolding.io.InputStreamSupplier;
+import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.UserMessage;
 import dev.apres.scaffolding.rest.javalin.ApiResponse;
@@ -25,7 +26,7 @@ import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
 
-public abstract class QueryEndpoint {
+public abstract class QueryEndpoint extends LogAwareSingleton {
 
   private static final String DB_ERROR = "db_error";
 
@@ -73,7 +74,7 @@ public abstract class QueryEndpoint {
   }
 
   private ApiResponse<?> list(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
-    List<?> data = connector.list(addColumns(source, operation), recordBuilder);
+    List<?> data = connector.list(addProjections(source, operation), recordBuilder);
     long total = connector.count(new SqlQuery(
         Messages.format("""
                         SELECT count(*)
@@ -94,17 +95,17 @@ public abstract class QueryEndpoint {
   private ApiResponse<?> get(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
     return _ApiResponse.builder()
         .status(ApiStatus.success)
-        .data(connector.get(addColumns(source, operation), recordBuilder))
+        .data(connector.get(addProjections(source, operation), recordBuilder))
         .build();
   }
 
-  private SqlQuery addColumns(SqlQuery source, QueryOperation operation) {
+  private SqlQuery addProjections(SqlQuery source, QueryOperation operation) {
     return new SqlQuery(
         Messages.format("""
                         SELECT
                           {}
                         {}
-                        """, operation.columns(), source.sql()),
+                        """, operation.projections(), source.sql()),
         source.parameters()
     );
   }

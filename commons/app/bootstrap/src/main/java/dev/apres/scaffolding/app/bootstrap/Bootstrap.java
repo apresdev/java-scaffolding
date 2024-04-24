@@ -9,6 +9,7 @@ import org.slf4j.bridge.SLF4JBridgeHandler;
 
 import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.log.Logs;
 import dev.apres.scaffolding.logging.LogConfig;
 import dev.apres.scaffolding.logging.LogConfigurator;
 import dev.apres.scaffolding.sort.Sortable;
@@ -22,31 +23,38 @@ import dev.apres.scaffolding.version.Version;
  */
 public final class Bootstrap {
 
+  private static final int BOOTSTRAP_ERROR = -1;
+
   private Bootstrap() {
     throw new AssertionError();
   }
 
-  @SuppressWarnings("PMD.GuardLogStatement")
+  @SuppressWarnings({ "PMD.GuardLogStatement", "PMD.AvoidCatchingThrowable" })
   public static <C extends BootstrapComponent> C start(Supplier<C> supplier) {
     C component = supplier.get();
-    LogConfigurator logConfigurator = component.logConfigurator();
-    logConfigurator.configure();
-    updateLoggers(logConfigurator, component.appConfig().log());
+    try {
+      LogConfigurator logConfigurator = component.logConfigurator();
+      logConfigurator.configure();
+      updateLoggers(logConfigurator, component.appConfig().log());
 
-    Version version = Version.loadFor(Bootstrap.class);
-    Gauge.builder("ast.info", () -> 1L)
-        .description("Apres version info")
-        .tag("semver", version.semver())
-        .tag("revision", version.revision())
-        .tag("build", version.build())
-        .tag("time", version.time())
-        .register(component.monitoringManager().registry());
+      Version version = Version.loadFor(Bootstrap.class);
+      Gauge.builder("ast.info", () -> 1L)
+          .description("Apres version info")
+          .tag("semver", version.semver())
+          .tag("revision", version.revision())
+          .tag("build", version.build())
+          .tag("time", version.time())
+          .register(component.monitoringManager().registry());
 
-    Runtime.getRuntime().addShutdownHook(new Thread(component.terminator(), "Terminator"));
+      Runtime.getRuntime().addShutdownHook(new Thread(component.terminator(), "Terminator"));
 
-    EnvironmentLogger.log(component.appConfig().identifier());
+      EnvironmentLogger.log(component.appConfig().identifier());
 
-    Sortable.sort(component.initializables()).forEach(Initializable::init);
+      Sortable.sort(component.initializables()).forEach(Initializable::init);
+    } catch (Throwable e) {
+      Logs.get(Bootstrap.class).error("Error bootstrapping application", e);
+      component.shutdown().shutdown(BOOTSTRAP_ERROR);
+    }
 
     return component;
   }

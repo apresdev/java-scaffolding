@@ -35,7 +35,7 @@ public interface Operations {
     return _QueryOperation
         .builder()
         .from(operation)
-        .columns((String) resolver.resolve(operation.columns(), Resolver.PRESERVE))
+        .projections((String) resolver.resolve(operation.projections(), Resolver.PRESERVE))
         .source((String) resolver.resolve(operation.source(), Resolver.PRESERVE))
         .build();
   }

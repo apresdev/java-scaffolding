@@ -78,7 +78,7 @@ class JdbcRecordReaderTest extends BaseTest {
   void testReadNullArray() throws Exception {
     when(resultSet.getArray(1)).thenReturn(null);
     Collection<String> values = reader.read(1, new ArrayType(SimpleType.STRING));
-    Truth.assertThat(values).isNull();
+    Truth.assertThat(values).isEmpty();
   }
 
   @Test

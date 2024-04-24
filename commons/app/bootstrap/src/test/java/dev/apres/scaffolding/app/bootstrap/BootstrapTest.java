@@ -1,6 +1,62 @@
 package dev.apres.scaffolding.app.bootstrap;
 
+import java.util.Map;
+import java.util.Set;
+
+import com.google.common.truth.Truth;
+import io.micrometer.core.instrument.MeterRegistry;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
+
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.logging.LogConfig;
+import dev.apres.scaffolding.logging.LogConfigurator;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.test.TestUtilities;
 
-class BootstrapTest extends BaseTest implements TestUtilities {}
+class BootstrapTest extends BaseTest implements TestUtilities {
+
+  @Mock
+  private BootstrapComponent component;
+  @Mock
+  private LogConfigurator logConfigurator;
+  @Mock
+  private AppConfig appConfig;
+  @Mock
+  private LogConfig logConfig;
+  @Mock
+  private MonitoringManager monitoringManager;
+  @Mock
+  private MeterRegistry meterRegistry;
+  @Mock
+  private Terminator terminator;
+  @Mock
+  private Initializable initializable;
+  @Mock
+  private Shutdown shutdown;
+
+  @Test
+  void testBootstrapError() throws Exception {
+    when(component.logConfigurator()).thenReturn(logConfigurator);
+    when(component.appConfig()).thenReturn(appConfig);
+    when(appConfig.log()).thenReturn(logConfig);
+    when(logConfig.julLevel()).thenReturn("warning");
+    when(logConfig.loggers()).thenReturn(Map.of());
+    when(component.monitoringManager()).thenReturn(monitoringManager);
+    when(monitoringManager.registry()).thenReturn(meterRegistry);
+    when(component.terminator()).thenReturn(terminator);
+    when(component.shutdown()).thenReturn(shutdown);
+    when(component.initializables()).thenReturn(Set.of(initializable));
+    when(initializable.order()).thenReturn(0);
+
+    RuntimeException ex = new RuntimeException("error");
+    doThrow(ex).when(initializable).init();
+    Truth.assertThat(Bootstrap.start(() -> component)).isSameInstanceAs(component);
+    verify(logger).error("Error bootstrapping application", ex);
+    verify(shutdown).shutdown(-1);
+  }
+
+}

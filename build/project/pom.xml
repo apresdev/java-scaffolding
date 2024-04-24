@@ -92,8 +92,8 @@
     <jacoco.check.fail>${ast.coverage.fail}</jacoco.check.fail>
 
     <!-- SpotBugs configuration -->
-    <spotbugs.plugin.version>4.8.3.1</spotbugs.plugin.version>
-    <spotbugs.version>4.8.3</spotbugs.version>
+    <spotbugs.plugin.version>4.8.4.0</spotbugs.plugin.version>
+    <spotbugs.version>4.8.4</spotbugs.version>
     <findsecbugs.plugin.version>1.13.0</findsecbugs.plugin.version>
     <spotbugs.fail>${ast.analysis.fail}</spotbugs.fail>
     <spotbugs.skip>${ast.analysis.skip}</spotbugs.skip>
