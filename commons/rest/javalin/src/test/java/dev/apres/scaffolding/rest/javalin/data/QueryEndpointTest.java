@@ -130,7 +130,7 @@ class QueryEndpointTest extends TestRest {
       Response response = client.get("/test");
       assertResponse(response, 400, """
                                     {"status":"failure",\
-                                    "data":[{"description":"Missing required parameter 'param' in QUERY","message":"missing_parameter"}]}\
+                                    "data":[{"message":"missing_parameter","description":"Missing required parameter 'param' in QUERY"}]}\
                                     """);
     });
     verifyNoInteractions(connector);
@@ -218,7 +218,7 @@ class QueryEndpointTest extends TestRest {
       Response response = client.get("/test/id1");
       assertResponse(response, 500,
                      """
-                     {"status":"failure","data":[{"description":"Error fetching data from the database","message":"db_error"}]}\
+                     {"status":"failure","data":[{"message":"db_error","description":"Error fetching data from the database"}]}\
                      """
       );
     });

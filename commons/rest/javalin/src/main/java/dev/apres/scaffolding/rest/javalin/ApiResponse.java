@@ -18,7 +18,7 @@ public interface ApiResponse<T> {
   @Nullable
   Metadata metadata();
 
-  @Nonnull
+  @Nullable
   T data();
 
   @Model

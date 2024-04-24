@@ -9,10 +9,10 @@ import dev.apres.scaffolding.model.annotation.Model;
 public interface ApiError {
 
   @Nonnull
-  String description();
-
-  @Nonnull
   String message();
+
+  @Nullable
+  String description();
 
   @Nullable
   String path();
