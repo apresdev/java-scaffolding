@@ -5,18 +5,18 @@ vars:
   table: table
 operations:
   testList:
-    columns: ${cols}
+    projections: ${cols}
     source: |
       FROM ${table}
       WHERE col3 = ?{param}
       LIMIT ?{limit}
   testGet:
-    columns: ${cols}
+    projections: ${cols}
     source: |
       FROM ${table}
       WHERE id = ?{id}
   testListIn:
-    columns: ${cols}
+    projections: ${cols}
     source: |
       FROM ${table}
       WHERE col3 IN (?{param})

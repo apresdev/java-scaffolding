@@ -8,7 +8,7 @@ import dev.apres.scaffolding.model.annotation.Model;
 public interface QueryOperation {
 
   @Nonnull
-  String columns();
+  String projections();
 
   @Nonnull
   String source();
