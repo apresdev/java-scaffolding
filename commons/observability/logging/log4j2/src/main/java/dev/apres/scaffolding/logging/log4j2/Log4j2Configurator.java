@@ -73,9 +73,9 @@ import dev.apres.scaffolding.util.Resources;
     if (System.getProperty(ALLOW_SYNC_LOGGER) == null) {
       throw new UnsupportedBranchException(message);
     }
-    if (logger.isWarnEnabled()) {
+    if (logger.isDebugEnabled()) {
       String formattedMessage = message.message();
-      logger.warn(formattedMessage);
+      logger.debug(formattedMessage);
     }
   }
 

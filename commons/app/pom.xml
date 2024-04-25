@@ -29,6 +29,13 @@
       </dependency>
       <dependency>
         <groupId>${project.groupId}</groupId>
+        <artifactId>app.bootstrap</artifactId>
+        <version>${project.version}</version>
+        <type>test-jar</type>
+        <scope>test</scope>
+      </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
         <artifactId>app.cli</artifactId>
         <version>${project.version}</version>
       </dependency>
@@ -74,6 +81,13 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>observability.monitoring</artifactId>
+        <version>${project.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>observability.tracing</artifactId>
         <version>${project.version}</version>
         <type>pom</type>
         <scope>import</scope>

@@ -54,11 +54,11 @@ class Log4j2ConfiguratorTest extends BaseLog4j2ConfiguratorTest {
   void testLog4jDefaultLoggerAllowed() throws Exception {
     System.setProperty(Log4j2Configurator.ALLOW_SYNC_LOGGER, "true");
     logs.when(() -> Logs.get(Log4j2Configurator.class)).thenReturn(new Log4jLogger(null, syncLogger, "test"));
-    when(syncLogger.isEnabled(Level.WARN, null, null)).thenReturn(true);
+    when(syncLogger.isEnabled(Level.DEBUG, null, null)).thenReturn(true);
     configurator.configure();
     verify(syncLogger).logIfEnabled(
         eq("org.apache.logging.slf4j.Log4jLogger"),
-        eq(Level.WARN),
+        eq(Level.DEBUG),
         eq(null),
         argThat(argument -> {
           assertErrorMessage(argument, "class org.apache.logging.log4j.core.Logger");

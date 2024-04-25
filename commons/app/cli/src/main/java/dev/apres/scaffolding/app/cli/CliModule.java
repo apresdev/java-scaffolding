@@ -5,6 +5,7 @@ import java.util.Map;
 import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.Multibinds;
+import picocli.CommandLine.IExecutionExceptionHandler;
 import picocli.CommandLine.IFactory;
 
 @Module
@@ -18,5 +19,21 @@ public interface CliModule {
 
   @Binds
   CliExecutor bindPicocliExecutor(PicocliExecutor executor);
+
+  @Module
+  interface DefaultExecutionExceptionHandlerModule {
+
+    @Binds
+    IExecutionExceptionHandler bindExecutionExceptionHandler(DefaultExecutionExceptionHandler handler);
+
+  }
+
+  @Module(
+      includes = {
+          CliModule.class,
+          DefaultExecutionExceptionHandlerModule.class
+      }
+  )
+  interface DefaultCliModule {}
 
 }

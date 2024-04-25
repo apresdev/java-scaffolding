@@ -9,6 +9,7 @@ import javax.inject.Singleton;
 
 import org.slf4j.event.Level;
 import picocli.CommandLine;
+import picocli.CommandLine.IExecutionExceptionHandler;
 import picocli.CommandLine.IFactory;
 
 import dev.apres.scaffolding.log.LogAwareSingleton;
@@ -20,11 +21,13 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
   private static final char CARRIAGE_RETURN = '\r';
 
   private final IFactory factory;
+  private final IExecutionExceptionHandler executionExceptionHandler;
 
   @Inject
-  /* default */ PicocliExecutor(IFactory factory) {
+  /* default */ PicocliExecutor(IFactory factory, IExecutionExceptionHandler executionExceptionHandler) {
     super();
     this.factory = factory;
+    this.executionExceptionHandler = executionExceptionHandler;
   }
 
   @Override
@@ -32,6 +35,7 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
     return new CommandLine(command, factory)
         .setOut(new LogPrintWriter(Level.INFO))
         .setErr(new LogPrintWriter(Level.ERROR))
+        .setExecutionExceptionHandler(executionExceptionHandler)
         .execute(args);
   }
 

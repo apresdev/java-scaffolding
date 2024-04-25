@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.slf4j.event.Level;
 import org.slf4j.spi.LoggingEventBuilder;
 import picocli.CommandLine.Command;
+import picocli.CommandLine.IExecutionExceptionHandler;
 import picocli.CommandLine.IFactory;
 import picocli.CommandLine.Option;
 
@@ -22,13 +23,15 @@ class PicocliExecutorTest extends BaseTest {
   private IFactory factory;
   @Mock
   private LoggingEventBuilder loggingEventBuilder;
+  @Mock
+  private IExecutionExceptionHandler executionExceptionHandler;
   private PicocliExecutor executor;
   private String option;
 
   @SuppressWarnings("PMD.NullAssignment")
   @BeforeEach
   void beforeEach() throws Exception {
-    executor = new PicocliExecutor(factory);
+    executor = new PicocliExecutor(factory, executionExceptionHandler);
     option = null;
     when(logger.atLevel(any())).thenReturn(loggingEventBuilder);
   }
@@ -50,9 +53,8 @@ class PicocliExecutorTest extends BaseTest {
   @Test
   void testRunAndFail() throws Exception {
     when(factory.create(FailCommand.class)).thenReturn(new FailCommand());
-    Truth.assertThat(executor.run(FailCommand.class)).isEqualTo(1);
-    verify(logger).atLevel(Level.ERROR);
-    verify(loggingEventBuilder).log(matches("java.lang.RuntimeException: error.*"));
+    when(executionExceptionHandler.handleExecutionException(any(), any(), any())).thenReturn(-1);
+    Truth.assertThat(executor.run(FailCommand.class)).isEqualTo(-1);
   }
 
   @Test

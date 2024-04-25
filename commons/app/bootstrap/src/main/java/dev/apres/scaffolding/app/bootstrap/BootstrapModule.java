@@ -14,12 +14,15 @@ import dev.apres.scaffolding.config.manager.ConfigModule;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.TerminatorModule;
+import dev.apres.scaffolding.logging.log4j2.Log4j2Module;
 import dev.apres.scaffolding.monitoring.MonitoringConfig;
 import dev.apres.scaffolding.monitoring.MonitoringModule;
 import dev.apres.scaffolding.monitoring._MonitoringConfig;
+import dev.apres.scaffolding.monitoring.prometheus.PrometheusModule.PrometheusServerModule;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule;
+import dev.apres.scaffolding.tracing.otel.OtelModule.OtelDefaultModule;
 
 /**
  * Dagger module with the minimal dependencies required to bootstrap an application with {@link Bootstrap}.
@@ -66,5 +69,17 @@ public interface BootstrapModule {
     }
 
   }
+
+  /**
+   * Default module to include using Log4j2 for logging, prometheus for metrics and Open Telemetry for tracing.
+   */
+  @Module(
+      includes = {
+          Log4j2Module.class,
+          PrometheusServerModule.class,
+          OtelDefaultModule.class
+      }
+  )
+  interface DefaultObservabilityModule {}
 
 }
