@@ -5,6 +5,7 @@ import java.util.Set;
 
 import com.google.common.truth.Truth;
 import io.micrometer.core.instrument.MeterRegistry;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
@@ -38,8 +39,8 @@ class BootstrapTest extends BaseTest implements TestUtilities {
   @Mock
   private Shutdown shutdown;
 
-  @Test
-  void testBootstrapError() throws Exception {
+  @BeforeEach
+  void beforeEach() throws Exception {
     when(component.logConfigurator()).thenReturn(logConfigurator);
     when(component.appConfig()).thenReturn(appConfig);
     when(appConfig.log()).thenReturn(logConfig);
@@ -51,12 +52,31 @@ class BootstrapTest extends BaseTest implements TestUtilities {
     when(component.shutdown()).thenReturn(shutdown);
     when(component.initializables()).thenReturn(Set.of(initializable));
     when(initializable.order()).thenReturn(0);
+  }
 
+  @Test
+  void testBootstrapError() throws Exception {
     RuntimeException ex = new RuntimeException("error");
     doThrow(ex).when(initializable).init();
     Truth.assertThat(Bootstrap.start(() -> component)).isSameInstanceAs(component);
     verify(logger).error("Error bootstrapping application", ex);
     verify(shutdown).shutdown(-1);
+  }
+
+  @Test
+  void testRun() throws Exception {
+    Bootstrap.run(() -> component, c -> 1);
+    verify(shutdown).shutdown(1);
+  }
+
+  @Test
+  void testRunException() throws Exception {
+    RuntimeException ex = new RuntimeException("error");
+    Bootstrap.run(() -> component, c -> {
+      throw ex;
+    });
+    verify(logger).error("Error running application", ex);
+    verify(shutdown).shutdown(-2);
   }
 
 }

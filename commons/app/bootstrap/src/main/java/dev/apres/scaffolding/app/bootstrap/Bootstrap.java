@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.app.bootstrap;
 
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
@@ -24,6 +25,7 @@ import dev.apres.scaffolding.version.Version;
 public final class Bootstrap {
 
   private static final int BOOTSTRAP_ERROR = -1;
+  private static final int COMMAND_ERROR = -2;
 
   private Bootstrap() {
     throw new AssertionError();
@@ -57,6 +59,19 @@ public final class Bootstrap {
     }
 
     return component;
+  }
+
+  @SuppressWarnings("PMD.AvoidCatchingThrowable")
+  public static <C extends BootstrapComponent> void run(Supplier<? extends C> supplier, Function<? super C, Integer> command) {
+    C component = start(supplier);
+    int res;
+    try {
+      res = command.apply(component);
+    } catch (Throwable e) {
+      Logs.get(Bootstrap.class).error("Error running application", e);
+      res = COMMAND_ERROR;
+    }
+    component.shutdown().shutdown(res);
   }
 
   private static void updateLoggers(LogConfigurator configurator, LogConfig config) {
