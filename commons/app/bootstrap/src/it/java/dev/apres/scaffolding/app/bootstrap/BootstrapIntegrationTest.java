@@ -16,6 +16,7 @@ import io.micrometer.core.instrument.Meter;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.core.LoggerContext;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -43,6 +44,7 @@ class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphis
   @BeforeAll
   static void beforeAll() throws Exception {
     System.setProperty("log4j.configurationFile", "test_log4j2.yaml");
+    System.setProperty("ast.config", "bootstrap-config.yaml");
   }
 
   @BeforeEach
@@ -54,9 +56,14 @@ class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphis
 
   @AfterEach
   void afterEach() throws Exception {
-    System.clearProperty("log4j.configurationFile");
     System.clearProperty("jul_level");
     System.clearProperty("root_level");
+  }
+
+  @AfterAll
+  static void afterAll() throws Exception {
+    System.clearProperty("log4j.configurationFile");
+    System.clearProperty("ast.config");
   }
 
   @Test
