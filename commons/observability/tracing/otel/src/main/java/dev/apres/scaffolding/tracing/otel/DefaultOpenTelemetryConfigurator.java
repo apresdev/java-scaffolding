@@ -14,7 +14,7 @@ import io.opentelemetry.sdk.trace.SdkTracerProvider;
 import io.opentelemetry.sdk.trace.SdkTracerProviderBuilder;
 import io.opentelemetry.sdk.trace.SpanProcessor;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
-import io.opentelemetry.semconv.ResourceAttributes;
+import io.opentelemetry.semconv.ServiceAttributes;
 
 import dev.apres.scaffolding.lifecycle.Terminable;
 import dev.apres.scaffolding.lifecycle.Terminator;
@@ -68,8 +68,8 @@ import dev.apres.scaffolding.tracing.otel.OtelTracingConfig.OtelConfig;
   ) {
     Resource resource = Resource.getDefault()
         .merge(Resource.create(Attributes.builder()
-                                   .put(ResourceAttributes.SERVICE_NAME, config.serviceName())
-                                   .put(ResourceAttributes.SERVICE_VERSION, config.serviceVersion())
+                                   .put(ServiceAttributes.SERVICE_NAME, config.serviceName())
+                                   .put(ServiceAttributes.SERVICE_VERSION, config.serviceVersion())
                                    .build()));
 
     SdkTracerProviderBuilder sdkTracerProviderBuilder = SdkTracerProvider.builder()
