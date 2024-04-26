@@ -6,6 +6,8 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+import dev.apres.scaffolding.Defaults;
+
 /**
  * Annotation to mark a class representing an immutable mode object.
  *
@@ -139,7 +141,7 @@ public @interface Model {
   /**
    * The mask to use for model properties holding data that should be redacted (like passwords and secrets), annotated with {@link Secret}.
    */
-  String secretMask() default "***";
+  String secretMask() default Defaults.DEFAULT_REDACTED;
 
   /**
    * Whether the hash should be lazily computed and cached.

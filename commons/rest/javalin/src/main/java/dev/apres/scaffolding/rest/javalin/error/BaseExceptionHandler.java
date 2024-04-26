@@ -2,10 +2,13 @@ package dev.apres.scaffolding.rest.javalin.error;
 
 import java.util.List;
 import javax.annotation.Nonnull;
+import javax.inject.Inject;
 
 import io.javalin.http.Context;
 import io.javalin.http.ExceptionHandler;
 import io.javalin.http.HttpStatus;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.Tracer;
 
 import dev.apres.scaffolding.exception.ParameterizedException;
 import dev.apres.scaffolding.log.LogAwareSingleton;
@@ -13,6 +16,7 @@ import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.UserMessage;
 import dev.apres.scaffolding.rest.javalin.ApiResponse.ApiStatus;
 import dev.apres.scaffolding.rest.javalin._ApiResponse;
+import dev.apres.scaffolding.tracing.TracingManager;
 
 /* default */ abstract class BaseExceptionHandler<E extends Exception> extends LogAwareSingleton implements ExceptionHandler<E> {
 
@@ -20,10 +24,16 @@ import dev.apres.scaffolding.rest.javalin._ApiResponse;
 
   /* default */ static final String EX_HANDLED = "ex_handled";
 
+  private Tracer tracer;
+
   protected abstract HttpStatus status(@Nonnull E exception);
 
   @Override
   public void handle(@Nonnull E exception, @Nonnull Context ctx) {
+    Span span = tracer.currentSpan();
+    if (span != null) {
+      span.error(exception);
+    }
     log().error("Error executing endpoint: {}", ctx.path(), exception);
     ctx.status(status(exception))
         .json(_ApiResponse.builder()
@@ -53,6 +63,11 @@ import dev.apres.scaffolding.rest.javalin._ApiResponse;
         .message(code)
         .description(error)
         .build();
+  }
+
+  @Inject
+  /* default */ void configure(TracingManager tracingManager) {
+    this.tracer = tracingManager.tracer();
   }
 
 }

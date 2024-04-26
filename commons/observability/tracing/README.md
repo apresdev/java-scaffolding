@@ -17,15 +17,15 @@ publish traces to Zipkin:
 
 ```java
 @Module
-  interface OtelExporterModule {
+interface OtelExporterModule {
 
-    @Provides
-    @IntoSet
-    static SpanProcessor bindZipkinSpanProcessor() {
-      return BatchSpanProcessor.builder(ZipkinSpanExporter.builder().setEndpoint("http://localhost:9411/api/v2/spans").build()).build();
-    }
-
+  @Provides
+  @IntoSet
+  static SpanProcessor bindZipkinSpanProcessor() {
+    return BatchSpanProcessor.builder(ZipkinSpanExporter.builder().setEndpoint("http://localhost:9411/api/v2/spans").build()).build();
   }
+
+}
 ```
 
 todo:

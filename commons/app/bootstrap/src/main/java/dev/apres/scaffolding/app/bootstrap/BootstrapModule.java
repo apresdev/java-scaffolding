@@ -18,7 +18,10 @@ import dev.apres.scaffolding.logging.log4j2.Log4j2Module;
 import dev.apres.scaffolding.monitoring.MonitoringConfig;
 import dev.apres.scaffolding.monitoring.MonitoringModule;
 import dev.apres.scaffolding.monitoring._MonitoringConfig;
+import dev.apres.scaffolding.monitoring.prometheus.PrometheusModule;
 import dev.apres.scaffolding.monitoring.prometheus.PrometheusModule.PrometheusServerModule;
+import dev.apres.scaffolding.rest.javalin.JavalinModule;
+import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModule.JavalinMetricsEndpointModule;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule;
@@ -81,5 +84,19 @@ public interface BootstrapModule {
       }
   )
   interface DefaultObservabilityModule {}
+
+  /**
+   * Default module to include using Log4j2 for logging, prometheus for metrics and Open Telemetry for tracing in a REST app.
+   */
+  @Module(
+      includes = {
+          Log4j2Module.class,
+          PrometheusModule.class,
+          OtelDefaultModule.class,
+          JavalinModule.class,
+          JavalinMetricsEndpointModule.class
+      }
+  )
+  interface DefaultRestAppModule {}
 
 }

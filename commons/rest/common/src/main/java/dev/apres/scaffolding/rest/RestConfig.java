@@ -1,13 +1,89 @@
 package dev.apres.scaffolding.rest;
 
+import java.util.Set;
+import javax.annotation.Nonnull;
+
+import com.google.common.base.Ascii;
+import com.google.common.net.HttpHeaders;
+import org.slf4j.event.Level;
+
+import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.config.Config;
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.util.Loop;
 
 @Model
 public interface RestConfig extends Config {
 
   default int port() {
     return 8080;
+  }
+
+  @Nonnull
+  default RestLogConfig log() {
+    return _RestLogConfig.builder().build();
+  }
+
+  @Model
+  interface RestLogConfig extends Config {
+
+    default int maxBodyLength() {
+      return 1024;
+    }
+
+    @Nonnull
+    default Level success() {
+      return Level.DEBUG;
+    }
+
+    @Nonnull
+    default Level failure() {
+      return Level.WARN;
+    }
+
+    @Nonnull
+    default RestObfuscationConfig obfuscation() {
+      return _RestObfuscationConfig.builder().build();
+    }
+
+  }
+
+  @Model
+  interface RestObfuscationConfig extends Config {
+
+    @Nonnull
+    default String mask() {
+      return Defaults.DEFAULT_REDACTED;
+    }
+
+    @Nonnull
+    default Set<String> parameters() {
+      return Set.of("password", "client_secret");
+    }
+
+    @Nonnull
+    default Set<String> headers() {
+      return Set.of(HttpHeaders.AUTHORIZATION, HttpHeaders.COOKIE);
+    }
+
+    @Nonnull
+    @Property(type = PropertyType.COMPUTED)
+    default Iterable<String> caseInsensitiveParameters() {
+      return caseInsensitive(parameters());
+    }
+
+    @Nonnull
+    @Property(type = PropertyType.COMPUTED)
+    default Iterable<String> caseInsensitiveHeaders() {
+      return caseInsensitive(headers());
+    }
+
+    private Iterable<String> caseInsensitive(Set<String> values) {
+      return Loop.map(values, Ascii::toLowerCase);
+    }
+
   }
 
 }
