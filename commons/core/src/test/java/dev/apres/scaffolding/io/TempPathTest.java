@@ -5,6 +5,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.attribute.PosixFilePermissions;
 
 import com.google.common.base.StandardSystemProperty;
 import com.google.common.truth.Truth;
@@ -71,6 +72,49 @@ class TempPathTest extends BaseTest {
     files.when(() -> Files.exists(any())).thenReturn(false);
     Assertions.assertDoesNotThrow(() -> new TempPath().close());
     files.verify(() -> Files.delete(any()), never());
+  }
+
+  @Test
+  void testCreateAndDeleteTmpDir() throws Exception {
+    Path tmp = TempPath.createTmpDir("test");
+    Truth.assertThat(Files.isDirectory(tmp)).isTrue();
+    TempPath.deleteTmpDir(tmp);
+    Truth.assertThat(Files.isDirectory(tmp)).isFalse();
+  }
+
+  @Test
+  void testCreateAndDeleteTmpDirWithContent() throws Exception {
+    Path tmp = TempPath.createTmpDir("test");
+    Truth.assertThat(Files.isDirectory(tmp)).isTrue();
+    IoSuppliers.output(tmp.resolve("file.txt")).write("data");
+    TempPath.deleteTmpDir(tmp);
+    Truth.assertThat(Files.isDirectory(tmp)).isFalse();
+  }
+
+  @Test
+  void testCreateTmpDirNotAllowed() throws Exception {
+    Path ro = tempDir.resolve("read-only");
+    Files.createDirectory(ro, PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("r-xr-x---")));
+    Assertions.assertThrows(UncheckedIOException.class, () -> TempPath.createTmpDir(ro, "test"));
+  }
+
+  @Test
+  void testDeleteMissingTmpDir() throws Exception {
+    Assertions.assertThrows(UncheckedIOException.class, () -> TempPath.deleteTmpDir(Paths.get("missing")));
+  }
+
+  @Test
+  void testCopyResourcesToPath() throws Exception {
+    TempPath.copyResourcesToPath("data", tempDir);
+    Truth.assertThat(IoSuppliers.input(tempDir.resolve("file1.txt")).readAsString()).isEqualTo("file1\n");
+    Truth.assertThat(IoSuppliers.input(tempDir.resolve("file2.txt")).readAsString()).isEqualTo("file2\n");
+    Truth.assertThat(IoSuppliers.input(tempDir.resolve("file3.txt")).readAsString()).isEqualTo("file3\n");
+  }
+
+  @Test
+  void testCopyResourcesToPathException() throws Exception {
+    Path ro = Files.createDirectory(tempDir.resolve("ro"), PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("r-xr-x---")));
+    Assertions.assertThrows(UncheckedIOException.class, () -> TempPath.copyResourcesToPath("data", ro));
   }
 
 }
