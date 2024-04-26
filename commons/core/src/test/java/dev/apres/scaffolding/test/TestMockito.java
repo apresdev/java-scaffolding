@@ -54,9 +54,7 @@ public interface TestMockito {
   }
 
   default <T> MockedConstruction<T> constructionMock(Class<T> classToMock) {
-    MockedConstruction<T> mock = Mockito.mockConstruction(classToMock, (instance, context) -> {});
-    CONSTRUCTOR_MOCKS.add(mock);
-    return mock;
+    return constructionMock(classToMock, (instance, context) -> {});
   }
 
   default <T> MockedConstruction<T> constructionMock(Class<T> classToMock, MockInitializer<T> mockInitializer) {
