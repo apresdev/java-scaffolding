@@ -1,0 +1,13 @@
+---
+rest:
+  auth:
+    authn:
+      - path: /v1/health
+        state: off
+      - path: /v1/metrics/prometheus
+        state: off
+      - path: /.*
+        state: on
+    authz:
+      - path: /.*
+        state: on

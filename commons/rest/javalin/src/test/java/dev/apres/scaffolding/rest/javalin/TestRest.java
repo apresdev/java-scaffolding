@@ -45,6 +45,8 @@ import dev.apres.scaffolding.rest.RestConfig.RestLogConfig;
 import dev.apres.scaffolding.rest.RestServer;
 import dev.apres.scaffolding.rest._RestConfig;
 import dev.apres.scaffolding.rest._RestLogConfig;
+import dev.apres.scaffolding.rest.auth.AuthConfig;
+import dev.apres.scaffolding.rest.auth.NoAuthModule;
 import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerdeException;
@@ -196,7 +198,8 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
           YamlModule.class,
           DatesModule.class,
           TerminatorModule.class,
-          OtelDefaultModule.class
+          OtelDefaultModule.class,
+          NoAuthModule.class
       }
   )
   public interface TestRestModule {
@@ -233,6 +236,11 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     @Provides
     static RestLogConfig provideRestLogConfig(RestConfig config) {
       return config.log();
+    }
+
+    @Provides
+    static AuthConfig provideAuthConfig(RestConfig config) {
+      return config.auth();
     }
 
     @Provides

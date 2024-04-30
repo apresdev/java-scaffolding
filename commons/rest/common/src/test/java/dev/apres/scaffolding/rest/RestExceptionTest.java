@@ -32,6 +32,17 @@ class RestExceptionTest extends BaseTest {
   }
 
   @Test
+  void testRestError() throws Exception {
+    RestError error = _RestError.builder().message("401").description("not authorized").build();
+    RestException ex = new RestException(RestStatus.UNAUTHORIZED, SimpleMessage.of("not authorized"), error);
+    Truth.assertThat(ex.status()).isEqualTo(RestStatus.UNAUTHORIZED);
+    Truth.assertThat(ex.errors()).containsExactly(error);
+    Truth.assertThat(ex)
+        .hasMessageThat()
+        .isEqualTo("not authorized");
+  }
+
+  @Test
   void testRestErrors() throws Exception {
     List<RestError> errors = List.of(
         _RestError.builder().message("401").description("not authorized").build(),

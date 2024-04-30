@@ -19,7 +19,11 @@ public class RestException extends ParameterizedRuntimeException {
   }
 
   public RestException(@Nonnull RestStatus status, @Nonnull UserMessage message) {
-    this(status, message, restErrorFromMessage(message));
+    this(status, message, (Throwable) null);
+  }
+
+  public RestException(@Nonnull RestStatus status, @Nonnull UserMessage message, @Nullable Throwable cause) {
+    this(status, message, restErrorFromMessage(message), cause);
   }
 
   public RestException(@Nonnull RestStatus status, @Nonnull Message message, RestError error) {

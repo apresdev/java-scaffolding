@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.config;
 
+import com.google.re2j.Pattern;
 import nl.jqno.equalsverifier.api.SingleTypeEqualsVerifierApi;
 
 import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
@@ -21,6 +22,11 @@ public interface TestConfig<T> extends TestGeneratedModelObject<T>, TestYamlSeri
             UnitQuantity.class,
             new UnitQuantity<>(12, DurationUnit.SECOND),
             new UnitQuantity<>(32, DurationUnit.NANO)
+        )
+        .withPrefabValues(
+            Pattern.class,
+            Pattern.compile("[a-z]+"),
+            Pattern.compile(".*")
         );
   }
 
