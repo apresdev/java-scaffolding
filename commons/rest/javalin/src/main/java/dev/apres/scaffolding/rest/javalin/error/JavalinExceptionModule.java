@@ -9,7 +9,7 @@ import io.javalin.Javalin;
 import io.javalin.http.HttpStatus;
 
 import dev.apres.scaffolding.exception.InvalidArgumentException;
-import dev.apres.scaffolding.rest.javalin.RestException;
+import dev.apres.scaffolding.rest.RestException;
 
 @Module
 public interface JavalinExceptionModule {

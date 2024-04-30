@@ -12,12 +12,12 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.monitoring.MetricExporter;
-import dev.apres.scaffolding.rest.javalin.ApiResponse;
-import dev.apres.scaffolding.rest.javalin.ApiResponse.ApiStatus;
+import dev.apres.scaffolding.rest.RestError;
+import dev.apres.scaffolding.rest.RestResponse;
+import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
+import dev.apres.scaffolding.rest._RestError;
+import dev.apres.scaffolding.rest._RestResponse;
 import dev.apres.scaffolding.rest.javalin.TestRest;
-import dev.apres.scaffolding.rest.javalin._ApiResponse;
-import dev.apres.scaffolding.rest.javalin.error.ApiError;
-import dev.apres.scaffolding.rest.javalin.error._ApiError;
 import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModule.JavalinMetricsEndpointModule;
 import dev.apres.scaffolding.type.TypeWrapper;
 
@@ -51,12 +51,12 @@ class MetricsEndpointTest extends TestRest {
 
   @Test
   void testMetricsMissingExporter() throws Exception {
-    HttpResponse<?> response = request("v1/metrics/missing", deserializedBody(TypeWrapper.builder(ApiResponse.class)
-                                                                                  .addParameter(TypeWrapper.of(List.class, ApiError.class))
+    HttpResponse<?> response = request("v1/metrics/missing", deserializedBody(TypeWrapper.builder(RestResponse.class)
+                                                                                  .addParameter(TypeWrapper.of(List.class, RestError.class))
                                                                                   .build()));
-    assertResponse(response, 400, _ApiResponse.builder()
+    assertResponse(response, 400, _RestResponse.builder()
         .status(ApiStatus.failure)
-        .data(List.of(_ApiError.builder()
+        .data(List.of(_RestError.builder()
                           .message("missing_metrics_exporter")
                           .description("'missing' is not a valid metric exporter")
                           .build()))

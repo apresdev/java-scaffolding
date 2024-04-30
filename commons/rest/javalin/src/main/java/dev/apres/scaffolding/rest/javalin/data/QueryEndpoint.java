@@ -17,11 +17,11 @@ import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.UserMessage;
-import dev.apres.scaffolding.rest.javalin.ApiResponse;
-import dev.apres.scaffolding.rest.javalin.ApiResponse.ApiStatus;
-import dev.apres.scaffolding.rest.javalin.RestException;
-import dev.apres.scaffolding.rest.javalin._ApiResponse;
-import dev.apres.scaffolding.rest.javalin._Metadata;
+import dev.apres.scaffolding.rest.RestResponse;
+import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
+import dev.apres.scaffolding.rest._Metadata;
+import dev.apres.scaffolding.rest._RestResponse;
+import dev.apres.scaffolding.rest.javalin.JavalinRestException;
 import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
@@ -62,7 +62,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
       context.json(response);
 
     } catch (DbException e) {
-      throw new RestException(UserMessage.of(DB_ERROR, "Error fetching data from the database"), e);
+      throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error fetching data from the database"), e);
     }
   }
 
@@ -73,7 +73,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
     connector = factory.connector(config.get(spec.db()));
   }
 
-  private ApiResponse<?> list(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
+  private RestResponse<?> list(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
     List<?> data = connector.list(addProjections(source, operation), recordBuilder);
     long total = connector.count(new SqlQuery(
         Messages.format("""
@@ -83,7 +83,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
         ),
         source.parameters()
     ));
-    return _ApiResponse.builder()
+    return _RestResponse.builder()
         .status(ApiStatus.success)
         .metadata(_Metadata.builder()
                       .total(total)
@@ -92,8 +92,8 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
         .build();
   }
 
-  private ApiResponse<?> get(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
-    return _ApiResponse.builder()
+  private RestResponse<?> get(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
+    return _RestResponse.builder()
         .status(ApiStatus.success)
         .data(connector.get(addProjections(source, operation), recordBuilder))
         .build();
