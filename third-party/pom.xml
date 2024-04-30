@@ -45,6 +45,7 @@
     <micrometer.tracing.version>1.2.5</micrometer.tracing.version>
     <micrometer.datasource.version>1.0.3</micrometer.datasource.version>
     <datasource.proxy.version>1.10</datasource.proxy.version>
+    <prometheus.simpleclient.version>0.16.0</prometheus.simpleclient.version>
 
     <hikari.version>5.1.0</hikari.version>
     <hsqldb.version>2.7.2</hsqldb.version>
@@ -52,7 +53,10 @@
     <postgres.version>42.7.3</postgres.version>
     <mysql.version>8.3.0</mysql.version>
 
-    <javelin.version>6.1.3</javelin.version>
+    <javalin.version>6.1.3</javalin.version>
+    <jetty.version>11.0.20</jetty.version>
+    <jetty.servlet.version>${jetty.version}</jetty.servlet.version>
+    <jetty.jakarta.servlet.version>5.0.2</jetty.jakarta.servlet.version>
     <swagger.version>2.2.21</swagger.version>
     <swagger.parser.version>2.1.22</swagger.parser.version>
 
@@ -293,6 +297,11 @@
         <artifactId>datasource-proxy</artifactId>
         <version>${datasource.proxy.version}</version>
       </dependency>
+      <dependency>
+        <groupId>io.prometheus</groupId>
+        <artifactId>simpleclient_common</artifactId>
+        <version>${prometheus.simpleclient.version}</version>
+      </dependency>
 
       <dependency>
         <groupId>com.zaxxer</groupId>
@@ -327,7 +336,29 @@
       <dependency>
         <groupId>io.javalin</groupId>
         <artifactId>javalin</artifactId>
-        <version>${javelin.version}</version>
+        <version>${javalin.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.javalin</groupId>
+        <artifactId>javalin-micrometer</artifactId>
+        <version>${javalin.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>jetty-bom</artifactId>
+        <version>${jetty.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.jetty.toolchain</groupId>
+        <artifactId>jetty-jakarta-servlet-api</artifactId>
+        <version>${jetty.jakarta.servlet.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>jetty-servlet</artifactId>
+        <version>${jetty.servlet.version}</version>
       </dependency>
       <dependency>
         <groupId>io.swagger.core.v3</groupId>
@@ -450,7 +481,7 @@
       <dependency>
         <groupId>io.javalin</groupId>
         <artifactId>javalin-testtools</artifactId>
-        <version>${javelin.version}</version>
+        <version>${javalin.version}</version>
         <scope>test</scope>
       </dependency>
 

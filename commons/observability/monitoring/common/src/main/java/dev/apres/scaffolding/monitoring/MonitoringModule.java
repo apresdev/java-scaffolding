@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.monitoring;
 
+import java.util.Map;
 import java.util.Set;
 
 import dagger.Binds;
@@ -16,6 +17,9 @@ public interface MonitoringModule {
 
   @Multibinds
   Set<MeterRegistry> bindMeterRegistries();
+
+  @Multibinds
+  Map<String, MetricExporter> bindMetricExporters();
 
   @Binds
   @IntoSet

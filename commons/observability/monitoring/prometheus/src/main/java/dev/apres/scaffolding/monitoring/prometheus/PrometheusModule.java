@@ -5,12 +5,15 @@ import javax.inject.Singleton;
 import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
+import dagger.multibindings.IntoMap;
 import dagger.multibindings.IntoSet;
+import dagger.multibindings.StringKey;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.prometheus.PrometheusMeterRegistry;
 import io.micrometer.prometheus.PrometheusRenameFilter;
 
 import dev.apres.scaffolding.lifecycle.Initializable;
+import dev.apres.scaffolding.monitoring.MetricExporter;
 
 @Module
 public interface PrometheusModule {
@@ -18,6 +21,11 @@ public interface PrometheusModule {
   @Binds
   @IntoSet
   MeterRegistry bindPrometheusMeterRegistry(PrometheusMeterRegistry registry);
+
+  @Binds
+  @IntoMap
+  @StringKey("prometheus")
+  MetricExporter bindPrometheusMetricExporter(PrometheusMetricExporter exporter);
 
   @Provides
   @Singleton

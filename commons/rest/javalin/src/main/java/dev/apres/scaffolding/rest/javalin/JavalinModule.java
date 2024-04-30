@@ -14,6 +14,7 @@ import dev.apres.scaffolding.rest.RestModule;
 import dev.apres.scaffolding.rest.RestServer;
 import dev.apres.scaffolding.rest.javalin.admin.AdminModule;
 import dev.apres.scaffolding.rest.javalin.error.JavalinExceptionModule;
+import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModule;
 import dev.apres.scaffolding.rest.javalin.serde.JavalinSerdeModule;
 
 @Module(
@@ -21,7 +22,8 @@ import dev.apres.scaffolding.rest.javalin.serde.JavalinSerdeModule;
         RestModule.class,
         AdminModule.class,
         JavalinSerdeModule.class,
-        JavalinExceptionModule.class
+        JavalinExceptionModule.class,
+        JavalinObservabilityModule.class
     }
 )
 public interface JavalinModule {

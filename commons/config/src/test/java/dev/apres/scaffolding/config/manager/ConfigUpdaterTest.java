@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.Config;
 import dev.apres.scaffolding.config.ConfigChangedEvent;
 import dev.apres.scaffolding.config.ConfigurationException;
 import dev.apres.scaffolding.config.common._SystemConfig;
@@ -302,6 +303,8 @@ class ConfigUpdaterTest extends BaseTest {
     @Override
     public void onEvent(@Nonnull ConfigChangedEvent event) {
       Truth.assertThat(event.properties()).containsExactlyElementsIn(expected);
+      Config newConfig = event.newConfig();
+      Truth.assertThat(newConfig).isSameInstanceAs(event.update());
       invoked = true;
     }
 

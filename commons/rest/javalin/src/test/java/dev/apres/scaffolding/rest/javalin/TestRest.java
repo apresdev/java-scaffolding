@@ -8,6 +8,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodySubscriber;
 import java.net.http.HttpResponse.BodySubscribers;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import javax.inject.Singleton;
@@ -16,14 +17,20 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.truth.Truth;
 import dagger.Component;
 import dagger.Module;
+import dagger.Provides;
+import dagger.multibindings.Multibinds;
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.router.Endpoint;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import okhttp3.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config._EmptyAppConfig;
+import dev.apres.scaffolding.config.manager.ConfigModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.date.TestDates;
 import dev.apres.scaffolding.io.IoSuppliers;
@@ -31,9 +38,13 @@ import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.TerminatorModule;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.monitoring.MetricExporter;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.rest.RestConfig;
+import dev.apres.scaffolding.rest.RestConfig.RestLogConfig;
 import dev.apres.scaffolding.rest.RestServer;
 import dev.apres.scaffolding.rest._RestConfig;
+import dev.apres.scaffolding.rest._RestLogConfig;
 import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerdeException;
@@ -43,7 +54,12 @@ import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorph
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule;
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
 import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.tracing.otel.OtelModule.OtelDefaultModule;
+import dev.apres.scaffolding.tracing.otel.OtelTracingConfig;
+import dev.apres.scaffolding.tracing.otel.OtelTracingConfig.OtelConfig;
+import dev.apres.scaffolding.tracing.otel._OtelTracingConfig;
 import dev.apres.scaffolding.type.TypeWrapper;
+import dev.apres.scaffolding.version.Version;
 
 public abstract class TestRest extends BaseTest implements TestDates, TestWithJacksonPolymorphism {
 
@@ -179,10 +195,59 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
           DefaultJacksonModule.class,
           YamlModule.class,
           DatesModule.class,
-          TerminatorModule.class
+          TerminatorModule.class,
+          OtelDefaultModule.class
       }
   )
-  public interface TestRestModule {}
+  public interface TestRestModule {
+
+    @Multibinds
+    Map<String, MetricExporter> bindMetricExporters();
+
+    @Provides
+    @Singleton
+    static MonitoringManager provideMonitoringManager() {
+      return SimpleMeterRegistry::new;
+    }
+
+    @Provides
+    @Config
+    static Version provideVersion() {
+      return new Version("1.2.3", "456", "2009-02-13T23:31:30.123", "rev");
+    }
+
+    @Provides
+    static AppConfig provideAppConfig() {
+      return _EmptyAppConfig.builder().process("test-rest").build();
+    }
+
+    @Provides
+    static RestConfig provideRestConfig() {
+      return _RestConfig.builder()
+          .log(_RestLogConfig.builder()
+                   .maxBodyLength(100)
+                   .build())
+          .build();
+    }
+
+    @Provides
+    static RestLogConfig provideRestLogConfig(RestConfig config) {
+      return config.log();
+    }
+
+    @Provides
+    static OtelTracingConfig provideOtelTracingConfig() {
+      return _OtelTracingConfig.builder()
+          .addBaggageToMdc("k1", "k2")
+          .build();
+    }
+
+    @Provides
+    static OtelConfig provideOtelConfig(OtelTracingConfig config) {
+      return config.otel();
+    }
+
+  }
 
   @Component(modules = TestRestModule.class)
   @Singleton

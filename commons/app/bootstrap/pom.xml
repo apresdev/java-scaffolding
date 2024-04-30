@@ -62,6 +62,11 @@
       <artifactId>observability.tracing.otel</artifactId>
       <scope>provided</scope>
     </dependency>
+    <dependency>
+      <groupId>${ast.build.groupId}</groupId>
+      <artifactId>rest.javalin</artifactId>
+      <scope>provided</scope>
+    </dependency>
 
     <dependency>
       <groupId>com.google.guava</groupId>
