@@ -1,7 +1,7 @@
 package dev.apres.scaffolding.rest;
 
-import java.util.List;
-
+import dev.apres.scaffolding.http.HttpHeaders.HttpHeadersBuilder;
+import dev.apres.scaffolding.http.HttpQueryStringParameters.HttpQueryStringParametersBuilder;
 import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
 import dev.apres.scaffolding.test.BaseTest;
 
@@ -12,15 +12,24 @@ class RestRequestTest extends BaseTest implements TestGeneratedModelObject<RestR
     return new InstanceWrapper<>(
         () -> _RestRequest.builder()
             .path("/test1")
-            .putParameter("q1", List.of("v1"))
-            .putParameter("q2", List.of("v2", "v3"))
-            .putHeader("h1", List.of("val1"))
-            .putHeader("h2", List.of("val2"))
+            .parameters(new HttpQueryStringParametersBuilder()
+                            .put("q1", "v1")
+                            .put("q2", "v2")
+                            .put("q2", "v3")
+                            .queryStringParameters())
+            .headers(new HttpHeadersBuilder()
+                         .put("h1", "val1")
+                         .put("h2", "val2")
+                         .httpHeaders())
             .build(),
         _RestRequest.builder()
             .path("/test2")
-            .putParameter("q1", List.of("v1"))
-            .putHeader("h1", List.of("val1"))
+            .parameters(new HttpQueryStringParametersBuilder()
+                            .put("q1", "v1")
+                            .queryStringParameters())
+            .headers(new HttpHeadersBuilder()
+                         .put("h1", "val1")
+                         .httpHeaders())
             .build()
     );
   }

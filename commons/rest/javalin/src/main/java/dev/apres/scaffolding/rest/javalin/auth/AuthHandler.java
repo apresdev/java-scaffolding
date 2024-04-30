@@ -1,6 +1,5 @@
 package dev.apres.scaffolding.rest.javalin.auth;
 
-import java.util.List;
 import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
@@ -9,6 +8,8 @@ import javax.inject.Singleton;
 import io.javalin.http.Context;
 
 import dev.apres.scaffolding.config.ConfigChangedEvent;
+import dev.apres.scaffolding.http.HttpHeaders.HttpHeadersBuilder;
+import dev.apres.scaffolding.http.HttpQueryStringParameters.HttpQueryStringParametersBuilder;
 import dev.apres.scaffolding.pubsub.Subscriber;
 import dev.apres.scaffolding.rest.PathBasedConfig;
 import dev.apres.scaffolding.rest.RestRequest;
@@ -16,7 +17,6 @@ import dev.apres.scaffolding.rest._RestRequest;
 import dev.apres.scaffolding.rest.auth.AuthConfig;
 import dev.apres.scaffolding.rest.auth.AuthenticationHandler;
 import dev.apres.scaffolding.rest.auth.AuthorizationHandler;
-import dev.apres.scaffolding.util.Loop;
 
 @Singleton
 /* default */ class AuthHandler implements Subscriber<ConfigChangedEvent> {
@@ -54,8 +54,12 @@ import dev.apres.scaffolding.util.Loop;
         if (pathConfig.state().enabled()) {
           delegate.accept(_RestRequest.builder()
                               .path(path)
-                              .parameters(context.queryParamMap())
-                              .headers(Loop.map(context.headerMap(), List::of))
+                              .parameters(new HttpQueryStringParametersBuilder()
+                                              .set(context.queryParamMap())
+                                              .queryStringParameters())
+                              .headers(new HttpHeadersBuilder()
+                                           .put(context.headerMap())
+                                           .httpHeaders())
                               .build());
         }
         break;

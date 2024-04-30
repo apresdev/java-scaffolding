@@ -10,6 +10,8 @@ import org.mockito.Mock;
 
 import dev.apres.scaffolding.config.ConfigChangedEvent;
 import dev.apres.scaffolding.config.common.ToggleConfig.State;
+import dev.apres.scaffolding.http.HttpHeaders;
+import dev.apres.scaffolding.http.HttpQueryStringParameters.HttpQueryStringParametersBuilder;
 import dev.apres.scaffolding.rest.RestRequest;
 import dev.apres.scaffolding.rest._PathBasedConfig;
 import dev.apres.scaffolding.rest._RestRequest;
@@ -64,10 +66,15 @@ class AuthHandlerTest extends BaseTest {
     handler.handle(context);
     RestRequest request = _RestRequest.builder()
         .path("/any")
-        .putParameter("q1", List.of("v1"))
-        .putParameter("q2", List.of("1", "2"))
-        .putHeader("h1", List.of("v1"))
-        .putHeader("h2", List.of("v2"))
+        .parameters(new HttpQueryStringParametersBuilder()
+                        .put("q1", "v1")
+                        .put("q2", "1")
+                        .put("q2", "2")
+                        .queryStringParameters())
+        .headers(new HttpHeaders.HttpHeadersBuilder()
+                     .put("h1", "v1")
+                     .put("h2", "v2")
+                     .httpHeaders())
         .build();
     verify(authn).authenticate(request);
     verify(authz).authorize(request);
