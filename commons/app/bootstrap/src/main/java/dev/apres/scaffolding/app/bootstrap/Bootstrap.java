@@ -37,6 +37,9 @@ public final class Bootstrap {
     try {
       LogConfigurator logConfigurator = component.logConfigurator();
       logConfigurator.configure();
+
+      Runtime.getRuntime().addShutdownHook(new Thread(component.terminator(), "Terminator"));
+
       updateLoggers(logConfigurator, component.appConfig().log());
 
       Version version = Version.loadFor(Bootstrap.class);
@@ -47,8 +50,6 @@ public final class Bootstrap {
           .tag("build", version.build())
           .tag("time", version.time())
           .register(component.monitoringManager().registry());
-
-      Runtime.getRuntime().addShutdownHook(new Thread(component.terminator(), "Terminator"));
 
       EnvironmentLogger.log(component.appConfig().identifier());
 
