@@ -12,6 +12,8 @@ import io.javalin.http.Context;
 import dev.apres.scaffolding.db.sql.SqlQuery;
 import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
 import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.property.Property;
+import dev.apres.scaffolding.property.PropertyResolver;
 import dev.apres.scaffolding.resolver.PatternReplacementResolver;
 import dev.apres.scaffolding.resolver.Resolver;
 import dev.apres.scaffolding.type.ArrayType;
@@ -22,6 +24,7 @@ import dev.apres.scaffolding.util.Check;
   private static final String MISSING_PARAMETER = "missing_parameter";
   private static final String SQL_PARAMETER = "?";
   private static final Pattern SQL_PARAMETER_PATTERN = PatternReplacementResolver.buildPattern('?', '{', '}', ':');
+  private static final String CONTEXT_KEY = "ctx";
 
   private ParameterHandler() {
     throw new AssertionError();
@@ -46,10 +49,19 @@ import dev.apres.scaffolding.util.Check;
     String source = operation.source();
 
     List<SqlParameter<?>> queryParameters = Lists.newArrayList();
-    Resolver resolver = new PatternReplacementResolver(SQL_PARAMETER_PATTERN, param -> resolve(queryParameters, parameters.get(param)));
+    Resolver resolver = new PatternReplacementResolver(SQL_PARAMETER_PATTERN, param -> resolve(queryParameters, resolve(parameters, param)));
     source = (String) resolver.resolve(source);
 
     return new SqlQuery(source, queryParameters);
+  }
+
+  private static Object resolve(Map<String, Object> parameters, String key) {
+    Object value = parameters.get(key);
+    if (value == null) {
+      Property property = new Property(key);
+      value = PropertyResolver.INSTANCE.get(Map.of(CONTEXT_KEY, dev.apres.scaffolding.context.Context.get()), property);
+    }
+    return value;
   }
 
   private static Object parameterValue(Context context, EndpointParameter parameter) {

@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.context.Context;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.test.BaseTest;
@@ -184,6 +185,13 @@ class PropertyResolverTest extends BaseTest {
   @Test
   void testGetListElementInvalidIndex() throws Exception {
     Assertions.assertThrows(UnsupportedBranchException.class, () -> model1.get("list.-1"));
+  }
+
+  @Test
+  void testGetContext() throws Exception {
+    Context.get().getOrCreate("nested").set("key", "value");
+    String value = PropertyResolver.INSTANCE.get(Context.get(), new Property("nested.key"));
+    Truth.assertThat(value).isEqualTo("value");
   }
 
   @Test

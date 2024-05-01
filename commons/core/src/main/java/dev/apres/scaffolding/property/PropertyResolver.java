@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 
 import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.context.ContextData;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.message.SimpleMessage;
@@ -46,6 +47,11 @@ public final class PropertyResolver {
       value = MapPropertyResolver.INSTANCE.get(Dictionary.reader(map), property);
     } else if (object instanceof Iterable<?> iterable) {
       value = getFromList(iterable, property);
+    } else if (object instanceof ContextData context) {
+      value = context.get(property.topLevelName());
+      if (value != null && !property.isTopLevel()) {
+        value = get(value, property.child());
+      }
     } else {
       throw unsupported(object);
     }

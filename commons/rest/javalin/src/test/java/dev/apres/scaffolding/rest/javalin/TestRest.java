@@ -13,6 +13,9 @@ import java.util.Set;
 import java.util.function.Consumer;
 import javax.inject.Singleton;
 
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.JWTCreator;
+import com.auth0.jwt.algorithms.Algorithm;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.truth.Truth;
 import dagger.Component;
@@ -23,6 +26,7 @@ import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.router.Endpoint;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import okhttp3.Request;
 import okhttp3.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,6 +34,7 @@ import org.junit.jupiter.api.BeforeEach;
 import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.config._EmptyAppConfig;
+import dev.apres.scaffolding.config.common.ToggleConfig.State;
 import dev.apres.scaffolding.config.manager.ConfigModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.date.TestDates;
@@ -43,10 +48,15 @@ import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.rest.RestConfig;
 import dev.apres.scaffolding.rest.RestConfig.RestLogConfig;
 import dev.apres.scaffolding.rest.RestServer;
+import dev.apres.scaffolding.rest._PathBasedConfig;
 import dev.apres.scaffolding.rest._RestConfig;
 import dev.apres.scaffolding.rest._RestLogConfig;
 import dev.apres.scaffolding.rest.auth.AuthConfig;
-import dev.apres.scaffolding.rest.auth.NoAuthModule;
+import dev.apres.scaffolding.rest.auth.NoAuthModule.NoAuthzModule;
+import dev.apres.scaffolding.rest.auth.jwt.JwtAuthConfig;
+import dev.apres.scaffolding.rest.auth.jwt.JwtModule;
+import dev.apres.scaffolding.rest.auth.jwt._JwtAuthConfig;
+import dev.apres.scaffolding.rest.auth.jwt._JwtConfig;
 import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerdeException;
@@ -63,6 +73,7 @@ import dev.apres.scaffolding.tracing.otel._OtelTracingConfig;
 import dev.apres.scaffolding.type.TypeWrapper;
 import dev.apres.scaffolding.version.Version;
 
+@SuppressWarnings("PMD.CouplingBetweenObjects")
 public abstract class TestRest extends BaseTest implements TestDates, TestWithJacksonPolymorphism {
 
   private static final byte[] EMPTY_BYTES = new byte[0];
@@ -167,6 +178,20 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     });
   }
 
+  protected JWTCreator.Builder jwt(String user) {
+    return JWT.create()
+        .withIssuer("http://apres.dev")
+        .withClaim("user", user);
+  }
+
+  protected String sign(JWTCreator.Builder jwt) {
+    return jwt.sign(Algorithm.HMAC256("secret"));
+  }
+
+  protected Consumer<Request.Builder> auth(String user) {
+    return req -> req.header("authorization", "Bearer " + sign(jwt(user)));
+  }
+
   protected <T> HttpResponse<T> request(String path, BodySubscriber<T> bodySubscriber) throws Exception {
     return request(uri(path), bodySubscriber);
   }
@@ -199,7 +224,8 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
           DatesModule.class,
           TerminatorModule.class,
           OtelDefaultModule.class,
-          NoAuthModule.class
+          JwtModule.class,
+          NoAuthzModule.class
       }
   )
   public interface TestRestModule {
@@ -230,6 +256,25 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
           .log(_RestLogConfig.builder()
                    .maxBodyLength(100)
                    .build())
+          .auth(_JwtAuthConfig.builder()
+                    .addAuthentication(
+                        _PathBasedConfig.builder()
+                            .path("/auth/.*")
+                            .state(State.ON)
+                            .build()
+                    )
+                    .addAuthentication(
+                        _PathBasedConfig.builder()
+                            .path("/.*")
+                            .state(State.OFF)
+                            .build()
+                    )
+                    .userClaim("user")
+                    .addJwt(_JwtConfig.builder()
+                                .issuer("http://apres.dev")
+                                .hmac("secret")
+                                .build())
+                    .build())
           .build();
     }
 
@@ -241,6 +286,11 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     @Provides
     static AuthConfig provideAuthConfig(RestConfig config) {
       return config.auth();
+    }
+
+    @Provides
+    static JwtAuthConfig provideJwtAuthConfig(RestConfig config) {
+      return (JwtAuthConfig) config.auth();
     }
 
     @Provides

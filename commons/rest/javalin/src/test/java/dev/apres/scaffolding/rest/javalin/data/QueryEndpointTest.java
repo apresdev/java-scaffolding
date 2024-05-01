@@ -141,28 +141,42 @@ class QueryEndpointTest extends TestRest {
     MyData record1 = _MyData.builder().col1("a").col2("b").build();
     MyData record2 = _MyData.builder().col1("c").build();
     when(connector.list(
-        new SqlQuery("""
-                     SELECT
-                       col1, col2
-                     FROM table
-                     WHERE col3 IN (?, ?, ?)
+        new SqlQuery(
+            """
+            SELECT
+              col1, col2
+            FROM table
+            WHERE col3 IN (?, ?, ?)
+              AND usr = ?
 
-                     """, SqlParameter.object("val1"), SqlParameter.object("val2"), SqlParameter.object("val3")),
+            """,
+            SqlParameter.object("val1"),
+            SqlParameter.object("val2"),
+            SqlParameter.object("val3"),
+            SqlParameter.object("usr1")
+        ),
         recordBuilder
     ))
         .thenReturn(List.of(record1, record2));
-    when(connector.count(new SqlQuery("""
-                                      SELECT count(*)
-                                      FROM table
-                                      WHERE col3 IN (?, ?, ?)
+    when(connector.count(new SqlQuery(
+        """
+        SELECT count(*)
+        FROM table
+        WHERE col3 IN (?, ?, ?)
+          AND usr = ?
 
-                                      """, SqlParameter.object("val1"), SqlParameter.object("val2"), SqlParameter.object("val3"))))
+        """,
+        SqlParameter.object("val1"),
+        SqlParameter.object("val2"),
+        SqlParameter.object("val3"),
+        SqlParameter.object("usr1")
+    )))
         .thenReturn(12L);
 
     EndpointParameter parameter = new EndpointParameter(ParameterType.QUERY, "param", new ArrayType(SimpleType.STRING), true);
-    app.get("/test", ctx -> endpoint.execute(ctx, "testListIn", Type.LIST, List.of(parameter), recordBuilder));
+    app.get("/auth/test", ctx -> endpoint.execute(ctx, "testListIn", Type.LIST, List.of(parameter), recordBuilder));
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
-      Response response = client.get("/test?param=val1&param=val2&param=val3");
+      Response response = client.get("/auth/test?param=val1&param=val2&param=val3", auth("usr1"));
       assertResponse(response, 200,
                      """
                      {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c"}]}\
@@ -176,28 +190,38 @@ class QueryEndpointTest extends TestRest {
     MyData record1 = _MyData.builder().col1("a").col2("b").build();
     MyData record2 = _MyData.builder().col1("c").build();
     when(connector.list(
-        new SqlQuery("""
-                     SELECT
-                       col1, col2
-                     FROM table
-                     WHERE col3 IN (?)
+        new SqlQuery(
+            """
+            SELECT
+              col1, col2
+            FROM table
+            WHERE col3 IN (?)
+              AND usr = ?
 
-                     """, SqlParameter.object("val1")),
+            """,
+            SqlParameter.object("val1"),
+            SqlParameter.object("usr1")
+        ),
         recordBuilder
     ))
         .thenReturn(List.of(record1, record2));
-    when(connector.count(new SqlQuery("""
-                                      SELECT count(*)
-                                      FROM table
-                                      WHERE col3 IN (?)
+    when(connector.count(new SqlQuery(
+        """
+        SELECT count(*)
+        FROM table
+        WHERE col3 IN (?)
+          AND usr = ?
 
-                                      """, SqlParameter.object("val1"))))
+        """,
+        SqlParameter.object("val1"),
+        SqlParameter.object("usr1")
+    )))
         .thenReturn(12L);
 
     EndpointParameter parameter = new EndpointParameter(ParameterType.QUERY, "param", new ArrayType(SimpleType.STRING), true);
-    app.get("/test", ctx -> endpoint.execute(ctx, "testListIn", Type.LIST, List.of(parameter), recordBuilder));
+    app.get("/auth/test", ctx -> endpoint.execute(ctx, "testListIn", Type.LIST, List.of(parameter), recordBuilder));
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
-      Response response = client.get("/test?param=val1");
+      Response response = client.get("/auth/test?param=val1", auth("usr1"));
       assertResponse(response, 200,
                      """
                      {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c"}]}\
