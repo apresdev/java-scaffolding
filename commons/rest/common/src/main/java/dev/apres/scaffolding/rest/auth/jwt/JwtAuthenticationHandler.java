@@ -6,11 +6,15 @@ import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import com.auth0.jwt.interfaces.DecodedJWT;
 import com.google.common.base.Ascii;
 import com.google.common.base.Splitter;
 import com.google.common.net.HttpHeaders;
 
 import dev.apres.scaffolding.config.ConfigChangedEvent;
+import dev.apres.scaffolding.context.AuthContext;
+import dev.apres.scaffolding.context.AuthContext.Token;
+import dev.apres.scaffolding.context.AuthContext.User;
 import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.message.UserMessage;
@@ -31,6 +35,7 @@ import dev.apres.scaffolding.util.Check;
   private static final Splitter SCHEME_TOKEN = Splitter.on(' ').limit(2);
   private static final String BEARER = "bearer";
 
+  private JwtAuthConfig config;
   private JwtVerifier jwtVerifier;
 
   @Inject
@@ -49,13 +54,13 @@ import dev.apres.scaffolding.util.Check;
 
   @Override
   public void onEvent(@Nonnull ConfigChangedEvent event) {
-    jwtVerifier(event.newConfig());
+    config(event.newConfig());
   }
 
   @Inject
   /* default */ void configure(JwtAuthConfig config) {
     config.register(this);
-    jwtVerifier(config);
+    config(config);
   }
 
   private void authenticate(String header) {
@@ -66,16 +71,23 @@ import dev.apres.scaffolding.util.Check;
     Check.that(BEARER.equals(Ascii.toLowerCase(scheme)))
         .otherwiseThrow(() -> unauthorized(INVALID_SCHEME, SimpleMessage.of("Invalid scheme in authorization header: '{}'", scheme)));
     String token = schemeAndToken.get(1);
-    jwtVerifier.verify(token);
+    DecodedJWT jwt = jwtVerifier.verify(token);
 
-    // todo add token/user/tenant to context
+    String user = jwt.getClaim(config.userClaim()).asString();
+    String tenantClaim = config.tenantClaim();
+    String tenant = null;
+    if (tenantClaim != null) {
+      tenant = jwt.getClaim(tenantClaim).asString();
+    }
+    AuthContext.get().authenticated(new Token(scheme, token), new User(user, tenant));
   }
 
   private RestException unauthorized(String code, Message message) {
     return new RestException(RestStatus.UNAUTHORIZED, UserMessage.of(code, message, RestStatus.UNAUTHORIZED.name()));
   }
 
-  private void jwtVerifier(JwtAuthConfig config) {
+  private void config(JwtAuthConfig config) {
+    this.config = config;
     this.jwtVerifier = new JwtVerifier(config);
   }
 

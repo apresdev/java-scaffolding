@@ -8,8 +8,10 @@ import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
+import org.slf4j.MDC;
 
 import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.context.Context;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.logging.LogConfig;
@@ -17,6 +19,7 @@ import dev.apres.scaffolding.logging.LogConfigurator;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.test.TestUtilities;
+import dev.apres.scaffolding.version.Version;
 
 class BootstrapTest extends BaseTest implements TestUtilities {
 
@@ -52,6 +55,8 @@ class BootstrapTest extends BaseTest implements TestUtilities {
     when(component.shutdown()).thenReturn(shutdown);
     when(component.initializables()).thenReturn(Set.of(initializable));
     when(initializable.order()).thenReturn(0);
+    when(component.version()).thenReturn(new Version("1.2.3", "45", "now", "rev"));
+    when(appConfig.identifier()).thenReturn("instance1");
   }
 
   @Test
@@ -67,6 +72,11 @@ class BootstrapTest extends BaseTest implements TestUtilities {
   void testRun() throws Exception {
     Bootstrap.run(() -> component, c -> 1);
     verify(shutdown).shutdown(1);
+
+    Truth.assertThat((String) Context.get().get("version")).isEqualTo("1.2.3#45@now, revision: rev");
+    Truth.assertThat((String) Context.get().get("instance")).isEqualTo("instance1");
+    Truth.assertThat(MDC.get("version")).isEqualTo("1.2.3#45@now, revision: rev");
+    Truth.assertThat(MDC.get("instance")).isEqualTo("instance1");
   }
 
   @Test

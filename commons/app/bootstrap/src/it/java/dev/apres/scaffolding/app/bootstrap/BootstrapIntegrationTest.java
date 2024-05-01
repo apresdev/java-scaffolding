@@ -22,6 +22,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import dev.apres.scaffolding.app.bootstrap.BootstrapModule.DefaultVersionModule;
 import dev.apres.scaffolding.app.bootstrap.BootstrapModule.NoConfigModule;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.log.Logs;
@@ -140,7 +141,7 @@ class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphis
     return Loop.map(logs, LoggingEvent::message);
   }
 
-  @Module(includes = { BootstrapModule.class, NoConfigModule.class, Log4j2Module.class })
+  @Module(includes = { BootstrapModule.class, NoConfigModule.class, Log4j2Module.class, DefaultVersionModule.class })
   interface TestModule {
 
     @Binds

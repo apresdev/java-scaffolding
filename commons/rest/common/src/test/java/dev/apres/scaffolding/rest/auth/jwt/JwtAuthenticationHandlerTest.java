@@ -2,6 +2,8 @@ package dev.apres.scaffolding.rest.auth.jwt;
 
 import java.util.List;
 
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.algorithms.Algorithm;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
 
 import dev.apres.scaffolding.config.ConfigChangedEvent;
+import dev.apres.scaffolding.context.AuthContext;
 import dev.apres.scaffolding.http.HttpHeaders.HttpHeadersBuilder;
 import dev.apres.scaffolding.rest.RestException;
 import dev.apres.scaffolding.rest.RestStatus;
@@ -26,6 +29,8 @@ class JwtAuthenticationHandlerTest extends BaseTest {
   void beforeEach() throws Exception {
     handler = new JwtAuthenticationHandler();
     config = _JwtAuthConfig.builder()
+        .userClaim("user")
+        .tenantClaim("tenant")
         .addJwt(_JwtConfig.builder()
                     .issuer("http://test1.com")
                     .build())
@@ -36,6 +41,10 @@ class JwtAuthenticationHandlerTest extends BaseTest {
         .build();
 
     verifier = constructionMock(JwtVerifier.class, (mock, context) -> {
+      when(mock.verify(anyString())).thenReturn(JWT.decode(JWT.create()
+                                                               .withClaim("user", "user1")
+                                                               .withClaim("tenant", "tenant1")
+                                                               .sign(Algorithm.HMAC256("secret"))));
       Truth.assertThat(context.arguments().get(0)).isEqualTo(config);
     });
     handler.configure(config);
@@ -50,6 +59,10 @@ class JwtAuthenticationHandlerTest extends BaseTest {
                                           .httpHeaders())
                              .build());
     verify(verifier.constructed().get(0)).verify("token");
+    Truth.assertThat(AuthContext.get().user()).hasValue("user1");
+    Truth.assertThat(AuthContext.get().tenant()).hasValue("tenant1");
+    Truth.assertThat(AuthContext.get().scheme()).hasValue("Bearer");
+    Truth.assertThat(AuthContext.get().token()).hasValue("token");
   }
 
   @Test
@@ -115,12 +128,24 @@ class JwtAuthenticationHandlerTest extends BaseTest {
   @Test
   void testOnConfigChange() throws Exception {
     config = _JwtAuthConfig.builder()
+        .userClaim("user")
         .addJwt(_JwtConfig.builder()
                     .issuer("http://test1.com")
                     .build())
         .build();
     handler.onEvent(new ConfigChangedEvent(config, List.of("jwts")));
     Truth.assertThat(verifier.constructed()).hasSize(2);
+
+    handler.authenticate(_RestRequest.builder()
+                             .path("/test")
+                             .headers(new HttpHeadersBuilder()
+                                          .put("authorization", "Bearer token")
+                                          .httpHeaders())
+                             .build());
+    Truth.assertThat(AuthContext.get().user()).hasValue("user1");
+    Truth.assertThat(AuthContext.get().tenant()).isEmpty();
+    Truth.assertThat(AuthContext.get().scheme()).hasValue("Bearer");
+    Truth.assertThat(AuthContext.get().token()).hasValue("token");
   }
 
 }

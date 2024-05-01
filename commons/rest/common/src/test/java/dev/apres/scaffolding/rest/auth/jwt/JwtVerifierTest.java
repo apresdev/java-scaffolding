@@ -62,12 +62,13 @@ class JwtVerifierTest extends BaseTest {
 
   @BeforeEach
   void beforeEach() throws Exception {
-    Iterator<JwkProvider> it = List.of(jwkProvider1, jwkProvider2, jwkProvider3, jwkProvider4).iterator();
+    Iterator<JwkProvider> it = List.of(jwkProvider1, jwkProvider2, jwkProvider3, jwkProvider4, jwkProvider1).iterator();
     constructionMock(JwkProviderBuilder.class, (mock, context) -> {
       when(mock.cached(anyLong(), any(Duration.class))).thenReturn(mock);
       when(mock.build()).thenReturn(it.next());
     });
     verifier = new JwtVerifier(_JwtAuthConfig.builder()
+                                   .userClaim("user")
                                    .addJwt(_JwtConfig.builder()
                                                .issuer("http://test1.com")
                                                .build())
@@ -110,34 +111,41 @@ class JwtVerifierTest extends BaseTest {
     Assertions.assertDoesNotThrow(() -> verifier.verify(JWT.create()
                                                             .withIssuer("http://test1.com")
                                                             .withKeyId("key1")
+                                                            .withClaim("user", "user1")
                                                             .sign(alg)));
   }
 
   @Test
   void testVerifyWithAudience() throws Exception {
-    Assertions.assertDoesNotThrow(() -> verifier.verify(JWT.create()
-                                                            .withIssuer("http://test2.com")
-                                                            .withAudience("http://company.com")
-                                                            .withKeyId("key1")
-                                                            .sign(rsa256)));
+    Truth.assertThat(verifier.verify(JWT.create()
+                                         .withIssuer("http://test2.com")
+                                         .withAudience("http://company.com")
+                                         .withKeyId("key1")
+                                         .withClaim("user", "user1")
+                                         .sign(rsa256)))
+        .isNotNull();
   }
 
   @Test
   void testVerifyWithClaims() throws Exception {
-    Assertions.assertDoesNotThrow(() -> verifier.verify(JWT.create()
-                                                            .withIssuer("http://test4.com")
-                                                            .withClaim("claim1", "v1")
-                                                            .withClaim("claim2", "v2")
-                                                            .withKeyId("key1")
-                                                            .sign(rsa256)));
+    Truth.assertThat(verifier.verify(JWT.create()
+                                         .withIssuer("http://test4.com")
+                                         .withClaim("claim1", "v1")
+                                         .withClaim("claim2", "v2")
+                                         .withKeyId("key1")
+                                         .withClaim("user", "user1")
+                                         .sign(rsa256)))
+        .isNotNull();
   }
 
   @Test
   void testVerifyHmac() throws Exception {
-    Assertions.assertDoesNotThrow(() -> verifier.verify(JWT.create()
-                                                            .withIssuer("http://test3.com")
-                                                            .withKeyId("key1")
-                                                            .sign(Algorithm.HMAC256("secret"))));
+    Truth.assertThat(verifier.verify(JWT.create()
+                                         .withIssuer("http://test3.com")
+                                         .withKeyId("key1")
+                                         .withClaim("user", "user1")
+                                         .sign(Algorithm.HMAC256("secret"))))
+        .isNotNull();
   }
 
   @Test
@@ -146,6 +154,7 @@ class JwtVerifierTest extends BaseTest {
     Assertions.assertThrows(UnsupportedBranchException.class, () -> verifier.verify(JWT.create()
                                                                                         .withIssuer("http://test1.com")
                                                                                         .withKeyId("key1")
+                                                                                        .withClaim("user", "user1")
                                                                                         .sign(Algorithm.HMAC256("secret"))));
   }
 
@@ -155,6 +164,7 @@ class JwtVerifierTest extends BaseTest {
     RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
                                                                                               .withIssuer("http://test1.com")
                                                                                               .withKeyId("key2")
+                                                                                              .withClaim("user", "user1")
                                                                                               .sign(rsa256)));
     Truth.assertThat(ex.status()).isEqualTo(RestStatus.UNAUTHORIZED);
     Truth.assertThat(ex.errors()).containsExactly(_RestError.builder()
@@ -169,6 +179,7 @@ class JwtVerifierTest extends BaseTest {
   @Test
   void testBadJwkUrl() throws Exception {
     Assertions.assertThrows(ConfigurationException.class, () -> new JwtVerifier(_JwtAuthConfig.builder()
+                                                                                    .userClaim("user")
                                                                                     .addJwt(_JwtConfig.builder()
                                                                                                 .issuer("bad url")
                                                                                                 .build())
@@ -180,6 +191,7 @@ class JwtVerifierTest extends BaseTest {
     RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
                                                                                               .withIssuer("http://test1.com")
                                                                                               .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
                                                                                               .withExpiresAt(Instant.now().minusSeconds(10))
                                                                                               .sign(rsa256)));
     assertJwtError(ex);
@@ -195,6 +207,7 @@ class JwtVerifierTest extends BaseTest {
                                                                                               .withIssuer("http://test2.com")
                                                                                               .withAudience("http://bad.com")
                                                                                               .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
                                                                                               .sign(rsa256)));
     assertJwtError(ex);
     Truth.assertThat(ex)
@@ -207,6 +220,7 @@ class JwtVerifierTest extends BaseTest {
     RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
                                                                                               .withIssuer("http://test1.com")
                                                                                               .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
                                                                                               .sign(Algorithm.HMAC256("secret"))));
     assertJwtError(ex);
     Truth.assertThat(ex)
@@ -219,6 +233,7 @@ class JwtVerifierTest extends BaseTest {
     RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
                                                                                               .withIssuer("http://test1.com")
                                                                                               .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
                                                                                               .sign((Algorithm) rsa(Algorithm::RSA256).get()[2])));
     assertJwtError(ex);
     Truth.assertThat(ex)
@@ -227,10 +242,23 @@ class JwtVerifierTest extends BaseTest {
   }
 
   @Test
+  void testVerifyWithMissingUserClaim() throws Exception {
+    RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
+                                                                                              .withIssuer("http://test1.com")
+                                                                                              .withKeyId("key1")
+                                                                                              .sign(rsa256)));
+    assertJwtError(ex);
+    Truth.assertThat(ex)
+        .hasCauseThat()
+        .isInstanceOf(MissingClaimException.class);
+  }
+
+  @Test
   void testVerifyWithMissingClaim() throws Exception {
     RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
                                                                                               .withIssuer("http://test4.com")
                                                                                               .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
                                                                                               .withClaim("claim1", "v1")
                                                                                               .sign(rsa256)));
     assertJwtError(ex);
@@ -246,6 +274,44 @@ class JwtVerifierTest extends BaseTest {
     Truth.assertThat(ex)
         .hasCauseThat()
         .isInstanceOf(JWTDecodeException.class);
+  }
+
+  @Test
+  void testWithTenantClaim() throws Exception {
+    verifier = new JwtVerifier(_JwtAuthConfig.builder()
+                                   .userClaim("user")
+                                   .tenantClaim("tenant")
+                                   .addJwt(_JwtConfig.builder()
+                                               .issuer("http://test1.com")
+                                               .build())
+                                   .build());
+    Truth.assertThat(verifier.verify(JWT.create()
+                                         .withIssuer("http://test1.com")
+                                         .withKeyId("key1")
+                                         .withClaim("user", "user1")
+                                         .withClaim("tenant", "tenant1")
+                                         .sign(rsa256)))
+        .isNotNull();
+  }
+
+  @Test
+  void testWithMissingTenantClaim() throws Exception {
+    verifier = new JwtVerifier(_JwtAuthConfig.builder()
+                                   .userClaim("user")
+                                   .tenantClaim("tenant")
+                                   .addJwt(_JwtConfig.builder()
+                                               .issuer("http://test1.com")
+                                               .build())
+                                   .build());
+    RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
+                                                                                              .withIssuer("http://test1.com")
+                                                                                              .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
+                                                                                              .sign(rsa256)));
+    assertJwtError(ex);
+    Truth.assertThat(ex)
+        .hasCauseThat()
+        .isInstanceOf(MissingClaimException.class);
   }
 
   private void assertJwtError(RestException ex) {

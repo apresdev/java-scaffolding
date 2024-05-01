@@ -37,19 +37,22 @@ import dev.apres.scaffolding.unit.UnitQuantity;
   private static final String JWT_ERROR = "jwt-02";
 
   private final Registry<String, JwkWrapper> jwkProviders = new ConcurrentRegistry<>("JWK providers");
+  private final JwtAuthConfig authConfig;
 
-  /* default */ JwtVerifier(JwtAuthConfig config) {
+  /* default */ JwtVerifier(JwtAuthConfig authConfig) {
     super();
-    for (JwtConfig jwt : config.jwts()) {
+    this.authConfig = authConfig;
+    for (JwtConfig jwt : authConfig.jwts()) {
       jwkProviders.register(jwt.issuer(), new JwkWrapper(jwt, jwkProvider(jwt)));
     }
   }
 
-  /* default */ void verify(String token) {
+  /* default */ DecodedJWT verify(String token) {
     try {
       DecodedJWT jwt = JWT.decode(token);
       JWTVerifier jwtVerifier = jwtVerifier(jwt);
       jwtVerifier.verify(jwt);
+      return jwt;
     } catch (JWTVerificationException e) {
       throw new RestException(RestStatus.UNAUTHORIZED, UserMessage.of(JWT_ERROR, "Invalid JWT token"), e);
     }
@@ -92,6 +95,11 @@ import dev.apres.scaffolding.unit.UnitQuantity;
     }
     for (String claim : config.claims()) {
       verification = verification.withClaimPresence(claim);
+    }
+    verification.withClaimPresence(authConfig.userClaim());
+    String tenantClaim = authConfig.tenantClaim();
+    if (tenantClaim != null) {
+      verification.withClaimPresence(tenantClaim);
     }
     return verification.build();
   }
