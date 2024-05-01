@@ -126,7 +126,7 @@ public record SqlQuery(@Nonnull String sql, @Nonnull List<SqlParameter<?>> param
      * Creates a new SQL parameter for a value of unknown type, letting the driver figure it out.
      */
     @Nonnull
-    public static SqlParameter<Object> object(@Nullable Object value) {
+    public static SqlParameter<?> object(@Nullable Object value) {
       if (value instanceof TemporalAccessor temporalAccessor) {
         return timestamp(temporalAccessor);
       }
