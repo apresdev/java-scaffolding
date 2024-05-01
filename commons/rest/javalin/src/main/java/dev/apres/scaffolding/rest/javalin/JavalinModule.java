@@ -13,6 +13,7 @@ import io.javalin.router.Endpoint;
 import dev.apres.scaffolding.rest.RestModule;
 import dev.apres.scaffolding.rest.RestServer;
 import dev.apres.scaffolding.rest.javalin.admin.AdminModule;
+import dev.apres.scaffolding.rest.javalin.auth.JavalinAuthModule;
 import dev.apres.scaffolding.rest.javalin.error.JavalinExceptionModule;
 import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModule;
 import dev.apres.scaffolding.rest.javalin.serde.JavalinSerdeModule;
@@ -23,7 +24,8 @@ import dev.apres.scaffolding.rest.javalin.serde.JavalinSerdeModule;
         AdminModule.class,
         JavalinSerdeModule.class,
         JavalinExceptionModule.class,
-        JavalinObservabilityModule.class
+        JavalinObservabilityModule.class,
+        JavalinAuthModule.class
     }
 )
 public interface JavalinModule {

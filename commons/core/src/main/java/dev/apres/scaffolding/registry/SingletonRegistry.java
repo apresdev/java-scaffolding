@@ -1,5 +1,8 @@
 package dev.apres.scaffolding.registry;
 
+import java.util.function.Supplier;
+import javax.annotation.Nonnull;
+
 /**
  * Wrapper to register a single instance of an object and access it.
  *
@@ -14,7 +17,7 @@ public interface SingletonRegistry<V> {
    *
    * @param value the value to register
    */
-  void register(V value);
+  void register(@Nonnull V value);
 
   /**
    * Provides the value for the singleton.
@@ -23,6 +26,16 @@ public interface SingletonRegistry<V> {
    *
    * @return the singleton
    */
+  @Nonnull
   V get();
+
+  /**
+   * Provides the value for the singleton, or returns a provided default value.
+   *
+   * @param defaultValue the default value to return if none is registered
+   * @return the singleton
+   */
+  @Nonnull
+  V getOrDefault(@Nonnull Supplier<? extends V> defaultValue);
 
 }

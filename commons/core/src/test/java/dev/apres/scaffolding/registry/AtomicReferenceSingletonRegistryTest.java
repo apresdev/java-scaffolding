@@ -26,9 +26,21 @@ class AtomicReferenceSingletonRegistryTest extends BaseTest {
   }
 
   @Test
+  void testGetOrDefaultNotRegistered() throws Exception {
+    Truth.assertThat(registry.getOrDefault(() -> "default")).isEqualTo("default");
+    Assertions.assertThrows(InvalidArgumentException.class, () -> registry.get());
+  }
+
+  @Test
   void testRegisterAndGet() throws Exception {
     registry.register("singleton");
     Truth.assertThat(registry.get()).isEqualTo("singleton");
+  }
+
+  @Test
+  void testRegisterAndGetOrDefault() throws Exception {
+    registry.register("singleton");
+    Truth.assertThat(registry.getOrDefault(() -> "default")).isEqualTo("singleton");
   }
 
   @Test

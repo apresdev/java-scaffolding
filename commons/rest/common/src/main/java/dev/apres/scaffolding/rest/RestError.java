@@ -1,4 +1,4 @@
-package dev.apres.scaffolding.rest.javalin.error;
+package dev.apres.scaffolding.rest;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 import dev.apres.scaffolding.model.annotation.Model;
 
 @Model
-public interface ApiError {
+public interface RestError {
 
   @Nonnull
   String message();

@@ -13,8 +13,8 @@ import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.monitoring.MetricExporter;
 import dev.apres.scaffolding.registry.ConcurrentRegistry;
 import dev.apres.scaffolding.registry.Registry;
-import dev.apres.scaffolding.rest.javalin.RestException;
-import dev.apres.scaffolding.rest.javalin.error._ApiError;
+import dev.apres.scaffolding.rest._RestError;
+import dev.apres.scaffolding.rest.javalin.JavalinRestException;
 
 @Singleton
 /* default */ class MetricsEndpoint {
@@ -36,10 +36,10 @@ import dev.apres.scaffolding.rest.javalin.error._ApiError;
       context.contentType(metricExporter.contentType());
       context.result(metricExporter.metrics());
     } catch (InvalidArgumentException e) {
-      throw new RestException(
+      throw new JavalinRestException(
           HttpStatus.BAD_REQUEST,
           SimpleMessage.of("Metric exporter '{}' is not registered", exporter),
-          _ApiError.builder()
+          _RestError.builder()
               .message(MISSING_METRICS_EXPORTER)
               .description(Messages.format("'{}' is not a valid metric exporter", exporter))
               .build(),

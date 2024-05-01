@@ -141,6 +141,10 @@
       <artifactId>serde.jackson.yaml</artifactId>
       <type>test-jar</type>
     </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-params</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>org.slf4j</groupId>

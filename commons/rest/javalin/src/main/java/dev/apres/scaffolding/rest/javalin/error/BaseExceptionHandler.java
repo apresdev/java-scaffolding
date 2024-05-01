@@ -14,8 +14,10 @@ import dev.apres.scaffolding.exception.ParameterizedException;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.UserMessage;
-import dev.apres.scaffolding.rest.javalin.ApiResponse.ApiStatus;
-import dev.apres.scaffolding.rest.javalin._ApiResponse;
+import dev.apres.scaffolding.rest.RestError;
+import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
+import dev.apres.scaffolding.rest._RestError;
+import dev.apres.scaffolding.rest._RestResponse;
 import dev.apres.scaffolding.tracing.TracingManager;
 
 /* default */ abstract class BaseExceptionHandler<E extends Exception> extends LogAwareSingleton implements ExceptionHandler<E> {
@@ -36,18 +38,18 @@ import dev.apres.scaffolding.tracing.TracingManager;
     }
     log().error("Error executing endpoint: {}", ctx.path(), exception);
     ctx.status(status(exception))
-        .json(_ApiResponse.builder()
+        .json(_RestResponse.builder()
                   .status(ApiStatus.failure)
                   .data(errors(exception))
                   .build());
     ctx.attribute(EX_HANDLED, true);
   }
 
-  protected List<ApiError> errors(E exception) {
+  protected List<RestError> errors(E exception) {
     return List.of(error(exception));
   }
 
-  protected ApiError error(Exception exception) {
+  protected RestError error(Exception exception) {
     String code = DEFAULT_CODE;
     String error;
     if (exception instanceof ParameterizedException parameterizedException) {
@@ -59,7 +61,7 @@ import dev.apres.scaffolding.tracing.TracingManager;
     } else {
       error = exception.getMessage();
     }
-    return _ApiError.builder()
+    return _RestError.builder()
         .message(code)
         .description(error)
         .build();

@@ -59,6 +59,8 @@
     <jetty.jakarta.servlet.version>5.0.2</jetty.jakarta.servlet.version>
     <swagger.version>2.2.21</swagger.version>
     <swagger.parser.version>2.1.22</swagger.parser.version>
+    <jwt.version>4.4.0</jwt.version>
+    <jwks.version>0.22.1</jwks.version>
 
     <picocli.version>4.7.5</picocli.version>
 
@@ -374,6 +376,16 @@
         <groupId>io.swagger.parser.v3</groupId>
         <artifactId>swagger-parser-v3</artifactId>
         <version>${swagger.parser.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.auth0</groupId>
+        <artifactId>java-jwt</artifactId>
+        <version>${jwt.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.auth0</groupId>
+        <artifactId>jwks-rsa</artifactId>
+        <version>${jwks.version}</version>
       </dependency>
 
       <dependency>

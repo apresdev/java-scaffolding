@@ -36,13 +36,23 @@ jobs:
       - name: Set current date as build variable
         run: echo "NOW=$(date +'%Y-%m-%dT%H:%M:%S')" >> $GITHUB_ENV
 
+      - name: Set build options
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "push" &&  ( "$GITHUB_REF" == "refs/heads/main" ) ]]; then
+            echo "CMD=deploy" >> $GITHUB_ENV
+            echo "MVN_OPTS=-Dast.analysis.skip -Dast.test.skip" >> $GITHUB_ENV
+          else
+            echo "CMD=install" >> $GITHUB_ENV
+          fi
+
       - name: Run Maven build
-        run: ./mvnw -B clean deploy
+        run: ./mvnw -B clean ${CMD}
           -Plow-concurrency
           -Pgithub-packages
           -Dast.build.number=${GITHUB_RUN_NUMBER}
           -Dast.build.time=${NOW}
           -Dast.build.revision=${GITHUB_SHA}
+          ${MVN_OPTS}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

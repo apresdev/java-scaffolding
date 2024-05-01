@@ -1,11 +1,14 @@
 package dev.apres.scaffolding.test;
 
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 
 import org.junit.jupiter.api.AfterEach;
 import org.opentest4j.AssertionFailedError;
 
+import dev.apres.scaffolding.context.Context;
 import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.registry.SingletonRegistry;
 
 public interface TestHelper extends TestReflection {
 
@@ -16,6 +19,7 @@ public interface TestHelper extends TestReflection {
   @AfterEach
   default void afterEachTestHelper() throws Exception {
     clearSingletonRegistry();
+    clearContext();
   }
 
   default <T> Class<? extends T> inferTestedClass() {
@@ -36,6 +40,13 @@ public interface TestHelper extends TestReflection {
   static void clearSingletonRegistry() throws Exception {
     Map<?, ?> map = Reflections.getField(LogAwareSingleton.class, Map.class);
     map.clear();
+  }
+
+  static void clearContext() throws Exception {
+    SingletonRegistry<?> registry = Reflections.getField(Context.class, SingletonRegistry.class);
+    AtomicReference<?> value = Reflections.getField(registry, AtomicReference.class);
+    value.set(null);
+    Context.reset();
   }
 
 }

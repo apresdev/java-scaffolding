@@ -10,7 +10,8 @@ import io.javalin.http.HttpStatus;
 
 import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.SimpleMessage;
-import dev.apres.scaffolding.rest.javalin.RestException;
+import dev.apres.scaffolding.rest._RestError;
+import dev.apres.scaffolding.rest.javalin.JavalinRestException;
 
 @Singleton
 /* default */ class NotFoundErrorHandler implements Handler {
@@ -26,7 +27,7 @@ import dev.apres.scaffolding.rest.javalin.RestException;
   public void handle(@Nonnull Context ctx) throws Exception {
     if (ctx.attribute(BaseExceptionHandler.EX_HANDLED) == null) {
       Message message = SimpleMessage.of("{} {} not found", ctx.method(), ctx.path());
-      throw new RestException(HttpStatus.NOT_FOUND, message, _ApiError.builder()
+      throw new JavalinRestException(HttpStatus.NOT_FOUND, message, _RestError.builder()
           .message(NOT_FOUND)
           .description(message.message())
           .build());

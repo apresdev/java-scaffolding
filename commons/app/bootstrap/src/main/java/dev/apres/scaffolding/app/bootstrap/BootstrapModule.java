@@ -11,6 +11,7 @@ import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.config.EmptyAppConfig;
 import dev.apres.scaffolding.config.manager.ConfigManager;
 import dev.apres.scaffolding.config.manager.ConfigModule;
+import dev.apres.scaffolding.config.manager.ConfigModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.TerminatorModule;
@@ -26,6 +27,7 @@ import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule;
 import dev.apres.scaffolding.tracing.otel.OtelModule.OtelDefaultModule;
+import dev.apres.scaffolding.version.Version;
 
 /**
  * Dagger module with the minimal dependencies required to bootstrap an application with {@link Bootstrap}.
@@ -74,13 +76,28 @@ public interface BootstrapModule {
   }
 
   /**
+   * Default module providing the version of the application, using the {@link Version} annotated with {@link Config}.
+   */
+  @Module
+  interface DefaultVersionModule {
+
+    @Provides
+    @Singleton
+    static Version provideConfigVersion(@Config Version version) {
+      return version;
+    }
+
+  }
+
+  /**
    * Default module to include using Log4j2 for logging, prometheus for metrics and Open Telemetry for tracing.
    */
   @Module(
       includes = {
           Log4j2Module.class,
           PrometheusServerModule.class,
-          OtelDefaultModule.class
+          OtelDefaultModule.class,
+          DefaultVersionModule.class
       }
   )
   interface DefaultObservabilityModule {}
@@ -94,7 +111,8 @@ public interface BootstrapModule {
           PrometheusModule.class,
           OtelDefaultModule.class,
           JavalinModule.class,
-          JavalinMetricsEndpointModule.class
+          JavalinMetricsEndpointModule.class,
+          DefaultVersionModule.class
       }
   )
   interface DefaultRestAppModule {}

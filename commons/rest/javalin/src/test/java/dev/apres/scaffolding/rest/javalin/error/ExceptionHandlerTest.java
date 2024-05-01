@@ -16,11 +16,13 @@ import org.junit.jupiter.params.provider.MethodSource;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.message.UserMessage;
-import dev.apres.scaffolding.rest.javalin.ApiResponse;
-import dev.apres.scaffolding.rest.javalin.ApiResponse.ApiStatus;
-import dev.apres.scaffolding.rest.javalin.RestException;
+import dev.apres.scaffolding.rest.RestError;
+import dev.apres.scaffolding.rest.RestResponse;
+import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
+import dev.apres.scaffolding.rest._RestError;
+import dev.apres.scaffolding.rest._RestResponse;
+import dev.apres.scaffolding.rest.javalin.JavalinRestException;
 import dev.apres.scaffolding.rest.javalin.TestRest;
-import dev.apres.scaffolding.rest.javalin._ApiResponse;
 import dev.apres.scaffolding.serde.MyRecord;
 import dev.apres.scaffolding.type.TypeWrapper;
 
@@ -47,7 +49,7 @@ class ExceptionHandlerTest extends TestRest {
             }),
         new EndpointBuilder(HandlerType.GET, "/rest-ex")
             .handler(ctx -> {
-              throw new RestException(HttpStatus.NOT_FOUND, SimpleMessage.of("error"), _ApiError.builder()
+              throw new JavalinRestException(HttpStatus.NOT_FOUND, SimpleMessage.of("error"), _RestError.builder()
                   .message("entity_not_found")
                   .description("Entity with ID x not found")
                   .path("/entities/x")
@@ -55,17 +57,17 @@ class ExceptionHandlerTest extends TestRest {
             }),
         new EndpointBuilder(HandlerType.GET, "/rest-user")
             .handler(ctx -> {
-              throw new RestException(UserMessage.of("server_error", "connection issue"), new RuntimeException("cause"));
+              throw new JavalinRestException(UserMessage.of("server_error", "connection issue"), new RuntimeException("cause"));
             }),
         new EndpointBuilder(HandlerType.GET, "/rest-errors")
             .handler(ctx -> {
-              throw new RestException(HttpStatus.BAD_REQUEST, SimpleMessage.of("errors"), List.of(
-                  _ApiError.builder()
+              throw new JavalinRestException(HttpStatus.BAD_REQUEST, SimpleMessage.of("errors"), List.of(
+                  _RestError.builder()
                       .message("bad_limit")
                       .description("Limit should be a positive number")
                       .path("limit")
                       .build(),
-                  _ApiError.builder()
+                  _RestError.builder()
                       .message("bad_offset")
                       .description("Offset should be a positive number")
                       .path("offset")
@@ -78,11 +80,11 @@ class ExceptionHandlerTest extends TestRest {
 
   @ParameterizedTest
   @MethodSource("testCases")
-  void testException(String path, HttpStatus status, List<ApiError> errors) throws Exception {
-    HttpResponse<MyRecord> response = request(path, deserializedBody(TypeWrapper.builder(ApiResponse.class)
-                                                                         .addParameter(TypeWrapper.of(List.class, ApiError.class))
+  void testException(String path, HttpStatus status, List<RestError> errors) throws Exception {
+    HttpResponse<MyRecord> response = request(path, deserializedBody(TypeWrapper.builder(RestResponse.class)
+                                                                         .addParameter(TypeWrapper.of(List.class, RestError.class))
                                                                          .build()));
-    assertResponse(response, status.getCode(), _ApiResponse.builder()
+    assertResponse(response, status.getCode(), _RestResponse.builder()
         .status(ApiStatus.failure)
         .data(errors)
         .build());
@@ -90,48 +92,48 @@ class ExceptionHandlerTest extends TestRest {
 
   private static Stream<Arguments> testCases() {
     return Stream.<Arguments>builder()
-        .add(Arguments.of("ex", HttpStatus.INTERNAL_SERVER_ERROR, List.of(_ApiError.builder()
+        .add(Arguments.of("ex", HttpStatus.INTERNAL_SERVER_ERROR, List.of(_RestError.builder()
                                                                               .message("rest_error")
                                                                               .description("ex")
                                                                               .build())))
-        .add(Arguments.of("runtime-ex", HttpStatus.INTERNAL_SERVER_ERROR, List.of(_ApiError.builder()
+        .add(Arguments.of("runtime-ex", HttpStatus.INTERNAL_SERVER_ERROR, List.of(_RestError.builder()
                                                                                       .message("rest_error")
                                                                                       .description("runtime-ex")
                                                                                       .build())))
-        .add(Arguments.of("invalid-arg", HttpStatus.BAD_REQUEST, List.of(_ApiError.builder()
+        .add(Arguments.of("invalid-arg", HttpStatus.BAD_REQUEST, List.of(_RestError.builder()
                                                                              .message("rest_error")
                                                                              .description("invalid-arg")
                                                                              .build())))
-        .add(Arguments.of("invalid-arg-user", HttpStatus.BAD_REQUEST, List.of(_ApiError.builder()
+        .add(Arguments.of("invalid-arg-user", HttpStatus.BAD_REQUEST, List.of(_RestError.builder()
                                                                                   .message("bad_param")
                                                                                   .description("x should be lower than 100")
                                                                                   .build())))
-        .add(Arguments.of("rest-ex", HttpStatus.NOT_FOUND, List.of(_ApiError.builder()
+        .add(Arguments.of("rest-ex", HttpStatus.NOT_FOUND, List.of(_RestError.builder()
                                                                        .message("entity_not_found")
                                                                        .description("Entity with ID x not found")
                                                                        .path("/entities/x")
                                                                        .build())))
-        .add(Arguments.of("rest-user", HttpStatus.INTERNAL_SERVER_ERROR, List.of(_ApiError.builder()
+        .add(Arguments.of("rest-user", HttpStatus.INTERNAL_SERVER_ERROR, List.of(_RestError.builder()
                                                                                      .message("server_error")
                                                                                      .description("connection issue")
                                                                                      .build())))
         .add(Arguments.of("rest-errors", HttpStatus.BAD_REQUEST, List.of(
-            _ApiError.builder()
+            _RestError.builder()
                 .message("bad_limit")
                 .description("Limit should be a positive number")
                 .path("limit")
                 .build(),
-            _ApiError.builder()
+            _RestError.builder()
                 .message("bad_offset")
                 .description("Offset should be a positive number")
                 .path("offset")
                 .build()
         )))
-        .add(Arguments.of("not-found", HttpStatus.NOT_FOUND, List.of(_ApiError.builder()
+        .add(Arguments.of("not-found", HttpStatus.NOT_FOUND, List.of(_RestError.builder()
                                                                          .message("not_found")
                                                                          .description("GET /not-found not found")
                                                                          .build())))
-        .add(Arguments.of("post", HttpStatus.NOT_FOUND, List.of(_ApiError.builder()
+        .add(Arguments.of("post", HttpStatus.NOT_FOUND, List.of(_RestError.builder()
                                                                     .message("not_found")
                                                                     .description("GET /post not found")
                                                                     .build())))

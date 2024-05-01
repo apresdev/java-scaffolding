@@ -12,6 +12,8 @@ import dev.apres.scaffolding.config.Config;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.model.annotation.Model.Property;
 import dev.apres.scaffolding.model.annotation.Model.PropertyType;
+import dev.apres.scaffolding.rest.auth.AuthConfig;
+import dev.apres.scaffolding.rest.auth._AuthConfig;
 import dev.apres.scaffolding.util.Loop;
 
 @Model
@@ -24,6 +26,11 @@ public interface RestConfig extends Config {
   @Nonnull
   default RestLogConfig log() {
     return _RestLogConfig.builder().build();
+  }
+
+  @Nonnull
+  default AuthConfig auth() {
+    return _AuthConfig.builder().build();
   }
 
   @Model

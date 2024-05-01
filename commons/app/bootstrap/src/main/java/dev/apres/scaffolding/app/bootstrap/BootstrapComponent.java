@@ -7,6 +7,7 @@ import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.logging.LogConfigurator;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.version.Version;
 
 /**
  * Base Dagger component to extend to bootstrap an application with {@link Bootstrap}.
@@ -24,5 +25,7 @@ public interface BootstrapComponent {
   Terminator terminator();
 
   Shutdown shutdown();
+
+  Version version();
 
 }

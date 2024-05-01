@@ -314,7 +314,23 @@ enum DistanceUnit implements Unit<DistanceUnit> {
 
 ## Context
 
-> **TODO** including debug data
+The [`Context`](src/main/java/dev/apres/scaffolding/context/Context.java) utility can be used to share static data within a thread.
+
+It should be used for things that can't easily be passed as method parameters, or injected, like the authentication context.
+
+The context can only contain simple data type that are immutable or can be copied into an immutable value.
+
+Example:
+```java
+ContextData context = Context.get();
+context.put("key", "value");
+...
+String value = context.get("key");
+```
+
+A default context can be configured, which will be used to initialize the context with `Context.configure(defaultContext)`.
+
+A context can also be restored (to propagate data from one thread to another) with `Context.restore(context)`.
 
 ## I/O Suppliers
 

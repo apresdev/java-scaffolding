@@ -7,7 +7,8 @@ import javax.inject.Singleton;
 
 import io.javalin.http.HttpStatus;
 
-import dev.apres.scaffolding.rest.javalin.RestException;
+import dev.apres.scaffolding.rest.RestError;
+import dev.apres.scaffolding.rest.RestException;
 
 @Singleton
 /* default */ class RestExceptionHandler extends BaseExceptionHandler<RestException> {
@@ -19,11 +20,11 @@ import dev.apres.scaffolding.rest.javalin.RestException;
 
   @Override
   protected HttpStatus status(@Nonnull RestException exception) {
-    return exception.status();
+    return HttpStatus.forStatus(exception.status().code());
   }
 
   @Override
-  protected List<ApiError> errors(RestException exception) {
+  protected List<RestError> errors(RestException exception) {
     return exception.errors();
   }
 

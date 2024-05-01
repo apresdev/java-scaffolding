@@ -1,6 +1,8 @@
 package dev.apres.scaffolding.registry;
 
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Supplier;
+import javax.annotation.Nonnull;
 
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.util.Check;
@@ -15,13 +17,13 @@ public class AtomicReferenceSingletonRegistry<V> implements SingletonRegistry<V>
   private final String name;
   private final AtomicReference<V> singleton = new AtomicReference<>();
 
-  public AtomicReferenceSingletonRegistry(String name) {
+  public AtomicReferenceSingletonRegistry(@Nonnull String name) {
     super();
     this.name = name;
   }
 
   @Override
-  public void register(V value) {
+  public void register(@Nonnull V value) {
     Check.that(singleton.compareAndSet(null, value))
         .otherwise(() -> SimpleMessage.of(
             "Singleton value for '{}' is already set to {}, can't update it to {}",
@@ -32,11 +34,19 @@ public class AtomicReferenceSingletonRegistry<V> implements SingletonRegistry<V>
   }
 
   @Override
+  @Nonnull
   public V get() {
     V value = singleton.get();
     Check.that(value != null)
         .otherwise(() -> SimpleMessage.of("Singleton value for '{}' is not set", name));
     return value;
+  }
+
+  @Override
+  @Nonnull
+  public V getOrDefault(@Nonnull Supplier<? extends V> defaultValue) {
+    V value = singleton.get();
+    return value == null ? defaultValue.get() : value;
   }
 
 }

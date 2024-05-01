@@ -9,6 +9,8 @@ import io.micrometer.core.instrument.Gauge;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
 import dev.apres.scaffolding.Defaults;
+import dev.apres.scaffolding.context.Context;
+import dev.apres.scaffolding.context.ContextData;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.log.Logs;
 import dev.apres.scaffolding.logging.LogConfig;
@@ -37,6 +39,14 @@ public final class Bootstrap {
     try {
       LogConfigurator logConfigurator = component.logConfigurator();
       logConfigurator.configure();
+
+      Runtime.getRuntime().addShutdownHook(new Thread(component.terminator(), "Terminator"));
+
+      ContextData context = Context.get();
+      context.set(Context.INSTANCE_KEY, component.appConfig().identifier()).addToMdc();
+      context.set(Context.VERSION_KEY, component.version().toString()).addToMdc();
+      Context.configure(context);
+
       updateLoggers(logConfigurator, component.appConfig().log());
 
       Version version = Version.loadFor(Bootstrap.class);
@@ -47,8 +57,6 @@ public final class Bootstrap {
           .tag("build", version.build())
           .tag("time", version.time())
           .register(component.monitoringManager().registry());
-
-      Runtime.getRuntime().addShutdownHook(new Thread(component.terminator(), "Terminator"));
 
       EnvironmentLogger.log(component.appConfig().identifier());
 

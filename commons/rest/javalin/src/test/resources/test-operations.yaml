@@ -20,3 +20,4 @@ operations:
     source: |
       FROM ${table}
       WHERE col3 IN (?{param})
+        AND usr = ?{ctx.auth.user}
