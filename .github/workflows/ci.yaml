@@ -60,7 +60,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Test Report
-        if: success() || failure()
+        if: github.event_name == 'pull_request'
         uses: scacap/action-surefire-report@v1
         with:
           report_paths: '**/*-reports/TEST-*.xml'
