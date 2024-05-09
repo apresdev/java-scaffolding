@@ -92,7 +92,7 @@ import dev.apres.scaffolding.serde.SerializationContext;
 
     @Override
     public ZonedDateTime deserialize(JsonParser parse, com.fasterxml.jackson.databind.DeserializationContext ctx) throws IOException {
-      return read(dates, ctx, parse.getText());
+      return read(dates, ctx, parse.readValueAs(String.class));
     }
 
   }

@@ -19,6 +19,7 @@
     <module>json</module>
     <module>yaml</module>
     <module>smile</module>
+    <module>xml</module>
   </modules>
 
   <dependencyManagement>
@@ -41,6 +42,11 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>serde.jackson.smile</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>serde.jackson.xml</artifactId>
         <version>${project.version}</version>
       </dependency>
 
