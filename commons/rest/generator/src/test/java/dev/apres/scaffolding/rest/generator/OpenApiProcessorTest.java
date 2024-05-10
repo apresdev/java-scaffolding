@@ -1,93 +1,50 @@
 package dev.apres.scaffolding.rest.generator;
 
+import java.io.File;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.stream.Stream;
+import javax.annotation.Nonnull;
 import javax.tools.JavaFileObject;
 import javax.tools.StandardLocation;
 
 import com.google.common.base.CaseFormat;
+import com.google.common.base.MoreObjects;
+import com.google.common.io.Resources;
+import com.google.testing.compile.JavaFileObjects;
 import org.immutables.processor.ProxyProcessor;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.db.generator.SqlRecordProcessor;
 import dev.apres.scaffolding.generator.annotproc.TestAnnotationProcessor;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.generator.ModelProcessor;
+import dev.apres.scaffolding.rest.generator.test.OpenApiTestProcessor;
 import dev.apres.scaffolding.test.BaseTest;
 
 class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
-  @Test
-  void testMissingOperation() throws Exception {
-    compile(
-        myApi("@OpenApi.Operation(\"missing\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Missing operation ID: missing");
-  }
+  /**
+   * The base path where all data operations test cases are defined within the test resources' directory.
+   */
+  private static final String BASE_TEST_PATH = "cases/open-api-processor";
 
-  @Test
-  void testMissingStatusResponse() throws Exception {
-    compile(
-        myApi("@OpenApi.Operation(value = \"listMyData\", response = \"ok\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Missing response status ok for listMyData");
-  }
+  /**
+   * The base path where all successful data operations test cases are defined within the test resources' directory.
+   */
+  private static final String SUCCESS_PATH = BASE_TEST_PATH + "/succeeded";
 
-  @Test
-  void testMissingContentTypeResponse() throws Exception {
-    compile(
-        myApi("@OpenApi.Operation(value = \"listMyData\", contentType = \"test/plain\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Missing response content-type test/plain for listMyData");
-  }
-
-  @Test
-  void testNoEnvelope() throws Exception {
-    compile(
-        myApi("@OpenApi.Operation(\"listNoEnvelope\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Missing 'data' payload in response for listNoEnvelope");
-  }
-
-  @Test
-  void testBadSchema() throws Exception {
-    compile(
-        myApi("@OpenApi.Operation(\"listBadSchema\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Unsupported JSON type 'string' for the 'data' payload of listBadSchema. Expecting 'object' or 'array'");
-  }
-
-  @Test
-  void testBadType() throws Exception {
-    compile(
-        myApi("@OpenApi.Operation(\"listBadType\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Unknown JSON type 'bad' for operation listBadType");
-  }
-
-  @Test
-  void testBadFormat() throws Exception {
-    compile(
-        myApi("@OpenApi.Operation(\"listBadFormat\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Unknown format 'bad' of type 'string' for operation listBadFormat");
-  }
-
-  @Test
-  void testMissingReportMetadata() throws Exception {
-    compile(
-        myApi("", "executeReport", "@OpenApi.Operation(\"report2\")"),
-        List.of(new OpenApiProcessor())
-    ).failsToCompile()
-        .withErrorContaining("Missing example response for report report2");
-  }
+  /**
+   * The base path where all failed data operations test cases are defined within the test resources' directory.
+   */
+  private static final String FAILED_PATH = BASE_TEST_PATH + "/failed";
 
   @Test
   void testOperationsAndReports() throws Exception {
@@ -103,7 +60,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
             @OpenApi.Operation("report1")
             """
         ),
-        List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor())
+        List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor(), new OpenApiTestProcessor())
     )
         .compilesWithoutError()
         .and()
@@ -223,7 +180,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
         myApi("""
               @OpenApi.Operation("listMyTypes")
               """),
-        List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor())
+        List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor(), new OpenApiTestProcessor())
     )
         .compilesWithoutError()
         .and()
@@ -467,11 +424,130 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
         );
   }
 
-  private JavaFileObject myApi(String operations) {
+  /**
+   * Tests all success modes.
+   *
+   * @param testCase the test case
+   */
+  @ParameterizedTest
+  @MethodSource("succeeded")
+  void testSuccess(@Nonnull final String testCase) throws IOException, URISyntaxException {
+
+    final var inputPath = Messages.format("{}/{}/input", SUCCESS_PATH, testCase);
+    final var expectedPath = Messages.format("{}/{}/expected", SUCCESS_PATH, testCase);
+    final var expectedSourcesPath = Messages.format("{}/sources", expectedPath, testCase);
+    final var expectedFilesPath = Messages.format("{}/files", expectedPath, testCase);
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Prepare the input code.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final List<JavaFileObject> inputSources;
+    try (var files = Files.list(Path.of(Resources.getResource(inputPath).getFile()))) {
+      inputSources = files
+          .map(Path::toFile)
+          .map(File::getName)
+          .map(fileName -> JavaFileObjects.forResource(
+                   Messages.format("{}/{}", inputPath, fileName)
+               )
+          )
+          .toList();
+    }
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Prepare the expectedSources output code.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final List<JavaFileObject> expectedSources;
+    try (var files = Files.list(Path.of(Resources.getResource(expectedSourcesPath).getFile()))) {
+      expectedSources = files
+          .map(Path::toFile)
+          .map(File::getName)
+          .map(fileName -> JavaFileObjects.forResource(
+                   Messages.format("{}/{}", expectedSourcesPath, fileName)
+               )
+          )
+          .toList();
+    }
+
+    final List<String> expectedFiles;
+
+    final var loader = MoreObjects.firstNonNull(Thread.currentThread().getContextClassLoader(), Thread.currentThread().getContextClassLoader());
+    final var filesUrl = loader.getResource(expectedFilesPath);
+
+    if (null != filesUrl) {
+      try (var files = Files.list(Path.of(filesUrl.toURI()))) {
+        expectedFiles = files
+            .map(Path::toFile)
+            .map(File::getName)
+            .toList();
+      }
+    } else {
+      expectedFiles = List.of();
+    }
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Compile the code and ensure the output code matches the expectedSources code.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var tester = compile(
+        inputSources,
+        List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor(), new OpenApiTestProcessor())
+    )
+        .compilesWithoutError();
+
+    expectedSources.forEach(
+        file -> tester.and().generatesSources(file)
+    );
+
+    expectedFiles.forEach(
+        fileName -> tester.and().generatesFileNamed(
+                StandardLocation.SOURCE_OUTPUT,
+                "dev.apres.scaffolding.rest.generator.test",
+                fileName
+            )
+            .withStringContents(
+                Defaults.DEFAULT_CHARSET,
+                resourceAsString(
+                    Messages.format("{}/{}", expectedFilesPath, fileName)
+                )
+            )
+    );
+  }
+
+  /**
+   * Tests all failure modes.
+   *
+   * @param testCase the test case
+   */
+  @ParameterizedTest
+  @MethodSource("failed")
+  void testFailed(@Nonnull final String testCase) throws IOException {
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Prepare the input code.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var input = JavaFileObjects.forResource(
+        Messages.format("{}/{}/Input.java", FAILED_PATH, testCase)
+    );
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Prepare the operations file.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var expectedError = resourceAsString(
+        Messages.format("{}/{}/expected-error.txt", FAILED_PATH, testCase)
+    );
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Compile the code and ensure the output fails to compile.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    compile(input, List.of(new OpenApiProcessor(), new OpenApiTestProcessor()))
+        .failsToCompile()
+        .withErrorContaining(expectedError.trim());
+  }
+
+  private JavaFileObject myApi(final String operations) {
     return myApi(operations, "", "");
   }
 
-  private JavaFileObject myApi(String operations, String reportEndpoint, String reports) {
+  private JavaFileObject myApi(final String operations, final String reportEndpoint, final String reports) {
     return javaFile("MyApi", Messages.format(
         """
         package dev.apres.scaffolding.rest.generator.test;
@@ -494,11 +570,11 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     ));
   }
 
-  private JavaFileObject myDataSchema(String operation) {
+  private JavaFileObject myDataSchema(final String operation) {
     return myDataSchema(CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation) + "Response", operation);
   }
 
-  private JavaFileObject myDataSchema(String name, String operation) {
+  private JavaFileObject myDataSchema(final String name, final String operation) {
     return javaFile(
         Messages.format("_MyApi_{}_Schema", name),
         Messages.format("""
@@ -532,7 +608,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     );
   }
 
-  private JavaFileObject myInnerSchema(int index) {
+  private JavaFileObject myInnerSchema(final int index) {
     return javaFile(
         Messages.format("_MyApi_GetDuplicateInner_Inner{}_Schema", index),
         Messages.format("""
@@ -560,7 +636,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     );
   }
 
-  private JavaFileObject myInnerNestedSchema(int index) {
+  private JavaFileObject myInnerNestedSchema(final int index) {
     return javaFile(
         Messages.format("_MyApi_GetDuplicateInner_Inner{}_Nested_Schema", index),
         Messages.format("""
@@ -591,11 +667,11 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     );
   }
 
-  private JavaFileObject myEndpoint(String operation) {
+  private JavaFileObject myEndpoint(final String operation) {
     return myEndpoint(operation, "LIST");
   }
 
-  private JavaFileObject myEndpoint(String operation, String type) {
+  private JavaFileObject myEndpoint(final String operation, final String type) {
     return javaFile(
         "_MyApi_Endpoint",
         Messages.format("""
@@ -635,7 +711,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     );
   }
 
-  private JavaFileObject myModule(String operation, String path) {
+  private JavaFileObject myModule(final String operation, final String path) {
     return javaFile(
         "_MyApi_Module",
         Messages.format("""
@@ -662,6 +738,52 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                         }
                         """, CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation), path, operation)
     );
+  }
+
+  static String resourceAsString(@Nonnull final String path) {
+    try {
+      return new String(
+          Resources.toByteArray(
+              Resources.getResource(
+                  path
+              )
+          ),
+          Defaults.DEFAULT_CHARSET
+      )
+          .replace("\r\n", "\n");
+    } catch (final IOException e) {
+      throw new RuntimeException(e);
+    }
+  }
+
+  /**
+   * Provides a stream of arguments enumerating all success modes to be tested.
+   *
+   * @return the stream of arguments enumerating all success modes to be tested.
+   */
+  @SuppressWarnings("resource")
+  static Stream<Arguments> succeeded() throws IOException {
+    return Files.list(
+            Path.of(Resources.getResource(SUCCESS_PATH).getFile())
+        )
+        .map(Path::toFile)
+        .map(File::getName)
+        .map(Arguments::of);
+  }
+
+  /**
+   * Provides a stream of arguments enumerating all failure modes to be tested.
+   *
+   * @return the stream of arguments enumerating all failure modes to be tested.
+   */
+  @SuppressWarnings("resource")
+  static Stream<Arguments> failed() throws IOException {
+    return Files.list(
+            Path.of(Resources.getResource(FAILED_PATH).getFile())
+        )
+        .map(Path::toFile)
+        .map(File::getName)
+        .map(Arguments::of);
   }
 
 }

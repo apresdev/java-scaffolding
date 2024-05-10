@@ -14,14 +14,14 @@ public abstract class BaseTableDbConnectorProvider<C extends TableDbConfig> impl
 
   @Nonnull
   @Override
-  public TableDbConnector provide(@Nonnull C config) {
-    final TableDbConnector connector = connector(config);
+  public TableDbConnector provide(@Nonnull final C config) {
+    final var connector = connector(config);
     connector.register(terminator);
     return connector;
   }
 
   @Inject
-    /* default */ void configure(@Nonnull Terminator terminator) {
+    /* default */ void configure(@Nonnull final Terminator terminator) {
     this.terminator = terminator;
   }
 

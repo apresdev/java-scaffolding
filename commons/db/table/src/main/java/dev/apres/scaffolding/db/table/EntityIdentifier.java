@@ -1,6 +1,5 @@
 package dev.apres.scaffolding.db.table;
 
-import java.util.List;
 import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
 
@@ -8,6 +7,7 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Splitter;
 import org.immutables.value.Value;
 
+import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
@@ -155,7 +155,7 @@ public interface EntityIdentifier {
   static EntityIdentifier parse(@Nonnull final String value) {
     Check.notNull(value, "value");
 
-    final List<String> parts = Splitter.on(ID_SEPARATOR).splitToList(value);
+    final var parts = Splitter.on(ID_SEPARATOR).splitToList(value);
 
     // Validate the parts count
     if (parts.size() != EXPECTED_PART_COUNT) {
@@ -178,10 +178,24 @@ public interface EntityIdentifier {
     return entityName.name() + ID_SEPARATOR;
   }
 
-  static <T> EntityIdentifier fromClass(@Nonnull final Class<T> clazz, @Nonnull final String identifier) {
+  static <T> EntityIdentifier of(@Nonnull final String entityName, @Nonnull final String identifier) {
+    return _EntityIdentifier.builder()
+        .entity(_EntityName.builder().name(entityName).build())
+        .identifier(identifier)
+        .build();
+  }
+
+  static <T> EntityIdentifier of(@Nonnull final Class<T> clazz, @Nonnull final String identifier) {
     return _EntityIdentifier.builder()
         .entity(EntityName.fromClass(clazz))
         .identifier(identifier)
+        .build();
+  }
+
+  static <D, T extends Identifiable<D>> EntityIdentifier of(@Nonnull final Class<T> clazz, @Nonnull final Identifiable<D> identifier) {
+    return _EntityIdentifier.builder()
+        .entity(EntityName.fromClass(clazz))
+        .identifier(identifier.id().toString())
         .build();
   }
 

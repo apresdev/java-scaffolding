@@ -1,0 +1,62 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Test API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/parents/{parentId}/widgets": {
+      "get": {
+        "operationId": "listWidgets",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WidgetIdParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Widget"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "WidgetIdParameter": {
+        "name": "parentId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ParentIdentifier"
+        }
+      }
+    },
+    "schemas": {
+      "ParentIdentifier": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "WidgetIdentifier": {
+        "type": "integer"
+      },
+      "Widget": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/WidgetIdentifier"
+          },
+          "part": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

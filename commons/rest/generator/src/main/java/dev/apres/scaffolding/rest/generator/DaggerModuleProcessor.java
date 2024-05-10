@@ -21,14 +21,14 @@ import dev.apres.scaffolding.generator.java.ProcessedType;
 import dev.apres.scaffolding.message.Messages;
 
 // generates a Dagger module binding the endpoint's path to its implementation
-/* default */ class DaggerModuleProcessor {
+public class DaggerModuleProcessor {
 
   private static final String NAME_PATTERN = "_{}_Module";
 
   private final ClassName name;
   private final TypeSpec.Builder generated;
 
-  /* default */ DaggerModuleProcessor(ProcessedType<OpenApi> processedType) {
+  /* default */ DaggerModuleProcessor(final ProcessedType<OpenApi> processedType) {
     super();
     name = JavaPoet.generatedClassFrom(ClassName.get(processedType.type()), NAME_PATTERN);
     generated = TypeSpec.interfaceBuilder(name)
@@ -39,7 +39,7 @@ import dev.apres.scaffolding.message.Messages;
         .addAnnotation(ClassName.get(Module.class));
   }
 
-  /* default */ void process(OpenApi.Operation operation, String path, ClassName endpoint, HandlerType method) {
+  public void process(final OpenApi.Operation operation, final String path, final ClassName endpoint, final HandlerType method) {
     generated.addMethod(MethodSpec.methodBuilder(Messages.format(
             "provide{}Endpoint",
             CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation.value())
@@ -60,7 +60,7 @@ import dev.apres.scaffolding.message.Messages;
                             .build());
   }
 
-  /* default */ void addReportEndpoint(String path, ClassName endpoint, String pathParameter) {
+  /* default */ void addReportEndpoint(final String path, final ClassName endpoint, final String pathParameter) {
     generated.addMethod(MethodSpec.methodBuilder("provideReportEndpoint")
                             .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
                             .addAnnotation(ClassName.get(Provides.class))

@@ -29,7 +29,7 @@ class BaseTableDbConnectorProviderTest implements TestMockito {
     provider.configure(terminator);
 
     // Invoke the provide method.
-    final TableDbConnector output = provider.provide(config);
+    final var output = provider.provide(config);
 
     // Verify that the value provided came from the abstract method.
     Truth.assertThat(output).isSameInstanceAs(connector);
@@ -46,7 +46,7 @@ class BaseTableDbConnectorProviderTest implements TestMockito {
 
     @Nonnull
     @Override
-    protected TableDbConnector connector(@Nonnull TableDbConfig config) {
+    protected TableDbConnector connector(@Nonnull final TableDbConfig config) {
       return connector;
     }
 

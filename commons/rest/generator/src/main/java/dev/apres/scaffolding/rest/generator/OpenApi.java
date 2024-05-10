@@ -7,7 +7,8 @@ import java.lang.annotation.RetentionPolicy;
 public @interface OpenApi {
 
   enum Implementation {
-    JDBC
+    JDBC,
+    TABLE
   }
 
   String spec();
@@ -18,18 +19,34 @@ public @interface OpenApi {
 
   Operation[] operations() default {};
 
-  String reportEndpoint() default  "";
+  String reportEndpoint() default "";
 
   Operation[] reports() default {};
 
+  Source[] sources() default {};
+
   @Retention(RetentionPolicy.CLASS)
   @interface Operation {
+
+    Action action() default Action.QUERY;
 
     String value();
 
     String response() default "200";
 
     String contentType() default "application/json";
+
+    String entity() default "";
+
+  }
+
+  @interface Source {
+
+    Implementation implementation() default Implementation.JDBC;
+
+    String db() default "";
+
+    Operation[] operations();
 
   }
 

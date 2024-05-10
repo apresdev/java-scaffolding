@@ -59,6 +59,12 @@
       <artifactId>rest.common</artifactId>
     </dependency>
 
+    <dependency>
+      <groupId>com.networknt</groupId>
+      <artifactId>json-schema-validator</artifactId>
+      <scope>test</scope>
+    </dependency>
+
     <!--- Don't make it a transitive dependency, should be explicitly added if used -->
     <dependency>
       <groupId>${project.groupId}</groupId>
@@ -68,6 +74,11 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>db.sql</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>db.table</artifactId>
       <scope>provided</scope>
     </dependency>
 

@@ -1,0 +1,1 @@
+Unknown JSON type 'bad' for operation listBadType

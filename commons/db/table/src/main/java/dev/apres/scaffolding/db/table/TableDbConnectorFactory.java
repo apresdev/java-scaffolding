@@ -13,7 +13,7 @@ public interface TableDbConnectorFactory {
    * @see dev.apres.scaffolding.config.common.InheritedConfig#child(String)
    */
   @SuppressWarnings("unchecked")
-  default <C extends TableDbConfig> TableDbConnector connector(C config, String name) {
+  default <C extends TableDbConfig> TableDbConnector connector(final C config, final String name) {
     return connector((C) config.child(name));
   }
 

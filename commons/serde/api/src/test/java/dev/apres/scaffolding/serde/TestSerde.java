@@ -94,6 +94,8 @@ public interface TestSerde extends TestDates {
 
   String mapWithEmptyValues();
 
+  String mapWithEmptyValuesIncluded();
+
   String mapWithNullOrEmptyValuesIncluded();
 
   String mapWithKeyDates();
@@ -155,22 +157,22 @@ public interface TestSerde extends TestDates {
   @ParameterizedTest(name = "test={0}, output={1}")
   @MethodSource("allTestCases")
   default void testSerializer(
-      String testName,
-      String output,
-      TestCase test,
-      Function<? super SerializedOutput, Object> serializedOutput,
-      Function<? super TestCase, Object> expected,
-      Supplier<SerializedInput> serializedInput
+      final String testName,
+      final String output,
+      final TestCase test,
+      final Function<? super SerializedOutput, Object> serializedOutput,
+      final Function<? super TestCase, Object> expected,
+      final Supplier<SerializedInput> serializedInput
   ) {
-    SerializedOutput serialized = serde().serialize(test.value(), test.serContext());
+    final SerializedOutput serialized = serde().serialize(test.value(), test.serContext());
     Truth.assertThat(serializedOutput.apply(serialized)).isEqualTo(expected.apply(test));
   }
 
   @Test
   default void testSerializeToBadStream() throws Exception {
-    OutputStream badStream = new OutputStream() {
+    final OutputStream badStream = new OutputStream() {
       @Override
-      public void write(int b) throws IOException {
+      public void write(final int b) throws IOException {
         throw new IOException("error");
       }
     };
@@ -180,28 +182,28 @@ public interface TestSerde extends TestDates {
   @ParameterizedTest(name = "test={0}, input={1}")
   @MethodSource("allTestCases")
   default void testDeserializer(
-      String testName,
-      String input,
-      TestCase test,
-      Function<? super SerializedOutput, Object> serializedOutput,
-      Function<? super TestCase, Object> expected,
-      Supplier<? extends SerializedInput> serializedInput
+      final String testName,
+      final String input,
+      final TestCase test,
+      final Function<? super SerializedOutput, Object> serializedOutput,
+      final Function<? super TestCase, Object> expected,
+      final Supplier<? extends SerializedInput> serializedInput
   ) {
-    Object deserialized = serde().deserialize(serializedInput.get(), test.deserContext());
+    final Object deserialized = serde().deserialize(serializedInput.get(), test.deserContext());
     TestComparisons.assertEqual(deserialized, test.deserializedValue());
     assertInputStreamClosed(input);
   }
 
   @ParameterizedTest(name = "input={0}")
   @MethodSource("badSerializedInputs")
-  default void testDeserializeBadInput(String input, Supplier<? extends SerializedInput> serializedInput) throws Exception {
+  default void testDeserializeBadInput(final String input, final Supplier<? extends SerializedInput> serializedInput) throws Exception {
     Assertions.assertThrows(SerdeException.class, () -> serde().deserialize(serializedInput.get()));
     assertInputStreamClosed(input);
   }
 
   @ParameterizedTest(name = "input={0}")
   @MethodSource("badRequestedTypeInputs")
-  default void testDeserializeBadRequestedType(String input, Supplier<? extends SerializedInput> serializedInput) throws Exception {
+  default void testDeserializeBadRequestedType(final String input, final Supplier<? extends SerializedInput> serializedInput) throws Exception {
     Assertions.assertThrows(
         SerdeException.class,
         () -> serde().deserialize(serializedInput.get(), DeserializationContext.of(TypeWrapper.of(List.class, String.class)))
@@ -211,18 +213,18 @@ public interface TestSerde extends TestDates {
 
   @Test
   default void testDeserializeLowerCaseEnum() throws Exception {
-    TestEnum value = serde().deserialize(new StringSerializedInput(enumeration().toLowerCase(Locale.ROOT)), TypeWrapper.of(TestEnum.class));
+    final TestEnum value = serde().deserialize(new StringSerializedInput(enumeration().toLowerCase(Locale.ROOT)), TypeWrapper.of(TestEnum.class));
     Truth.assertThat(value).isEqualTo(TestEnum.ABC);
   }
 
   @Test
   default void testDateTimeZone() throws Exception {
-    Map<String, ZonedDateTime> maps = Maps.newLinkedHashMap();
+    final Map<String, ZonedDateTime> maps = Maps.newLinkedHashMap();
     maps.put("UTC", MOCK_ZDT);
     maps.put("EST", DATES.toZone(MOCK_ZDT, EST));
-    String serialized = serde().serialize(maps).asString();
+    final String serialized = serde().serialize(maps).asString();
     Truth.assertThat(serialized).isEqualTo(dates());
-    Map<String, ZonedDateTime> deserialized = serde().deserialize(
+    final Map<String, ZonedDateTime> deserialized = serde().deserialize(
         new StringSerializedInput(serialized),
         TypeWrapper.of(Map.class, String.class, ZonedDateTime.class)
     );
@@ -232,7 +234,7 @@ public interface TestSerde extends TestDates {
 
   @Test
   default void testDeserializeWithTimeZone() throws Exception {
-    ZonedDateTime date = serde().deserialize(
+    final ZonedDateTime date = serde().deserialize(
         new StringSerializedInput(dateInZone()),
         DeserializationContext.of(TypeWrapper.of(ZonedDateTime.class)).withTimeZone(EST)
     );
@@ -254,24 +256,24 @@ public interface TestSerde extends TestDates {
           "विभिन्न भाषाओं में कुछ पाठ" // Hindi
       }
   )
-  default void testEncoding(String value) throws Exception {
-    Serde serde = serde();
-    byte[] serialized = serde.serialize(value).asBytes();
-    String deserialized = serde.deserialize(new ByteSerializedInput(serialized), String.class);
+  default void testEncoding(final String value) throws Exception {
+    final Serde serde = serde();
+    final byte[] serialized = serde.serialize(value).asBytes();
+    final String deserialized = serde.deserialize(new ByteSerializedInput(serialized), String.class);
     Truth.assertThat(deserialized).isEqualTo(value);
   }
 
   @Test
   default void testAppendToStream() throws Exception {
-    TestCase test = new TestCase("string", string());
-    ByteArrayOutputStream stream = outputStream();
+    final TestCase test = new TestCase("string", string());
+    final ByteArrayOutputStream stream = outputStream();
     serde().serialize(test.value(), SerializationContext.of().withCloseStream(false)).writeTo(IoSuppliers.from(stream));
     Truth.assertThat(stream.toByteArray()).isEqualTo(test.serializedBytes());
     Truth.assertThat(STREAM_CLOSED.get()).isFalse();
   }
 
   default Stream<Arguments> allTestCases() {
-    Stream.Builder<Arguments> stream = Stream.builder();
+    final Stream.Builder<Arguments> stream = Stream.builder();
     addTestCase(stream, "string", new TestCase("string", string(), DeserializationContext.of(TypeWrapper.of(String.class))));
     addTestCase(stream, "number", new TestCase(123, number(), DeserializationContext.of(TypeWrapper.of(Integer.class))));
     addTestCase(stream, "real", new TestCase(1.23, real(), DeserializationContext.of(TypeWrapper.of(Double.class))));
@@ -334,13 +336,14 @@ public interface TestSerde extends TestDates {
     addTestCase(stream, "map", new TestCase(ImmutableMap.of("k1", "v1", "k2", "v2"), map()));
     addTestCase(stream, "emptyMap", new TestCase(Map.of(), emptyMap()));
 
-    Map<String, Object> mapWithEmptyValues = Maps.newLinkedHashMap();
+    final Map<String, Object> mapWithEmptyValues = Maps.newLinkedHashMap();
     mapWithEmptyValues.put("k", "v");
     mapWithEmptyValues.put("emptyString", "");
     mapWithEmptyValues.put("nullValue", null);
     mapWithEmptyValues.put("emptyList", List.of());
     mapWithEmptyValues.put("emptyMap", Map.of());
     addTestCase(stream, "mapWithEmptyValues", new TestCase(mapWithEmptyValues, mapWithEmptyValues()));
+
     addTestCase(stream, "mapWithEmptyValuesIncluded", new TestCase(
         mapWithEmptyValues,
         mapWithNullOrEmptyValuesIncluded(),
@@ -348,18 +351,34 @@ public interface TestSerde extends TestDates {
         DeserializationContext.of()
     ));
 
-    MyRecord record1 = new MyRecord("str1", 123, MOCK_ZDT);
+    addTestCase(stream, "mapWithEmptyValuesIncluded", new TestCase(
+        // The serde subtests all expect a LinkedHashMap
+        Maps.newLinkedHashMap(
+            // The immutable map builder lets us build the map in-line while preserving key order.
+            ImmutableMap.builder()
+                .put("k", "v")
+                .put("emptyString", "")
+                .put("emptyList", List.of())
+                .put("emptyMap", Map.of())
+                .build()
+        ),
+        mapWithEmptyValuesIncluded(),
+        SerializationContext.of().withIncludeEmpty(true),
+        DeserializationContext.of()
+    ));
+
+    final MyRecord record1 = new MyRecord("str1", 123, MOCK_ZDT);
     addTestCase(stream, "record", new TestCase(record1, record(), DeserializationContext.of(TypeWrapper.of(MyRecord.class))));
-    MyPojo pojo = new MyPojo();
+    final MyPojo pojo = new MyPojo();
     pojo.setStr("str1");
     pojo.setNum(123);
     pojo.setDate(MOCK_ZDT);
     addTestCase(stream, "pojo", new TestCase(pojo, pojo(), DeserializationContext.of(TypeWrapper.of(MyPojo.class))));
-    MyImmutable immutable = immutablePojo();
+    final MyImmutable immutable = immutablePojo();
     addTestCase(stream, "immutable_impl", new TestCase(immutable, immutable(), DeserializationContext.of(TypeWrapper.of(immutableImplClass()))));
     addTestCase(stream, "immutable", new TestCase(immutable, immutable(), DeserializationContext.of(TypeWrapper.of(immutableBaseClass()))));
 
-    MyRecord record2 = new MyRecord("str2", 456, MOCK_ZDT.plusHours(1));
+    final MyRecord record2 = new MyRecord("str2", 456, MOCK_ZDT.plusHours(1));
     addTestCase(
         stream,
         "mapOfPojos",
@@ -404,7 +423,7 @@ public interface TestSerde extends TestDates {
         DeserializationContext.of(TypeWrapper.of(Map.class, String.class, polymorphicContractWithoutBinding()))
     ));
 
-    Map<String, Object> pretty = ImmutableMap.<String, Object>builder()
+    final Map<String, Object> pretty = ImmutableMap.<String, Object>builder()
         .put("string", "str")
         .put("num", 123)
         .put("list", List.of("a", "b", "c"))
@@ -421,20 +440,20 @@ public interface TestSerde extends TestDates {
   }
 
   default Stream<Arguments> badSerializedInputs() {
-    Stream.Builder<Arguments> stream = Stream.builder();
-    TestCase test = new TestCase("bad input", badInput());
+    final Stream.Builder<Arguments> stream = Stream.builder();
+    final TestCase test = new TestCase("bad input", badInput());
     addSerializedInputs(stream, test);
     return stream.build();
   }
 
   default Stream<Arguments> badRequestedTypeInputs() {
-    Stream.Builder<Arguments> stream = Stream.builder();
-    TestCase test = new TestCase("string", string());
+    final Stream.Builder<Arguments> stream = Stream.builder();
+    final TestCase test = new TestCase("string", string());
     addSerializedInputs(stream, test);
     return stream.build();
   }
 
-  default ByteArrayInputStream inputStream(byte[] data) {
+  default ByteArrayInputStream inputStream(final byte[] data) {
     return new ByteArrayInputStream(data) {
       @Override
       public void close() throws IOException {
@@ -448,13 +467,13 @@ public interface TestSerde extends TestDates {
     };
   }
 
-  private void assertInputStreamClosed(String input) {
+  private void assertInputStreamClosed(final String input) {
     if ("stream".equals(input)) {
       Truth.assertThat(STREAM_CLOSED.get()).isTrue();
     }
   }
 
-  private void addTestCase(Stream.Builder<Arguments> stream, String name, TestCase test) {
+  private void addTestCase(final Stream.Builder<Arguments> stream, final String name, final TestCase test) {
     stream.add(Arguments.of(
         name,
         "string",
@@ -480,23 +499,23 @@ public interface TestSerde extends TestDates {
     ));
   }
 
-  private void addSerializedInputs(Stream.Builder<Arguments> stream, TestCase test) {
+  private void addSerializedInputs(final Stream.Builder<Arguments> stream, final TestCase test) {
     stream.add(Arguments.of("string", wrap(() -> new StringSerializedInput(test.serializedString()))));
     stream.add(Arguments.of("bytes", wrap(() -> new ByteSerializedInput(test.serializedBytes()))));
     stream.add(Arguments.of("stream", wrap(() -> new StreamSerializedInput(IoSuppliers.from(inputStream(test.serializedBytes()))))));
   }
 
-  private <I, O> Function<I, O> wrap(Function<I, O> function) {
+  private <I, O> Function<I, O> wrap(final Function<I, O> function) {
     return function;
   }
 
-  private Supplier<SerializedInput> wrap(Supplier<SerializedInput> supplier) {
+  private Supplier<SerializedInput> wrap(final Supplier<SerializedInput> supplier) {
     return supplier;
   }
 
-  private byte[] writeToStreamAndClose(SerializedOutput output) {
-    ByteArrayOutputStream stream = outputStream();
-    OutputStreamSupplier supplier = IoSuppliers.from(stream);
+  private byte[] writeToStreamAndClose(final SerializedOutput output) {
+    final ByteArrayOutputStream stream = outputStream();
+    final OutputStreamSupplier supplier = IoSuppliers.from(stream);
     output.writeTo(supplier);
     Truth.assertThat(STREAM_CLOSED.get()).isTrue();
     return stream.toByteArray();
@@ -519,43 +538,43 @@ public interface TestSerde extends TestDates {
       DeserializationContext deserContext
   ) {
 
-    TestCase(Object value, String serializedString) {
+    TestCase(final Object value, final String serializedString) {
       this(value, serializedString, DeserializationContext.of());
     }
 
-    TestCase(Object value, String serializedString, DeserializationContext deserContext) {
+    TestCase(final Object value, final String serializedString, final DeserializationContext deserContext) {
       this(value, serializedString, serializedString.getBytes(Defaults.DEFAULT_CHARSET), SerializationContext.of(), deserContext);
     }
 
-    TestCase(Object value, String serializedString, SerializationContext serContext) {
+    TestCase(final Object value, final String serializedString, final SerializationContext serContext) {
       this(value, serializedString, serializedString.getBytes(Defaults.DEFAULT_CHARSET), serContext, DeserializationContext.of());
     }
 
-    TestCase(Object value, String serializedString, SerializationContext serContext, DeserializationContext deserContext) {
+    TestCase(final Object value, final String serializedString, final SerializationContext serContext, final DeserializationContext deserContext) {
       this(value, serializedString, serializedString.getBytes(Defaults.DEFAULT_CHARSET), serContext, deserContext);
     }
 
     Object deserializedValue() {
-      if (value instanceof Map<?, ?> map && !serContext.includeNulls()) {
+      if (value instanceof final Map<?, ?> map && !serContext.includeNulls() && !serContext.includeEmpty()) {
         return Loop.filterByValue(map, this::isNotEmpty);
       }
-      if (value instanceof Optional<?> optional) {
+      if (value instanceof final Optional<?> optional) {
         return optional.orElse(null);
       }
       return value;
     }
 
-    private boolean isNotEmpty(Object value) {
+    private boolean isNotEmpty(final Object value) {
       if (value == null) {
         return false;
       }
-      if (value instanceof String string) {
+      if (value instanceof final String string) {
         return !string.isEmpty();
       }
-      if (value instanceof Iterable<?> iterable) {
+      if (value instanceof final Iterable<?> iterable) {
         return !Iterables.isEmpty(iterable);
       }
-      if (value instanceof Map<?, ?> map) {
+      if (value instanceof final Map<?, ?> map) {
         return !map.isEmpty();
       }
       return true;

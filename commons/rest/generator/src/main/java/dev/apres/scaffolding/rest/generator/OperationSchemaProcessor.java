@@ -46,19 +46,21 @@ class OperationSchemaProcessor {
 
   private final ProcessorContext context;
 
-  /* default */ OperationSchemaProcessor(ProcessorContext context) {
+  /* default */ OperationSchemaProcessor(final ProcessorContext context) {
     super();
     this.context = context;
   }
 
-  /* default */ ClassName process(ProcessedType<OpenApi> processedType, Operation operation, Schema<?> schema) {
-    ClassName name = className(processedType, operation);
+  /* default */ ClassName process(final ProcessedType<OpenApi> processedType, final Operation operation, final Schema<?> schema) {
+    final ClassName name = className(processedType, operation);
     return process(processedType, operation, List.of(), name, schema);
   }
 
-  /* default */ ClassName process(ProcessedType<OpenApi> processedType, Operation operation, List<String> path, ClassName name, Schema<?> schema) {
+  /* default */ ClassName process(
+      final ProcessedType<OpenApi> processedType, final Operation operation, final List<String> path, final ClassName name, final Schema<?> schema
+  ) {
     // todo: find a way to avoid generating multiple times the same schema under different names
-    TypeSpec.Builder generated = TypeSpec.interfaceBuilder(name)
+    final TypeSpec.Builder generated = TypeSpec.interfaceBuilder(name)
         .addAnnotation(JavaPoet.annotation(
             Generated.class,
             JavaPoet.arrayInitializer(Stream.of(processedType.name(), operation.value(), ClassName.get(OpenApiProcessor.class)))
@@ -74,54 +76,62 @@ class OperationSchemaProcessor {
     return name;
   }
 
-  /* default */ ClassName className(ProcessedType<OpenApi> processedType, Operation operation, List<String> path) {
-    return className(processedType, operation, (name, model) -> Messages.format(PROPERTY_PATTERN, name, model, Joiner.on("_").join(path)));
+  /* default */ ClassName className(final ProcessedType<OpenApi> processedType, final Operation operation, final List<String> path) {
+    return className(
+        processedType,
+        operation,
+        (name, model) -> Messages.format(PROPERTY_PATTERN, name, model, Joiner.on("_").join(path))
+    );
   }
 
-  private ClassName className(ProcessedType<OpenApi> processedType, Operation operation) {
+  private ClassName className(final ProcessedType<OpenApi> processedType, final Operation operation) {
     return className(processedType, operation, (name, model) -> Messages.format(RESPONSE_PATTERN, name, model));
   }
 
-  private ClassName className(ProcessedType<OpenApi> processedType, Operation operation, BiFunction<? super String, ? super String, String> pattern) {
-    ClassName processedName = ClassName.get(processedType.type());
-    String model = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation.value());
+  private ClassName className(
+      final ProcessedType<OpenApi> processedType,
+      final Operation operation,
+      final BiFunction<? super String, ? super String, String> pattern
+  ) {
+    final ClassName processedName = ClassName.get(processedType.type());
+    final String model = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation.value());
     return JavaPoet.generatedClassFrom(processedName, name -> pattern.apply(name, model));
   }
 
-  private Iterable<AnnotationSpec> modelAnnotations(ProcessedType<OpenApi> processedType) {
-    Implementation implementation = processedType.annotation().implementation();
+  private Iterable<AnnotationSpec> modelAnnotations(final ProcessedType<OpenApi> processedType) {
+    final Implementation implementation = processedType.annotation().implementation();
     Check.that(implementation == Implementation.JDBC)
         .otherwise(() -> SimpleMessage.of("Unsupported implementation {}", implementation));
     return List.of(AnnotationSpec.builder(ClassName.bestGuess(SQL_RECORD)).build());
   }
 
   private List<MethodSpec> properties(
-      ProcessedType<OpenApi> processedType,
-      Operation operation,
-      List<String> path,
-      Map<String, Schema> properties,
-      Collection<String> required
+      final ProcessedType<OpenApi> processedType,
+      final Operation operation,
+      final List<String> path,
+      final Map<String, Schema> properties,
+      final Collection<String> required
   ) {
-    ImmutableList.Builder<MethodSpec> methods = ImmutableList.builder();
-    for (Entry<String, Schema> property : properties.entrySet()) {
+    final ImmutableList.Builder<MethodSpec> methods = ImmutableList.builder();
+    for (final Entry<String, Schema> property : properties.entrySet()) {
       methods.add(property(processedType, operation, path, property.getKey(), property.getValue(), required));
     }
     return methods.build();
   }
 
   private MethodSpec property(
-      ProcessedType<OpenApi> processedType,
-      Operation operation,
-      List<String> path,
-      String name,
-      Schema<?> schema,
-      Collection<String> required
+      final ProcessedType<OpenApi> processedType,
+      final Operation operation,
+      final List<String> path,
+      final String name,
+      final Schema<?> schema,
+      final Collection<String> required
   ) {
-    List<String> propertyPath = ImmutableList.<String>builder()
+    final List<String> propertyPath = ImmutableList.<String>builder()
         .addAll(path)
         .add(camelName(name, CaseFormat.UPPER_CAMEL))
         .build();
-    MethodSpec.Builder method = MethodSpec.methodBuilder(camelName(name, CaseFormat.LOWER_CAMEL))
+    final MethodSpec.Builder method = MethodSpec.methodBuilder(camelName(name, CaseFormat.LOWER_CAMEL))
         .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT)
         .addAnnotation(JavaPoet.annotation(Property.class, CodeBlock.of("name = $S", name)))
         .returns(JsonSchemaToJava.convert(this, processedType, operation, propertyPath, schema));
@@ -133,15 +143,15 @@ class OperationSchemaProcessor {
     return method.build();
   }
 
-  private String camelName(String name, CaseFormat caseFormat) {
+  private String camelName(final String name, final CaseFormat caseFormat) {
     if (name.indexOf('_') != -1) {
       return CaseFormat.LOWER_UNDERSCORE.to(caseFormat, name);
     }
     return CaseFormat.LOWER_CAMEL.to(caseFormat, name);
   }
 
-  private List<String> required(Schema<?> schema) {
-    List<String> required = schema.getRequired();
+  private List<String> required(final Schema<?> schema) {
+    final List<String> required = schema.getRequired();
     return required == null ? List.of() : required;
   }
 

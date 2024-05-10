@@ -30,7 +30,7 @@ public final class DynamoDbTableSubject extends Subject {
    * @param failureMetadata The failure metadata.
    * @param subject The actual table to inspect.
    */
-  private DynamoDbTableSubject(FailureMetadata failureMetadata, @Nullable DynamoDbTable<EnhancedDocument> subject) {
+  private DynamoDbTableSubject(final FailureMetadata failureMetadata, @Nullable final DynamoDbTable<EnhancedDocument> subject) {
     super(failureMetadata, subject);
     this.actual = subject;
   }
@@ -46,7 +46,7 @@ public final class DynamoDbTableSubject extends Subject {
    * @return the EnhancedDocumentSubject used to evaluate the item that was, potentially, found using the given parition key and sort key.
    */
   public EnhancedDocumentSubject item(@Nonnull final String partitionKey, @Nonnull final String sortKey) {
-    final EnhancedDocument document = this.actual.getItem(
+    final var document = this.actual.getItem(
         Key.builder()
             .partitionValue(partitionKey)
             .sortValue(sortKey)
@@ -62,7 +62,7 @@ public final class DynamoDbTableSubject extends Subject {
    * @param table The actual table to inspect.
    * @return the subject used to write assertions about the items within the table.
    */
-  public static DynamoDbTableSubject assertThat(@Nullable DynamoDbTable<EnhancedDocument> table) {
+  public static DynamoDbTableSubject assertThat(@Nullable final DynamoDbTable<EnhancedDocument> table) {
     return assertAbout(table()).that(table);
   }
 

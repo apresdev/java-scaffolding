@@ -8,4 +8,11 @@ public @interface DataOperations {
 
   String reportEndpoint() default "";
 
+  /**
+   * The collection of supported data sources.
+   *
+   * @return the collection of supported data sources.
+   */
+  Source[] sources();
+
 }

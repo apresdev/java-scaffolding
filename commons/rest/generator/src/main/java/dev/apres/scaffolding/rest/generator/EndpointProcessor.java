@@ -27,7 +27,7 @@ import dev.apres.scaffolding.util.Resources;
   private final ClassName name;
   private final TypeSpec.Builder generated;
 
-  /* default */ EndpointProcessor(ProcessedType<OpenApi> processedType) {
+  /* default */ EndpointProcessor(final ProcessedType<OpenApi> processedType) {
     super();
     name = JavaPoet.generatedClassFrom(ClassName.get(processedType.type()), NAME_PATTERN);
     generated = TypeSpec.classBuilder(name)
@@ -50,7 +50,7 @@ import dev.apres.scaffolding.util.Resources;
   }
 
   // generates a method for each endpoint to implement, delegating to the parent class providing the operation ID and schema
-  /* default */ void process(String operation, ClassName schemaModel, Type type) {
+  /* default */ void process(final String operation, final ClassName schemaModel, final Type type) {
     generated.addMethod(MethodSpec.methodBuilder(operation)
                             .addParameter(ClassName.get(Context.class), "context")
                             .addStatement("execute(context, $S, $T.$L, $T_SqlRecordBuilder::buildByName)",
