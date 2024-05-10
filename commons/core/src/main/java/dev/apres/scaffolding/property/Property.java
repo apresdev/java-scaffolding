@@ -98,6 +98,17 @@ public final class Property {
   }
 
   /**
+   * The property representing the parent property name (removing the last name), or {@code null} if this property is a top-level property.
+   */
+  @Nullable
+  public Property parent() {
+    if (isTopLevel()) {
+      return null;
+    }
+    return new Property(parts.subList(0, parts.size() - 1), separator);
+  }
+
+  /**
    * Creates a new nested property under this parent property.
    */
   @Nonnull

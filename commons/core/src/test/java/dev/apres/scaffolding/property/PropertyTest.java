@@ -131,4 +131,14 @@ class PropertyTest extends BaseTest implements TestModelObject<Property> {
     Truth.assertThat(property.child().child().name()).isEqualTo("grandchild");
   }
 
+  @Test
+  void testParent() throws Exception {
+    Property property = new Property("deeply.nested.key");
+    Property parent = property.parent();
+    Truth.assertThat(parent.name()).isEqualTo("deeply.nested");
+    parent = parent.parent();
+    Truth.assertThat(parent.name()).isEqualTo("deeply");
+    Truth.assertThat(parent.parent()).isNull();
+  }
+
 }
