@@ -208,6 +208,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
                 import dev.apres.scaffolding.db.sql.SqlRecord;
                 import dev.apres.scaffolding.model.annotation.Model;
+                import dev.apres.scaffolding.property.PropertyBasedObject;
                 import java.lang.Boolean;
                 import java.lang.Double;
                 import java.lang.Long;
@@ -231,7 +232,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 })
                 @Model(modelNamePattern = "_MyApi_ListMyTypesResponse_Model")
                 @SqlRecord
-                interface _MyApi_ListMyTypesResponse_Schema {
+                interface _MyApi_ListMyTypesResponse_Schema extends PropertyBasedObject<_MyApi_ListMyTypesResponse_Schema> {
                   @Model.Property(name = "string")
                   @Nullable
                   String string();
@@ -305,6 +306,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
                 import dev.apres.scaffolding.db.sql.SqlRecord;
                 import dev.apres.scaffolding.model.annotation.Model;
+                import dev.apres.scaffolding.property.PropertyBasedObject;
                 import java.util.List;
                 import javax.annotation.Nonnull;
                 import javax.annotation.Nullable;
@@ -317,7 +319,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                 })
                 @Model(modelNamePattern = "_MyApi_ListMyNestedResponse_Model")
                 @SqlRecord
-                interface _MyApi_ListMyNestedResponse_Schema {
+                interface _MyApi_ListMyNestedResponse_Schema extends PropertyBasedObject<_MyApi_ListMyNestedResponse_Schema> {
                   @Model.Property(name = "nested")
                   @Nullable
                   _MyApi_ListMyNested_Nested_Schema nested();
@@ -428,6 +430,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
                         import dev.apres.scaffolding.db.sql.SqlRecord;
                         import dev.apres.scaffolding.model.annotation.Model;
+                        import dev.apres.scaffolding.property.PropertyBasedObject;
                         import java.lang.String;
                         import java.math.BigDecimal;
                         import javax.annotation.Nullable;
@@ -440,7 +443,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                         })
                         @Model(modelNamePattern = "_MyApi_{}_Model")
                         @SqlRecord
-                        interface _MyApi_{}_Schema {
+                        interface _MyApi_{}_Schema extends PropertyBasedObject<_MyApi_{}_Schema> {
                           @Model.Property(name = "str")
                           @Nullable
                           String str();
@@ -449,7 +452,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                           @Nullable
                           BigDecimal num();
                         }
-                        """, operation, name, name)
+                        """, operation, name, name, name)
     );
   }
 
