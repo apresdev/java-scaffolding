@@ -165,8 +165,7 @@ public interface TestJacksonSerde extends TestSerde, TestJacksonSerdeSupport {
         .isEqualTo("Error deserializing " + string());
     ParameterizedExceptionSubject.assertThat(ex)
         .hasUserMessageThat()
-        .isEqualTo("Cannot construct instance of `dev.apres.scaffolding.serde.MyPojo` (although at least one Creator exists): "
-                   + "no String-argument constructor/factory method to deserialize from String value ('string')");
+        .isEqualTo(deserializeToBadTypeMessage());
   }
 
   @Test

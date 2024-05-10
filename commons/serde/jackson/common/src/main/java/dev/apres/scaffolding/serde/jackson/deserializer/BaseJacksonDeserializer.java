@@ -1,6 +1,8 @@
 package dev.apres.scaffolding.serde.jackson.deserializer;
 
 import java.util.function.Supplier;
+import javax.xml.stream.Location;
+import javax.xml.stream.XMLStreamException;
 
 import com.fasterxml.jackson.core.JsonLocation;
 import com.fasterxml.jackson.core.JsonParseException;
@@ -41,12 +43,12 @@ import dev.apres.scaffolding.serde.jackson.JacksonHelper;
 
   private Message reason(Throwable error) {
     if (error instanceof JsonParseException parseEx) {
-      JsonLocation location = parseEx.getLocation();
+      ParserLocation location = getParserLocation(parseEx);
       return SimpleMessage.of(
           "{} at line: {}, column: {}",
           (Supplier<?>) () -> IO_EXCEPTION.matcher(parseEx.getOriginalMessage()).replaceAll(EMPTY_STRING),
-          (Supplier<?>) location::getLineNr,
-          (Supplier<?>) location::getColumnNr
+          (Supplier<?>) location::line,
+          (Supplier<?>) location::column
       );
     }
     if (error instanceof JsonProcessingException jsonEx) {
@@ -54,5 +56,21 @@ import dev.apres.scaffolding.serde.jackson.JacksonHelper;
     }
     return SimpleMessage.of(error.getMessage());
   }
+
+  private static ParserLocation getParserLocation(JsonParseException parseEx) {
+    ParserLocation location;
+    JsonLocation jsonLocation = parseEx.getLocation();
+    if (jsonLocation != null) {
+      location = new ParserLocation(jsonLocation.getLineNr(), jsonLocation.getColumnNr());
+    } else if (parseEx.getCause() instanceof XMLStreamException xmlStreamException) {
+      Location xmlLocation = xmlStreamException.getLocation();
+      location = new ParserLocation(xmlLocation.getLineNumber(), xmlLocation.getColumnNumber());
+    } else {
+      location = new ParserLocation(1, 1);
+    }
+    return location;
+  }
+
+  private record ParserLocation(int line, int column) {}
 
 }

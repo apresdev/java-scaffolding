@@ -42,6 +42,7 @@ import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
 import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
 import dev.apres.scaffolding.serde.Serializer.SerializedOutput;
 import dev.apres.scaffolding.type.TypeWrapper;
+import dev.apres.scaffolding.type.comparator.TestComparisons;
 import dev.apres.scaffolding.util.Loop;
 
 @TestInstance(Lifecycle.PER_CLASS)
@@ -133,6 +134,19 @@ public interface TestSerde extends TestDates {
 
   String badInput();
 
+  default String record() {
+    return pojo();
+  }
+
+  default String immutable() {
+    return pojo();
+  }
+
+  default String deserializeToBadTypeMessage() {
+    return "Cannot construct instance of `dev.apres.scaffolding.serde.MyPojo` (although at least one Creator exists): "
+           + "no String-argument constructor/factory method to deserialize from String value ('string')";
+  }
+
   @BeforeEach
   default void beforeEachSerializer() throws Exception {
     STREAM_CLOSED.set(false);
@@ -174,7 +188,7 @@ public interface TestSerde extends TestDates {
       Supplier<? extends SerializedInput> serializedInput
   ) {
     Object deserialized = serde().deserialize(serializedInput.get(), test.deserContext());
-    Truth.assertThat(deserialized).isEqualTo(test.deserializedValue());
+    TestComparisons.assertEqual(deserialized, test.deserializedValue());
     assertInputStreamClosed(input);
   }
 
@@ -243,7 +257,7 @@ public interface TestSerde extends TestDates {
   default void testEncoding(String value) throws Exception {
     Serde serde = serde();
     byte[] serialized = serde.serialize(value).asBytes();
-    String deserialized = serde.deserialize(new ByteSerializedInput(serialized));
+    String deserialized = serde.deserialize(new ByteSerializedInput(serialized), String.class);
     Truth.assertThat(deserialized).isEqualTo(value);
   }
 
@@ -258,11 +272,15 @@ public interface TestSerde extends TestDates {
 
   default Stream<Arguments> allTestCases() {
     Stream.Builder<Arguments> stream = Stream.builder();
-    addTestCase(stream, "string", new TestCase("string", string()));
-    addTestCase(stream, "number", new TestCase(123, number()));
-    addTestCase(stream, "real", new TestCase(1.23, real()));
-    addTestCase(stream, "bigInteger", new TestCase(BigInteger.valueOf(Long.MAX_VALUE).multiply(BigInteger.TWO), bigInteger()));
-    addTestCase(stream, "bool", new TestCase(true, bool()));
+    addTestCase(stream, "string", new TestCase("string", string(), DeserializationContext.of(TypeWrapper.of(String.class))));
+    addTestCase(stream, "number", new TestCase(123, number(), DeserializationContext.of(TypeWrapper.of(Integer.class))));
+    addTestCase(stream, "real", new TestCase(1.23, real(), DeserializationContext.of(TypeWrapper.of(Double.class))));
+    addTestCase(stream, "bigInteger", new TestCase(
+        BigInteger.valueOf(Long.MAX_VALUE).multiply(BigInteger.TWO),
+        bigInteger(),
+        DeserializationContext.of(TypeWrapper.of(BigInteger.class))
+    ));
+    addTestCase(stream, "bool", new TestCase(true, bool(), DeserializationContext.of(TypeWrapper.of(Boolean.class))));
     addTestCase(stream, "enum", new TestCase(TestEnum.ABC, enumeration(), DeserializationContext.of(TypeWrapper.of(TestEnum.class))));
 
     addTestCase(stream, "dates", new TestCase(MOCK_ZDT, date(), DeserializationContext.of(TypeWrapper.of(ZonedDateTime.class))));
@@ -292,11 +310,27 @@ public interface TestSerde extends TestDates {
             .withDateTimeFormatter(DateTimeFormatter.RFC_1123_DATE_TIME)
     ));
 
-    addTestCase(stream, "optional", new TestCase(Optional.of("value"), optional()));
-    addTestCase(stream, "emptyString", new TestCase("", emptyString()));
-    addTestCase(stream, "list", new TestCase(List.of("abc", "def", "xyz"), list()));
-    addTestCase(stream, "emptyList", new TestCase(List.of(), emptyList()));
-    addTestCase(stream, "listWithEmptyString", new TestCase(List.of("abc", "", "xyz"), listWithEmptyString()));
+    addTestCase(stream, "optional", new TestCase(
+        Optional.of("value"),
+        optional(),
+        DeserializationContext.of(TypeWrapper.of(String.class))
+    ));
+    addTestCase(stream, "emptyString", new TestCase("", emptyString(), DeserializationContext.of(TypeWrapper.of(String.class))));
+    addTestCase(stream, "list", new TestCase(
+        List.of("abc", "def", "xyz"),
+        list(),
+        DeserializationContext.of(TypeWrapper.of(List.class, String.class))
+    ));
+    addTestCase(stream, "emptyList", new TestCase(
+        List.of(),
+        emptyList(),
+        DeserializationContext.of(TypeWrapper.of(List.class, Object.class))
+    ));
+    addTestCase(stream, "listWithEmptyString", new TestCase(
+        List.of("abc", "", "xyz"),
+        listWithEmptyString(),
+        DeserializationContext.of(TypeWrapper.of(List.class, String.class))
+    ));
     addTestCase(stream, "map", new TestCase(ImmutableMap.of("k1", "v1", "k2", "v2"), map()));
     addTestCase(stream, "emptyMap", new TestCase(Map.of(), emptyMap()));
 
@@ -315,16 +349,15 @@ public interface TestSerde extends TestDates {
     ));
 
     MyRecord record1 = new MyRecord("str1", 123, MOCK_ZDT);
-    addTestCase(stream, "record", new TestCase(record1, pojo(), DeserializationContext.of(TypeWrapper.of(MyRecord.class))));
+    addTestCase(stream, "record", new TestCase(record1, record(), DeserializationContext.of(TypeWrapper.of(MyRecord.class))));
     MyPojo pojo = new MyPojo();
     pojo.setStr("str1");
     pojo.setNum(123);
     pojo.setDate(MOCK_ZDT);
     addTestCase(stream, "pojo", new TestCase(pojo, pojo(), DeserializationContext.of(TypeWrapper.of(MyPojo.class))));
     MyImmutable immutable = immutablePojo();
-    addTestCase(stream, "immutable_impl", new TestCase(immutable, pojo(), DeserializationContext.of(TypeWrapper.of(immutableImplClass()))));
-    addTestCase(stream, "immutable", new TestCase(immutable, pojo(), DeserializationContext.of(TypeWrapper.of(immutableBaseClass()))));
-
+    addTestCase(stream, "immutable_impl", new TestCase(immutable, immutable(), DeserializationContext.of(TypeWrapper.of(immutableImplClass()))));
+    addTestCase(stream, "immutable", new TestCase(immutable, immutable(), DeserializationContext.of(TypeWrapper.of(immutableBaseClass()))));
 
     MyRecord record2 = new MyRecord("str2", 456, MOCK_ZDT.plusHours(1));
     addTestCase(
@@ -377,7 +410,12 @@ public interface TestSerde extends TestDates {
         .put("list", List.of("a", "b", "c"))
         .put("obj", ImmutableMap.of("k1", "v1", "k2", List.of(1, 2, 3)))
         .build();
-    addTestCase(stream, "pretty", new TestCase(pretty, pretty(), SerializationContext.of().withPretty(true)));
+    addTestCase(stream, "pretty", new TestCase(
+        pretty,
+        pretty(),
+        SerializationContext.of().withPretty(true),
+        DeserializationContext.of(TypeWrapper.of(Map.class, String.class, Object.class))
+    ));
 
     return stream.build();
   }
