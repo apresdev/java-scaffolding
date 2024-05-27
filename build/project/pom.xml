@@ -106,7 +106,7 @@
 
     <!-- CheckStyle configuration -->
     <checkstyle.plugin.version>3.3.1</checkstyle.plugin.version>
-    <checkstyle.version>10.14.2</checkstyle.version>
+    <checkstyle.version>10.17.0</checkstyle.version>
     <checkstyle.sevntu.version>1.44.1</checkstyle.sevntu.version>
     <checkstyle.fail>${ast.analysis.fail}</checkstyle.fail>
     <checkstyle.skip>${ast.analysis.skip}</checkstyle.skip>
