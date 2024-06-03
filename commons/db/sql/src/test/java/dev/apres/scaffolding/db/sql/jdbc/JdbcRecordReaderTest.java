@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.type.ArrayType;
@@ -157,6 +158,48 @@ class JdbcRecordReaderTest extends BaseTest {
   }
 
   @Test
+  void testReadStructWithNestedStruct() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(sqlStruct);
+    when(sqlStruct.getAttributes()).thenReturn(
+        new Object[] { sqlStruct },
+        new Object[] { "a", 1 }
+    );
+    StructType nestedStruct = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    StructType structType = new StructType(new Attribute("pojo", nestedStruct));
+    StructType.Struct struct = reader.read(1, structType);
+    Truth.assertThat(struct).isEqualTo(new StructType.Struct(structType, List.of(new StructType.Struct(nestedStruct, List.of("a", 1)))));
+  }
+
+  @Test
+  void testReadStructAsObjectWithNestedStructAsObject() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(sqlStruct);
+    when(sqlStruct.getAttributes()).thenReturn(
+        new Object[] { sqlStruct },
+        new Object[] { "a", 1 }
+    );
+    when(converter.convert(Map.of("a", "a", "b", 1), TypeWrapper.of(MyPojo.class))).thenReturn(new MyPojo("a", 1));
+    when(converter.convert(Map.of("pojo", new MyPojo("a", 1)), TypeWrapper.of(MyNestedPojo.class)))
+        .thenReturn(new MyNestedPojo(new MyPojo("a", 1)));
+    StructType structType = new StructType(
+        new Attribute("pojo", new StructAsObject(new StructType(
+            new Attribute("a", SimpleType.STRING),
+            new Attribute("b", NumberType.INT)
+        ), new ObjectType(MyPojo.class)))
+    );
+    ObjectType objectType = new ObjectType(MyNestedPojo.class);
+    MyNestedPojo pojo = reader.read(1, new StructAsObject(structType, objectType));
+    Truth.assertThat(pojo).isEqualTo(new MyNestedPojo(new MyPojo("a", 1)));
+  }
+
+  @Test
+  void testReadStructWithInvalidNestedStruct() throws Exception {
+    when(resultSet.getObject(1)).thenReturn(sqlStruct);
+    when(sqlStruct.getAttributes()).thenReturn(new Object[] { sqlStruct });
+    StructType structType = new StructType(new Attribute("a", SimpleType.STRING));
+    Assertions.assertThrows(UnsupportedBranchException.class, () -> reader.read(1, structType));
+  }
+
+  @Test
   void testColumnCount() throws Exception {
     when(resultSetMetaData.getColumnCount()).thenReturn(3);
     Truth.assertThat(reader.columnCount()).isEqualTo(3);
@@ -192,5 +235,7 @@ class JdbcRecordReaderTest extends BaseTest {
   private record MyPojo(String a, int b) {}
 
   private record MyPojoWithArray(String str, List<Integer> nums) {}
+
+  private record MyNestedPojo(MyPojo pojo) {}
 
 }

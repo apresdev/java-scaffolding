@@ -18,6 +18,7 @@ import com.google.common.collect.Lists;
 import dev.apres.scaffolding.date.Dates;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.SqlRecordReader;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.type.ArrayType;
@@ -60,8 +61,7 @@ import dev.apres.scaffolding.util.Check;
       return readStruct(index, structType);
     }
     if (type instanceof StructAsObject structAsObject) {
-      StructType.Struct struct = readStruct(index, structAsObject.struct());
-      return struct == null ? null : converter.convert(struct.asMap(), TypeWrapper.of(structAsObject.javaType()));
+      return readStructAsObject(index, structAsObject);
     }
     Object value = resultSet.getObject(index);
     if (value instanceof Date date) {
@@ -122,7 +122,10 @@ import dev.apres.scaffolding.util.Check;
     }
     Check.that(value instanceof Struct)
         .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);
-    Struct sqlStruct = (Struct) value;
+    return readStruct((Struct) value, type);
+  }
+
+  private <T> T readStruct(Struct sqlStruct, @Nonnull StructType type) throws SQLException {
     List<Object> attributes = Lists.newArrayList();
     int idx = 0;
     for (Object attribute : sqlStruct.getAttributes()) {
@@ -131,12 +134,30 @@ import dev.apres.scaffolding.util.Check;
         Check.that(arrayType instanceof ArrayType)
             .otherwise(() -> SimpleMessage.of("Can't read SQL array as {}", arrayType));
         attributes.add(readArray(array, (ArrayType) arrayType));
+      } else if (attribute instanceof Struct nestedStruct) {
+        ValueType nestedType = type.attributes().get(idx).type();
+        if (nestedType instanceof StructType structType) {
+          attributes.add(readStruct(nestedStruct, structType));
+        } else if (nestedType instanceof StructAsObject structAsObject) {
+          attributes.add(readStructAsObject(readStruct(nestedStruct, structAsObject.struct()), structAsObject));
+        } else {
+          throw new UnsupportedBranchException(SimpleMessage.of("Incompatible nested type for a SQL struct: {}", nestedType));
+        }
       } else {
         attributes.add(attribute);
       }
       idx++;
     }
     return type.cast(new StructType.Struct(type, attributes));
+  }
+
+  private <T> T readStructAsObject(int index, @Nonnull StructAsObject type) throws SQLException {
+    StructType.Struct struct = readStruct(index, type.struct());
+    return readStructAsObject(struct, type);
+  }
+
+  private <T> T readStructAsObject(StructType.Struct struct, @Nonnull StructAsObject type) {
+    return struct == null ? null : converter.convert(struct.asMap(), TypeWrapper.of(type.javaType()));
   }
 
   private int index(String name) {
