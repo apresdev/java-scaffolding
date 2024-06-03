@@ -106,7 +106,7 @@
 
     <!-- CheckStyle configuration -->
     <checkstyle.plugin.version>3.3.1</checkstyle.plugin.version>
-    <checkstyle.version>10.14.2</checkstyle.version>
+    <checkstyle.version>10.17.0</checkstyle.version>
     <checkstyle.sevntu.version>1.44.1</checkstyle.sevntu.version>
     <checkstyle.fail>${ast.analysis.fail}</checkstyle.fail>
     <checkstyle.skip>${ast.analysis.skip}</checkstyle.skip>
@@ -117,7 +117,7 @@
     <assembly.binaries.input.dir>bin</assembly.binaries.input.dir>
     <assembly.binaries.output.dir>opt/${project.artifactId}/bin</assembly.binaries.output.dir>
 
-    <errorprone.version>2.26.1</errorprone.version>
+    <errorprone.version>2.28.0</errorprone.version>
     <exec.plugin.version>3.2.0</exec.plugin.version>
   </properties>
 

@@ -16,6 +16,7 @@ import io.micrometer.tracing.Span;
 import io.micrometer.tracing.TraceContext;
 import io.micrometer.tracing.Tracer;
 import io.micrometer.tracing.handler.TracingObservationHandler.TracingContext;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
@@ -41,18 +42,23 @@ class OpenTelemetryIntegrationTest extends BaseTest {
   private static final String SPAN_ID = "a1b2c3d4e5f6a7b8";
   private static final String TRACE_PARENT = Messages.format("00-{}-{}-01", TRACE_ID, SPAN_ID);
 
-  private OtelComponent component;
+  private static TracingManager tracingManager;
   private MockedStatic<MDC> mdc;
+
+  @BeforeAll
+  static void beforeAll() throws Exception {
+    OtelComponent component = DaggerOpenTelemetryIntegrationTest_OtelComponent.create();
+    tracingManager = component.tracingManager();
+  }
 
   @BeforeEach
   void beforeEach() throws Exception {
-    component = DaggerOpenTelemetryIntegrationTest_OtelComponent.create();
     mdc = staticMock(MDC.class);
   }
 
   @Test
   void testMdc() throws Exception {
-    Observation observation = Observation.start("test", component.tracingManager().registry());
+    Observation observation = Observation.start("test", tracingManager.registry());
     try (Observation.Scope scope = observation.openScope()) {
       mdc.verify(() -> MDC.put(eq("traceId"), anyString()));
       mdc.verify(() -> MDC.put(eq("spanId"), anyString()));
@@ -65,7 +71,7 @@ class OpenTelemetryIntegrationTest extends BaseTest {
 
   @Test
   void testBaggageMdc() throws Exception {
-    Tracer tracer = component.tracingManager().tracer();
+    Tracer tracer = tracingManager.tracer();
     Span span = tracer.nextSpan().name("parent").start();
     try (Tracer.SpanInScope ws = tracer.withSpan(span)) {
       try (BaggageInScope scope1 = tracer.createBaggageInScope("bg1", "v1")) {
@@ -94,7 +100,7 @@ class OpenTelemetryIntegrationTest extends BaseTest {
           context.setCarrier(carrier);
           return context;
         },
-        component.tracingManager().registry()
+        tracingManager.registry()
     );
     observation.stop();
     Truth.assertThat(carrier.get("traceparent")).isNotNull();
@@ -111,7 +117,7 @@ class OpenTelemetryIntegrationTest extends BaseTest {
           context.setCarrier(carrier);
           return context;
         },
-        component.tracingManager().registry()
+        tracingManager.registry()
     );
     TraceContext context = ((TracingContext) observation.getContext().get(TracingContext.class)).getSpan().context();
     Truth.assertThat(context.traceId()).isEqualTo(TRACE_ID);

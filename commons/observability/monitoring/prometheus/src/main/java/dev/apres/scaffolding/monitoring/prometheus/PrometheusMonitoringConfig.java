@@ -3,7 +3,7 @@ package dev.apres.scaffolding.monitoring.prometheus;
 import java.time.Duration;
 import javax.annotation.Nonnull;
 
-import io.micrometer.prometheus.PrometheusConfig;
+import io.micrometer.prometheusmetrics.PrometheusConfig;
 
 import dev.apres.scaffolding.config.Config;
 import dev.apres.scaffolding.model.annotation.Model;

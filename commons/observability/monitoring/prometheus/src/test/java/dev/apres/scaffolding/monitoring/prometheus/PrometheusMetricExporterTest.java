@@ -6,7 +6,7 @@ import java.time.Duration;
 import com.google.common.base.Splitter;
 import com.google.common.truth.Truth;
 import io.micrometer.core.instrument.Gauge;
-import io.micrometer.prometheus.PrometheusMeterRegistry;
+import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +38,7 @@ class PrometheusMetricExporterTest extends BaseTest {
             "test_timer_seconds_max 2.0",
             "# HELP test_timer_seconds  ",
             "# TYPE test_timer_seconds summary",
-            "test_timer_seconds_count 1.0",
+            "test_timer_seconds_count 1",
             "test_timer_seconds_sum 2.0",
             ""
         );

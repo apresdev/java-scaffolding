@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-import io.micrometer.prometheus.PrometheusMeterRegistry;
+import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
 
 import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.config.ConfigurationException;

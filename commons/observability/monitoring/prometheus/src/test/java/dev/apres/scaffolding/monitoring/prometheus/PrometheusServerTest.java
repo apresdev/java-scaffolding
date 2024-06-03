@@ -14,7 +14,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.truth.Truth;
 import com.sun.net.httpserver.HttpServer;
 import io.micrometer.core.instrument.Gauge;
-import io.micrometer.prometheus.PrometheusMeterRegistry;
+import io.micrometer.prometheusmetrics.PrometheusMeterRegistry;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -71,7 +71,7 @@ class PrometheusServerTest extends BaseTest {
         "test_timer_seconds_max 2.0",
         "# HELP test_timer_seconds  ",
         "# TYPE test_timer_seconds summary",
-        "test_timer_seconds_count 1.0",
+        "test_timer_seconds_count 1",
         "test_timer_seconds_sum 2.0"
     );
   }
@@ -110,7 +110,7 @@ class PrometheusServerTest extends BaseTest {
         "test_timer_seconds_max 2.0",
         "# HELP test_timer_seconds  ",
         "# TYPE test_timer_seconds summary",
-        "test_timer_seconds_count 1.0",
+        "test_timer_seconds_count 1",
         "test_timer_seconds_sum 2.0"
     );
   }
