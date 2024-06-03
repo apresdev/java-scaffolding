@@ -35,7 +35,7 @@ import dev.apres.scaffolding.util.Check;
 
 // generates a Java model from a JSON schema
 /* default */
-@SuppressWarnings("rawtypes")
+@SuppressWarnings({ "rawtypes", "PMD.ExcessiveImports" })
 class OperationSchemaProcessor {
 
   private static final String SCHEMA_SUFFIX = "_Schema";

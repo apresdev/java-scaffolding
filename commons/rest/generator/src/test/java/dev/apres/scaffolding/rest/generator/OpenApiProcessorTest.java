@@ -101,14 +101,10 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
                 import dev.apres.scaffolding.io.InputStreamSupplier;
                 import dev.apres.scaffolding.io.IoSuppliers;
-                import dev.apres.scaffolding.rest.javalin.data.EndpointParameter;
                 import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint;
-                import dev.apres.scaffolding.type.NumberType;
-                import dev.apres.scaffolding.type.SimpleType;
                 import dev.apres.scaffolding.util.Resources;
                 import io.javalin.http.Context;
                 import java.lang.Override;
-                import java.util.List;
                 import javax.annotation.processing.Generated;
                 import javax.inject.Inject;
                 import javax.inject.Singleton;
@@ -130,23 +126,15 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                   }
 
                   void listMyData(Context context) {
-                    execute(context, "listMyData", QueryEndpoint.Type.LIST, List.of(
-                        new EndpointParameter(EndpointParameter.ParameterType.QUERY, "limit", NumberType.BIG_INTEGER, false),
-                        new EndpointParameter(EndpointParameter.ParameterType.QUERY, "offset", NumberType.BIG_INTEGER, false)
-                      ), _MyApi_ListMyDataResponse_Schema_SqlRecordBuilder::buildByName);
+                    execute(context, "listMyData", QueryEndpoint.Type.LIST, _MyApi_ListMyDataResponse_Schema_SqlRecordBuilder::buildByName);
                   }
 
                   void searchMyData(Context context) {
-                    execute(context, "searchMyData", QueryEndpoint.Type.LIST, List.of(
-                        new EndpointParameter(EndpointParameter.ParameterType.QUERY, "limit", NumberType.BIG_INTEGER, false),
-                        new EndpointParameter(EndpointParameter.ParameterType.QUERY, "offset", NumberType.BIG_INTEGER, false)
-                      ), _MyApi_SearchMyDataResponse_Schema_SqlRecordBuilder::buildByName);
+                    execute(context, "searchMyData", QueryEndpoint.Type.LIST, _MyApi_SearchMyDataResponse_Schema_SqlRecordBuilder::buildByName);
                   }
 
                   void getMyData(Context context) {
-                    execute(context, "getMyData", QueryEndpoint.Type.GET, List.of(
-                        new EndpointParameter(EndpointParameter.ParameterType.PATH, "myId", SimpleType.UUID, true)
-                      ), _MyApi_GetMyDataResponse_Schema_SqlRecordBuilder::buildByName);
+                    execute(context, "getMyData", QueryEndpoint.Type.GET, _MyApi_GetMyDataResponse_Schema_SqlRecordBuilder::buildByName);
                   }
                 }
                 """
@@ -356,15 +344,10 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
                 import dev.apres.scaffolding.io.InputStreamSupplier;
                 import dev.apres.scaffolding.io.IoSuppliers;
-                import dev.apres.scaffolding.rest.javalin.data.EndpointParameter;
                 import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint;
-                import dev.apres.scaffolding.type.ArrayType;
-                import dev.apres.scaffolding.type.DateType;
-                import dev.apres.scaffolding.type.SimpleType;
                 import dev.apres.scaffolding.util.Resources;
                 import io.javalin.http.Context;
                 import java.lang.Override;
-                import java.util.List;
                 import javax.annotation.processing.Generated;
                 import javax.inject.Inject;
                 import javax.inject.Singleton;
@@ -386,11 +369,8 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                   }
 
                   void listMyDataWithParams(Context context) {
-                    execute(context, "listMyDataWithParams", QueryEndpoint.Type.LIST, List.of(
-                        new EndpointParameter(EndpointParameter.ParameterType.HEADER, "my-bool", SimpleType.BOOLEAN, false),
-                        new EndpointParameter(EndpointParameter.ParameterType.COOKIE, "my-date", DateType.DATE, false),
-                        new EndpointParameter(EndpointParameter.ParameterType.QUERY, "my-list", new ArrayType(SimpleType.STRING), false)
-                      ), _MyApi_ListMyDataWithParamsResponse_Schema_SqlRecordBuilder::buildByName);
+                    execute(context, "listMyDataWithParams", QueryEndpoint.Type.LIST,
+                      _MyApi_ListMyDataWithParamsResponse_Schema_SqlRecordBuilder::buildByName);
                   }
                 }
                 """
@@ -464,13 +444,10 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
 
                         import dev.apres.scaffolding.io.InputStreamSupplier;
                         import dev.apres.scaffolding.io.IoSuppliers;
-                        import dev.apres.scaffolding.rest.javalin.data.EndpointParameter;
                         import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint;
-                        import dev.apres.scaffolding.type.NumberType;
                         import dev.apres.scaffolding.util.Resources;
                         import io.javalin.http.Context;
                         import java.lang.Override;
-                        import java.util.List;
                         import javax.annotation.processing.Generated;
                         import javax.inject.Inject;
                         import javax.inject.Singleton;
@@ -492,10 +469,7 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                           }
 
                           void {}(Context context) {
-                            execute(context, "{}", QueryEndpoint.Type.LIST, List.of(
-                                new EndpointParameter(EndpointParameter.ParameterType.QUERY, "limit", NumberType.BIG_INTEGER, false),
-                                new EndpointParameter(EndpointParameter.ParameterType.QUERY, "offset", NumberType.BIG_INTEGER, false)
-                              ), _MyApi_{}Response_Schema_SqlRecordBuilder::buildByName);
+                            execute(context, "{}", QueryEndpoint.Type.LIST, _MyApi_{}Response_Schema_SqlRecordBuilder::buildByName);
                           }
                         }
                         """, operation, operation, CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation))

@@ -15,7 +15,6 @@ import dev.apres.scaffolding.db.sql.SqlQuery;
 import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
 import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.log.LogAwareSingleton;
-import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.UserMessage;
 import dev.apres.scaffolding.rest.RestResponse;
 import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
@@ -29,6 +28,7 @@ import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
 public abstract class QueryEndpoint extends LogAwareSingleton {
 
   private static final String DB_ERROR = "db_error";
+  private static final String PROJECTION_PLACEHOLDER = "__projections";
 
   public enum Type {
     GET, LIST
@@ -43,20 +43,15 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
       Context context,
       String operationId,
       Type type,
-      Iterable<EndpointParameter> parameters,
       SqlRecordBuilder<T> recordBuilder
   ) {
     QueryOperation operation = operations.get(operationId);
-
-    Map<String, Object> sqlParameters = ParameterHandler.parameters(context, parameters);
-    SqlQuery source = ParameterHandler.sqlSource(operation, sqlParameters);
-
     try {
       Object response;
       if (type == Type.LIST) {
-        response = list(operation, source, recordBuilder);
+        response = list(operation, context, recordBuilder);
       } else {
-        response = get(operation, source, recordBuilder);
+        response = get(operation, context, recordBuilder);
       }
 
       context.json(response);
@@ -73,16 +68,20 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
     connector = factory.connector(config.get(spec.db()));
   }
 
-  private RestResponse<?> list(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
-    List<?> data = connector.list(addProjections(source, operation), recordBuilder);
-    long total = connector.count(new SqlQuery(
-        Messages.format("""
-                        SELECT count(*)
-                        {}
-                        """, source.sql()
-        ),
-        source.parameters()
-    ));
+  private RestResponse<?> list(QueryOperation operation, Context context, SqlRecordBuilder<?> recordBuilder) {
+    String paging = operation.paging();
+    if (paging == null) {
+      paging = "";
+    }
+    List<?> data = connector.list(addProjections(operation, paging, context), recordBuilder);
+    String count = operation.count();
+    SqlQuery query;
+    if (count == null) {
+      query = ParameterHandler.sqlSource(operation.query().replace(PROJECTION_PLACEHOLDER, "count(*)"), context);
+    } else {
+      query = ParameterHandler.sqlSource(count, context);
+    }
+    long total = connector.count(query);
     return _RestResponse.builder()
         .status(ApiStatus.success)
         .metadata(_Metadata.builder()
@@ -92,22 +91,20 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
         .build();
   }
 
-  private RestResponse<?> get(QueryOperation operation, SqlQuery source, SqlRecordBuilder<?> recordBuilder) {
+  private RestResponse<?> get(QueryOperation operation, Context context, SqlRecordBuilder<?> recordBuilder) {
     return _RestResponse.builder()
         .status(ApiStatus.success)
-        .data(connector.get(addProjections(source, operation), recordBuilder))
+        .data(connector.get(addProjections(operation, "", context), recordBuilder))
         .build();
   }
 
-  private SqlQuery addProjections(SqlQuery source, QueryOperation operation) {
-    return new SqlQuery(
-        Messages.format("""
-                        SELECT
-                          {}
-                        {}
-                        """, operation.projections(), source.sql()),
-        source.parameters()
-    );
+  private SqlQuery addProjections(QueryOperation operation, String paging, Context context) {
+    String query = operation.query();
+    String projections = operation.projections();
+    if (projections != null) {
+      query = query.replace(PROJECTION_PLACEHOLDER, projections);
+    }
+    return ParameterHandler.sqlSource(query + paging, context);
   }
 
 }
