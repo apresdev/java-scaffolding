@@ -14,6 +14,11 @@ class PrometheusMonitoredAppConfigTest extends BaseTest {
         .isEqualTo(_PrometheusMonitoringConfig.builder().build());
   }
 
+  @Test
+  void testGetPrometheusConfig() throws Exception {
+    Truth.assertThat(_PrometheusMonitoringConfig.builder().build().micrometer().get("key")).isNull();
+  }
+
   @Model
   interface TestConfig extends PrometheusMonitoredAppConfig {}
 

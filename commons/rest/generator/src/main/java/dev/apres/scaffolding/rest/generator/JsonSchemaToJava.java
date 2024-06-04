@@ -17,12 +17,10 @@ import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeName;
 import io.swagger.v3.oas.models.media.Schema;
-import io.swagger.v3.oas.models.parameters.Parameter;
 
 import dev.apres.scaffolding.generator.java.ProcessedType;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.rest.generator.OpenApi.Operation;
-import dev.apres.scaffolding.type.ArrayType;
 import dev.apres.scaffolding.type.DateType;
 import dev.apres.scaffolding.type.NumberType;
 import dev.apres.scaffolding.type.SimpleType;
@@ -76,19 +74,8 @@ import dev.apres.scaffolding.util.Check;
     return javaType;
   }
 
-  /* default */ static CodeBlock convert(String operation, Parameter parameter) {
-    return convert(operation, parameter.getSchema()).valueType();
-  }
-
   private static JavaType convert(String operation, Schema<?> schema) {
     String type = schema.getType();
-    if (ARRAY_TYPE.equals(type)) {
-      JavaType items = convert(operation, schema.getItems());
-      return new JavaType(
-          ParameterizedTypeName.get(ClassName.get(List.class), items.type()),
-          CodeBlock.of("new $T($L)", ArrayType.class, items.valueType())
-      );
-    }
     JsonType jsonType = JSON_TYPES.get(type);
     Check.that(jsonType != null)
         .otherwise(() -> SimpleMessage.of("Unknown JSON type '{}' for operation {}", type, operation));

@@ -7,15 +7,20 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import dev.apres.scaffolding.Null;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.flags.EnumFlags;
 import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.property.PropertyBasedObject;
+import dev.apres.scaffolding.property.PropertyResolver;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.type.comparator.Context.Option;
 
@@ -360,6 +365,30 @@ class TypedValueComparatorTest extends BaseTest {
     );
   }
 
+  @Test
+  void testComparePropertyBasedObjects() throws Exception {
+    TestComparisons.assertEqual(
+        new PropertyObject("str1", 123, true),
+        new PropertyObject("str1", 123, true)
+    );
+  }
+
+  @Test
+  void testCompareDifferentPropertyBasedObjects() throws Exception {
+    assertDifferent(
+        new PropertyObject("str1", 123, true),
+        new PropertyObject("str2", 456, false),
+        """
+        Comparison errors:
+         - ./str: Expecting str2, got str1
+         - ./num: Expecting 456, got 123
+         - ./bool: Expecting false, got true
+        expected: 0
+        but was : 1\
+        """
+    );
+  }
+
   private void assertDifferent(Object value, Object expected, String message) {
     Truth.assertThat(Assertions.assertThrows(AssertionError.class, () -> TestComparisons.assertEqual(value, expected)))
         .hasMessageThat()
@@ -382,5 +411,33 @@ class TypedValueComparatorTest extends BaseTest {
   }
 
   private record NonComparableType(String str) {}
+
+  private record PropertyObject(String str, int num, boolean bool) implements PropertyBasedObject<PropertyObject> {
+
+    @Nullable
+    @Override
+    @SuppressWarnings("unchecked")
+    public <V> V getTopLevel(@Nonnull String name) {
+      return (V) switch (name) {
+        case "str" -> str();
+        case "num" -> num();
+        case "bool" -> bool();
+        default -> throw PropertyResolver.INSTANCE.unknown(name, getClass());
+      };
+    }
+
+    @Nonnull
+    @Override
+    public <V> PropertyObject withTopLevel(@Nonnull String name, @Nullable V value) {
+      throw new UnsupportedBranchException("not implemented");
+    }
+
+    @Nonnull
+    @Override
+    public Set<String> propertyNames() {
+      return ImmutableSet.of("str", "num", "bool");
+    }
+
+  }
 
 }

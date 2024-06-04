@@ -51,7 +51,7 @@ import dev.apres.scaffolding.serde.jackson.JacksonHelper;
           (Supplier<?>) location::column
       );
     }
-    if (error instanceof JsonProcessingException jsonEx) {
+    if (error instanceof JsonProcessingException jsonEx && jsonEx.getOriginalMessage() != null) {
       return SimpleMessage.of(jsonEx.getOriginalMessage());
     }
     return SimpleMessage.of(error.getMessage());

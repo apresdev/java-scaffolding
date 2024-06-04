@@ -216,6 +216,23 @@ public interface TestSqlDbConnector extends TestDates {
   }
 
   @Test
+  default void testStructWithNestedStructAsObject() throws Exception {
+    StructType nestedStruct = new StructType(new Attribute("k1", SimpleType.STRING), new Attribute("k2", NumberType.INT));
+    ObjectType nestedPojo = new ObjectType(MyStructPojo.class);
+    StructType struct = new StructType(new Attribute("pojo", new StructAsObject(nestedStruct, nestedPojo)));
+    ObjectType pojo = new ObjectType(MyNestedStruct.class);
+    ValueType obj = new StructAsObject(struct, pojo);
+    testConditional(
+        supportsStruct(),
+        "VARCHAR(20)",
+        SqlParameter.string("a"),
+        "SELECT {'pojo': {'k1': a, 'k2': 1} } AS s FROM t",
+        reader -> reader.read("s", obj),
+        List.of(new MyNestedStruct(new MyStructPojo("a", 1)))
+    );
+  }
+
+  @Test
   default void testQueryMultipleColumns() throws Exception {
     connector().execute("CREATE TABLE t (a VARCHAR(20), b INTEGER, c BOOLEAN, d TIMESTAMP)");
     SqlInsertQuery insert = new SqlInsertQuery("t");
@@ -549,5 +566,7 @@ public interface TestSqlDbConnector extends TestDates {
   record MyStructPojo(String k1, int k2) {}
 
   record MyStructWithArrayPojo(String str, List<MyStructPojo> pojos) {}
+
+  record MyNestedStruct(MyStructPojo pojo) {}
 
 }

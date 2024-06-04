@@ -17,6 +17,7 @@ import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.MethodSpec;
+import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeSpec;
 import io.swagger.v3.oas.models.media.Schema;
 
@@ -27,13 +28,14 @@ import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.rest.generator.OpenApi.Implementation;
 import dev.apres.scaffolding.rest.generator.OpenApi.Operation;
 import dev.apres.scaffolding.util.Check;
 
 // generates a Java model from a JSON schema
 /* default */
-@SuppressWarnings("rawtypes")
+@SuppressWarnings({ "rawtypes", "PMD.ExcessiveImports" })
 class OperationSchemaProcessor {
 
   private static final String SCHEMA_SUFFIX = "_Schema";
@@ -61,7 +63,8 @@ class OperationSchemaProcessor {
             JavaPoet.arrayInitializer(Stream.of(processedType.name(), operation.value(), ClassName.get(OpenApiProcessor.class)))
         ))
         .addAnnotation(JavaPoet.annotation(Model.class, CodeBlock.of("modelNamePattern = $S", name.simpleName().replace(SCHEMA_SUFFIX, "_Model"))))
-        .addAnnotations(modelAnnotations(processedType));
+        .addAnnotations(modelAnnotations(processedType))
+        .addSuperinterface(ParameterizedTypeName.get(ClassName.get(PropertyBasedObject.class), name));
 
     properties(processedType, operation, schema.getProperties(), required(schema)).forEach(generated::addMethod);
 

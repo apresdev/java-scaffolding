@@ -6,18 +6,52 @@ vars:
 operations:
   testList:
     projections: ${cols}
-    source: |
+    query: |
+      SELECT __projections
       FROM ${table}
-      WHERE col3 = ?{param}
-      LIMIT ?{limit}
+      WHERE col3 = ?{req.query.param}
+    paging: LIMIT ?{req.query.limit}
+  testListHeaderParam:
+    projections: ${cols}
+    query: |
+      SELECT __projections
+      FROM ${table}
+      WHERE col3 = ?{req.header.param}
+    paging: LIMIT ?{req.query.limit}
+  testListCookieParam:
+    projections: ${cols}
+    query: |
+      SELECT __projections
+      FROM ${table}
+      WHERE col3 = ?{req.cookie.param}
+    paging: LIMIT ?{req.query.limit}
+  testListBodyParam:
+    projections: ${cols}
+    query: |
+      SELECT __projections
+      FROM ${table}
+      WHERE col3 = ?{req.body.param}
+    paging: LIMIT ?{req.query.limit}
   testGet:
     projections: ${cols}
-    source: |
+    query: |
+      SELECT __projections
       FROM ${table}
-      WHERE id = ?{id}
+      WHERE id = ?{req.path.id}
   testListIn:
     projections: ${cols}
-    source: |
+    query: |
+      SELECT __projections
       FROM ${table}
-      WHERE col3 IN (?{param})
+      WHERE col3 IN (?{req.query.param})
         AND usr = ?{ctx.auth.user}
+  testListCustomCount:
+    query: |
+      SELECT col1, col2
+      FROM ${table}
+      WHERE col3 = ?{req.query.param}
+      LIMIT ?{req.query.limit}
+    count: |
+      SELECT count(*)
+      FROM ${table}
+      WHERE col3 = ?{req.query.param}

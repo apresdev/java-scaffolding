@@ -27,7 +27,7 @@ public interface Operations {
   @Nonnull
   @Property(type = PropertyType.COMPUTED)
   default Map<String, QueryOperation> resolvedOperations() {
-    Resolver resolver = new PatternReplacementResolver('$', '{', '}', ':', key -> variables().get(key));
+    Resolver resolver = new PatternReplacementResolver(ParameterHandler.VARIABLE_PATTERN, key -> variables().get(key));
     return Loop.map(operations(), operation -> resolve(resolver, operation));
   }
 
@@ -35,9 +35,18 @@ public interface Operations {
     return _QueryOperation
         .builder()
         .from(operation)
-        .projections((String) resolver.resolve(operation.projections(), Resolver.PRESERVE))
-        .source((String) resolver.resolve(operation.source(), Resolver.PRESERVE))
+        .projections(resolve(resolver, operation.projections()))
+        .count(resolve(resolver, operation.count()))
+        .query(resolve(resolver, operation.query()))
+        .paging(resolve(resolver, operation.paging()))
         .build();
+  }
+
+  private String resolve(Resolver resolver, String value) {
+    if (value == null) {
+      return null;
+    }
+    return (String) resolver.resolve(value, Resolver.PRESERVE);
   }
 
 }

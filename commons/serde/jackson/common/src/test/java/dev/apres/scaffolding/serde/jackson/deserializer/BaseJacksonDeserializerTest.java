@@ -5,6 +5,8 @@ import javax.xml.stream.Location;
 import javax.xml.stream.XMLStreamException;
 
 import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
@@ -78,6 +80,17 @@ class BaseJacksonDeserializerTest extends BaseTest {
         .isEqualTo("Error deserializing bad");
     Truth.assertThat(serdeEx.message()).isInstanceOf(UserMessage.class);
     Truth.assertThat(serdeEx.message().message()).isEqualTo("error at line: 1, column: 1");
+  }
+
+  @Test
+  void testNoOriginalMessage() throws Exception {
+    JsonProcessingException ex = new JsonMappingException(() -> {}, null);
+    SerdeException serdeEx = deserializer.fail(new StringSerializedInput("bad"), ex);
+    Truth.assertThat(serdeEx)
+        .hasMessageThat()
+        .isEqualTo("Error deserializing bad");
+    Truth.assertThat(serdeEx.message()).isInstanceOf(UserMessage.class);
+    Truth.assertThat(serdeEx.message().message()).isEqualTo("N/A");
   }
 
 }

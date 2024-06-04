@@ -4,6 +4,9 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.stream.StreamSupport;
 
 import com.google.common.collect.Iterables;
@@ -11,11 +14,12 @@ import com.google.common.collect.Sets;
 
 import dev.apres.scaffolding.Null;
 import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.type.ValueAndType;
 import dev.apres.scaffolding.type.comparator.Context.Option;
 import dev.apres.scaffolding.util.Maths;
 
-@SuppressWarnings("PMD.GuardLogStatement")
+@SuppressWarnings({ "PMD.GuardLogStatement", "PMD.GodClass" })
 public final class TypedValueComparator implements ValueComparator {
 
   public static final ValueComparator INSTANCE = new TypedValueComparator();
@@ -66,7 +70,7 @@ public final class TypedValueComparator implements ValueComparator {
     return comparePossiblyNull(obj, other, context, this::compareTyped);
   }
 
-  @SuppressWarnings({ "unchecked", "PMD.CyclomaticComplexity" })
+  @SuppressWarnings({ "unchecked", "PMD.CyclomaticComplexity", "PMD.CognitiveComplexity" })
   private int compareTyped(Object value, Object expected, Context context) {
     int res;
     if (value instanceof Number n1 && expected instanceof Number n2) {
@@ -79,6 +83,8 @@ public final class TypedValueComparator implements ValueComparator {
       res = compareIterables(list1, list2, context);
     } else if (value instanceof Map<?, ?> map1 && expected instanceof Map<?, ?> map2) {
       res = compareMaps(map1, map2, context);
+    } else if (value instanceof PropertyBasedObject<?> obj1 && expected instanceof PropertyBasedObject<?> obj2) {
+      res = compareProperties(obj1, obj2, context);
     } else if (value instanceof Comparable<?> comparable1
                && expected instanceof Comparable<?> comparable2
                && comparable1.getClass().equals(comparable2.getClass())) {
@@ -140,26 +146,63 @@ public final class TypedValueComparator implements ValueComparator {
   }
 
   private int compareMaps(Map<?, ?> value, Map<?, ?> expected, Context context) {
-    int size1 = value.size();
-    int size2 = expected.size();
+    return compareEntries(
+        value,
+        expected,
+        context,
+        Map::size,
+        m -> entries(m.entrySet()),
+        Map::get,
+        Map::keySet
+    );
+  }
+
+  private int compareProperties(PropertyBasedObject<?> value, PropertyBasedObject<?> expected, Context context) {
+    return compareEntries(
+        value,
+        expected,
+        context,
+        obj -> obj.propertyNames().size(),
+        obj -> entries(obj.entries()),
+        (obj, key) -> obj.get(String.valueOf(key)),
+        PropertyBasedObject::propertyNames
+    );
+  }
+
+  @SuppressWarnings("unchecked")
+  private Iterable<Entry<?, ?>> entries(Iterable<?> entries) {
+    return (Iterable<Entry<?, ?>>) entries;
+  }
+
+  private <T> int compareEntries(
+      T value,
+      T expected,
+      Context context,
+      Function<? super T, Integer> size,
+      Function<? super T, ? extends Iterable<Entry<?, ?>>> entries,
+      BiFunction<? super T, Object, Object> get,
+      Function<? super T, ? extends Set<?>> keys
+  ) {
+    int size1 = size.apply(value);
+    int size2 = size.apply(expected);
     boolean res = context.record(
         Integer.compare(size1, size2),
         () -> SimpleMessage.of("Expecting a map with {} entries, got {}", size2, size1)
     ) == 0;
     if (context.collectErrors(res)) {
-      for (Entry<?, ?> entry : expected.entrySet()) {
+      for (Entry<?, ?> entry : entries.apply(expected)) {
         Object key = entry.getKey();
         context.push(key);
-        res &= compare(value.get(key), entry.getValue(), context) == 0;
+        res &= compare(get.apply(value, key), entry.getValue(), context) == 0;
         if (!context.collectErrors(res)) {
           break;
         }
         context.pop();
       }
-      for (Object key : Sets.difference(value.keySet(), expected.keySet())) {
+      for (Object key : Sets.difference(keys.apply(value), keys.apply(expected))) {
         res = false;
         context.push(key);
-        context.error(SimpleMessage.of("Got entry for key {}: {}, but none was missing", key, value.get(key)));
+        context.error(SimpleMessage.of("Got entry for key {}: {}, but none was missing", key, get.apply(value, key)));
         context.pop();
       }
     }

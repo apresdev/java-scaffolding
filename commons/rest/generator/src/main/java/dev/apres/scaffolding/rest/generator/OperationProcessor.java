@@ -68,7 +68,7 @@ import dev.apres.scaffolding.util.Check;
       DataSchema dataSchema = dataSchema(schema, operationId);
       ClassName model = schemaProcessor.process(processedType, operation, dataSchema.schema());
       // generate the endpoint implementation
-      endpoint.process(operationId, model, dataSchema.type(), pathOperation.operation().getParameters());
+      endpoint.process(operationId, model, dataSchema.type());
       // map the endpoint path to the implementation in the dagger module
       daggerModule.process(operation, pathOperation.path(), endpoint.name(), pathOperation.method());
     }
