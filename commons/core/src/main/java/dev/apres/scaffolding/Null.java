@@ -49,4 +49,14 @@ public final class Null {
     return value == null || value == INSTANCE;
   }
 
+  /**
+   * Checks if a value is not {@code null} or {@link #INSTANCE}.
+   *
+   * @param value the value to test
+   * @return {@code false} if the value is null or this placeholder, {@code true} otherwise.
+   */
+  public static boolean isNotNull(@Nullable Object value) {
+    return !isNull(value);
+  }
+
 }

@@ -1,8 +1,11 @@
 package dev.apres.scaffolding.db.generator;
 
 import java.sql.SQLException;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiFunction;
 import java.util.stream.Stream;
 import javax.annotation.processing.Generated;
@@ -31,6 +34,7 @@ import dev.apres.scaffolding.model.generator.ProcessedModelProperty;
 import dev.apres.scaffolding.type.StructType;
 import dev.apres.scaffolding.type.StructType.Attribute;
 
+@SuppressWarnings("PMD.ExcessiveImports")
 /* default */ class RecordBuilderProcessor {
 
   private static final String NAME_PATTERN = "_{}_SqlRecordBuilder";
@@ -98,17 +102,18 @@ import dev.apres.scaffolding.type.StructType.Attribute;
   //   new StructType.Attribute("col1", SimpleType.STRING),
   //   ...
   // );
-  private FieldSpec struct(Iterable<? extends SqlColumn> columns) {
+  private FieldSpec struct(Collection<? extends SqlColumn> columns) {
     CodeBlock.Builder builder = CodeBlock.builder()
         .add("new $T(", StructType.class);
-    boolean notFirst = false;
-    for (SqlColumn column : columns) {
-      if (notFirst) {
-        builder.add(",");
-      }
-      builder.add("\n  new $T($S, $L)", Attribute.class, column.name(), column.readAs());
-      notFirst = true;
-    }
+    AtomicBoolean notFirst = new AtomicBoolean(false);
+    columns.stream()
+        .sorted(Comparator.comparing(SqlColumn::name))
+        .forEach(column -> {
+          if (notFirst.getAndSet(true)) {
+            builder.add(",");
+          }
+          builder.add("\n  new $T($S, $L)", Attribute.class, column.name(), column.readAs());
+        });
     return FieldSpec.builder(ClassName.get(StructType.class), STRUCT)
         .addModifiers(Modifier.PRIVATE, Modifier.STATIC, Modifier.FINAL)
         .initializer(builder.add("\n)").build())

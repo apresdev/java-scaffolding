@@ -67,9 +67,9 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                     .build();
 
                   private static final StructType STRUCT = new StructType(
-                    new StructType.Attribute("string", SimpleType.STRING),
+                    new StructType.Attribute("flag", SimpleType.BOOLEAN),
                     new StructType.Attribute("num", NumberType.INT),
-                    new StructType.Attribute("flag", SimpleType.BOOLEAN)
+                    new StructType.Attribute("string", SimpleType.STRING)
                   );
 
                   {}
@@ -157,8 +157,8 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                     .build();
 
                   private static final StructType STRUCT = new StructType(
-                    new StructType.Attribute("string", SimpleType.STRING),
-                    new StructType.Attribute("myInt", NumberType.INT)
+                    new StructType.Attribute("myInt", NumberType.INT),
+                    new StructType.Attribute("string", SimpleType.STRING)
                   );
 
                   {}
@@ -401,8 +401,8 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                         .build();
 
                       private static final StructType STRUCT = new StructType(
-                        new StructType.Attribute("str", SimpleType.STRING),
-                        new StructType.Attribute("num", NumberType.INT)
+                        new StructType.Attribute("num", NumberType.INT),
+                        new StructType.Attribute("str", SimpleType.STRING)
                       );
 
                       {}
@@ -454,9 +454,9 @@ class SqlRecordProcessorTest extends BaseTest implements TestAnnotationProcessor
                         .build();
 
                       private static final StructType STRUCT = new StructType(
-                        new StructType.Attribute("value", SimpleType.STRING),
                         new StructType.Attribute("other",
-                          new StructAsObject(_MyOtherRecord_SqlRecordBuilder.struct(), new ObjectType(MyOtherRecord.class)))
+                          new StructAsObject(_MyOtherRecord_SqlRecordBuilder.struct(), new ObjectType(MyOtherRecord.class))),
+                        new StructType.Attribute("value", SimpleType.STRING)
                       );
 
                       {}

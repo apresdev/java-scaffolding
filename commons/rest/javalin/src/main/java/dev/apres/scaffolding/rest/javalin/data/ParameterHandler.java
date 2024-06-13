@@ -45,7 +45,7 @@ import dev.apres.scaffolding.resolver.Resolver;
         REQUEST_KEY, new RequestWrapper(ctx),
         CONTEXT_KEY, dev.apres.scaffolding.context.Context.get()
     );
-    Resolver variableResolver = new PatternReplacementResolver(VARIABLE_PATTERN, key -> (String) resolve(data, key));
+    Resolver variableResolver = new PatternReplacementResolver(VARIABLE_PATTERN, key -> String.valueOf(resolve(data, key)));
     Resolver sqlParameterResolver = new PatternReplacementResolver(
         SQL_PARAMETER_PATTERN,
         param -> resolve(queryParameters, resolve(data, param))
