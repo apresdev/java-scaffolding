@@ -27,4 +27,19 @@ class NullTest extends BaseTest {
     Truth.assertThat(Null.isNull(new Object())).isFalse();
   }
 
+  @Test
+  void testIsNotNullNull() throws Exception {
+    Truth.assertThat(Null.isNotNull(null)).isFalse();
+  }
+
+  @Test
+  void testIsNotNullPlaceholder() throws Exception {
+    Truth.assertThat(Null.isNotNull(Null.INSTANCE)).isFalse();
+  }
+
+  @Test
+  void testIsNotNullOther() throws Exception {
+    Truth.assertThat(Null.isNotNull(new Object())).isTrue();
+  }
+
 }
