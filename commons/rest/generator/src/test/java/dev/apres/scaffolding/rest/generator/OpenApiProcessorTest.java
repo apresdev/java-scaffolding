@@ -326,6 +326,55 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
   }
 
   @Test
+  void testDuplicateInner() throws Exception {
+    compile(
+        myApi("""
+              @OpenApi.Operation("getDuplicateInner")
+              """),
+        List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor())
+    )
+        .compilesWithoutError()
+        .and()
+        .generatesSources(
+            javaFile(
+                "_MyApi_GetDuplicateInnerResponse_Schema",
+                """
+                package dev.apres.scaffolding.rest.generator.test;
+
+                import dev.apres.scaffolding.db.sql.SqlRecord;
+                import dev.apres.scaffolding.model.annotation.Model;
+                import dev.apres.scaffolding.property.PropertyBasedObject;
+                import javax.annotation.Nullable;
+                import javax.annotation.processing.Generated;
+
+                @Generated({
+                  "dev.apres.scaffolding.rest.generator.test.MyApi",
+                  "getDuplicateInner",
+                  "dev.apres.scaffolding.rest.generator.OpenApiProcessor"
+                })
+                @Model(modelNamePattern = "_MyApi_GetDuplicateInnerResponse_Model")
+                @SqlRecord
+                interface _MyApi_GetDuplicateInnerResponse_Schema extends PropertyBasedObject<_MyApi_GetDuplicateInnerResponse_Schema> {
+                  @Model.Property(name = "inner1")
+                  @Nullable
+                  _MyApi_GetDuplicateInner_Inner1_Schema inner1();
+
+                  @Model.Property(name = "inner2")
+                  @Nullable
+                  _MyApi_GetDuplicateInner_Inner2_Schema inner2();
+                }
+                """
+            ),
+            myInnerSchema(1),
+            myInnerNestedSchema(1),
+            myInnerSchema(2),
+            myInnerNestedSchema(2),
+            myEndpoint("getDuplicateInner", "GET"),
+            myModule("getDuplicateInner", "my-data/inner/{myId}")
+        );
+  }
+
+  @Test
   void testParameters() throws Exception {
     compile(
         myApi("""
@@ -436,7 +485,70 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
     );
   }
 
+  private JavaFileObject myInnerSchema(int index) {
+    return javaFile(
+        Messages.format("_MyApi_GetDuplicateInner_Inner{}_Schema", index),
+        Messages.format("""
+                        package dev.apres.scaffolding.rest.generator.test;
+
+                        import dev.apres.scaffolding.db.sql.SqlRecord;
+                        import dev.apres.scaffolding.model.annotation.Model;
+                        import dev.apres.scaffolding.property.PropertyBasedObject;
+                        import javax.annotation.Nullable;
+                        import javax.annotation.processing.Generated;
+
+                        @Generated({
+                          "dev.apres.scaffolding.rest.generator.test.MyApi",
+                          "getDuplicateInner",
+                          "dev.apres.scaffolding.rest.generator.OpenApiProcessor"
+                        })
+                        @Model(modelNamePattern = "_MyApi_GetDuplicateInner_Inner{}_Model")
+                        @SqlRecord
+                        interface _MyApi_GetDuplicateInner_Inner{}_Schema extends PropertyBasedObject<_MyApi_GetDuplicateInner_Inner{}_Schema> {
+                          @Model.Property(name = "nested")
+                          @Nullable
+                          _MyApi_GetDuplicateInner_Inner{}_Nested_Schema nested();
+                        }
+                        """, index, index, index, index)
+    );
+  }
+
+  private JavaFileObject myInnerNestedSchema(int index) {
+    return javaFile(
+        Messages.format("_MyApi_GetDuplicateInner_Inner{}_Nested_Schema", index),
+        Messages.format("""
+                        package dev.apres.scaffolding.rest.generator.test;
+
+                        import dev.apres.scaffolding.db.sql.SqlRecord;
+                        import dev.apres.scaffolding.model.annotation.Model;
+                        import dev.apres.scaffolding.property.PropertyBasedObject;
+                        import java.lang.String;
+                        import javax.annotation.Nullable;
+                        import javax.annotation.processing.Generated;
+
+                        @Generated({
+                          "dev.apres.scaffolding.rest.generator.test.MyApi",
+                          "getDuplicateInner",
+                          "dev.apres.scaffolding.rest.generator.OpenApiProcessor"
+                        })
+                        @Model(modelNamePattern = "_MyApi_GetDuplicateInner_Inner{}_Nested_Model")
+                        @SqlRecord
+                        interface _MyApi_GetDuplicateInner_Inner{}_Nested_Schema
+                          extends PropertyBasedObject<_MyApi_GetDuplicateInner_Inner{}_Nested_Schema> {
+
+                          @Model.Property(name = "name")
+                          @Nullable
+                          String name();
+                        }
+                        """, index, index, index, index)
+    );
+  }
+
   private JavaFileObject myEndpoint(String operation) {
+    return myEndpoint(operation, "LIST");
+  }
+
+  private JavaFileObject myEndpoint(String operation, String type) {
     return javaFile(
         "_MyApi_Endpoint",
         Messages.format("""
@@ -469,10 +581,10 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                           }
 
                           void {}(Context context) {
-                            execute(context, "{}", QueryEndpoint.Type.LIST, _MyApi_{}Response_Schema_SqlRecordBuilder::buildByName);
+                            execute(context, "{}", QueryEndpoint.Type.{}, _MyApi_{}Response_Schema_SqlRecordBuilder::buildByName);
                           }
                         }
-                        """, operation, operation, CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation))
+                        """, operation, operation, type, CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_CAMEL, operation))
     );
   }
 

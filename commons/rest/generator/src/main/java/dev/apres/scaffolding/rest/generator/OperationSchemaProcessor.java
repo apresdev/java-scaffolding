@@ -12,6 +12,7 @@ import javax.annotation.processing.Generated;
 import javax.lang.model.element.Modifier;
 
 import com.google.common.base.CaseFormat;
+import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableList;
 import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.ClassName;
@@ -52,10 +53,10 @@ class OperationSchemaProcessor {
 
   /* default */ ClassName process(ProcessedType<OpenApi> processedType, Operation operation, Schema<?> schema) {
     ClassName name = className(processedType, operation);
-    return process(processedType, operation, name, schema);
+    return process(processedType, operation, List.of(), name, schema);
   }
 
-  /* default */ ClassName process(ProcessedType<OpenApi> processedType, Operation operation, ClassName name, Schema<?> schema) {
+  /* default */ ClassName process(ProcessedType<OpenApi> processedType, Operation operation, List<String> path, ClassName name, Schema<?> schema) {
     // todo: find a way to avoid generating multiple times the same schema under different names
     TypeSpec.Builder generated = TypeSpec.interfaceBuilder(name)
         .addAnnotation(JavaPoet.annotation(
@@ -66,15 +67,15 @@ class OperationSchemaProcessor {
         .addAnnotations(modelAnnotations(processedType))
         .addSuperinterface(ParameterizedTypeName.get(ClassName.get(PropertyBasedObject.class), name));
 
-    properties(processedType, operation, schema.getProperties(), required(schema)).forEach(generated::addMethod);
+    properties(processedType, operation, path, schema.getProperties(), required(schema)).forEach(generated::addMethod);
 
     JavaPoet.writeGenerated(context.filer(), context::info, context::error, generated, name, operation.value());
 
     return name;
   }
 
-  /* default */ ClassName className(ProcessedType<OpenApi> processedType, Operation operation, String property) {
-    return className(processedType, operation, (name, model) -> Messages.format(PROPERTY_PATTERN, name, model, property));
+  /* default */ ClassName className(ProcessedType<OpenApi> processedType, Operation operation, List<String> path) {
+    return className(processedType, operation, (name, model) -> Messages.format(PROPERTY_PATTERN, name, model, Joiner.on("_").join(path)));
   }
 
   private ClassName className(ProcessedType<OpenApi> processedType, Operation operation) {
@@ -97,21 +98,33 @@ class OperationSchemaProcessor {
   private List<MethodSpec> properties(
       ProcessedType<OpenApi> processedType,
       Operation operation,
+      List<String> path,
       Map<String, Schema> properties,
       Collection<String> required
   ) {
     ImmutableList.Builder<MethodSpec> methods = ImmutableList.builder();
     for (Entry<String, Schema> property : properties.entrySet()) {
-      methods.add(property(processedType, operation, property.getKey(), property.getValue(), required));
+      methods.add(property(processedType, operation, path, property.getKey(), property.getValue(), required));
     }
     return methods.build();
   }
 
-  private MethodSpec property(ProcessedType<OpenApi> processedType, Operation operation, String name, Schema<?> schema, Collection<String> required) {
+  private MethodSpec property(
+      ProcessedType<OpenApi> processedType,
+      Operation operation,
+      List<String> path,
+      String name,
+      Schema<?> schema,
+      Collection<String> required
+  ) {
+    List<String> propertyPath = ImmutableList.<String>builder()
+        .addAll(path)
+        .add(camelName(name, CaseFormat.UPPER_CAMEL))
+        .build();
     MethodSpec.Builder method = MethodSpec.methodBuilder(camelName(name, CaseFormat.LOWER_CAMEL))
         .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT)
         .addAnnotation(JavaPoet.annotation(Property.class, CodeBlock.of("name = $S", name)))
-        .returns(JsonSchemaToJava.convert(this, processedType, operation, camelName(name, CaseFormat.UPPER_CAMEL), schema));
+        .returns(JsonSchemaToJava.convert(this, processedType, operation, propertyPath, schema));
     if (required.contains(name) || JsonSchemaToJava.ARRAY_TYPE.equals(schema.getType())) {
       method.addAnnotation(Nonnull.class);
     } else {

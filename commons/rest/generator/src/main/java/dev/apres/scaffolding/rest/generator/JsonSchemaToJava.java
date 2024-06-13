@@ -58,16 +58,16 @@ import dev.apres.scaffolding.util.Check;
       OperationSchemaProcessor processor,
       ProcessedType<OpenApi> processedType,
       Operation operation,
-      String name,
+      List<String> path,
       Schema<?> property
   ) {
     String type = property.getType();
     TypeName javaType;
     if (OBJECT_TYPE.equals(type)) {
       // todo track what has already been generated
-      javaType = processor.process(processedType, operation, processor.className(processedType, operation, name), property);
+      javaType = processor.process(processedType, operation, path, processor.className(processedType, operation, path), property);
     } else if (ARRAY_TYPE.equals(type)) {
-      javaType = ParameterizedTypeName.get(ClassName.get(List.class), convert(processor, processedType, operation, name, property.getItems()));
+      javaType = ParameterizedTypeName.get(ClassName.get(List.class), convert(processor, processedType, operation, path, property.getItems()));
     } else {
       javaType = convert(operation.value(), property).type();
     }

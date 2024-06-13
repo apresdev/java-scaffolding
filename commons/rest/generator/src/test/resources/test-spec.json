@@ -54,6 +54,21 @@
         }
       }
     },
+    "/my-data/inner/{myId}": {
+      "get": {
+        "operationId": "getDuplicateInner",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/MyId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/GetDuplicateInnerResponse"
+          }
+        }
+      }
+    },
     "/my-types": {
       "get": {
         "operationId": "listMyTypes",
@@ -305,6 +320,15 @@
             }
           }
         }
+      },
+      "GetDuplicateInnerResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GetDuplicateInnerResponse"
+            }
+          }
+        }
       }
     },
     "schemas": {
@@ -463,6 +487,48 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/MyNested"
+            }
+          }
+        }
+      },
+      "GetDuplicateInnerResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "inner1": {
+                "type": "object",
+                "properties": {
+                  "nested": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "inner2": {
+                "type": "object",
+                "properties": {
+                  "nested": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
