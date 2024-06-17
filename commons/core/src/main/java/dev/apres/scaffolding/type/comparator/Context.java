@@ -101,4 +101,8 @@ public class Context {
     return List.copyOf(errors);
   }
 
+  public Context copy() {
+    return new Context(options, comparator);
+  }
+
 }
