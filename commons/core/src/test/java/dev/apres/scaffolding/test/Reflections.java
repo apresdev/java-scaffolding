@@ -152,7 +152,7 @@ public final class Reflections {
     return makeAccessible(exactMatch);
   }
 
-  private static List<Field> listAllFields(Class<?> type) throws Exception {
+  public static List<Field> listAllFields(Class<?> type) throws Exception {
     if (type == null) {
       return List.of();
     }

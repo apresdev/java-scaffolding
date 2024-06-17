@@ -40,13 +40,11 @@ public final class Ranges {
 
   @Nonnull
   public static String toString(@Nonnull Range<?> range) {
-    return new StringBuilder()
-        .append(range.inclusions().has(Inclusion.LOWER) ? LOWER_INCLUSIVE : LOWER_EXCLUSIVE)
-        .append(range.lowerBound())
-        .append(SEPARATOR)
-        .append(range.upperBound())
-        .append(range.inclusions().has(Inclusion.UPPER) ? UPPER_INCLUSIVE : UPPER_EXCLUSIVE)
-        .toString();
+    return Character.toString(range.inclusions().has(Inclusion.LOWER) ? LOWER_INCLUSIVE : LOWER_EXCLUSIVE)
+           + range.lowerBound()
+           + SEPARATOR
+           + range.upperBound()
+           + (range.inclusions().has(Inclusion.UPPER) ? UPPER_INCLUSIVE : UPPER_EXCLUSIVE);
   }
 
   @Nonnull

@@ -2,7 +2,9 @@ package dev.apres.scaffolding.test;
 
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 
+import com.google.common.truth.Subject;
 import org.junit.jupiter.api.AfterEach;
 import org.opentest4j.AssertionFailedError;
 
@@ -47,6 +49,13 @@ public interface TestHelper extends TestReflection {
     AtomicReference<?> value = Reflections.getField(registry, AtomicReference.class);
     value.set(null);
     Context.reset();
+  }
+
+  @SafeVarargs
+  static <T extends Subject> void assertAll(T subject, Consumer<T>... consumers) {
+    for (final Consumer<T> consumer : consumers) {
+      consumer.accept(subject);
+    }
   }
 
 }
