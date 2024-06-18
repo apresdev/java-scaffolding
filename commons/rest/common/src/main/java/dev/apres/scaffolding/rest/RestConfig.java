@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.rest;
 
+import java.util.List;
 import java.util.Set;
 import javax.annotation.Nonnull;
 
@@ -31,6 +32,20 @@ public interface RestConfig extends Config {
   @Nonnull
   default AuthConfig auth() {
     return _AuthConfig.builder().build();
+  }
+
+  @Nonnull
+  default RestCorsConfig cors() {
+    return _RestCorsConfig.builder().build();
+  }
+
+  @Model
+  interface RestCorsConfig extends Config {
+
+    @Nonnull
+    @Property(description = "The list of allowed hosts, may including wildcards (*)")
+    List<String> hosts();
+
   }
 
   @Model
