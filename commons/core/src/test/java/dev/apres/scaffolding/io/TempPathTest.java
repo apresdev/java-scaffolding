@@ -31,6 +31,7 @@ class TempPathTest extends BaseTest {
       Truth.assertThat((Object) parent).isEqualTo(Paths.get(StandardSystemProperty.JAVA_IO_TMPDIR.value()));
       tmp.outputStream().write("content");
       Truth.assertThat(Files.exists(tmpPath)).isTrue();
+      Truth.assertThat(tmp.inputStream().readAsString()).isEqualTo("content");
     }
     Truth.assertThat(Files.exists(tmpPath)).isFalse();
   }

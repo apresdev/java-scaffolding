@@ -47,6 +47,10 @@ public class TempPath implements AutoCloseable {
     return tmp;
   }
 
+  public InputStreamSupplier inputStream() {
+    return IoSuppliers.input(tmp);
+  }
+
   public OutputStreamSupplier outputStream() {
     return IoSuppliers.output(tmp);
   }
