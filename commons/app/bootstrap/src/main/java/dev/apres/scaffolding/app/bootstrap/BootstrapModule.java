@@ -22,6 +22,7 @@ import dev.apres.scaffolding.monitoring._MonitoringConfig;
 import dev.apres.scaffolding.monitoring.prometheus.PrometheusModule;
 import dev.apres.scaffolding.monitoring.prometheus.PrometheusModule.PrometheusServerModule;
 import dev.apres.scaffolding.rest.javalin.JavalinModule;
+import dev.apres.scaffolding.rest.javalin.cors.CorsModule;
 import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModule.JavalinMetricsEndpointModule;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
@@ -112,7 +113,8 @@ public interface BootstrapModule {
           OtelDefaultModule.class,
           JavalinModule.class,
           JavalinMetricsEndpointModule.class,
-          DefaultVersionModule.class
+          DefaultVersionModule.class,
+          CorsModule.class
       }
   )
   interface DefaultRestAppModule {}
