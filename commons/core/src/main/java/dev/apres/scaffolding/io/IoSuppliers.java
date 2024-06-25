@@ -6,6 +6,7 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
+import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
 import com.google.common.base.Joiner;
@@ -44,6 +45,17 @@ public final class IoSuppliers {
   @Nonnull
   public static InputStreamSupplier from(@Nonnull InputStream stream) {
     return new InputStreamWrapper(stream::toString, LazyReference.computed(stream));
+  }
+
+  /**
+   * Creates an {@link InputStreamSupplier} from an {@link InputStream}.
+   *
+   * @param stream the input stream
+   * @return the input stream supplier
+   */
+  @Nonnull
+  public static InputStreamSupplier input(@Nonnull Supplier<? extends InputStream> stream) {
+    return new InputStreamWrapper(stream::toString, LazyReference.reference(stream));
   }
 
   /**
@@ -94,6 +106,17 @@ public final class IoSuppliers {
   @Nonnull
   public static OutputStreamSupplier from(@Nonnull OutputStream stream) {
     return new OutputStreamWrapper(stream::toString, LazyReference.computed(stream));
+  }
+
+  /**
+   * Creates an {@link OutputStreamSupplier} from an {@link OutputStream}.
+   *
+   * @param stream the output stream
+   * @return the output stream supplier
+   */
+  @Nonnull
+  public static OutputStreamSupplier output(@Nonnull Supplier<? extends OutputStream> stream) {
+    return new OutputStreamWrapper(stream::toString, LazyReference.reference(stream));
   }
 
   /**

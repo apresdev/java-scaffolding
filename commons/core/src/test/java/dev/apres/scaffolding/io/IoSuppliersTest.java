@@ -64,6 +64,14 @@ class IoSuppliersTest extends BaseTest implements TestUtilities {
   }
 
   @Test
+  void testInputStreamSupplier() throws Exception {
+    InputStreamSupplier supplier = IoSuppliers.input(() -> input);
+    Truth.assertThat(supplier.get()).isSameInstanceAs(input);
+    Truth.assertThat(supplier.get()).isSameInstanceAs(input);
+    assertClose(supplier);
+  }
+
+  @Test
   void testGuavaResourceStream() throws Exception {
     ResourceInfo resource = mock(ResourceInfo.class);
     ByteSource bytes = mock(ByteSource.class);
@@ -160,6 +168,14 @@ class IoSuppliersTest extends BaseTest implements TestUtilities {
     Truth.assertThat(supplier.get()).isSameInstanceAs(output);
     assertClose(supplier);
     Truth.assertThat(supplier.toString()).isEqualTo(output.toString());
+  }
+
+  @Test
+  void testOutputStreamSupplier() throws Exception {
+    OutputStreamSupplier supplier = IoSuppliers.output(() -> output);
+    Truth.assertThat(supplier.get()).isSameInstanceAs(output);
+    Truth.assertThat(supplier.get()).isSameInstanceAs(output);
+    assertClose(supplier);
   }
 
   @Test
