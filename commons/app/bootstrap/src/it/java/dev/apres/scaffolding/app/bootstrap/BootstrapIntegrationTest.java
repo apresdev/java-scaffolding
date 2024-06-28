@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 
 import dev.apres.scaffolding.app.bootstrap.BootstrapModule.DefaultVersionModule;
 import dev.apres.scaffolding.app.bootstrap.BootstrapModule.NoConfigModule;
+import dev.apres.scaffolding.concurrent.LazyReference;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.log.Logs;
 import dev.apres.scaffolding.logging.LoggingEvent;
@@ -34,6 +35,7 @@ import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorph
 import dev.apres.scaffolding.sort.Sortable;
 import dev.apres.scaffolding.test.TestHelper;
 import dev.apres.scaffolding.util.Loop;
+import dev.apres.scaffolding.util.Resources;
 
 class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphism {
 
@@ -59,6 +61,8 @@ class BootstrapIntegrationTest implements TestHelper, TestWithJacksonPolymorphis
   void afterEach() throws Exception {
     System.clearProperty("jul_level");
     System.clearProperty("root_level");
+    setField(getField(Resources.class, LazyReference.class), boolean.class, true);
+    getField(Resources.class, AtomicBoolean.class).set(false);
   }
 
   @AfterAll
