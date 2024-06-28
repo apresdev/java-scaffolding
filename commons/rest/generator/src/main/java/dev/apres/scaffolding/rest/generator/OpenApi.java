@@ -16,7 +16,11 @@ public @interface OpenApi {
 
   Implementation implementation() default Implementation.JDBC;
 
-  Operation[] operations();
+  Operation[] operations() default {};
+
+  String reportEndpoint() default  "";
+
+  Operation[] reports() default {};
 
   @Retention(RetentionPolicy.CLASS)
   @interface Operation {

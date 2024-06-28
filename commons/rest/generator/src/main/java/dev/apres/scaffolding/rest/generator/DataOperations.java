@@ -6,4 +6,6 @@ public @interface DataOperations {
 
   String openApiSpec();
 
+  String reportEndpoint() default "";
+
 }

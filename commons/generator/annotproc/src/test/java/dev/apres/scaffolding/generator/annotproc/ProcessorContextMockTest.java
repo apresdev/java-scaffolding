@@ -45,4 +45,11 @@ class ProcessorContextMockTest extends BaseTest {
     Truth.assertThat(context.projectPath()).isEqualTo(Paths.get("").toAbsolutePath());
   }
 
+  @Test
+  void testSingleton() throws Exception {
+    Truth.assertThat(context.singleton("test1", () -> "value1")).isEqualTo("value1");
+    Truth.assertThat(context.singleton("test2", () -> "value2")).isEqualTo("value2");
+    Truth.assertThat(context.singleton("test1", () -> "value3")).isEqualTo("value1");
+  }
+
 }

@@ -459,7 +459,7 @@
             <!-- Dagger generated code for @Inject on methods -->
             <exclude>**/*_MembersInjector.java</exclude>
             <!-- Dagger components annotated with @Component assuming '*Component' naming convention or generated with @App -->
-            <exclude>**/Dagger*_*Component*.java</exclude>
+            <exclude>**/Dagger*Component*.java</exclude>
           </excludes>
         </configuration>
         <dependencies>

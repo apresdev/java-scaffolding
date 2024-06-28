@@ -1,16 +1,24 @@
 package dev.apres.scaffolding.rest.generator;
 
+import java.io.IOException;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Function;
 import javax.lang.model.element.TypeElement;
+import javax.tools.FileObject;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Maps;
 import com.squareup.javapoet.ClassName;
 import io.javalin.http.HandlerType;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
+import io.swagger.v3.oas.models.examples.Example;
+import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.parser.OpenAPIV3Parser;
 import io.swagger.v3.parser.core.models.ParseOptions;
@@ -19,10 +27,14 @@ import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
 import dev.apres.scaffolding.generator.annotproc.ProcessorException;
 import dev.apres.scaffolding.generator.java.JavaPoet;
 import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
+import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.util.Check;
 
+@SuppressWarnings("PMD.ExcessiveImports")
 /* default */ class OperationProcessor {
 
   // todo add validation for input parameters
@@ -56,6 +68,27 @@ import dev.apres.scaffolding.util.Check;
     DaggerModuleProcessor daggerModule = new DaggerModuleProcessor(processedType);
     EndpointProcessor endpoint = new EndpointProcessor(processedType);
 
+    processOperations(processedType, daggerModule, endpoint, operations, annotation);
+
+    String reportEndpoint = annotation.reportEndpoint();
+    if (!reportEndpoint.isBlank()) {
+      PathOperation operation = operations.get(annotation.reportEndpoint());
+      Check.that(operation != null)
+          .otherwise(() -> SimpleMessage.of("Missing operation '{}' for generic report", reportEndpoint));
+      processReports(processedType, daggerModule, endpoint, operation, annotation);
+    }
+
+    JavaPoet.writeGenerated(context.filer(), context::info, context::error, endpoint.generated(), endpoint.name(), processedType);
+    JavaPoet.writeGenerated(context.filer(), context::info, context::error, daggerModule.generated(), daggerModule.name(), processedType);
+  }
+
+  private void processOperations(
+      ProcessedType<OpenApi> processedType,
+      DaggerModuleProcessor daggerModule,
+      EndpointProcessor endpoint,
+      Map<String, PathOperation> operations,
+      OpenApi annotation
+  ) {
     // for each operation to implement
     for (OpenApi.Operation operation : annotation.operations()) {
       String operationId = operation.value();
@@ -72,12 +105,54 @@ import dev.apres.scaffolding.util.Check;
       // map the endpoint path to the implementation in the dagger module
       daggerModule.process(operation, pathOperation.path(), endpoint.name(), pathOperation.method());
     }
-
-    JavaPoet.writeGenerated(context.filer(), context::info, context::error, endpoint.generated(), endpoint.name(), processedType);
-    JavaPoet.writeGenerated(context.filer(), context::info, context::error, daggerModule.generated(), daggerModule.name(), processedType);
   }
 
-  private Schema<?> operationSchema(OpenApi.Operation operation, PathOperation pathOperation) {
+  @SuppressWarnings("PMD.GuardLogStatement")
+  private void processReports(
+      ProcessedType<OpenApi> processedType,
+      DaggerModuleProcessor daggerModule,
+      EndpointProcessor endpoint,
+      PathOperation operation,
+      OpenApi annotation
+  ) {
+    // map the endpoint path to the implementation in the dagger module
+    daggerModule.addReportEndpoint(operation.path(), endpoint.name(), operation.operation().getParameters().get(0).getName());
+
+    Map<String, JsonNode> reportsColumns = Maps.newHashMap();
+    // for each generic report
+    for (OpenApi.Operation report : annotation.reports()) {
+      String reportId = report.value();
+      MediaType response = operationResponse(report, operation);
+      Example example = response.getExamples().get(reportId);
+      Check.that(example != null)
+          .otherwise(() -> SimpleMessage.of("Missing example response for report {}", reportId));
+      Object value = example.getValue();
+      Check.that(value instanceof ObjectNode)
+          .otherwise(() -> SimpleMessage.of("Example value for {} is not a JSON object", reportId));
+      JsonNode metadata = ((ObjectNode) value).get("metadata");
+      Check.that(metadata != null)
+          .otherwise(() -> SimpleMessage.of("Example response for report {} does not define metadata", reportId));
+      JsonNode columns = metadata.get("columns");
+      Check.that(columns instanceof ArrayNode)
+          .otherwise(() -> SimpleMessage.of("Example response for report {} does not define metadata columns", reportId));
+
+      reportsColumns.put(reportId, columns);
+    }
+
+    FileObject reportsMetadata = context.createResource(
+        processedType.name().packageName(),
+        Messages.format("_{}_reports_metadata.yaml", processedType.name().simpleName()).replace("__", "_"),
+        processedType.type()
+    );
+    Serde yaml = context.singleton(YamlComponent.SINGLETON_NAME, () -> DaggerYamlComponent.create().serde());
+    try {
+      yaml.serialize(reportsColumns).writeTo(IoSuppliers.from(reportsMetadata.openOutputStream()));
+    } catch (IOException e) {
+      context.error(SimpleMessage.of("Error writing resource file with generic reports metadata: {}", e.getMessage()));
+    }
+  }
+
+  private MediaType operationResponse(OpenApi.Operation operation, PathOperation pathOperation) {
     var response = pathOperation.operation()
         .getResponses()
         .get(operation.response());
@@ -87,7 +162,11 @@ import dev.apres.scaffolding.util.Check;
         .get(operation.contentType());
     Check.that(content != null)
         .otherwise(() -> SimpleMessage.of("Missing response content-type {} for {}", operation.contentType(), operation.value()));
-    return content.getSchema();
+    return content;
+  }
+
+  private Schema<?> operationSchema(OpenApi.Operation operation, PathOperation pathOperation) {
+    return operationResponse(operation, pathOperation).getSchema();
   }
 
   private Map<String, PathOperation> pathsByOperationId(Map<String, PathItem> paths) {

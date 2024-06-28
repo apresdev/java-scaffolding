@@ -10,6 +10,7 @@ import java.nio.file.Paths;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
+import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.processing.Filer;
@@ -34,6 +35,8 @@ import dev.apres.scaffolding.concurrent.LazyReference;
 import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.registry.ConcurrentRegistry;
+import dev.apres.scaffolding.registry.Registry;
 import dev.apres.scaffolding.util.Check;
 
 // a wrapper around the annotation processor context provided by the compiler
@@ -41,6 +44,7 @@ import dev.apres.scaffolding.util.Check;
 public class ProcessorContext {
 
   private static final String FILE_SCHEME = "file";
+  private static final Registry<String, Object> SINGLETONS = new ConcurrentRegistry<>("Annotation processor singletons");
 
   private final ProcessingEnvironment processingEnvironment;
   private final LazyReference<Path> projectPath;
@@ -49,6 +53,11 @@ public class ProcessorContext {
     super();
     this.processingEnvironment = processingEnvironment;
     this.projectPath = LazyReference.reference(() -> projectPath(processingEnvironment));
+  }
+
+  @SuppressWarnings("unchecked")
+  public <T> T singleton(String name, Supplier<T> supplier) {
+    return (T) SINGLETONS.getOrCreate(name, supplier);
   }
 
   @Nonnull

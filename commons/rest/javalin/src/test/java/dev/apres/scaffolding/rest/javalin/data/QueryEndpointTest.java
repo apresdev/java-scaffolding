@@ -1,11 +1,13 @@
 package dev.apres.scaffolding.rest.javalin.data;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
 
+import com.google.common.truth.Truth;
 import io.javalin.Javalin;
 import io.javalin.testtools.HttpClient;
 import io.javalin.testtools.JavalinTest;
@@ -16,6 +18,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.config.AppConfig;
@@ -27,11 +31,13 @@ import dev.apres.scaffolding.db.sql.SqlQuery;
 import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
 import dev.apres.scaffolding.db.sql.SqlRecord;
 import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
+import dev.apres.scaffolding.db.sql.SqlRecordReader;
 import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.io.IoSuppliers;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.rest.javalin.TestRest;
 import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
+import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.util.Resources;
 
 class QueryEndpointTest extends TestRest {
@@ -44,6 +50,10 @@ class QueryEndpointTest extends TestRest {
   private AppConfig config;
   @Mock
   private DbConfig dbConfig;
+  @Mock
+  private SqlRecordReader reader;
+  @Captor
+  private ArgumentCaptor<SqlRecordBuilder<List<Object>>> sqlRecordBuilder;
 
   private QueryEndpoint endpoint;
   private SqlRecordBuilder<MyData> recordBuilder;
@@ -251,6 +261,59 @@ class QueryEndpointTest extends TestRest {
       assertResponse(response, 200,
                      """
                      {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c"}]}\
+                     """
+      );
+    });
+  }
+
+  @Test
+  void testExecuteReport() throws Exception {
+    List<Object> record1 = List.of("v1", 1);
+    List<Object> record2 = List.of("v2", 2);
+    when(connector.list(
+        eq(new SqlQuery("""
+                        SELECT col1, col2
+                        FROM table
+                        WHERE col3 = ?
+                        LIMIT ?\
+                        """, SqlParameter.object("val"), SqlParameter.object(String.valueOf(10)))),
+        sqlRecordBuilder.capture()
+    )).thenReturn(List.of(record1, record2));
+    when(connector.count(new SqlQuery("""
+                                      SELECT count(*)
+                                      FROM table
+                                      WHERE col3 = ?
+                                      """, SqlParameter.object("val"))))
+        .thenReturn(12L);
+
+    app.post("/reports/{reportId}", ctx -> endpoint.report(ctx, "reportId"));
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      Response response = client.post("/reports/report1?param=val&limit=10");
+      assertResponse(response, 200,
+                     """
+                     {"status":"success","metadata":{"columns":[\
+                     {"name":"col1","columnType":"dimension","dataType":{"type":"string"},"sortable":true},\
+                     {"name":"col2","columnType":"measure","dataType":{"type":"number"},"sortable":true}],"total":12}\
+                     ,"data":[["v1",1],["v2",2]]}\
+                     """
+      );
+    });
+
+    Truth.assertThat(sqlRecordBuilder.getAllValues()).hasSize(1);
+    when(reader.read(1, SimpleType.STRING)).thenReturn("v1");
+    when(reader.read(2, SimpleType.NUMBER)).thenReturn(1);
+    Collection<Object> record = sqlRecordBuilder.getValue().build(reader);
+    Truth.assertThat(record).containsExactly("v1", 1).inOrder();
+  }
+
+  @Test
+  void testExecuteMissingReport() throws Exception {
+    app.post("/reports/{reportId}", ctx -> endpoint.report(ctx, "reportId"));
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      Response response = client.post("/reports/report2");
+      assertResponse(response, 404,
+                     """
+                     {"status":"failure","data":[{"message":"missing_report","description":"Unknown report ID report2"}]}\
                      """
       );
     });

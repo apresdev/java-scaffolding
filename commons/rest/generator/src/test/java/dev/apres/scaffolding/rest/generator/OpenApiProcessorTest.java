@@ -2,11 +2,13 @@ package dev.apres.scaffolding.rest.generator;
 
 import java.util.List;
 import javax.tools.JavaFileObject;
+import javax.tools.StandardLocation;
 
 import com.google.common.base.CaseFormat;
 import org.immutables.processor.ProxyProcessor;
 import org.junit.jupiter.api.Test;
 
+import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.db.generator.SqlRecordProcessor;
 import dev.apres.scaffolding.generator.annotproc.TestAnnotationProcessor;
 import dev.apres.scaffolding.message.Messages;
@@ -79,13 +81,28 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
   }
 
   @Test
-  void testOperations() throws Exception {
+  void testMissingReportMetadata() throws Exception {
     compile(
-        myApi("""
-              @OpenApi.Operation("listMyData"),
-              @OpenApi.Operation("searchMyData"),
-              @OpenApi.Operation("getMyData")
-              """),
+        myApi("", "executeReport", "@OpenApi.Operation(\"report2\")"),
+        List.of(new OpenApiProcessor())
+    ).failsToCompile()
+        .withErrorContaining("Missing example response for report report2");
+  }
+
+  @Test
+  void testOperationsAndReports() throws Exception {
+    compile(
+        myApi(
+            """
+            @OpenApi.Operation("listMyData"),
+            @OpenApi.Operation("searchMyData"),
+            @OpenApi.Operation("getMyData")
+            """,
+            "executeReport",
+            """
+            @OpenApi.Operation("report1")
+            """
+        ),
         List.of(new OpenApiProcessor(), new ModelProcessor(), new ProxyProcessor(), new SqlRecordProcessor())
     )
         .compilesWithoutError()
@@ -172,10 +189,32 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
                   static Endpoint provideGetMyDataEndpoint(_MyApi_Endpoint endpoint) {
                     return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/my-data/{myId}").handler(endpoint::getMyData);
                   }
+                  @Provides
+                  @IntoSet
+                  static Endpoint provideReportEndpoint(_MyApi_Endpoint endpoint) {
+                    return new Endpoint.Companion.EndpointBuilder(HandlerType.POST, "/reports/{reportId}")
+                      .handler(ctx -> endpoint.report(ctx, "reportId"));
+                  }
                 }
                 """
             )
-        );
+        )
+        .and()
+        .generatesFileNamed(StandardLocation.SOURCE_OUTPUT, "dev.apres.scaffolding.rest.generator.test", "_MyApi_reports_metadata.yaml")
+        .withStringContents(Defaults.DEFAULT_CHARSET, """
+                                                      ---
+                                                      report1:
+                                                      - name: "col1"
+                                                        columnType: "dimension"
+                                                        dataType:
+                                                          type: "string"
+                                                        sortable: true
+                                                      - name: "col2"
+                                                        columnType: "measure"
+                                                        dataType:
+                                                          type: "number"
+                                                        sortable: false
+                                                      """);
   }
 
   @Test
@@ -429,6 +468,10 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
   }
 
   private JavaFileObject myApi(String operations) {
+    return myApi(operations, "", "");
+  }
+
+  private JavaFileObject myApi(String operations, String reportEndpoint, String reports) {
     return javaFile("MyApi", Messages.format(
         """
         package dev.apres.scaffolding.rest.generator.test;
@@ -440,10 +483,14 @@ class OpenApiProcessorTest extends BaseTest implements TestAnnotationProcessor {
             queries = "test-operations.yaml",
             operations = {
                 {}
+            },
+            reportEndpoint = "{}",
+            reports = {
+                {}
             }
         )
         interface MyApi {}
-        """, operations
+        """, operations, reportEndpoint, reports
     ));
   }
 

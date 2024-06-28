@@ -4,3 +4,6 @@ operations:
   myFirstOperation: content does not matter
   mySecondOperation: content does not matter
   myThirdOperation: content does not matter
+reports:
+  report1: query1
+  report2: query2
