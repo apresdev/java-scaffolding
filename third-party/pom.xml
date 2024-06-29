@@ -38,7 +38,7 @@
     <okhttp.version>4.12.0</okhttp.version>
     <okio.version>3.9.0</okio.version>
 
-    <opentelemetry.version>1.38.0</opentelemetry.version>
+    <opentelemetry.version>1.39.0</opentelemetry.version>
     <opentelemetry.incubator.version>${opentelemetry.version}-alpha</opentelemetry.incubator.version>
     <opentelemetry.proto.version>1.3.1-alpha</opentelemetry.proto.version>
     <opentelemetry.semconv.version>1.25.0-alpha</opentelemetry.semconv.version>
