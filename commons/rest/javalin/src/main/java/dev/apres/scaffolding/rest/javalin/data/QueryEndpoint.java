@@ -16,18 +16,24 @@ import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
 import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.rest.RestException;
 import dev.apres.scaffolding.rest.RestResponse;
 import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
+import dev.apres.scaffolding.rest.RestStatus;
 import dev.apres.scaffolding.rest._Metadata;
 import dev.apres.scaffolding.rest._RestResponse;
 import dev.apres.scaffolding.rest.javalin.JavalinRestException;
+import dev.apres.scaffolding.rest.javalin.data.ReportMetadata.ColumnMetadata;
 import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
+import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Firsts;
 
 public abstract class QueryEndpoint extends LogAwareSingleton {
 
   private static final String DB_ERROR = "db_error";
+  private static final String MISSING_REPORT = "missing_report";
   private static final String PROJECTION_PLACEHOLDER = "__projections";
 
   public enum Type {
@@ -35,9 +41,32 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
   }
 
   private Map<String, QueryOperation> operations;
+  private Map<String, QueryOperation> reports;
+  private Map<String, List<ColumnMetadata>> reportsMetadata;
   private SqlDbConnector connector;
 
   protected abstract InputStreamSupplier queries();
+
+  public void report(Context context, String parameter) {
+    String reportId = context.pathParam(parameter);
+    QueryOperation operation = reports.get(reportId);
+    Check.that(operation != null)
+        .otherwiseThrow(() -> new RestException(RestStatus.NOT_FOUND, UserMessage.of(MISSING_REPORT, "Unknown report ID {}", reportId)));
+
+    List<ColumnMetadata> columns = reportsMetadata.get(reportId);
+    SqlQuery query = addProjections(operation, paging(operation), context);
+    List<?> records = connector.list(query, reader -> Reports.sqlRecordBuilder(reader, columns));
+    long total = connector.count(count(operation, context));
+    RestResponse<?> response = _RestResponse.builder()
+        .status(ApiStatus.success)
+        .metadata(_ReportMetadata.builder()
+                      .columns(columns)
+                      .total(total)
+                      .build())
+        .data(records)
+        .build();
+    context.json(response);
+  }
 
   protected <T> void execute(
       Context context,
@@ -64,24 +93,18 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
   @Inject
   /* default */ void configure(@Nonnull @Yaml Serde serde, @Nonnull SqlDbConnectorFactory factory, @Nonnull AppConfig config) {
     Operations spec = serde.deserialize(new StreamSerializedInput(queries()), Operations.class);
-    operations = spec.resolvedOperations();
     connector = factory.connector(config.get(spec.db()));
+    operations = spec.resolvedOperations();
+    reports = spec.resolvedReports();
+    if (!reports.isEmpty()) {
+      reportsMetadata = Reports.reportsMetadata(getClass(), serde);
+    }
   }
 
   private RestResponse<?> list(QueryOperation operation, Context context, SqlRecordBuilder<?> recordBuilder) {
-    String paging = operation.paging();
-    if (paging == null) {
-      paging = "";
-    }
+    String paging = paging(operation);
     List<?> data = connector.list(addProjections(operation, paging, context), recordBuilder);
-    String count = operation.count();
-    SqlQuery query;
-    if (count == null) {
-      query = ParameterHandler.sqlSource(operation.query().replace(PROJECTION_PLACEHOLDER, "count(*)"), context);
-    } else {
-      query = ParameterHandler.sqlSource(count, context);
-    }
-    long total = connector.count(query);
+    long total = connector.count(count(operation, context));
     return _RestResponse.builder()
         .status(ApiStatus.success)
         .metadata(_Metadata.builder()
@@ -105,6 +128,18 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
       query = query.replace(PROJECTION_PLACEHOLDER, projections);
     }
     return ParameterHandler.sqlSource(query + paging, context);
+  }
+
+  private String paging(QueryOperation operation) {
+    return Firsts.nonNull(operation.paging(), "").get();
+  }
+
+  private SqlQuery count(QueryOperation operation, Context context) {
+    String count = operation.count();
+    if (count == null) {
+      return ParameterHandler.sqlSource(operation.query().replace(PROJECTION_PLACEHOLDER, "count(*)"), context);
+    }
+    return ParameterHandler.sqlSource(count, context);
   }
 
 }

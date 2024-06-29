@@ -22,13 +22,28 @@ public interface Operations {
   Map<String, String> variables();
 
   @Nonnull
+  @Property(description = "The query to execute for each endpoint operation")
   Map<String, QueryOperation> operations();
+
+  @Nonnull
+  @Property(description = "The query to execute for each generic report")
+  Map<String, QueryOperation> reports();
 
   @Nonnull
   @Property(type = PropertyType.COMPUTED)
   default Map<String, QueryOperation> resolvedOperations() {
+    return resolve(operations());
+  }
+
+  @Nonnull
+  @Property(type = PropertyType.COMPUTED)
+  default Map<String, QueryOperation> resolvedReports() {
+    return resolve(reports());
+  }
+
+  private Map<String, QueryOperation> resolve(Map<String, ? extends QueryOperation> queries) {
     Resolver resolver = new PatternReplacementResolver(ParameterHandler.VARIABLE_PATTERN, key -> variables().get(key));
-    return Loop.map(operations(), operation -> resolve(resolver, operation));
+    return Loop.map(queries, query -> resolve(resolver, query));
   }
 
   private QueryOperation resolve(Resolver resolver, QueryOperation operation) {

@@ -252,6 +252,21 @@
           }
         }
       }
+    },
+    "/reports/{reportId}": {
+      "post": {
+        "operationId": "executeReport",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ReportId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ExecuteReportResponse"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -281,6 +296,14 @@
         "schema": {
           "type": "string",
           "format": "uuid"
+        }
+      },
+      "ReportId": {
+        "in": "path",
+        "name": "reportId",
+        "required": true,
+        "schema": {
+          "type": "string"
         }
       }
     },
@@ -326,6 +349,54 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/GetDuplicateInnerResponse"
+            }
+          }
+        }
+      },
+      "ExecuteReportResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ExecuteReportResponse"
+            },
+            "examples": {
+              "report1": {
+                "value": {
+                  "status": "success",
+                  "metadata": {
+                    "total": 2,
+                    "offset": 0,
+                    "columns": [
+                      {
+                        "name": "col1",
+                        "columnType": "dimension",
+                        "dataType": {
+                          "type": "string"
+                        },
+                        "sortable": true
+                      },
+                      {
+                        "name": "col2",
+                        "columnType": "measure",
+                        "dataType": {
+                          "type": "number"
+                        },
+                        "sortable": false
+                      }
+                    ]
+                  },
+                  "data": [
+                    [
+                      "v1",
+                      1
+                    ],
+                    [
+                      "v2",
+                      2
+                    ]
+                  ]
+                }
+              }
             }
           }
         }
@@ -528,6 +599,26 @@
                     }
                   }
                 }
+              }
+            }
+          }
+        }
+      },
+      "ExecuteReportResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
               }
             }
           }

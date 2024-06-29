@@ -60,6 +60,24 @@ import dev.apres.scaffolding.message.Messages;
                             .build());
   }
 
+  /* default */ void addReportEndpoint(String path, ClassName endpoint, String pathParameter) {
+    generated.addMethod(MethodSpec.methodBuilder("provideReportEndpoint")
+                            .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+                            .addAnnotation(ClassName.get(Provides.class))
+                            .addAnnotation(ClassName.get(IntoSet.class))
+                            .returns(ClassName.get(Endpoint.class))
+                            .addParameter(endpoint, "endpoint")
+                            .addStatement(
+                                "return new $T($T.$L, $S).handler(ctx -> endpoint.report(ctx, $S))",
+                                ClassName.get(EndpointBuilder.class),
+                                ClassName.get(HandlerType.class),
+                                HandlerType.POST,
+                                path,
+                                pathParameter
+                            )
+                            .build());
+  }
+
   /* default */ ClassName name() {
     return name;
   }

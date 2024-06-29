@@ -16,6 +16,7 @@ import dev.apres.scaffolding.log.Logs;
 import dev.apres.scaffolding.logging.LogConfig;
 import dev.apres.scaffolding.logging.LogConfigurator;
 import dev.apres.scaffolding.sort.Sortable;
+import dev.apres.scaffolding.util.Resources;
 import dev.apres.scaffolding.version.Version;
 
 /**
@@ -64,6 +65,8 @@ public final class Bootstrap {
     } catch (Throwable e) {
       Logs.get(Bootstrap.class).error("Error bootstrapping application", e);
       component.shutdown().shutdown(BOOTSTRAP_ERROR);
+    } finally {
+      Resources.closeClassPathScanResult();
     }
 
     return component;

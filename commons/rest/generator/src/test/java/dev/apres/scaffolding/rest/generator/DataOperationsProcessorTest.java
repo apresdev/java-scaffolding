@@ -42,7 +42,8 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
 
                                  @DataOperations(
                                      operations = "src/test/resources/test-operations.yaml",
-                                     openApiSpec = "openapi.json"
+                                     openApiSpec = "openapi.json",
+                                     reportEndpoint = "executeReport"
                                  )
                                  interface MyOperations {}
                                  """),
@@ -70,6 +71,11 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
                       @OpenApi.Operation("myFirstOperation"),
                       @OpenApi.Operation("mySecondOperation"),
                       @OpenApi.Operation("myThirdOperation")
+                    },
+                    reportEndpoint = "executeReport",
+                    reports = {
+                      @OpenApi.Operation("report1"),
+                      @OpenApi.Operation("report2")
                     }
                 )
                 interface _MyOperations_DataOperations {}
@@ -85,6 +91,9 @@ class DataOperationsProcessorTest extends BaseTest implements TestAnnotationProc
                                                         myFirstOperation: content does not matter
                                                         mySecondOperation: content does not matter
                                                         myThirdOperation: content does not matter
+                                                      reports:
+                                                        report1: query1
+                                                        report2: query2
                                                       """);
   }
 

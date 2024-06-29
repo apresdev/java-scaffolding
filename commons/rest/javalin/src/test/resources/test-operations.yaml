@@ -55,3 +55,11 @@ operations:
       SELECT count(*)
       FROM ${table}
       WHERE col3 = ?{req.query.param}
+reports:
+  report1:
+    projections: ${cols}
+    query: |
+      SELECT __projections
+      FROM ${table}
+      WHERE col3 = ?{req.query.param}
+    paging: LIMIT ?{req.query.limit}
