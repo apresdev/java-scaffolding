@@ -37,7 +37,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
   private static final String PROJECTION_PLACEHOLDER = "__projections";
 
   public enum Type {
-    GET, LIST
+    GET, LIST, REPORT
   }
 
   private Map<String, QueryOperation> operations;
@@ -54,18 +54,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
         .otherwiseThrow(() -> new RestException(RestStatus.NOT_FOUND, UserMessage.of(MISSING_REPORT, "Unknown report ID {}", reportId)));
 
     List<ColumnMetadata> columns = reportsMetadata.get(reportId);
-    SqlQuery query = addProjections(operation, paging(operation), context);
-    List<?> records = connector.list(query, reader -> Reports.sqlRecordBuilder(reader, columns));
-    long total = connector.count(count(operation, context));
-    RestResponse<?> response = _RestResponse.builder()
-        .status(ApiStatus.success)
-        .metadata(_ReportMetadata.builder()
-                      .columns(columns)
-                      .total(total)
-                      .build())
-        .data(records)
-        .build();
-    context.json(response);
+    execute(context, reportId, operation, Type.REPORT, reader -> Reports.sqlRecordBuilder(reader, columns));
   }
 
   protected <T> void execute(
@@ -75,13 +64,22 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
       SqlRecordBuilder<T> recordBuilder
   ) {
     QueryOperation operation = operations.get(operationId);
+    execute(context, operationId, operation, type, recordBuilder);
+  }
+
+  protected <T> void execute(
+      Context context,
+      String operationId,
+      QueryOperation operation,
+      Type type,
+      SqlRecordBuilder<T> recordBuilder
+  ) {
     try {
-      Object response;
-      if (type == Type.LIST) {
-        response = list(operation, context, recordBuilder);
-      } else {
-        response = get(operation, context, recordBuilder);
-      }
+      Object response = switch (type) {
+        case LIST -> list(operation, context, recordBuilder);
+        case GET -> get(operation, context, recordBuilder);
+        default -> report(operationId, operation, context, recordBuilder);
+      };
 
       context.json(response);
 
@@ -118,6 +116,20 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
     return _RestResponse.builder()
         .status(ApiStatus.success)
         .data(connector.get(addProjections(operation, "", context), recordBuilder))
+        .build();
+  }
+
+  private RestResponse<?> report(String id, QueryOperation operation, Context context, SqlRecordBuilder<?> recordBuilder) {
+    SqlQuery query = addProjections(operation, paging(operation), context);
+    List<?> records = connector.list(query, recordBuilder);
+    long total = connector.count(count(operation, context));
+    return _RestResponse.builder()
+        .status(ApiStatus.success)
+        .metadata(_ReportMetadata.builder()
+                      .columns(reportsMetadata.get(id))
+                      .total(total)
+                      .build())
+        .data(records)
         .build();
   }
 

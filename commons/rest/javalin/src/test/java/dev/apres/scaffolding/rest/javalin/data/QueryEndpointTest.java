@@ -319,6 +319,22 @@ class QueryEndpointTest extends TestRest {
     });
   }
 
+  @Test
+  void testExecuteReportDbException() throws Exception {
+    when(connector.list(any(SqlQuery.class), any(SqlRecordBuilder.class)))
+        .thenThrow(new DbException("db error"));
+
+    app.post("/reports/{reportId}", ctx -> endpoint.report(ctx, "reportId"));
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      Response response = client.post("/reports/report1?param=val&limit=10");
+      assertResponse(response, 500,
+                     """
+                     {"status":"failure","data":[{"message":"db_error","description":"Error fetching data from the database"}]}\
+                     """
+      );
+    });
+  }
+
   private static Stream<Arguments> parameters() {
     return Stream.<Arguments>builder()
         .add(Arguments.of(
