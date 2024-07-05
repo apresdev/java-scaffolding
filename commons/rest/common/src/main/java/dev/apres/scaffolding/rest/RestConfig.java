@@ -66,6 +66,11 @@ public interface RestConfig extends Config {
     }
 
     @Nonnull
+    default Level admin() {
+      return Level.TRACE;
+    }
+
+    @Nonnull
     default RestObfuscationConfig obfuscation() {
       return _RestObfuscationConfig.builder().build();
     }

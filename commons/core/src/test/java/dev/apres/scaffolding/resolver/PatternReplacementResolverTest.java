@@ -129,6 +129,28 @@ class PatternReplacementResolverTest extends BaseTest {
         .isEqualTo("Preventing too deeply nested reference resolution of k1 -> k2 -> k3 -> k4 -> k5 -> k6 -> k7 -> k8 -> k9 -> k10 -> k11");
   }
 
+  @Test
+  void testResolveMultiple() throws Exception {
+    Resolver resolver = new PatternReplacementResolver('$', '{', '}', ':', Map.of(
+        "k1", "v1",
+        "k2", "v2"
+    )::get);
+    Truth.assertThat(resolver.resolve("${k1}, ${k2}")).isEqualTo("v1, v2");
+  }
+
+  @Test
+  void testResolveMultipleWithDefaultValue() throws Exception {
+    Resolver resolver = new PatternReplacementResolver('$', '{', '}', ':', Map.of(
+        "k1", "v1",
+        "k2", "v2"
+    )::get);
+    // here the default value is assumed to be a}, ${k2:b
+    // we could modify the regex to better identify this edge case, but it would become tricky to then also handle things like
+    // nested defaults: ${k1:${k2:default}}
+    // or default values with the separator char: ${k1:a{b} or ${k1:a}b} or other variance
+    Truth.assertThat(resolver.resolve("${k1:a}, ${k2:b}")).isEqualTo("v1");
+  }
+
   private static Stream<Arguments> resolvers() {
     return Stream.<Arguments>builder()
         .add(Arguments.of("noPrefixDifferenceOpenAndCloseChar", NO_PREFIX_DIFFERENT_CHARS))

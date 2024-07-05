@@ -23,6 +23,7 @@ import dev.apres.scaffolding.tracing.TracingManager;
 /* default */ abstract class BaseExceptionHandler<E extends Exception> extends LogAwareSingleton implements ExceptionHandler<E> {
 
   private static final String DEFAULT_CODE = "rest_error";
+  private static final String DEFAULT_MESSAGE = "Unknown server error";
 
   /* default */ static final String EX_HANDLED = "ex_handled";
 
@@ -51,15 +52,13 @@ import dev.apres.scaffolding.tracing.TracingManager;
 
   protected RestError error(Exception exception) {
     String code = DEFAULT_CODE;
-    String error;
+    String error = DEFAULT_MESSAGE;
     if (exception instanceof ParameterizedException parameterizedException) {
       Message message = parameterizedException.message();
-      error = message.message();
       if (message instanceof UserMessage userMessage) {
+        error = message.message();
         code = userMessage.code();
       }
-    } else {
-      error = exception.getMessage();
     }
     return _RestError.builder()
         .message(code)

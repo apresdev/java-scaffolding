@@ -2,6 +2,7 @@ package dev.apres.scaffolding.rest.javalin.observability;
 
 import java.util.EnumSet;
 import java.util.function.Consumer;
+import javax.inject.Qualifier;
 import javax.inject.Singleton;
 
 import dagger.Module;
@@ -18,6 +19,8 @@ import dev.apres.scaffolding.monitoring.MonitoringManager;
 
 @Module
 public interface JavalinObservabilityModule {
+
+  String METRICS_ENDPOINT = "/v1/metrics/{exporter}";
 
   @Provides
   @Singleton
@@ -71,9 +74,19 @@ public interface JavalinObservabilityModule {
     @Provides
     @IntoSet
     static Endpoint provideMetricsEndpoint(MetricsEndpoint metricsEndpoint) {
-      return new Endpoint(HandlerType.GET, "/v1/metrics/{exporter}", metricsEndpoint::metrics);
+      return new Endpoint(HandlerType.GET, METRICS_ENDPOINT, metricsEndpoint::metrics);
+    }
+
+    @Provides
+    @IntoSet
+    @AdminEndpoint
+    static String provideMetricsEndpointPath() {
+      return METRICS_ENDPOINT.replace("{exporter}", ".*");
     }
 
   }
+
+  @Qualifier
+  @interface AdminEndpoint {}
 
 }

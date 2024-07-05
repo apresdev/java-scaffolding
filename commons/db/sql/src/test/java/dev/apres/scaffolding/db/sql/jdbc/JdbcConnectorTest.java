@@ -3,6 +3,7 @@ package dev.apres.scaffolding.db.sql.jdbc;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.util.List;
+import java.util.Properties;
 import javax.sql.DataSource;
 
 import com.google.common.collect.Lists;
@@ -51,6 +52,33 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
   @Test
   void testQueryError() throws Exception {
     Assertions.assertThrows(DbException.class, () -> connector.query("bad SQL", r -> r.read(1, SimpleType.STRING)));
+  }
+
+  @Test
+  void testInit() throws Exception {
+    setField(connector, JdbcConfig.class, _TestSqlConfig.builder()
+        .name("test")
+        .protocol("testql")
+        .host("localhost")
+        .maxPoolSize(50)
+        .putProperty("k", "v")
+        .build());
+    List<HikariConfig> configs = constructionMock(HikariConfig.class).constructed();
+    Connection connection = mock(Connection.class);
+    PreparedStatement statement = mock(PreparedStatement.class);
+    constructionMock(HikariDataSource.class, (instance, context) -> {
+      when(instance.getConnection()).thenReturn(connection);
+      when(connection.prepareStatement(anyString())).thenReturn(statement);
+    });
+    connector.init();
+    Truth.assertThat(configs).hasSize(1);
+    HikariConfig config = configs.get(0);
+    verify(config).setJdbcUrl("jdbc:testql://localhost");
+    Properties properties = new Properties();
+    properties.put("k", "v");
+    verify(config).setDataSourceProperties(properties);
+    verify(config).setMaximumPoolSize(50);
+    verify(config).setPoolName("test");
   }
 
   @Test

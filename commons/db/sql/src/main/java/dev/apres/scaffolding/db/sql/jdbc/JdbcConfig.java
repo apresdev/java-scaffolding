@@ -19,4 +19,9 @@ public interface JdbcConfig extends DbConfig {
   @Property(description = "Properties to set for the JDBC connection")
   Map<String, String> properties();
 
+  @Property(description = "The maximum size of the connection pool")
+  default int maxPoolSize() {
+    return 10;
+  }
+
 }

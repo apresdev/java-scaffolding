@@ -5,6 +5,7 @@ import java.io.UnsupportedEncodingException;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import java.util.TreeMap;
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
@@ -12,6 +13,7 @@ import javax.inject.Singleton;
 
 import com.google.common.base.Ascii;
 import com.google.common.collect.Maps;
+import com.google.re2j.Pattern;
 import io.javalin.http.Context;
 import io.javalin.http.HttpStatus;
 import io.javalin.http.RequestLogger;
@@ -23,6 +25,7 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.pubsub.Subscriber;
 import dev.apres.scaffolding.rest.RestConfig.RestLogConfig;
+import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModule.AdminEndpoint;
 import dev.apres.scaffolding.unit.DurationUnit;
 import dev.apres.scaffolding.unit.UnitQuantity;
 
@@ -31,15 +34,29 @@ import dev.apres.scaffolding.unit.UnitQuantity;
 
   private static final String ENTRY_SEPARATOR = "\n  ";
   private static final String VALUE_SEPARATOR = ": ";
+  private static final String DEFAULT_ADMIN_PATH = "/admin/.*";
 
   /* default */static final String REQUEST_BODY_BUFFER = "__REQUEST_BODY_BUFFER";
   /* default */static final String RESPONSE_BODY_BUFFER = "__RESPONSE_BODY_BUFFER";
 
+  private final Pattern adminEndpoints;
   private RestLogConfig logConfig;
 
   @Inject
-  /* default */ LoggingFilter() {
+  /* default */ LoggingFilter(@AdminEndpoint Set<String> adminEndpoints) {
     super();
+    StringBuilder regex = new StringBuilder();
+    if (adminEndpoints.isEmpty()) {
+      regex.append(DEFAULT_ADMIN_PATH);
+    } else {
+      for (String adminEndpoint : adminEndpoints) {
+        if (!regex.isEmpty()) {
+          regex.append('|');
+        }
+        regex.append(Messages.format("({})", adminEndpoint));
+      }
+    }
+    this.adminEndpoints = Pattern.compile(regex.toString());
   }
 
   @Override
@@ -47,9 +64,12 @@ import dev.apres.scaffolding.unit.UnitQuantity;
     context.header(HeaderFilter.TIME, new UnitQuantity<>(executionTimeMs, DurationUnit.MILLI).userFriendly());
 
     HttpStatus status = context.status();
+    String path = context.path();
     Level level;
     if (status.isError()) {
       level = logConfig.failure();
+    } else if (adminEndpoints.matches(path)) {
+      level = logConfig.admin();
     } else {
       level = logConfig.success();
     }
@@ -61,7 +81,7 @@ import dev.apres.scaffolding.unit.UnitQuantity;
                                {}
                                """,
                                context.ip(),
-                               context.method(), context.path(), queryString(context.queryParamMap()),
+                               context.method(), path, queryString(context.queryParamMap()),
                                mapToString(context.headerMap(), logConfig.obfuscation().caseInsensitiveHeaders()),
                                body(context, REQUEST_BODY_BUFFER)
       );
@@ -86,7 +106,7 @@ import dev.apres.scaffolding.unit.UnitQuantity;
   }
 
   @Inject
-  /* default */ void configure(RestLogConfig logConfig) {
+    /* default */ void configure(RestLogConfig logConfig) {
     this.logConfig = logConfig;
     logConfig.register(this);
   }
