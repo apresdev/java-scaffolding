@@ -320,6 +320,7 @@ class QueryEndpointTest extends TestRest {
   }
 
   @Test
+  @SuppressWarnings("unchecked")
   void testExecuteReportDbException() throws Exception {
     when(connector.list(any(SqlQuery.class), any(SqlRecordBuilder.class)))
         .thenThrow(new DbException("db error"));

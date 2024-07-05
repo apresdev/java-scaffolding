@@ -77,6 +77,33 @@ class LoggingFilterTest extends TestRest {
   }
 
   @Test
+  void testLogAdmin() throws Exception {
+    HttpResponse<Object> response = request(
+        HttpRequest.newBuilder(uri("v1/health"))
+            .GET()
+            .build(),
+        deserializedBody(Object.class)
+    );
+    assertResponse(response, 200, "ok");
+    Truth.assertThat(response.headers().firstValue("x-apres-time")).isPresent();
+
+    verify(logger, times(2)).atLevel(Level.TRACE);
+    verify(loggingEventBuilder).log(
+        requestFormat(),
+        eq("127.0.0.1"),
+        eq(HandlerType.GET), eq("/v1/health"), eq(""),
+        requestHeaders(0),
+        eq("")
+    );
+    verify(loggingEventBuilder).log(
+        responseFormat(),
+        eq(HttpStatus.OK),
+        responseHeaders("application/json"),
+        eq("\"ok\"")
+    );
+  }
+
+  @Test
   void testLogLargeBody() throws Exception {
     String body = """
                   { "longKeyName1": "long value1",
@@ -215,13 +242,14 @@ class LoggingFilterTest extends TestRest {
 
   @Test
   void testSkipBody() throws Exception {
-    LoggingFilter filter = LogAwareSingleton.build(LoggingFilter::new);
+    LoggingFilter filter = LogAwareSingleton.build(() -> new LoggingFilter(Set.of()));
     filter.configure(_RestLogConfig.builder()
                          .maxBodyLength(0)
                          .build());
     Context context = mock(Context.class);
     HttpServletResponse response = mock(HttpServletResponse.class);
     when(context.status()).thenReturn(HttpStatus.OK);
+    when(context.path()).thenReturn("/skip");
     when(context.res()).thenReturn(response);
     filter.handle(context, 123.45f);
     verify(context, never()).attribute(LoggingFilter.REQUEST_BODY_BUFFER);
@@ -230,7 +258,7 @@ class LoggingFilterTest extends TestRest {
 
   @Test
   void testLogBodyBadEncoding() throws Exception {
-    LoggingFilter filter = LogAwareSingleton.build(LoggingFilter::new);
+    LoggingFilter filter = LogAwareSingleton.build(() -> new LoggingFilter(Set.of()));
     filter.configure(_RestLogConfig.builder().build());
 
     Context context = mock(Context.class);
