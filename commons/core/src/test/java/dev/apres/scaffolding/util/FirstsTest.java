@@ -1,5 +1,8 @@
 package dev.apres.scaffolding.util;
 
+import java.util.List;
+
+import com.google.common.collect.Lists;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
@@ -11,6 +14,15 @@ class FirstsTest extends BaseTest implements TestUtilities {
   @Test
   void testFirstNonNull() throws Exception {
     Truth.assertThat(Firsts.nonNull(null, "a", "b")).hasValue("a");
+  }
+
+  @Test
+  void testFirstNonNullInList() throws Exception {
+    List<String> list = Lists.newArrayList();
+    list.add(null);
+    list.add("a");
+    list.add("b");
+    Truth.assertThat(Firsts.nonNull(list)).hasValue("a");
   }
 
   @Test
