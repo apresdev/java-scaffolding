@@ -14,6 +14,6 @@ public interface PostgresModule {
   @Binds
   @IntoMap
   @ClassKey(PostgresConfig.class)
-  JdbcConnectorProvider<?> bindPostgresDbConnectorProvider(PostgresConnectorProvider provider);
+  JdbcConnectorProvider<?> bindPostgresConnectorProvider(PostgresConnectorProvider provider);
 
 }
