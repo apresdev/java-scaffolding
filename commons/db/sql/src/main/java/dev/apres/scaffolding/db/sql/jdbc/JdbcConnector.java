@@ -79,6 +79,8 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
       hkConfig.setPassword(sqlDbConfig.password());
     }
 
+    hkConfig.setMaximumPoolSize(config.maxPoolSize());
+
     configure(hkConfig, config);
     hkConfig.setPoolName(config.name());
     hikariDataSource = new HikariDataSource(hkConfig);
