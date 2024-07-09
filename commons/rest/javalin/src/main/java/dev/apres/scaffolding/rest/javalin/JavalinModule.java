@@ -40,6 +40,9 @@ public interface JavalinModule {
   Set<Endpoint> multiBindEndpoints();
 
   @Multibinds
+  Set<OrderedHandler> multiBindHandlers();
+
+  @Multibinds
   Set<Consumer<Javalin>> multiBindJavalinAppConsumers();
 
 }

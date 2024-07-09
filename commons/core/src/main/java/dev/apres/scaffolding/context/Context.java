@@ -54,6 +54,7 @@ public final class Context {
    * Resets the context data for the current thread.
    */
   public static void reset() {
+    DATA.get().clear();
     DATA.remove();
     MDC.clear();
   }

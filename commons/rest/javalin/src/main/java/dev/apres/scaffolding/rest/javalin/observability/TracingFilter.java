@@ -48,6 +48,7 @@ import dev.apres.scaffolding.tracing.TracingManager;
     if (observation != null) {
       observation.lowCardinalityKeyValue("status", context.status().name());
       observation.stop();
+      context.attribute(OBSERVATION, null);
     }
   }
 
