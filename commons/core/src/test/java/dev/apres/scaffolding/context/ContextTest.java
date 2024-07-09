@@ -73,6 +73,13 @@ class ContextTest extends BaseTest implements TestUtilities {
     Truth.assertThat((Object) Context.get().get("bool")).isNull();
     Truth.assertThat((Object) Context.get().get("list")).isNull();
     Truth.assertThat((Object) Context.get().get("nested")).isNull();
+
+    // also check the actual context data was clearer
+    Truth.assertThat((Object) context.get("str")).isNull();
+    Truth.assertThat((Object) context.get("num")).isNull();
+    Truth.assertThat((Object) context.get("bool")).isNull();
+    Truth.assertThat((Object) context.get("list")).isNull();
+    Truth.assertThat((Object) context.get("nested")).isNull();
   }
 
   @Test

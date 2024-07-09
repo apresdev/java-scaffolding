@@ -16,6 +16,7 @@ import jakarta.servlet.DispatcherType;
 import org.eclipse.jetty.servlet.FilterHolder;
 
 import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.rest.javalin.OrderedHandler;
 
 @Module
 public interface JavalinObservabilityModule {
@@ -50,22 +51,29 @@ public interface JavalinObservabilityModule {
   @Provides
   @Singleton
   @IntoSet
-  static Endpoint provideHeaderFilter(HeaderFilter filter) {
-    return new Endpoint(HandlerType.AFTER_MATCHED, "/*", filter::handle);
+  static OrderedHandler provideHeaderFilter(HeaderFilter filter) {
+    return new OrderedHandler(new Endpoint(HandlerType.AFTER_MATCHED, "/*", filter::handle), OrderedHandler.HEADER_ORDER);
   }
 
   @Provides
   @Singleton
   @IntoSet
-  static Endpoint provideTracingFilterBefore(TracingFilter filter) {
-    return new Endpoint(HandlerType.BEFORE_MATCHED, "/*", filter::start);
+  static OrderedHandler provideTracingFilterBefore(TracingFilter filter) {
+    return new OrderedHandler(new Endpoint(HandlerType.BEFORE_MATCHED, "/*", filter::start), OrderedHandler.TRACING_BEFORE_ORDER);
   }
 
   @Provides
   @Singleton
   @IntoSet
-  static Endpoint provideTracingFilterAfter(TracingFilter filter) {
-    return new Endpoint(HandlerType.AFTER_MATCHED, "/*", filter::stop);
+  static OrderedHandler provideTracingFilterAfter(TracingFilter filter) {
+    return new OrderedHandler(new Endpoint(HandlerType.AFTER_MATCHED, "/*", filter::stop), OrderedHandler.TRACING_AFTER_ORDER);
+  }
+
+  @Provides
+  @Singleton
+  @IntoSet
+  static OrderedHandler provideContextFilter(ContextFilter filter) {
+    return new OrderedHandler(new Endpoint(HandlerType.AFTER, "/*", ctx -> filter.reset()), OrderedHandler.CONTEXT_ORDER);
   }
 
   @Module

@@ -14,6 +14,6 @@ public interface DuckDbModule {
   @Binds
   @IntoMap
   @ClassKey(DuckDbConfig.class)
-  JdbcConnectorProvider<?> bindDuckDbDbConnectorProvider(DuckDbConnectorProvider provider);
+  JdbcConnectorProvider<?> bindDuckDbConnectorProvider(DuckDbConnectorProvider provider);
 
 }

@@ -26,6 +26,7 @@ import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator;
 import io.opentelemetry.context.ContextStorage;
 import io.opentelemetry.context.propagation.ContextPropagators;
 import io.opentelemetry.context.propagation.TextMapPropagator;
+import io.opentelemetry.contrib.awsxray.propagator.AwsXrayPropagator;
 import io.opentelemetry.sdk.trace.SpanProcessor;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
 
@@ -55,6 +56,7 @@ public interface OtelModule {
   @Provides
   @Singleton
   static EventPublisher provideEventPublisher(Set<EventListener> listeners) {
+
     return event -> listeners.forEach(listener -> listener.onEvent(event));
   }
 
@@ -139,6 +141,17 @@ public interface OtelModule {
     @IntoSet
     static TextMapPropagator provideW3cBaggagePropagator() {
       return W3CBaggagePropagator.getInstance();
+    }
+
+  }
+
+  @Module
+  interface OtelAwsXrayPropagatorsModule {
+
+    @Provides
+    @IntoSet
+    static TextMapPropagator provideAwsXrayPropagator() {
+      return AwsXrayPropagator.getInstance();
     }
 
   }

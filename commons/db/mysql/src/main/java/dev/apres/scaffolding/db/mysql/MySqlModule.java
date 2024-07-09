@@ -14,6 +14,6 @@ public interface MySqlModule {
   @Binds
   @IntoMap
   @ClassKey(MySqlConfig.class)
-  JdbcConnectorProvider<?> bindMySqlDbConnectorProvider(MySqlConnectorProvider provider);
+  JdbcConnectorProvider<?> bindMySqlConnectorProvider(MySqlConnectorProvider provider);
 
 }

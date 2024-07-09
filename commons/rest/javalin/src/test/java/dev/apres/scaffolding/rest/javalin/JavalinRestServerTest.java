@@ -25,7 +25,8 @@ class JavalinRestServerTest extends TestRest {
 
   @Test
   void testTerminateNotInitialized() throws Exception {
-    Assertions.assertDoesNotThrow(() -> LogAwareSingleton.build(() -> new JavalinRestServer(restConfig(), Set.of(), Set.of(), Set.of())).terminate());
+    Assertions.assertDoesNotThrow(
+        () -> LogAwareSingleton.build(() -> new JavalinRestServer(restConfig(), Set.of(), Set.of(), Set.of(), Set.of())).terminate());
   }
 
 }

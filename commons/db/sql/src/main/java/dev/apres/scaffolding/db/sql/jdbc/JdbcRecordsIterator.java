@@ -8,6 +8,9 @@ import java.util.NoSuchElementException;
 import java.util.function.Function;
 import javax.sql.DataSource;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.SqlQuery;
 import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
@@ -17,6 +20,8 @@ import dev.apres.scaffolding.io.CloseableIterator;
  * An iterator over the results of a query, closing the result set, statement and connection when the iterator is closed.
  */
 /* default */ class JdbcRecordsIterator<R> implements CloseableIterator<R> {
+
+  private static final Logger LOG = LoggerFactory.getLogger(JdbcRecordsIterator.class);
 
   private final Connection connection;
   private final PreparedStatement statement;
@@ -33,6 +38,7 @@ import dev.apres.scaffolding.io.CloseableIterator;
   ) throws SQLException {
     super();
     this.connection = ds.getConnection();
+    LOG.trace("Acquired {}", connection);
     this.statement = connection.prepareStatement(query.sql());
     query.applyParameters(statement);
     this.resultSet = statement.executeQuery();
@@ -67,34 +73,16 @@ import dev.apres.scaffolding.io.CloseableIterator;
   }
 
   @Override
-  // we can't use try-with-resource, we don't want to close when we create it
-  @SuppressWarnings("PMD.UseTryWithResources")
   public void close() {
-    try {
-      close(resultSet::close);
-    } finally {
-      try {
-        close(statement::close);
-      } finally {
-        close(connection::close);
+    try (Connection connToClose = connection) {
+      try (PreparedStatement stmtToClose = statement) {
+        try (ResultSet rsToClose = resultSet) {
+          LOG.trace("Closing conn={}: (rs={}, stmt={})", connToClose, rsToClose, stmtToClose);
+        }
       }
-    }
-
-  }
-
-  private void close(SqlCloseable closeable) {
-    try {
-      closeable.close();
     } catch (SQLException e) {
       throw new DbException("Error closing query resources", e);
     }
-  }
-
-  @FunctionalInterface
-  private interface SqlCloseable {
-
-    void close() throws SQLException;
-
   }
 
 }

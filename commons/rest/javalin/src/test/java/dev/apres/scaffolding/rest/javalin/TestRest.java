@@ -94,6 +94,10 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
             .addAll(restComponent.endpoints())
             .addAll(endpoints())
             .build(),
+        ImmutableSet.<OrderedHandler>builder()
+            .addAll(restComponent.handlers())
+            .addAll(handlers())
+            .build(),
         ImmutableSet.<Consumer<Javalin>>builder()
             .addAll(restComponent.appConsumers())
             .addAll(appConsumers())
@@ -111,7 +115,12 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected Javalin createJavalinApp() {
-    return JavalinRestServer.create(restComponent.configConsumers(), restComponent.endpoints(), restComponent.appConsumers());
+    return JavalinRestServer.create(
+        restComponent.configConsumers(),
+        restComponent.endpoints(),
+        restComponent.handlers(),
+        restComponent.appConsumers()
+    );
   }
 
   protected RestConfig restConfig() {
@@ -123,6 +132,10 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected Set<Endpoint> endpoints() {
+    return Set.of();
+  }
+
+  protected Set<OrderedHandler> handlers() {
     return Set.of();
   }
 
@@ -314,6 +327,8 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     Set<Consumer<JavalinConfig>> configConsumers();
 
     Set<Endpoint> endpoints();
+
+    Set<OrderedHandler> handlers();
 
     Set<Consumer<Javalin>> appConsumers();
 
