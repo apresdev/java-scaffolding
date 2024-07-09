@@ -99,7 +99,7 @@
     <spotbugs.skip>${ast.analysis.skip}</spotbugs.skip>
 
     <!-- PMD configuration -->
-    <pmd.plugin.version>3.21.2</pmd.plugin.version>
+    <pmd.plugin.version>3.23.0</pmd.plugin.version>
     <pmd.version>6.55.0</pmd.version>
     <pmd.fail>${ast.analysis.fail}</pmd.fail>
     <pmd.skip>${ast.analysis.skip}</pmd.skip>
