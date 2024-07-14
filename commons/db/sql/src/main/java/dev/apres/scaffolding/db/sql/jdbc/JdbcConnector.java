@@ -80,6 +80,7 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
     }
 
     hkConfig.setMaximumPoolSize(config.maxPoolSize());
+    hkConfig.setMinimumIdle(config.minIdle());
 
     configure(hkConfig, config);
     hkConfig.setPoolName(config.name());
