@@ -24,4 +24,9 @@ public interface JdbcConfig extends DbConfig {
     return 10;
   }
 
+  @Property(description = "The minimum number of connections to keep idle in the pool")
+  default int minIdle() {
+    return maxPoolSize();
+  }
+
 }
