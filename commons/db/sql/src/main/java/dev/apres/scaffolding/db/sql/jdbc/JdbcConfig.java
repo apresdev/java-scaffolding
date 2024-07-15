@@ -5,6 +5,8 @@ import javax.annotation.Nonnull;
 
 import dev.apres.scaffolding.db.DbConfig;
 import dev.apres.scaffolding.model.annotation.Model.Property;
+import dev.apres.scaffolding.unit.DurationUnit;
+import dev.apres.scaffolding.unit.UnitQuantity;
 
 /**
  * Base config for a JDBC-backed connector.
@@ -27,6 +29,12 @@ public interface JdbcConfig extends DbConfig {
   @Property(description = "The minimum number of connections to keep idle in the pool")
   default int minIdle() {
     return maxPoolSize();
+  }
+
+  @Nonnull
+  @Property(description = "The maximum amount of time a connection should be borrowed from the pool")
+  default UnitQuantity<DurationUnit> leakThreshold() {
+    return new UnitQuantity<>(1, DurationUnit.MINUTE);
   }
 
 }

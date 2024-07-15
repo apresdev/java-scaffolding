@@ -27,6 +27,7 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.tracing.TracingManager;
+import dev.apres.scaffolding.unit.DurationUnit;
 
 /**
  * Base {@link SqlDbConnector} using JDBC to connect to the database.
@@ -81,6 +82,7 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
 
     hkConfig.setMaximumPoolSize(config.maxPoolSize());
     hkConfig.setMinimumIdle(config.minIdle());
+    hkConfig.setLeakDetectionThreshold(config.leakThreshold().convertTo(DurationUnit.MILLI).longValue());
 
     configure(hkConfig, config);
     hkConfig.setPoolName(config.name());
