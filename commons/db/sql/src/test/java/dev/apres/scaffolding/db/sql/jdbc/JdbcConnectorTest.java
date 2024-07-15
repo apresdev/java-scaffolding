@@ -51,7 +51,7 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
 
   @Test
   void testQueryError() throws Exception {
-    Assertions.assertThrows(DbException.class, () -> connector.query("bad SQL", r -> r.read(1, SimpleType.STRING)));
+    Assertions.assertThrows(DbException.class, () -> connector.query("bad SQL", r -> r.read(1, SimpleType.STRING)).hasNext());
   }
 
   @Test
@@ -80,6 +80,7 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
     verify(config).setDataSourceProperties(properties);
     verify(config).setMaximumPoolSize(50);
     verify(config).setMinimumIdle(10);
+    verify(config).setLeakDetectionThreshold(60_000L);
     verify(config).setPoolName("test");
   }
 
