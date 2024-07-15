@@ -32,6 +32,8 @@ class JdbcRecordsIteratorTest extends BaseTest {
   @Mock
   private PreparedStatement statement;
   @Mock
+  private PreparedStatement badStatement;
+  @Mock
   private ResultSet resultSet;
   @Mock
   private Converter converter;
@@ -114,15 +116,14 @@ class JdbcRecordsIteratorTest extends BaseTest {
   void testCloseResultSetException() throws Exception {
     when(resultSet.next()).thenReturn(false);
     doThrow(new SQLException("error")).when(resultSet).close();
-    Assertions.assertThrows(
-        DbException.class,
-        () -> new JdbcRecordsIterator<>(
-            ds,
-            QUERY,
-            rs -> rs.read(1, SimpleType.STRING),
-            rs -> new JdbcRecordReader(converter, rs)
-        ).close()
+    JdbcRecordsIterator<String> iterator = new JdbcRecordsIterator<>(
+        ds,
+        QUERY,
+        rs -> rs.read(1, SimpleType.STRING),
+        rs -> new JdbcRecordReader(converter, rs)
     );
+    Truth.assertThat(iterator.hasNext()).isFalse();
+    Assertions.assertThrows(DbException.class, iterator::close);
     verify(resultSet, times(1)).close();
     verify(statement, times(1)).close();
     verify(connection, times(1)).close();
@@ -132,17 +133,53 @@ class JdbcRecordsIteratorTest extends BaseTest {
   void testClosStatementException() throws Exception {
     when(resultSet.next()).thenReturn(false);
     doThrow(new SQLException("error")).when(statement).close();
-    Assertions.assertThrows(
-        DbException.class,
-        () -> new JdbcRecordsIterator<>(
-            ds,
-            QUERY,
-            rs -> rs.read(1, SimpleType.STRING),
-            rs -> new JdbcRecordReader(converter, rs)
-        ).close()
+    JdbcRecordsIterator<String> iterator = new JdbcRecordsIterator<>(
+        ds,
+        QUERY,
+        rs -> rs.read(1, SimpleType.STRING),
+        rs -> new JdbcRecordReader(converter, rs)
     );
+    Truth.assertThat(iterator.hasNext()).isFalse();
+    Assertions.assertThrows(DbException.class, iterator::close);
     verify(resultSet, times(1)).close();
     verify(statement, times(1)).close();
+    verify(connection, times(1)).close();
+  }
+
+  @Test
+  void testStatementException() throws Exception {
+    when(connection.prepareStatement("bad")).thenThrow(new SQLException("bad query"));
+    try (
+        JdbcRecordsIterator<String> iterator = new JdbcRecordsIterator<>(
+            ds,
+            new SqlQuery("bad"),
+            rs -> rs.read(1, SimpleType.STRING),
+            rs -> new JdbcRecordReader(converter, rs)
+        )
+    ) {
+      Assertions.assertThrows(DbException.class, iterator::hasNext);
+    }
+    verify(resultSet, never()).close();
+    verify(statement, never()).close();
+    verify(connection, times(1)).close();
+  }
+
+  @Test
+  void testQueryException() throws Exception {
+    when(connection.prepareStatement("bad")).thenReturn(badStatement);
+    when(badStatement.executeQuery()).thenThrow(new SQLException("bad query"));
+    try (
+        JdbcRecordsIterator<String> iterator = new JdbcRecordsIterator<>(
+            ds,
+            new SqlQuery("bad"),
+            rs -> rs.read(1, SimpleType.STRING),
+            rs -> new JdbcRecordReader(converter, rs)
+        )
+    ) {
+      Assertions.assertThrows(DbException.class, iterator::hasNext);
+    }
+    verify(resultSet, never()).close();
+    verify(badStatement, times(1)).close();
     verify(connection, times(1)).close();
   }
 
