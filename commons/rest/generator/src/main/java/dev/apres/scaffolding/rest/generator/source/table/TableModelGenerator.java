@@ -55,6 +55,7 @@ import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
 import dev.apres.scaffolding.util.Default;
 import dev.apres.scaffolding.util.English;
+import dev.apres.scaffolding.util.Loop;
 
 /**
  * The {@link TableModelGenerator} is used to create model interfaces for all entities that are managed by a {@link Implementation#TABLE}
@@ -344,15 +345,13 @@ import dev.apres.scaffolding.util.English;
       @Nonnull final Collection<String> required
   ) {
 
-    return properties.entrySet()
-        .stream()
-        .map(
-            entry ->
-                property(
-                    context, annotation, packageName, resolve(path, entry.getKey()), entry.getKey(), entry.getValue(), required
-                )
-        )
-        .collect(ImmutableList.toImmutableList());
+    return Loop.map(
+        properties.entrySet(),
+        entry ->
+            property(
+                context, annotation, packageName, resolve(path, entry.getKey()), entry.getKey(), entry.getValue(), required
+            )
+    );
   }
 
   @Nonnull
