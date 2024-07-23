@@ -71,8 +71,8 @@ import dev.apres.scaffolding.util.English;
       new OptionalSuperInterface(Updateable.class, ApresOpenApiExtensions::updateable),
       new OptionalSuperInterface(Deleteable.class, ApresOpenApiExtensions::deleteable)
   );
-  public static final String OBJECT = "object";
-  public static final String ARRAY = "array";
+  private static final String OBJECT = "object";
+  private static final String ARRAY = "array";
 
   @Nonnull
   private final OpenApiProvider openApiProvider;
