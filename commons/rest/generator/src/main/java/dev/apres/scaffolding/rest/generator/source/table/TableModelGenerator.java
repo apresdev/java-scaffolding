@@ -66,7 +66,7 @@ import dev.apres.scaffolding.util.English;
   /**
    * The collection of interfaces that should be applied to entities.
    */
-  private static final List<OptionalSuperInterface> ENTITY_INTERFACES = ImmutableList.of(
+  private static final List<OptionalSuperInterface> ENTITY_INTERFACES = List.of(
       new OptionalSuperInterface(Createable.class, ApresOpenApiExtensions::createable),
       new OptionalSuperInterface(Updateable.class, ApresOpenApiExtensions::updateable),
       new OptionalSuperInterface(Deleteable.class, ApresOpenApiExtensions::deleteable)
