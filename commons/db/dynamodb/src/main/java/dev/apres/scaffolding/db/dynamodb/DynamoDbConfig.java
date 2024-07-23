@@ -1,6 +1,5 @@
 package dev.apres.scaffolding.db.dynamodb;
 
-import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 

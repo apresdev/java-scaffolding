@@ -45,13 +45,13 @@ class DefaultTest implements TestUtilities {
 
   @Test
   void testNullOther() {
-    final var cause = assertThrows(InvalidArgumentException.class, () -> Default.as("foo", (String)null));
+    final var cause = assertThrows(InvalidArgumentException.class, () -> Default.as("foo", (String) null));
     Truth.assertThat(cause).hasMessageThat().isEqualTo("other must not be null");
   }
 
   @Test
   void testNullSupplier() {
-    final var cause = assertThrows(InvalidArgumentException.class, () -> Default.as("foo", (Supplier<String>)null));
+    final var cause = assertThrows(InvalidArgumentException.class, () -> Default.as("foo", (Supplier<String>) null));
     Truth.assertThat(cause).hasMessageThat().isEqualTo("supplier must not be null");
   }
 

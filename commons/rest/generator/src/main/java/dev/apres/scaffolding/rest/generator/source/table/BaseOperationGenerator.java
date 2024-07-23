@@ -33,7 +33,7 @@ import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
 import dev.apres.scaffolding.util.English;
 
-@SuppressWarnings({ "rawtypes", "CPD-START" })
+@SuppressWarnings({ "rawtypes", "CPD-START", "PMD.ExcessiveImports" })
 abstract class BaseOperationGenerator implements OperationGenerator {
 
   private static final Pattern PATH_PARAMETER = Pattern.compile("^\\{.+\\}$");
