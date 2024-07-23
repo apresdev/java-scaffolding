@@ -3,6 +3,7 @@ package dev.apres.scaffolding.rest.generator.source.table;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import javax.annotation.Nonnull;
@@ -14,6 +15,7 @@ import com.google.re2j.Pattern;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.MethodSpec;
+import com.squareup.javapoet.MethodSpec.Builder;
 import com.squareup.javapoet.ParameterSpec;
 import io.javalin.http.Context;
 import io.swagger.v3.oas.models.media.Schema;
@@ -24,7 +26,7 @@ import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.rest.generator.Action;
-import dev.apres.scaffolding.rest.generator.OpenApi;
+import dev.apres.scaffolding.rest.generator.OpenApi.Operation;
 import dev.apres.scaffolding.rest.generator.operation.index.OperationIndex;
 import dev.apres.scaffolding.rest.generator.schema.resolver.Resolver;
 import dev.apres.scaffolding.util.CaseFormats;
@@ -71,8 +73,8 @@ abstract class BaseOperationGenerator implements OperationGenerator {
     );
   }
 
-  protected MethodSpec.Builder operationBuilder(
-      @Nonnull final OpenApi.Operation operation
+  protected Builder operationBuilder(
+      @Nonnull final Operation operation
   ) {
     final var schema = getSchema(operation);
     final var op = this.operationIndex.getOperation(operation);
@@ -129,7 +131,7 @@ abstract class BaseOperationGenerator implements OperationGenerator {
   }
 
   protected CodeBlock generateItemIdentifier(
-      @Nonnull final OpenApi.Operation operation
+      @Nonnull final Operation operation
   ) {
     final var schema = getSchema(operation);
     final var itemIdParameter = itemIdentifier(operation, schema);
@@ -155,52 +157,40 @@ abstract class BaseOperationGenerator implements OperationGenerator {
         );
   }
 
-  private Schema getSchema(@Nonnull final OpenApi.Operation operation) {
+  private Schema getSchema(@Nonnull final Operation operation) {
     return resolver.resolve(
         new Schema().$ref("#/components/schemas/" + operation.entity())
     );
   }
 
+  /**
+   * Searches the path to find all path parameters that do not represent the item identifier.
+   *
+   * @param operation The OpenApi operation.
+   * @param schema The schema for the current entity.
+   * @return the stream of parameter names that do not match the current item identifier.
+   */
   private Stream<String> collectionEntities(
-      @Nonnull final OpenApi.Operation operation,
+      @Nonnull final Operation operation,
       @Nonnull final Schema schema
   ) {
 
     final var op = operationIndex.getOperation(operation);
-
-    // TODO: This may be buggy, currently I'm assuming all entity schemas have an id parameter who's schema is $ref:
-    //  "#/components/schemas/<Entity>Identifier"
-    final var idSchema = (Schema) schema.getProperties().get("id");
-    Check.notNull(idSchema, "id schema");
-
-    Check.that(idSchema.get$ref() != null)
-        .otherwise(
-            () -> SimpleMessage.of("encountered id schema with no $ref for operation {}", operation.value())
-        );
+    final var idSchema = getIdSchema(operation, schema);
 
     final List<Parameter> parameters = null != op.getParameters() ? op.getParameters() : List.of();
-
-    // TODO: This may be buggy, currently I'm assuming all id parameters have a schema that is $ref: "#/components/schemas/<Entity>Identifier"
-    // TODO: This may be buggy, currently I'm assuming each <Entity>Identifier can only occur once as a path parameter, and the one matching the
-    //  entity schema MUST be the item identifier.
-    return StreamSupport.stream(Splitter.on('/').split(operationIndex.getPath(operation)).spliterator(), false)
-        .filter(part -> PATH_PARAMETER.matcher(part).matches())
-        .map(part -> part.substring(1, part.length() - 1))
-        .filter(part -> part.endsWith("Id"))
-        .filter(part -> {
-          final var parameter = parameters.stream()
-              .map(resolver::resolve)
-              .filter(param -> part.equalsIgnoreCase(param.getName()))
-              .findAny()
-              .orElseThrow(
-                  () -> new InvalidArgumentException(
-                      Messages.format(
-                          "could not find a parameter with the name {} in operation {}",
-                          part,
-                          operation.value()
-                      )
+    return entityIdentifiersInPath(operation)
+        .filter(id -> {
+          final var parameter = lookupParameter(
+              Objects.requireNonNull(parameters),
+              id,
+              () ->
+                  Messages.format(
+                      "could not find a parameter with the name {} in operation {}",
+                      id,
+                      operation.value()
                   )
-              );
+          );
 
           return !idSchema.get$ref().equalsIgnoreCase(parameter.getSchema().get$ref());
 
@@ -208,44 +198,36 @@ abstract class BaseOperationGenerator implements OperationGenerator {
         .map(part -> part.substring(0, part.length() - 2));
   }
 
+  /**
+   * Searches the path to find the path parameter that represents the item identifier.
+   *
+   * @param operation The OpenApi operation.
+   * @param schema The schema for the current entity.
+   * @return the name of the parameter that matches the current item identifier.
+   */
   private String itemIdentifier(
-      @Nonnull final OpenApi.Operation operation,
+      @Nonnull final Operation operation,
       @Nonnull final Schema schema
   ) {
 
     final var op = Objects.requireNonNull(operationIndex.getOperation(operation));
-
-    // TODO: This may be buggy, currently I'm assuming all entity schemas have an id parameter who's schema is $ref:
-    //  "#/components/schemas/<Entity>Identifier"
-    final var idSchema = (Schema) schema.getProperties().get("id");
-    Check.notNull(idSchema, "id schema");
-    Check.notEmpty(idSchema.get$ref(), "$ref");
+    final var idSchema = getIdSchema(operation, schema);
 
     final var parameters = op.getParameters();
     Check.that(parameters != null)
         .otherwise(() -> SimpleMessage.of("operation {} was expected to have parameters", operation.value()));
 
-    // TODO: This may be buggy, currently I'm assuming all id parameters have a schema that is $ref: "#/components/schemas/<Entity>Identifier"
-    // TODO: This may be buggy, currently I'm assuming each <Entity>Identifier can only occur once as a path parameter, and the one matching the
-    //  entity schema MUST be the item identifier.
-    return StreamSupport.stream(Splitter.on('/').split(operationIndex.getPath(operation)).spliterator(), false)
-        .filter(part -> PATH_PARAMETER.matcher(part).matches())
-        .map(part -> part.substring(1, part.length() - 1))
-        .filter(part -> part.endsWith("Id"))
-        .filter(part -> {
-          final var parameter = parameters.stream()
-              .map(resolver::resolve)
-              .filter(param -> part.equalsIgnoreCase(param.getName()))
-              .findAny()
-              .orElseThrow(
-                  () -> new InvalidArgumentException(
-                      Messages.format(
-                          "could not find a parameter with the name {} in operation {}",
-                          part,
-                          operation.value()
-                      )
-                  )
-              );
+    return entityIdentifiersInPath(operation)
+        .filter(id -> {
+          final var parameter = lookupParameter(
+              Objects.requireNonNull(parameters),
+              id,
+              () -> Messages.format(
+                  "could not find a parameter with the name {} in operation {}",
+                  id,
+                  operation.value()
+              )
+          );
 
           return idSchema.get$ref().equalsIgnoreCase(parameter.getSchema().get$ref());
 
@@ -259,6 +241,69 @@ abstract class BaseOperationGenerator implements OperationGenerator {
             )
         ));
 
+  }
+
+  /**
+   * Finds all path parameters that reference an entity identifier.
+   *
+   * @param operation The OpenApi operation.
+   * @return the stream of path parameters that reference an entity identifier.
+   */
+  private Stream<String> entityIdentifiersInPath(
+      @Nonnull final Operation operation
+  ) {
+    // TODO: This may be buggy, currently I'm assuming all id parameters have a schema that is $ref: "#/components/schemas/<Entity>Identifier"
+    // TODO: This may be buggy, currently I'm assuming each <Entity>Identifier can only occur once as a path parameter, and the one matching the
+    //  entity schema MUST be the item identifier.
+    return StreamSupport.stream(Splitter.on('/').split(operationIndex.getPath(operation)).spliterator(), false)
+        .filter(part -> PATH_PARAMETER.matcher(part).matches())
+        .map(part -> part.substring(1, part.length() - 1))
+        .filter(part -> part.endsWith("Id"));
+  }
+
+  /**
+   * Looks up an OpenAPI parameter based on a parameter name.  For example if the path contains {itemId}, then it looks up a parameter where
+   * parameter.name === "itemId".
+   *
+   * @param parameters The collection of parameters.
+   * @param name The parameter name to lookup.
+   * @return the parameter with the matching name.
+   * @throws InvalidArgumentException if the parameter was not found.
+   */
+  @Nonnull
+  private Parameter lookupParameter(
+      @Nonnull final List<Parameter> parameters,
+      @Nonnull final String name,
+      @Nonnull final Supplier<String> notFound
+  ) {
+    return parameters.stream()
+        .map(resolver::resolve)
+        .filter(Objects::nonNull)
+        .filter(param -> name.equalsIgnoreCase(param.getName()))
+        .findAny()
+        .orElseThrow(() -> new InvalidArgumentException(notFound.get()));
+  }
+
+  /**
+   * Returns the schema for the identifier property of the given entity schema.
+   *
+   * @param operation The OpenApi operation.
+   * @param schema The schema for the current entity.
+   * @return the schema for the identifier property of the given entity schema.
+   */
+  @Nonnull
+  private static Schema getIdSchema(@Nonnull final Operation operation, @Nonnull final Schema schema) {
+    // TODO: This may be buggy, currently I'm assuming all entity schemas have an id parameter who's schema is $ref:
+    //  "#/components/schemas/<Entity>Identifier"
+    final var idSchema = (Schema) schema.getProperties().get("id");
+    Check.notNull(idSchema, "id schema");
+
+    Check.that(idSchema.get$ref() != null)
+        .otherwise(
+            () -> SimpleMessage.of("encountered id schema with no $ref for operation {}", operation.value())
+        );
+
+    return idSchema;
   }
 
 }
