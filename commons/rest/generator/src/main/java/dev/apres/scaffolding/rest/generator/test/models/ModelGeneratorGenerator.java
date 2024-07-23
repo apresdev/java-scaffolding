@@ -32,6 +32,7 @@ import dev.apres.scaffolding.rest.generator.ApresOpenApiExtensions;
 import dev.apres.scaffolding.rest.generator.schema.resolver.Resolver;
 import dev.apres.scaffolding.rest.generator.util.CompilerMessages;
 import dev.apres.scaffolding.util.CaseFormats;
+import dev.apres.scaffolding.util.Default;
 
 @SuppressWarnings({ "rawtypes", "PMD.AvoidDuplicateLiterals", "PMD.ExcessiveImports", "PMD.GodClass" })
 public class ModelGeneratorGenerator implements ModelGenerator {
@@ -124,7 +125,7 @@ public class ModelGeneratorGenerator implements ModelGenerator {
       @Nonnull final Schema schema
   ) {
 
-    final var ref = Optional.ofNullable(schema.get$ref()).orElse("");
+    final var ref = Default.as(schema.get$ref(), "");
     if (!ref.isEmpty()) {
       // Otherwise, extract the model name and prepare a code block that uses the model generator.
       final var modelName = Iterables.getLast(
@@ -133,7 +134,7 @@ public class ModelGeneratorGenerator implements ModelGenerator {
       return generateRef(context, property, className, schema, modelName);
     }
 
-    final var enumValues = Optional.ofNullable(schema.getEnum()).orElse(List.of());
+    final var enumValues = Default.as(schema.getEnum(), List::of);
     if (!enumValues.isEmpty()) {
       return generateEnum(schema);
     }
@@ -216,8 +217,8 @@ public class ModelGeneratorGenerator implements ModelGenerator {
       @Nonnull final ProcessorContext context,
       @Nonnull final ClassName className, final @Nonnull Schema schema, final Builder generated
   ) {
-    final Map<String, Schema> properties = Optional.ofNullable(schema.getProperties()).orElse(Map.of());
-    final var required = Optional.ofNullable(schema.getRequired()).orElse(List.of());
+    final Map<String, Schema> properties = Default.as(schema.getProperties(), Map::of);
+    final var required = Default.as(schema.getRequired(), List::of);
 
     properties.keySet().stream()
         .map(
@@ -519,8 +520,8 @@ public class ModelGeneratorGenerator implements ModelGenerator {
       @Nonnull final ClassName className,
       @Nonnull final Schema schema
   ) {
-    final var minItems = Optional.ofNullable(schema.getMinItems()).orElse(0);
-    final var maxItems = Optional.ofNullable(schema.getMaxItems()).orElse(10);
+    final var minItems = Default.as(schema.getMinItems(), 0);
+    final var maxItems = Default.as(schema.getMaxItems(), 10);
 
     return CodeBlock.of(
         "$T.rangeClosed(0, generator.integer($LL, $LL).longValue()).mapToObj(i -> $L).collect($T.toList())",

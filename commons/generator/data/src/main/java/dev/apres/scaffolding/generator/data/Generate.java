@@ -24,6 +24,7 @@ import com.thedeanda.lorem.LoremIpsum;
 
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Default;
 
 /**
  * The collection of scalar generator functions.
@@ -76,8 +77,8 @@ public class Generate {
 
   @Nonnull
   public String string(@Nullable final Integer maxLength, @Nullable final Integer minLength) {
-    final int min = Optional.ofNullable(minLength).orElse(0);
-    final int max = Optional.ofNullable(maxLength).orElse(256);
+    final int min = Default.as(minLength, 0);
+    final int max = Default.as(maxLength, 256);
 
     Check.that(max >= min)
         .otherwise(() -> SimpleMessage.of("maxLength [{}] must be greater than or equal to minLength [{}]", max, min));
@@ -172,9 +173,9 @@ public class Generate {
 
   @Nonnull
   public BigInteger integer(@Nullable final Long maximum, @Nullable final Long minimum, @Nullable final Long multipleOf) {
-    final var multiple = Optional.ofNullable(multipleOf).orElse(1L);
-    final var min = Optional.ofNullable(minimum).orElse(Long.MIN_VALUE) / multiple;
-    final var max = Optional.ofNullable(maximum).orElse(Long.MAX_VALUE - 1) / multiple;
+    final var multiple = Default.as(multipleOf, 1L);
+    final var min = Default.as(minimum, Long.MIN_VALUE) / multiple;
+    final var max = Default.as(maximum, Long.MAX_VALUE - 1) / multiple;
 
     Check.that(max >= min)
         .otherwise(() -> SimpleMessage.of("maximum [{}] must be greater than or equal to minimum [{}]", max, min));
@@ -194,8 +195,8 @@ public class Generate {
 
   @Nonnull
   public Double decimal(@Nullable final Double maximum, @Nullable final Double minimum) {
-    final var min = Optional.ofNullable(minimum).orElse(Double.MIN_VALUE);
-    final var max = Optional.ofNullable(maximum).orElse(Double.MAX_VALUE);
+    final var min = Default.as(minimum, Double.MIN_VALUE);
+    final var max = Default.as(maximum, Double.MAX_VALUE);
 
     Check.that(max >= min)
         .otherwise(() -> SimpleMessage.of("maximum [{}] must be greater than or equal to minimum [{}]", max, min));
@@ -205,7 +206,7 @@ public class Generate {
 
   @Nonnull
   public Double decimal(@Nullable final Double maximum, @Nullable final Double minimum, @Nullable final Double multipleOf) {
-    final var multiple = Optional.ofNullable(multipleOf).orElse(1.0);
+    final var multiple = Default.as(multipleOf, 1.0);
 
     final var min = (int) (Optional.ofNullable(minimum)
         .map(x -> x / multiple)

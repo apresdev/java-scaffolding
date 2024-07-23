@@ -35,6 +35,7 @@ import dev.apres.scaffolding.rest.generator.test.models.ModelGeneratorGenerator;
 import dev.apres.scaffolding.rest.generator.util.CompilerMessages;
 import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Default;
 
 @SuppressWarnings({ "rawtypes", "PMD.ExcessiveImports" })
     /* default */ class IntegrationTestGeneratorImpl implements IntegrationTestGenerator {
@@ -200,7 +201,7 @@ import dev.apres.scaffolding.util.Check;
   @SuppressWarnings("unchecked")
   @Nonnull
   private Schema fullyResolve(@Nonnull final Schema schema) {
-    if (!Optional.ofNullable(schema.get$ref()).orElse("").isEmpty()) {
+    if (!Default.as(schema.get$ref(), "").isEmpty()) {
       return fullyResolve(
           Objects.requireNonNull(
               resolver.resolve(schema)

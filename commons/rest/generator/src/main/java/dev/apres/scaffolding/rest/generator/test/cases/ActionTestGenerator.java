@@ -27,6 +27,7 @@ import dev.apres.scaffolding.rest.generator.schema.resolver.Resolver;
 import dev.apres.scaffolding.rest.generator.source.table.TableKeyGenerator;
 import dev.apres.scaffolding.rest.generator.test.models.ModelGenerator;
 import dev.apres.scaffolding.util.CaseFormats;
+import dev.apres.scaffolding.util.Default;
 
 /* default */ abstract class ActionTestGenerator implements TestGenerator {
 
@@ -190,7 +191,7 @@ import dev.apres.scaffolding.util.CaseFormats;
           operation.getParameters().stream()
               .map(resolver::resolve)
               .filter(Objects::nonNull)
-              .filter(parameter -> Optional.ofNullable(parameter.getName()).orElse("").equalsIgnoreCase(paramId))
+              .filter(parameter -> Default.as(parameter.getName(), "").equalsIgnoreCase(paramId))
               .map(parameter -> resolver.resolve(parameter.getSchema()))
               .filter(Objects::nonNull)
               .findAny()

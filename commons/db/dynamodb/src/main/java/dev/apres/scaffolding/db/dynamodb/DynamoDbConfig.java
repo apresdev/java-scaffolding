@@ -10,6 +10,7 @@ import dev.apres.scaffolding.db.table.TableDbConfig;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Default;
 
 @Model(typeIdentifier = "dynamodb")
 public interface DynamoDbConfig extends TableDbConfig {
@@ -32,8 +33,8 @@ public interface DynamoDbConfig extends TableDbConfig {
 
   @Value.Check
   default void validate() {
-    final var accessKey = Optional.ofNullable(accessKey()).orElse("").trim();
-    final var secretKey = Optional.ofNullable(secretKey()).orElse("").trim();
+    final var accessKey = Default.as(accessKey(), "").trim();
+    final var secretKey = Default.as(secretKey(), "").trim();
 
     if (!accessKey.isEmpty()) {
       Check.that(!secretKey.isEmpty())

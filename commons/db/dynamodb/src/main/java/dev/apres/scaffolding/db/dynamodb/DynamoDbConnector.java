@@ -67,6 +67,7 @@ import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerializationContext;
 import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Default;
 
 // The majority of imports are from the DynamoDB client libraries.  Not much we can do about this.
 @SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GuardLogStatement", "PMD.GodClass" })
@@ -153,9 +154,9 @@ import dev.apres.scaffolding.util.Check;
   public void init() {
 
     // Extract the optional parameters.
-    final var endpoint = Optional.ofNullable(this.config.endpoint()).orElse("");
-    final var accessKey = Optional.ofNullable(this.config.accessKey()).orElse("");
-    final var secretKey = Optional.ofNullable(this.config.secretKey()).orElse("");
+    final var endpoint = Default.as(this.config.endpoint(), "");
+    final var accessKey = Default.as(this.config.accessKey(), "");
+    final var secretKey = Default.as(this.config.secretKey(), "");
 
     log().atInfo()
         .setMessage("initializing connector")

@@ -53,6 +53,7 @@ import dev.apres.scaffolding.rest.generator.openapi.OpenApiProvider;
 import dev.apres.scaffolding.rest.generator.util.CompilerMessages;
 import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Default;
 import dev.apres.scaffolding.util.English;
 
 /**
@@ -429,7 +430,7 @@ import dev.apres.scaffolding.util.English;
     // We are not supporting the PropertyType.COMPUTED attribute yet.  This implies that the calculate logic is defined in the model itself, rather
     // than by the backing data store.  This causes compilation errors if we utilize this annotation.
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    if (Optional.ofNullable(schema.getReadOnly()).orElse(false) || ApresOpenApiExtensions.calculated(schema)) {
+    if (Default.as(schema.getReadOnly(), false) || ApresOpenApiExtensions.calculated(schema)) {
       attributes.add(
           CodeBlock.of("usage=$T.$L", PropertyUsage.class, PropertyUsage.READ_ONLY)
       );
