@@ -9,6 +9,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import dev.apres.scaffolding.db.sql.jdbc.StructAsObject;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
 import dev.apres.scaffolding.rest.javalin.data.ReportMetadata.JsonType;
@@ -16,6 +17,7 @@ import dev.apres.scaffolding.serde.jackson.yaml.TestYamlSerializable;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.type.ArrayType;
 import dev.apres.scaffolding.type.NumberType;
+import dev.apres.scaffolding.type.ObjectType;
 import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.type.StructType;
 import dev.apres.scaffolding.type.StructType.Attribute;
@@ -101,7 +103,7 @@ class ReportMetadataTest extends BaseTest implements TestYamlSerializable<Report
   }
 
   @Test
-  void testObjectWithoutItems() throws Exception {
+  void testObjectWithoutProperties() throws Exception {
     Assertions.assertThrows(InvalidArgumentException.class, () -> _JsonType.builder().type("object").build());
   }
 
@@ -118,11 +120,17 @@ class ReportMetadataTest extends BaseTest implements TestYamlSerializable<Report
             _JsonType.builder().type("array").items(_JsonType.builder().type("string").build()).build(),
             new ArrayType(SimpleType.STRING)
         ))
-        .add(Arguments.of(_JsonType.builder()
-                              .type("object")
-                              .putProperty("k1", _JsonType.builder().type("string").build())
-                              .putProperty("k2", _JsonType.builder().type("number").build())
-                              .build(), new StructType(new Attribute("k1", SimpleType.STRING), new Attribute("k2", SimpleType.NUMBER))))
+        .add(Arguments.of(
+            _JsonType.builder()
+                .type("object")
+                .putProperty("k1", _JsonType.builder().type("string").build())
+                .putProperty("k2", _JsonType.builder().type("number").build())
+                .build(),
+            new StructAsObject(
+                new StructType(new Attribute("k1", SimpleType.STRING), new Attribute("k2", SimpleType.NUMBER)),
+                new ObjectType(Object.class)
+            )
+        ))
         .build();
   }
 

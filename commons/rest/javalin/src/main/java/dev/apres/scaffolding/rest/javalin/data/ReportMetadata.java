@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import com.google.common.collect.Lists;
 import org.immutables.value.Value;
 
+import dev.apres.scaffolding.db.sql.jdbc.StructAsObject;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.model.annotation.Model;
@@ -17,6 +18,7 @@ import dev.apres.scaffolding.model.annotation.Model.PropertyType;
 import dev.apres.scaffolding.rest.RestResponse.Metadata;
 import dev.apres.scaffolding.type.ArrayType;
 import dev.apres.scaffolding.type.NumberType;
+import dev.apres.scaffolding.type.ObjectType;
 import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.type.StructType;
 import dev.apres.scaffolding.type.StructType.Attribute;
@@ -107,7 +109,7 @@ public interface ReportMetadata extends Metadata {
       for (Entry<String, JsonType> property : properties().entrySet()) {
         attributes.add(new Attribute(property.getKey(), property.getValue().valueType()));
       }
-      return new StructType(attributes);
+      return new StructAsObject(new StructType(attributes), new ObjectType(Object.class));
     }
 
   }
