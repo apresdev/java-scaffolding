@@ -6,6 +6,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.google.common.base.Ascii;
+import com.google.common.base.Enums;
 import io.swagger.v3.oas.models.media.Schema;
 
 import dev.apres.scaffolding.message.SimpleMessage;
@@ -95,13 +96,7 @@ public final class ApresOpenApiExtensions {
   public static <T> OwnershipType ownershipType(@Nonnull final Schema<T> schema) {
     return getExtension(X_APRES_OWNERSHIP, String.class, schema)
         .map(Ascii::toUpperCase)
-        .map(v -> {
-          try {
-            return OwnershipType.valueOf(v);
-          } catch (final IllegalArgumentException e) {
-            return OwnershipType.UNKNOWN;
-          }
-        })
+        .map(v -> Enums.getIfPresent(OwnershipType.class, v).or(OwnershipType.UNKNOWN))
         .orElse(OwnershipType.GLOBAL);
   }
 

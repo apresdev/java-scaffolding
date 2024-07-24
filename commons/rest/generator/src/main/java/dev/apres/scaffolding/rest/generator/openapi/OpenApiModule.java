@@ -19,39 +19,14 @@ public interface OpenApiModule {
   @Singleton
   @FullyResolved
   static OpenApiParser provideFullyResolvedParser() {
-    return file -> {
-      final var options = new ParseOptions();
-      options.setResolve(true);
-      options.setResolveFully(true);
-
-      final var parser = new OpenAPIV3Parser();
-      final var openApi = parser.read(file.getAbsolutePath(), null, options);
-
-      Check.that(openApi != null)
-          .otherwise(() -> SimpleMessage.of("failed to parse specification file {}", file.getAbsolutePath()));
-
-      return openApi;
-    };
+    return provideParser(true);
   }
 
   @Provides
   @Singleton
   @Unresolved
   static OpenApiParser provideUnresolvedParser() {
-    return file -> {
-      final var options = new ParseOptions();
-      options.setResolve(false);
-      options.setResolveFully(false);
-
-      final var parser = new OpenAPIV3Parser();
-      final var openApi = parser.read(file.getAbsolutePath(), null, options);
-
-      Check.that(openApi != null)
-          .otherwise(() -> SimpleMessage.of("failed to parse specification file {}", file.getAbsolutePath()));
-
-      return openApi;
-
-    };
+    return provideParser(false);
   }
 
   @Provides
@@ -70,6 +45,23 @@ public interface OpenApiModule {
       @Unresolved @Nonnull final OpenApiParser parser
   ) {
     return new OpenApiProviderParser(parser);
+  }
+
+  private static OpenApiParser provideParser(final boolean resolve) {
+    return file -> {
+      final var options = new ParseOptions();
+      options.setResolve(resolve);
+      options.setResolveFully(resolve);
+
+      final var parser = new OpenAPIV3Parser();
+      final var openApi = parser.read(file.getAbsolutePath(), null, options);
+
+      Check.that(openApi != null)
+          .otherwise(() -> SimpleMessage.of("failed to parse specification file {}", file.getAbsolutePath()));
+
+      return openApi;
+
+    };
   }
 
   @Qualifier

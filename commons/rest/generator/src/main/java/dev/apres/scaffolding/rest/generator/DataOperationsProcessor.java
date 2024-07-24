@@ -69,7 +69,6 @@ public class DataOperationsProcessor extends AbstractProcessor {
       @Nonnull final Resolver resolver
   ) {
 
-    // First, ensure that this source
     final var entityMatcher = PathOperationMatchers.entityMatcher(table);
     if (null == entityMatcher) {
       return Stream.empty();
@@ -97,12 +96,9 @@ public class DataOperationsProcessor extends AbstractProcessor {
     final String operationsResource = context.copyToResource(type, operations);
 
     final var component = DaggerGeneratorComponent.builder().build();
-    component.fullyResolvedApi().configure(
-        context.projectPath().resolve(annotation.openApiSpec()).toAbsolutePath().toFile()
-    );
-    component.unresolvedApi().configure(
-        context.projectPath().resolve(annotation.openApiSpec()).toAbsolutePath().toFile()
-    );
+    final var specFile = context.projectPath().resolve(annotation.openApiSpec()).toAbsolutePath().toFile();
+    component.fullyResolvedApi().configure(specFile);
+    component.unresolvedApi().configure(specFile);
 
     final OperationIndex index = component.operationIndex();
 
