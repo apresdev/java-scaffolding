@@ -13,14 +13,14 @@ import dev.apres.scaffolding.registry.ConcurrentClassRegistry;
   private final ClassRegistry<TableDbConnectorProvider<?>> registry = new ConcurrentClassRegistry<>("TableDb providers");
 
   @Inject
-    /* default */ RegistryBasedTableDbConnectorFactory(Map<Class<?>, TableDbConnectorProvider<?>> providers) {
+    /* default */ RegistryBasedTableDbConnectorFactory(final Map<Class<?>, TableDbConnectorProvider<?>> providers) {
     this.registry.registerAll(providers);
   }
 
   @SuppressWarnings("unchecked")
   @Override
-  public <C extends TableDbConfig> TableDbConnector connector(C config) {
-    final TableDbConnectorProvider<C> provider = (TableDbConnectorProvider<C>) this.registry.find(config.getClass());
+  public <C extends TableDbConfig> TableDbConnector connector(final C config) {
+    final var provider = (TableDbConnectorProvider<C>) this.registry.find(config.getClass());
 
     return provider.provide(config);
   }

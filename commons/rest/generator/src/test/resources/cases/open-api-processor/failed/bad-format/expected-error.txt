@@ -1,0 +1,1 @@
+Unknown format 'bad' of type 'string' for operation listBadFormat

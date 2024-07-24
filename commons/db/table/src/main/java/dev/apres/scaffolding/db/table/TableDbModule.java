@@ -10,7 +10,7 @@ import dagger.multibindings.Multibinds;
 public interface TableDbModule {
 
   @Binds
-  TableDbConnectorFactory bindJdbcConnectorFactor(RegistryBasedTableDbConnectorFactory factory);
+  TableDbConnectorFactory bindRegistryBasedTableDbConnectorFactory(RegistryBasedTableDbConnectorFactory factory);
 
   @Multibinds
   Map<Class<?>, TableDbConnectorProvider<?>> multiBindTableDbConnectorProvider();

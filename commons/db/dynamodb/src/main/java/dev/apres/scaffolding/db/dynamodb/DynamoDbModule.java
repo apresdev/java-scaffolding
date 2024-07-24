@@ -7,8 +7,15 @@ import dagger.multibindings.IntoMap;
 
 import dev.apres.scaffolding.db.table.TableDbConnectorProvider;
 import dev.apres.scaffolding.db.table.TableDbModule;
+import dev.apres.scaffolding.serde.jackson.json.JsonModule;
 
-@Module(includes = { TableDbModule.class, _DynamoDbConfig_Module.class })
+@Module(
+    includes = {
+        TableDbModule.class,
+        JsonModule.class,
+        _DynamoDbConfig_Module.class
+    }
+)
 public interface DynamoDbModule {
 
   @Binds

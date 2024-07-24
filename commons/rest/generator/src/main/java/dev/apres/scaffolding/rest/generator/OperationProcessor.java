@@ -20,8 +20,6 @@ import io.swagger.v3.oas.models.PathItem;
 import io.swagger.v3.oas.models.examples.Example;
 import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.media.Schema;
-import io.swagger.v3.parser.OpenAPIV3Parser;
-import io.swagger.v3.parser.core.models.ParseOptions;
 
 import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
 import dev.apres.scaffolding.generator.annotproc.ProcessorException;
@@ -35,7 +33,7 @@ import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.util.Check;
 
 @SuppressWarnings("PMD.ExcessiveImports")
-/* default */ class OperationProcessor {
+    /* default */ class OperationProcessor {
 
   // todo add validation for input parameters
 
@@ -46,33 +44,40 @@ import dev.apres.scaffolding.util.Check;
   );
   private final ProcessorContext context;
   private final OperationSchemaProcessor schemaProcessor;
-  private final ParseOptions options;
 
-  /* default */ OperationProcessor(ProcessorContext context) {
+  /* default */ OperationProcessor(final ProcessorContext context) {
     super();
     this.context = context;
     schemaProcessor = new OperationSchemaProcessor(context);
-    options = new ParseOptions();
-    options.setResolve(true);
-    options.setResolveFully(true);
   }
 
-  /* default */ void process(TypeElement type) {
-    ProcessedType<OpenApi> processedType = new ProcessedType<>(type, OpenApi.class);
-    OpenApi annotation = processedType.annotation();
-    // parse the OpenAPI spec
-    OpenAPI api = new OpenAPIV3Parser().read(context.projectPath().resolve(annotation.spec()).toAbsolutePath().toString(), null, options);
-    // index the operations by ID
-    Map<String, PathOperation> operations = pathsByOperationId(api.getPaths());
+  /* default */ void process(final TypeElement type) {
+    final var processedType = new ProcessedType<>(type, OpenApi.class);
+    final var annotation = processedType.annotation();
 
-    DaggerModuleProcessor daggerModule = new DaggerModuleProcessor(processedType);
-    EndpointProcessor endpoint = new EndpointProcessor(processedType);
+    final var specFile = context.projectPath().resolve(annotation.spec()).toAbsolutePath().toFile();
+    final var generatorComponent = DaggerGeneratorComponent.builder().build();
+    generatorComponent.fullyResolvedApi().configure(specFile);
+    generatorComponent.unresolvedApi().configure(specFile);
+
+    final OpenAPI api = generatorComponent.fullyResolvedApi().get();
+
+    // index the operations by ID
+    final Map<String, PathOperation> operations = pathsByOperationId(api.getPaths());
+
+    final DaggerModuleProcessor daggerModule = new DaggerModuleProcessor(processedType);
+    final EndpointProcessor endpoint = new EndpointProcessor(processedType);
 
     processOperations(processedType, daggerModule, endpoint, operations, annotation);
 
-    String reportEndpoint = annotation.reportEndpoint();
+    // TODO: Should these just be separate AbstractProcessors?
+    // Run all generators
+    generatorComponent.generators()
+        .forEach(generator -> generator.process(context, processedType, type, annotation, daggerModule));
+
+    final String reportEndpoint = annotation.reportEndpoint();
     if (!reportEndpoint.isBlank()) {
-      PathOperation operation = operations.get(annotation.reportEndpoint());
+      final PathOperation operation = operations.get(annotation.reportEndpoint());
       Check.that(operation != null)
           .otherwise(() -> SimpleMessage.of("Missing operation '{}' for generic report", reportEndpoint));
       processReports(processedType, daggerModule, endpoint, operation, annotation);
@@ -83,23 +88,23 @@ import dev.apres.scaffolding.util.Check;
   }
 
   private void processOperations(
-      ProcessedType<OpenApi> processedType,
-      DaggerModuleProcessor daggerModule,
-      EndpointProcessor endpoint,
-      Map<String, PathOperation> operations,
-      OpenApi annotation
+      final ProcessedType<OpenApi> processedType,
+      final DaggerModuleProcessor daggerModule,
+      final EndpointProcessor endpoint,
+      final Map<String, PathOperation> operations,
+      final OpenApi annotation
   ) {
     // for each operation to implement
-    for (OpenApi.Operation operation : annotation.operations()) {
-      String operationId = operation.value();
-      PathOperation pathOperation = operations.get(operationId);
+    for (final OpenApi.Operation operation : annotation.operations()) {
+      final String operationId = operation.value();
+      final PathOperation pathOperation = operations.get(operationId);
       Check.that(pathOperation != null)
           .otherwise(() -> SimpleMessage.of("Missing operation ID: {}", operationId));
       // find the schema of the response
-      Schema<?> schema = operationSchema(operation, pathOperation);
+      final Schema<?> schema = operationSchema(operation, pathOperation);
       // generate a model object matching the JSON schema
-      DataSchema dataSchema = dataSchema(schema, operationId);
-      ClassName model = schemaProcessor.process(processedType, operation, dataSchema.schema());
+      final DataSchema dataSchema = dataSchema(schema, operationId);
+      final ClassName model = schemaProcessor.process(processedType, operation, dataSchema.schema());
       // generate the endpoint implementation
       endpoint.process(operationId, model, dataSchema.type());
       // map the endpoint path to the implementation in the dagger module
@@ -109,73 +114,73 @@ import dev.apres.scaffolding.util.Check;
 
   @SuppressWarnings("PMD.GuardLogStatement")
   private void processReports(
-      ProcessedType<OpenApi> processedType,
-      DaggerModuleProcessor daggerModule,
-      EndpointProcessor endpoint,
-      PathOperation operation,
-      OpenApi annotation
+      final ProcessedType<OpenApi> processedType,
+      final DaggerModuleProcessor daggerModule,
+      final EndpointProcessor endpoint,
+      final PathOperation operation,
+      final OpenApi annotation
   ) {
     // map the endpoint path to the implementation in the dagger module
     daggerModule.addReportEndpoint(operation.path(), endpoint.name(), operation.operation().getParameters().get(0).getName());
 
-    Map<String, JsonNode> reportsColumns = Maps.newHashMap();
+    final Map<String, JsonNode> reportsColumns = Maps.newHashMap();
     // for each generic report
-    for (OpenApi.Operation report : annotation.reports()) {
-      String reportId = report.value();
-      MediaType response = operationResponse(report, operation);
-      Example example = response.getExamples().get(reportId);
+    for (final OpenApi.Operation report : annotation.reports()) {
+      final String reportId = report.value();
+      final MediaType response = operationResponse(report, operation);
+      final Example example = response.getExamples().get(reportId);
       Check.that(example != null)
           .otherwise(() -> SimpleMessage.of("Missing example response for report {}", reportId));
-      Object value = example.getValue();
+      final Object value = example.getValue();
       Check.that(value instanceof ObjectNode)
           .otherwise(() -> SimpleMessage.of("Example value for {} is not a JSON object", reportId));
-      JsonNode metadata = ((ObjectNode) value).get("metadata");
+      final JsonNode metadata = ((ObjectNode) value).get("metadata");
       Check.that(metadata != null)
           .otherwise(() -> SimpleMessage.of("Example response for report {} does not define metadata", reportId));
-      JsonNode columns = metadata.get("columns");
+      final JsonNode columns = metadata.get("columns");
       Check.that(columns instanceof ArrayNode)
           .otherwise(() -> SimpleMessage.of("Example response for report {} does not define metadata columns", reportId));
 
       reportsColumns.put(reportId, columns);
     }
 
-    FileObject reportsMetadata = context.createResource(
+    final FileObject reportsMetadata = context.createResource(
         processedType.name().packageName(),
         Messages.format("_{}_reports_metadata.yaml", processedType.name().simpleName()).replace("__", "_"),
         processedType.type()
     );
-    Serde yaml = context.singleton(YamlComponent.SINGLETON_NAME, () -> DaggerYamlComponent.create().serde());
+    final Serde yaml = context.singleton(YamlComponent.SINGLETON_NAME, () -> DaggerYamlComponent.create().serde());
     try {
       yaml.serialize(reportsColumns).writeTo(IoSuppliers.from(reportsMetadata.openOutputStream()));
-    } catch (IOException e) {
+    } catch (final IOException e) {
       context.error(SimpleMessage.of("Error writing resource file with generic reports metadata: {}", e.getMessage()));
     }
   }
 
-  private MediaType operationResponse(OpenApi.Operation operation, PathOperation pathOperation) {
-    var response = pathOperation.operation()
+  private MediaType operationResponse(final OpenApi.Operation operation, final PathOperation pathOperation) {
+    final var response = pathOperation.operation()
         .getResponses()
         .get(operation.response());
     Check.that(response != null)
         .otherwise(() -> SimpleMessage.of("Missing response status {} for {}", operation.response(), operation.value()));
-    var content = response.getContent()
+    final var content = response.getContent()
         .get(operation.contentType());
     Check.that(content != null)
         .otherwise(() -> SimpleMessage.of("Missing response content-type {} for {}", operation.contentType(), operation.value()));
     return content;
   }
 
-  private Schema<?> operationSchema(OpenApi.Operation operation, PathOperation pathOperation) {
+  private Schema<?> operationSchema(final OpenApi.Operation operation, final PathOperation pathOperation) {
     return operationResponse(operation, pathOperation).getSchema();
   }
 
-  private Map<String, PathOperation> pathsByOperationId(Map<String, PathItem> paths) {
-    ImmutableMap.Builder<String, PathOperation> byOperation = ImmutableMap.builder();
-    for (Entry<String, PathItem> entry : paths.entrySet()) {
-      String path = entry.getKey();
-      PathItem pathItem = entry.getValue();
-      for (Entry<HandlerType, Function<PathItem, Operation>> method : METHODS.entrySet()) {
-        Operation operation = method.getValue().apply(pathItem);
+  private Map<String, PathOperation> pathsByOperationId(final Map<String, PathItem> paths) {
+    final ImmutableMap.Builder<String, PathOperation> byOperation = ImmutableMap.builder();
+    for (final Entry<String, PathItem> entry : paths.entrySet()) {
+      final String path = entry.getKey();
+      final PathItem pathItem = entry.getValue();
+      for (final Entry<HandlerType, Function<PathItem, Operation>> method : METHODS.entrySet()) {
+        final Operation operation = method.getValue().apply(pathItem);
         if (operation != null) {
           byOperation.put(operation.getOperationId(), new PathOperation(path, operation, method.getKey()));
         }
@@ -184,13 +189,13 @@ import dev.apres.scaffolding.util.Check;
     return byOperation.build();
   }
 
-  private DataSchema dataSchema(Schema<?> schema, String operation) {
-    Schema<?> data = schema.getProperties().get(DATA_KEY);
+  private DataSchema dataSchema(final Schema<?> schema, final String operation) {
+    final Schema<?> data = schema.getProperties().get(DATA_KEY);
     Check.that(data != null)
         .otherwise(() -> SimpleMessage.of("Missing 'data' payload in response for {}", operation));
-    String jsonType = data.getType();
-    Schema<?> properties;
-    Type type;
+    final String jsonType = data.getType();
+    final Schema<?> properties;
+    final Type type;
     if (JsonSchemaToJava.OBJECT_TYPE.equals(jsonType)) {
       properties = data;
       type = Type.GET;

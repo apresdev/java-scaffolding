@@ -38,10 +38,10 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
   }
 
   @Override
-  public void beforeAll(ExtensionContext extensionContext) {
+  public void beforeAll(final ExtensionContext extensionContext) {
 
     // Instantiate the container instance.
-    final DockerImageName imageName = DockerImageName.parse("localstack/localstack:3.4");
+    final var imageName = DockerImageName.parse("localstack/localstack:3.4");
 
     container = new LocalStackContainer(imageName);
     services.forEach(container::withServices);
@@ -54,7 +54,7 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
   }
 
   @Override
-  public void afterAll(ExtensionContext extensionContext) {
+  public void afterAll(final ExtensionContext extensionContext) {
     container.stop();
     container.close();
   }

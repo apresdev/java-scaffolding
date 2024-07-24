@@ -169,6 +169,17 @@ class YamlSerdeTest extends BaseTest implements TestJacksonSerde {
   }
 
   @Override
+  public String mapWithEmptyValuesIncluded() {
+    return """
+           ---
+           k: "v"
+           emptyString: ""
+           emptyList: []
+           emptyMap: {}
+           """;
+  }
+
+  @Override
   public String mapWithNullOrEmptyValuesIncluded() {
     return """
            ---

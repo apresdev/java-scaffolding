@@ -18,7 +18,7 @@ import dev.apres.scaffolding.serde.jackson.yaml.YamlModule.Yaml;
     }
 )
 @Singleton
-/* default */ interface YamlComponent {
+    /* default */ interface YamlComponent {
 
   String SINGLETON_NAME = "yaml";
 

@@ -23,14 +23,14 @@ public class OpenApiProcessor extends AbstractProcessor {
 
   @Override
   @SuppressWarnings("PMD.GuardLogStatement")
-  public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
-    ProcessorContext context = new ProcessorContext(processingEnv);
-    OperationProcessor processor = new OperationProcessor(context);
+  public boolean process(final Set<? extends TypeElement> annotations, final RoundEnvironment roundEnv) {
+    final ProcessorContext context = new ProcessorContext(processingEnv);
+    final OperationProcessor processor = new OperationProcessor(context);
 
-    for (Element element : roundEnv.getElementsAnnotatedWith(OpenApi.class)) {
+    for (final Element element : roundEnv.getElementsAnnotatedWith(OpenApi.class)) {
       try {
         processor.process((TypeElement) element);
-      } catch (InvalidArgumentException | ProcessorException e) {
+      } catch (final InvalidArgumentException | ProcessorException e) {
         context.error(e.message());
       }
     }

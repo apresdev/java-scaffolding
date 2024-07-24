@@ -27,42 +27,44 @@ import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.util.Check;
 
 @SuppressWarnings("PMD.UseConcurrentHashMap")
-/* default */ final class JsonSchemaToJava {
+public final class JsonSchemaToJava {
 
   private static final Map<String, JavaType> STRING_FORMATS = Map.of(
       "date-time", new JavaType(ClassName.get(ZonedDateTime.class), CodeBlock.of("$T.ZONED_DATE_TIME", DateType.class)),
       "date", new JavaType(ClassName.get(LocalDate.class), CodeBlock.of("$T.DATE", DateType.class)),
       "time", new JavaType(ClassName.get(LocalTime.class), CodeBlock.of("$T.TIME", DateType.class)),
       "uuid", new JavaType(ClassName.get(UUID.class), CodeBlock.of("$T.UUID", SimpleType.class)),
-      "uri", new JavaType(ClassName.get(URI.class), CodeBlock.of("$T.STRING", SimpleType.class))
+      "uri", new JavaType(ClassName.get(URI.class), CodeBlock.of("$T.STRING", SimpleType.class)),
+
+      // String formats that we simply treat as strings in the API.
+      "email", new JavaType(ClassName.get(String.class), CodeBlock.of("$T.STRING", SimpleType.class))
   );
   private static final Map<String, JavaType> NUMBER_FORMATS = Map.of(
       "integer", new JavaType(ClassName.get(Long.class), CodeBlock.of("$T.LONG", NumberType.class)),
       "decimal", new JavaType(ClassName.get(Double.class), CodeBlock.of("$T.DOUBLE", NumberType.class))
   );
-  private static final Map<String, JsonType> JSON_TYPES = Map.of(
+  /* default */ static final String OBJECT_TYPE = "object";
+  /* default */ static final String ARRAY_TYPE = "array";
+  public static final Map<String, JsonType> JSON_TYPES = Map.of(
       "string", new JsonType(new JavaType(ClassName.get(String.class), CodeBlock.of("$T.STRING", SimpleType.class)), STRING_FORMATS::get),
       "number", new JsonType(new JavaType(ClassName.get(BigDecimal.class), CodeBlock.of("$T.BIG_DECIMAL", NumberType.class)), NUMBER_FORMATS::get),
       "integer", new JsonType(new JavaType(ClassName.get(BigInteger.class), CodeBlock.of("$T.BIG_INTEGER", NumberType.class)), NUMBER_FORMATS::get),
       "boolean", new JsonType(new JavaType(ClassName.get(Boolean.class), CodeBlock.of("$T.BOOLEAN", SimpleType.class)), format -> null)
   );
 
-  /* default */ static final String OBJECT_TYPE = "object";
-  /* default */ static final String ARRAY_TYPE = "array";
-
   private JsonSchemaToJava() {
     throw new AssertionError();
   }
 
-  /* default */ static TypeName convert(
-      OperationSchemaProcessor processor,
-      ProcessedType<OpenApi> processedType,
-      Operation operation,
-      List<String> path,
-      Schema<?> property
+  static /* default */ TypeName convert(
+      final OperationSchemaProcessor processor,
+      final ProcessedType<OpenApi> processedType,
+      final Operation operation,
+      final List<String> path,
+      final Schema<?> property
   ) {
-    String type = property.getType();
-    TypeName javaType;
+    final var type = property.getType();
+    final TypeName javaType;
     if (OBJECT_TYPE.equals(type)) {
       // todo track what has already been generated
       javaType = processor.process(processedType, operation, path, processor.className(processedType, operation, path), property);
@@ -74,13 +76,15 @@ import dev.apres.scaffolding.util.Check;
     return javaType;
   }
 
-  private static JavaType convert(String operation, Schema<?> schema) {
-    String type = schema.getType();
-    JsonType jsonType = JSON_TYPES.get(type);
+  @SuppressWarnings("DataFlowIssue")
+  static /* default */ JavaType convert(final String operation, final Schema<?> schema) {
+    final var type = schema.getType();
+    final var jsonType = JSON_TYPES.get(type);
     Check.that(jsonType != null)
         .otherwise(() -> SimpleMessage.of("Unknown JSON type '{}' for operation {}", type, operation));
-    String format = schema.getFormat();
-    JavaType javaType;
+
+    final var format = schema.getFormat();
+    final JavaType javaType;
     if (format == null) {
       javaType = jsonType.type();
     } else {
@@ -88,11 +92,12 @@ import dev.apres.scaffolding.util.Check;
       Check.that(javaType != null)
           .otherwise(() -> SimpleMessage.of("Unknown format '{}' of type '{}' for operation {}", format, type, operation));
     }
+
     return javaType;
   }
 
-  private record JavaType(@Nonnull TypeName type, @Nonnull CodeBlock valueType) {}
+  public record JavaType(@Nonnull TypeName type, @Nonnull CodeBlock valueType) {}
 
-  private record JsonType(@Nonnull JavaType type, @Nonnull Function<String, JavaType> format) {}
+  public record JsonType(@Nonnull JavaType type, @Nonnull Function<String, JavaType> format) {}
 
 }

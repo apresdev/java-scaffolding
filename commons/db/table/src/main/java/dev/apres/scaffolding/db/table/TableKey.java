@@ -57,7 +57,7 @@ public interface TableKey {
   static TableKey parse(@Nonnull final String value) {
     Check.notNull(value, "value");
 
-    final _TableKey.Builder builder = _TableKey.builder();
+    final var builder = _TableKey.builder();
 
     Streams.stream(Splitter.on(KEY_SEPARATOR).split(value))
         .map(EntityIdentifier::parse)

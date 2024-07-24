@@ -1,0 +1,31 @@
+package dev.apres.scaffolding.rest.generator.test;
+
+import dev.apres.scaffolding.rest.generator.Action;
+import dev.apres.scaffolding.rest.generator.OpenApi;
+import javax.annotation.processing.Generated;
+
+@Generated({ "dev.apres.scaffolding.rest.generator.test.MyOperations", "dev.apres.scaffolding.rest.generator.DataOperationsProcessor" })
+@OpenApi(
+    spec = "src/test/resources/test-spec.json",
+    queries = "dev/apres/scaffolding/rest/generator/test/test-operations.yaml",
+    implementation = OpenApi.Implementation.JDBC,
+    operations = {  },
+    reportEndpoint = "",
+    reports = {  },
+    sources = {
+        @OpenApi.Source(
+            implementation=OpenApi.Implementation.TABLE,
+            db="oltp",
+            operations = {
+                @OpenApi.Operation( value="createGlobalEntity", action=Action.CREATE, entity="GlobalEntity" ),
+                @OpenApi.Operation( value="deleteGlobalEntity", action=Action.DELETE, entity="GlobalEntity" ),
+                @OpenApi.Operation( value="createTenantEntity", action=Action.CREATE, entity="TenantEntity" ),
+                @OpenApi.Operation( value="deleteTenantEntity", action=Action.DELETE, entity="TenantEntity" ),
+                @OpenApi.Operation( value="createUserEntity", action=Action.CREATE, entity="UserEntity" ),
+                @OpenApi.Operation( value="deleteUserEntity", action=Action.DELETE, entity="UserEntity" ),
+                @OpenApi.Operation( value="upsertSingletonEntity", action=Action.UPSERT, entity="SingletonEntity" )
+            }
+        ) }
+)
+interface _MyOperations_DataOperations {
+}

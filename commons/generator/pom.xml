@@ -17,6 +17,7 @@
   <modules>
     <module>annotproc</module>
     <module>java</module>
+    <module>data</module>
   </modules>
 
   <dependencyManagement>
@@ -29,6 +30,11 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>generator.java</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>generator.data</artifactId>
         <version>${project.version}</version>
       </dependency>
 

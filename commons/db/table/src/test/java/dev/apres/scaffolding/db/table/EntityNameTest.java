@@ -18,7 +18,7 @@ class EntityNameTest extends BaseTest implements TestGeneratedModelObject<Entity
 
   @Test
   void testFromClass() {
-    final EntityName output = EntityName.fromClass(EntityNameTest.class);
+    final var output = EntityName.fromClass(EntityNameTest.class);
 
     Truth.assertThat(output.name()).isEqualTo("EntityNameTest");
   }

@@ -39,7 +39,7 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
         )
     );
 
-    DbConfig1 config1Child = _DbConfig1.builder()
+    final DbConfig1 config1Child = _DbConfig1.builder()
         .name("test1.1")
         .table("TableDb:test:1")
         .build();

@@ -16,7 +16,7 @@ public interface EntityName {
     return this.name();
   }
 
-  static <T> EntityName fromClass(@Nonnull Class<T> clazz) {
+  static <T> EntityName fromClass(@Nonnull final Class<T> clazz) {
     Check.notNull(clazz, "clazz");
     return _EntityName.builder()
         .name(clazz.getSimpleName())
