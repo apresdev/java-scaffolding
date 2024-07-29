@@ -1,16 +1,21 @@
 package dev.apres.scaffolding.rest.javalin.data;
 
+import static dev.apres.scaffolding.monitoring.MonitoringManagerSubject.monitoringManagers;
+
 import java.time.ZonedDateTime;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 
+import com.google.common.truth.Truth;
 import io.javalin.Javalin;
 import io.javalin.http.HttpStatus;
 import io.javalin.testtools.HttpClient;
 import io.javalin.testtools.JavalinTest;
 import io.javalin.testtools.TestConfig;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import okhttp3.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,8 +39,11 @@ import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.entity.Updateable;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.monitoring.TimerSubject;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.rest.javalin.TestRest;
+import dev.apres.scaffolding.test.TestHelper;
 
 class TableEndpointTest extends TestRest {
 
@@ -43,6 +51,9 @@ class TableEndpointTest extends TestRest {
   private static final ZonedDateTime CREATED_AT = ZonedDateTime.parse("2024-06-30T01:00:04.027631776Z");
   private static final ZonedDateTime UPDATED_AT = ZonedDateTime.parse("2024-06-30T02:00:04.027631776Z");
 
+  SimpleMeterRegistry meterRegistry;
+  @Mock
+  MonitoringManager monitoringManager;
   @Mock
   TableDbConnector connector;
   @Mock
@@ -56,6 +67,9 @@ class TableEndpointTest extends TestRest {
 
   @BeforeEach
   void setUp() {
+    meterRegistry = new SimpleMeterRegistry();
+    doReturn(meterRegistry).when(monitoringManager).registry();
+
     when(connector.list(any(), any(), any(), any())).thenReturn(
         _TableListResponse.builder()
             .count(3)
@@ -113,7 +127,8 @@ class TableEndpointTest extends TestRest {
     endpoint = new TableEndpoint("test");
     endpoint.configure(
         tableDbConnectorFactory,
-        appConfig
+        appConfig,
+        monitoringManager
     );
 
     app = createJavalinApp();
@@ -164,7 +179,10 @@ class TableEndpointTest extends TestRest {
           {"status":"success","metadata":{"total":3},"data":["1","2","3"]}\
           """
       );
+
+      assertSuccessMetrics("list");
     });
+
   }
 
   @Test
@@ -179,6 +197,8 @@ class TableEndpointTest extends TestRest {
           "id":"05504b33-3be2-4fe8-a463-342575d8bb12"}}\
           """
       );
+
+      assertSuccessMetrics("create");
     });
   }
 
@@ -194,6 +214,8 @@ class TableEndpointTest extends TestRest {
           ,"id":"05504b33-3be2-4fe8-a463-342575d8bb12"}}\
           """
       );
+
+      assertSuccessMetrics("retrieve");
     });
   }
 
@@ -209,6 +231,8 @@ class TableEndpointTest extends TestRest {
           "id":"05504b33-3be2-4fe8-a463-342575d8bb12"}}\
           """
       );
+
+      assertSuccessMetrics("update");
     });
   }
 
@@ -221,6 +245,8 @@ class TableEndpointTest extends TestRest {
           HttpStatus.NO_CONTENT.getCode(),
           ""
       );
+
+      assertSuccessMetrics("delete");
     });
   }
 
@@ -236,6 +262,8 @@ class TableEndpointTest extends TestRest {
           "id":"05504b33-3be2-4fe8-a463-342575d8bb12"}}\
           """
       );
+
+      assertSuccessMetrics("upsert");
     });
   }
 
@@ -257,6 +285,8 @@ class TableEndpointTest extends TestRest {
           {"status":"failure","data":[{"message":"not_found","description":"no item exists with id 05504b33-3be2-4fe8-a463-342575d8bb12"}]}\
           """
       );
+
+      assertFailureMetrics(operation);
     });
   }
 
@@ -274,6 +304,8 @@ class TableEndpointTest extends TestRest {
           {"status":"failure","data":[{"message":"conflict","description":"could not complete request, an item with the same id already exists"}]}\
           """
       );
+
+      assertFailureMetrics("create");
     });
   }
 
@@ -304,7 +336,43 @@ class TableEndpointTest extends TestRest {
               expectedError
           )
       );
+
+      assertFailureMetrics(operation);
     });
+  }
+
+  private void assertSuccessMetrics(@Nonnull final String operation) {
+    assertMetrics(operation, 0);
+  }
+
+  private void assertFailureMetrics(@Nonnull final String operation) {
+    assertMetrics(operation, 1);
+  }
+
+  private void assertMetrics(@Nonnull final String operation, final double failureCount) {
+    TestHelper.assertAll(
+        Truth.assertAbout(monitoringManagers())
+            .that(monitoringManager)
+            .hasTimerWithNameAndTagsThat(
+                "table_request_duration_seconds",
+                "db", "test",
+                "operation", operation
+            ),
+        (TimerSubject timer) -> timer.hasCountThat().isEqualTo(1),
+        (TimerSubject timer) -> timer.hasTotalTimeThat(TimeUnit.NANOSECONDS).isGreaterThan(0),
+        (TimerSubject timer) -> timer.hasMaxThat(TimeUnit.NANOSECONDS).isGreaterThan(0),
+        (TimerSubject timer) -> timer.hasMeanThat(TimeUnit.NANOSECONDS).isGreaterThan(0)
+    );
+
+    Truth.assertAbout(monitoringManagers())
+        .that(monitoringManager)
+        .hasCounterWithNameAndTagsThat(
+            "table_request_failed_total",
+            "db", "test",
+            "operation", operation
+        )
+        .hasCountThat()
+        .isEqualTo(failureCount);
   }
 
   private static Function<HttpClient, Response> list() {

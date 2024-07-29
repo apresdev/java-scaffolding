@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.rest.javalin.data;
 
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -7,6 +8,8 @@ import javax.inject.Inject;
 
 import io.javalin.http.Context;
 import io.javalin.http.HttpStatus;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.Timer;
 
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.db.DbException;
@@ -15,11 +18,13 @@ import dev.apres.scaffolding.db.ItemNotFoundException;
 import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TableDbConnectorFactory;
 import dev.apres.scaffolding.db.table.TableKey;
+import dev.apres.scaffolding.db.table.TableListResponse;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.entity.Updateable;
 import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.rest.RestException;
 import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
@@ -28,12 +33,33 @@ import dev.apres.scaffolding.rest._Metadata;
 import dev.apres.scaffolding.rest._RestResponse;
 import dev.apres.scaffolding.rest.javalin.JavalinRestException;
 
+@SuppressWarnings({ "PMD.ExcessiveImports" })
 public class TableEndpoint {
 
   private static final String DB_ERROR = "db_error";
 
   @Nonnull
   private final String db;
+
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Timers by operation (count and duration)
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private Timer listTimer;
+  private Timer createTimer;
+  private Timer retrieveTimer;
+  private Timer updateTimer;
+  private Timer deleteTimer;
+  private Timer upsertTimer;
+
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Failures by operation
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private Counter listFailures;
+  private Counter createFailures;
+  private Counter retrieveFailures;
+  private Counter updateFailures;
+  private Counter deleteFailures;
+  private Counter upsertFailures;
 
   private TableDbConnector connector;
 
@@ -60,7 +86,8 @@ public class TableEndpoint {
   ) {
 
     try {
-      final var response = connector.list(outputClass, collection, limit, offset);
+      final Supplier<TableListResponse<T>> daoOp = () -> connector.list(outputClass, collection, limit, offset);
+      final var response = this.listTimer.wrap(daoOp).get();
 
       context.status(HttpStatus.OK);
 
@@ -77,6 +104,7 @@ public class TableEndpoint {
       );
 
     } catch (final DbException e) {
+      this.listFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error retrieving data from the database"), e);
     }
   }
@@ -103,8 +131,8 @@ public class TableEndpoint {
   ) {
 
     try {
-
-      final var output = connector.create(outputClass, collection, inputClass, input);
+      final Supplier<OutputT> daoOp = () -> connector.create(outputClass, collection, inputClass, input);
+      final var output = this.createTimer.wrap(daoOp).get();
 
       context.status(HttpStatus.CREATED);
 
@@ -116,8 +144,10 @@ public class TableEndpoint {
       );
 
     } catch (final ItemAlreadyExistsException e) {
+      this.createFailures.increment();
       throw new RestException(RestStatus.CONFLICT, conflict(), e);
     } catch (final DbException e) {
+      this.createFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error creating data in the database"), e);
     }
   }
@@ -138,8 +168,8 @@ public class TableEndpoint {
   ) {
 
     try {
-
-      final var output = connector.retrieve(entityClass, identifier, collection);
+      final Supplier<T> daoOp = () -> connector.retrieve(entityClass, identifier, collection);
+      final var output = this.retrieveTimer.wrap(daoOp).get();
 
       context.status(HttpStatus.OK);
 
@@ -151,10 +181,13 @@ public class TableEndpoint {
       );
 
     } catch (final ItemNotFoundException e) {
+      this.retrieveFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
     } catch (final DbException e) {
+      this.retrieveFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error retrieving data from the database"), e);
     }
+
   }
 
   /**
@@ -181,8 +214,8 @@ public class TableEndpoint {
   ) {
 
     try {
-
-      final var output = connector.update(outputClass, identifier, collection, inputClass, input);
+      final Supplier<OutputT> daoOp = () -> connector.update(outputClass, identifier, collection, inputClass, input);
+      final var output = this.updateTimer.wrap(daoOp).get();
 
       context.status(HttpStatus.OK);
 
@@ -194,11 +227,13 @@ public class TableEndpoint {
       );
 
     } catch (final ItemNotFoundException e) {
+      this.updateFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
-
     } catch (final DbException e) {
+      this.updateFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error updating data in the database"), e);
     }
+
   }
 
   /**
@@ -218,16 +253,21 @@ public class TableEndpoint {
       @Nonnull final TableKey collection
   ) {
     try {
+      final Runnable daoOp = () -> connector.delete(outputClass, identifier, collection);
+      this.deleteTimer.wrap(daoOp).run();
 
       connector.delete(outputClass, identifier, collection);
 
       context.status(HttpStatus.NO_CONTENT);
 
     } catch (final ItemNotFoundException e) {
+      this.deleteFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
     } catch (final DbException e) {
+      this.deleteFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error deleting data from the database"), e);
     }
+
   }
 
   /**
@@ -254,8 +294,8 @@ public class TableEndpoint {
   ) {
 
     try {
-
-      final var output = connector.upsert(outputClass, identifier, collection, inputClass, input);
+      final Supplier<OutputT> daoOp = () -> connector.upsert(outputClass, identifier, collection, inputClass, input);
+      final var output = this.upsertTimer.wrap(daoOp).get();
 
       context.status(HttpStatus.OK);
 
@@ -267,10 +307,13 @@ public class TableEndpoint {
       );
 
     } catch (final ItemNotFoundException e) {
+      this.upsertFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
     } catch (final DbException e) {
+      this.upsertFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error updating data in the database"), e);
     }
+
   }
 
   /**
@@ -282,9 +325,27 @@ public class TableEndpoint {
   @Inject
   /* default */ void configure(
       @Nonnull final TableDbConnectorFactory factory,
-      @Nonnull final AppConfig config
+      @Nonnull final AppConfig config,
+      @Nonnull final MonitoringManager monitoringManager
   ) {
     connector = factory.connector(config.get(db));
+    this.configureMetrics(monitoringManager);
+  }
+
+  private void configureMetrics(@Nonnull final MonitoringManager monitoringManager) {
+    this.listTimer = operationTimer(monitoringManager, db, "list");
+    this.createTimer = operationTimer(monitoringManager, db, "create");
+    this.retrieveTimer = operationTimer(monitoringManager, db, "retrieve");
+    this.updateTimer = operationTimer(monitoringManager, db, "update");
+    this.deleteTimer = operationTimer(monitoringManager, db, "delete");
+    this.upsertTimer = operationTimer(monitoringManager, db, "upsert");
+
+    this.listFailures = operationFailures(monitoringManager, db, "list");
+    this.createFailures = operationFailures(monitoringManager, db, "create");
+    this.retrieveFailures = operationFailures(monitoringManager, db, "retrieve");
+    this.updateFailures = operationFailures(monitoringManager, db, "update");
+    this.deleteFailures = operationFailures(monitoringManager, db, "delete");
+    this.upsertFailures = operationFailures(monitoringManager, db, "upsert");
   }
 
   private UserMessage conflict() {
@@ -293,6 +354,32 @@ public class TableEndpoint {
 
   private UserMessage notFound(@Nonnull final String identifier) {
     return UserMessage.of("not_found", "no item exists with id {}", identifier);
+  }
+
+  private static Timer operationTimer(
+      @Nonnull final MonitoringManager monitoringManager,
+      @Nonnull final String db,
+      @Nonnull final String operation
+  ) {
+    return monitoringManager.registry()
+        .timer(
+            "table_request_duration_seconds",
+            "db", db,
+            "operation", operation
+        );
+  }
+
+  private static Counter operationFailures(
+      @Nonnull final MonitoringManager monitoringManager,
+      @Nonnull final String db,
+      @Nonnull final String operation
+  ) {
+    return monitoringManager.registry()
+        .counter(
+            "table_request_failed_total",
+            "db", db,
+            "operation", operation
+        );
   }
 
 }
