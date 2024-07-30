@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.db.dynamodb;
 
+import static dev.apres.scaffolding.monitoring.MonitoringManagerSubject.monitoringManagers;
 import static dev.apres.scaffolding.test.TestHelper.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -7,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -16,6 +18,7 @@ import javax.inject.Singleton;
 import com.google.common.truth.Subject;
 import com.google.common.truth.Truth;
 import dagger.Component;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -51,6 +54,8 @@ import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.monitoring.TimerSubject;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.json.JsonModule;
@@ -101,7 +106,13 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
   @Mock
   Terminator terminator;
+
   JsonComponent jsonComponent;
+
+  SimpleMeterRegistry meterRegistry;
+
+  @Mock
+  MonitoringManager monitoringManager;
 
   protected JsonComponent jsonComponent() {
     return DaggerDynamoDbConnectorIntegrationTest_JsonComponent.create();
@@ -109,6 +120,9 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
   @BeforeEach
   void setupTest() {
+
+    meterRegistry = new SimpleMeterRegistry();
+    doReturn(meterRegistry).when(monitoringManager).registry();
 
     jsonComponent = jsonComponent();
 
@@ -123,7 +137,7 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         .build();
 
     // Create the connector.
-    connector = new DynamoDbConnector(config);
+    connector = new DynamoDbConnector(config, monitoringManager);
     connector.configure(jsonComponent.jsonSerde());
 
     // Test termination prior to initialization.
@@ -156,7 +170,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
               .name("testBuildWithoutLocalStack")
               .table("testBuildWithoutLocalStackTable")
               .region("us-east-1")
-              .build()
+              .build(),
+          monitoringManager
       );
 
       dynamoDbConnector.init();
@@ -169,6 +184,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     final TestPhoneNumberInput input = _TestPhoneNumberInput.builder().phone("555-555-5555").build();
 
     final var output = connector.create(TestPhoneNumber.class, collection, TestPhoneNumberInput.class, input);
+
+    assertSuccessMetrics("create");
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.id()).isNotNull();
@@ -217,6 +234,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
     final var output = connector.create(TestCustomer.class, collection, TestCustomerInput.class, input);
 
+    assertSuccessMetrics("create");
+
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.id()).isNotNull();
     Truth.assertThat(output.id()).isEqualTo("testCreateWithNaturalIdentifier");
@@ -254,6 +273,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
     final var output = connector.create(TestNumberIdentifier.class, collection, TestNumberIdentifierInput.class, input);
 
+    assertSuccessMetrics("create");
+
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.id()).isNotNull();
     Truth.assertThat(output.id()).isEqualTo(16_548);
@@ -286,6 +307,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         .build();
 
     final var output = connector.create(TestBooleanIdentifier.class, collection, TestBooleanIdentifierInput.class, input);
+
+    assertSuccessMetrics("create");
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.id()).isNotNull();
@@ -324,6 +347,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
     final var created = connector.create(TestCustomer.class, collection, TestCustomerInput.class, input);
 
+    assertSuccessMetrics("create");
+
     Truth.assertThat(created).isNotNull();
     Truth.assertThat(created.email()).isNotNull();
     Truth.assertThat(created.createdAt()).isNotNull();
@@ -332,6 +357,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     Truth.assertThat(created.deletedAt()).isNull();
 
     final var retrieved = connector.retrieve(TestCustomer.class, created.id(), collection);
+
+    assertSuccessMetrics("retrieve");
 
     Truth.assertThat(retrieved).isNotNull();
     Truth.assertThat(retrieved.email()).isEqualTo(created.email());
@@ -358,6 +385,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     // First create the record.
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     final var output = connector.create(TestCustomer.class, collection, TestCustomerInput.class, input);
+
+    assertSuccessMetrics("create");
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.email()).isNotNull();
@@ -397,6 +426,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         .build();
 
     final var output2 = connector.update(TestCustomer.class, output.id(), collection, TestCustomerInput.class, updateInput);
+
+    assertSuccessMetrics("update");
 
     Truth.assertThat(output2).isNotNull();
     Truth.assertWithMessage("empty strings should be replaced")
@@ -443,6 +474,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
     final var output = connector.create(TestCustomer.class, collection, TestCustomerInput.class, input);
 
+    assertSuccessMetrics("create");
+
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.email()).isNotNull();
     Truth.assertThat(output.createdAt()).isNotNull();
@@ -469,6 +502,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     );
 
     connector.delete(TestCustomer.class, output.id(), collection);
+
+    assertSuccessMetrics("delete");
 
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Ensure there actually still is a record in the DynamoDB table, however, now the deletedAt has been set.
@@ -533,6 +568,9 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     final var phoneItems = listPhoneResult.data().toList();
     Truth.assertThat(phoneItems).hasSize(9);
 
+    assertSuccessMetrics("list.count");
+    assertSuccessMetrics("list.query");
+
     final var listCustomerResult = connector.list(TestCustomer.class, collection, null, null);
     Truth.assertThat(listCustomerResult.count()).isEqualTo(5);
     final var customerItems = listCustomerResult.data().toList();
@@ -562,6 +600,10 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     Truth.assertThat(listPhoneResult.count()).isEqualTo(9);
     final var phoneItems = listPhoneResult.data().toList();
     Truth.assertThat(phoneItems).hasSize(3);
+
+    assertSuccessMetrics("list.count");
+    assertSuccessMetrics("list.query");
+
   }
 
   @Test
@@ -587,6 +629,10 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     Truth.assertThat(listPhoneResult.count()).isEqualTo(9);
     final var phoneItems = listPhoneResult.data().toList();
     Truth.assertThat(phoneItems).hasSize(4);
+
+    assertSuccessMetrics("list.count");
+    assertSuccessMetrics("list.query");
+
   }
 
   @Test
@@ -616,9 +662,14 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     phoneItems = listPhoneResult.data().toList();
     Truth.assertThat(phoneItems).hasSize(9);
 
+    assertSuccessMetrics("list.count");
+    assertSuccessMetrics("list.query");
+
     // Delete the first item and last item
     connector.delete(TestPhoneNumber.class, phoneItems.get(0).id(), collection);
+    assertMetrics("delete", 1, 0);
     connector.delete(TestPhoneNumber.class, phoneItems.get(8).id(), collection);
+    assertMetrics("delete", 2, 0);
 
     // There should now be two fewer items.
     listPhoneResult = connector.list(TestPhoneNumber.class, collection, null, null);
@@ -626,6 +677,7 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
     phoneItems = listPhoneResult.data().toList();
     Truth.assertThat(phoneItems).hasSize(7);
+
   }
 
   @Test
@@ -648,6 +700,7 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     // Upsert to Create
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     final var fromCreate = connector.upsert(TestPhoneNumber.class, "123", collection, TestPhoneNumberInput.class, input);
+    assertSuccessMetrics("create");
 
     Truth.assertThat(fromCreate).isNotNull();
     Truth.assertThat(fromCreate.id()).isNotNull();
@@ -683,6 +736,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         .build();
 
     final var fromUpdate = connector.upsert(TestPhoneNumber.class, "123", collection, TestPhoneNumberInput.class, upsert2);
+
+    assertSuccessMetrics("update");
 
     Truth.assertThat(fromUpdate).isNotNull();
     Truth.assertThat(fromUpdate.id()).isNotNull();
@@ -745,6 +800,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         () -> connector.create(TestCustomer.class, collection, TestCustomerInput.class, input2)
     );
 
+    assertMetrics("create", 2, 1);
+
   }
 
   @Test
@@ -762,6 +819,7 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         () -> connector.update(TestCustomer.class, input.id(), collection, TestCustomerInput.class, input)
     );
 
+    assertFailureMetrics("update");
   }
 
   @Test
@@ -784,6 +842,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         () -> connector.update(TestCustomer.class, output.id(), collection2, TestCustomerInput.class, output)
     );
 
+    assertFailureMetrics("update");
+
   }
 
   @Test
@@ -803,8 +863,10 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     // Attempt to update the item in the second collection, should fail.
     assertThrows(
         ItemNotFoundException.class,
-        () -> connector.update(TestCustomer.class, output.id(), collection2, TestCustomerInput.class, output)
+        () -> connector.delete(TestCustomer.class, output.id(), collection2)
     );
+
+    assertFailureMetrics("delete");
 
   }
 
@@ -816,6 +878,9 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         ItemNotFoundException.class,
         () -> connector.retrieve(TestCustomer.class, "testFailureModeRetrieveUnknown", collection)
     );
+
+    assertFailureMetrics("retrieve");
+
   }
 
   @Test
@@ -866,6 +931,52 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     final var cause = assertThrows(DbException.class, () -> test.accept(connector));
 
     Truth.assertThat(cause).hasMessageThat().isEqualTo(expectedMessage.message());
+
+    switch (name) {
+      case "list":
+        assertFailureMetrics("list.count");
+        break;
+      case "upsert":
+        assertFailureMetrics("create");
+        break;
+      default:
+        assertFailureMetrics(name);
+        break;
+    }
+  }
+
+  private void assertSuccessMetrics(@Nonnull final String operation) {
+    assertMetrics(operation, 1, 0);
+  }
+
+  private void assertFailureMetrics(@Nonnull final String operation) {
+    assertMetrics(operation, 1, 1);
+  }
+
+  private void assertMetrics(@Nonnull final String operation, final long requestCount, final double failureCount) {
+    assertAll(
+        Truth.assertAbout(monitoringManagers())
+            .that(monitoringManager)
+            .hasTimerWithNameAndTagsThat(
+                "dynamodb.requests",
+                "db", "myTestDataSource",
+                "operation", operation
+            ),
+        (TimerSubject timer) -> timer.hasCountThat().isEqualTo(requestCount),
+        (TimerSubject timer) -> timer.hasTotalTimeThat(TimeUnit.NANOSECONDS).isGreaterThan(0),
+        (TimerSubject timer) -> timer.hasMaxThat(TimeUnit.NANOSECONDS).isGreaterThan(0),
+        (TimerSubject timer) -> timer.hasMeanThat(TimeUnit.NANOSECONDS).isGreaterThan(0)
+    );
+
+    Truth.assertAbout(monitoringManagers())
+        .that(monitoringManager)
+        .hasCounterWithNameAndTagsThat(
+            "dynamodb.request.failures",
+            "db", "myTestDataSource",
+            "operation", operation
+        )
+        .hasCountThat()
+        .isEqualTo(failureCount);
   }
 
   private static Stream<Arguments> testFailureModeSdkExceptionArguments() {

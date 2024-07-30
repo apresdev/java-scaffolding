@@ -9,12 +9,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.StreamSupport;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 
 import com.google.common.annotations.VisibleForTesting;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.Timer;
 import org.slf4j.Logger;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
@@ -29,6 +32,7 @@ import software.amazon.awssdk.enhanced.dynamodb.TableMetadata;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 import software.amazon.awssdk.enhanced.dynamodb.document.EnhancedDocument;
 import software.amazon.awssdk.enhanced.dynamodb.model.GetItemEnhancedRequest;
+import software.amazon.awssdk.enhanced.dynamodb.model.PageIterable;
 import software.amazon.awssdk.enhanced.dynamodb.model.PutItemEnhancedRequest;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryEnhancedRequest;
@@ -39,6 +43,7 @@ import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 import software.amazon.awssdk.services.dynamodb.model.ExecuteStatementRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
+import software.amazon.awssdk.services.dynamodb.model.QueryResponse;
 import software.amazon.awssdk.services.dynamodb.model.Select;
 
 import dev.apres.scaffolding.db.DbException;
@@ -60,6 +65,7 @@ import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.log.LogAware;
 import dev.apres.scaffolding.log.Logs;
 import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
@@ -69,7 +75,7 @@ import dev.apres.scaffolding.util.Check;
 import dev.apres.scaffolding.util.Default;
 
 // The majority of imports are from the DynamoDB client libraries.  Not much we can do about this.
-@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GuardLogStatement", "PMD.GodClass" })
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GuardLogStatement", "PMD.GodClass", "PMD.TooManyFields" })
     /* default */  class DynamoDbConnector implements TableDbConnector, Initializable, LogAware {
 
   /**
@@ -121,6 +127,11 @@ import dev.apres.scaffolding.util.Default;
    */
   private final DynamoDbConfig config;
   /**
+   * The monitoring manager used to manage observability metrics.
+   */
+  @Nonnull
+  private final MonitoringManager monitoringManager;
+  /**
    * The DynamoDB client, used for raw DynamoDB commands.
    */
   @VisibleForTesting
@@ -140,13 +151,34 @@ import dev.apres.scaffolding.util.Default;
    */
   private Serde serde;
 
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Timers by operation (count and duration)
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private Timer listCountTimer;
+  private Timer listQueryTimer;
+  private Timer createTimer;
+  private Timer retrieveTimer;
+  private Timer updateTimer;
+  private Timer deleteTimer;
+
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Failures by operation
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  private Counter listCountFailures;
+  private Counter listQueryFailures;
+  private Counter createFailures;
+  private Counter retrieveFailures;
+  private Counter updateFailures;
+  private Counter deleteFailures;
+
   /**
    * Creates an instance of a DynamoDbConnector.
    *
    * @param config The configuration used to control which DynamoDB table to connect to.
    */
-  /* default */ DynamoDbConnector(@Nonnull final DynamoDbConfig config) {
+  /* default */ DynamoDbConnector(@Nonnull final DynamoDbConfig config, @Nonnull final MonitoringManager monitoringManager) {
     this.config = config;
+    this.monitoringManager = monitoringManager;
   }
 
   @Override
@@ -209,6 +241,8 @@ import dev.apres.scaffolding.util.Default;
         .build();
 
     this.table = this.buildTable();
+
+    configureMetrics();
   }
 
   @Override
@@ -272,7 +306,7 @@ import dev.apres.scaffolding.util.Default;
     // Execute GetItem
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     try {
-      final var document = table.getItem(
+      final Supplier<EnhancedDocument> ddbOperation = () -> table.getItem(
           GetItemEnhancedRequest.builder()
               .key(
                   Key.builder()
@@ -289,7 +323,10 @@ import dev.apres.scaffolding.util.Default;
               .build()
       );
 
+      final var document = this.retrieveTimer.wrap(ddbOperation).get();
+
       if (document == null || document.getString("deletedAt") != null) {
+        this.retrieveFailures.increment();
         throw new ItemNotFoundException(
             SimpleMessage.of(
                 "could not retrieve item {}, an item the id {} in the collection {} does not exist",
@@ -303,6 +340,7 @@ import dev.apres.scaffolding.util.Default;
       return this.buildItem(entityClass, document);
 
     } catch (final SdkException cause) {
+      this.retrieveFailures.increment();
       throw new DbException(
           SimpleMessage.of(
               "could not retrieve {} with id {} in the collection {}",
@@ -387,8 +425,10 @@ import dev.apres.scaffolding.util.Default;
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     final EnhancedDocument output;
     try {
-      output = table.updateItem(request);
+      final Supplier<EnhancedDocument> ddbOperation = () -> table.updateItem(request);
+      output = this.updateTimer.wrap(ddbOperation).get();
     } catch (final ConditionalCheckFailedException cause) {
+      this.updateFailures.increment();
       throw new ItemNotFoundException(
           SimpleMessage.of(
               "could not update {}, an item the id {} in the collection {} does not exist",
@@ -399,6 +439,7 @@ import dev.apres.scaffolding.util.Default;
           cause
       );
     } catch (final SdkException cause) {
+      this.updateFailures.increment();
       throw new DbException(
           SimpleMessage.of(
               "could not update {} with id {} in the collection {}",
@@ -448,7 +489,7 @@ import dev.apres.scaffolding.util.Default;
     try {
       // Note, I'm using PartiQL instead of the extended client since I want to perform the update as a single atomic operation, conditional
       // on the item existing and not being in a deleted state.
-      this.client.executeStatement(
+      final Runnable ddbOperation = () -> this.client.executeStatement(
           ExecuteStatementRequest.builder()
               .statement("UPDATE " + this.config.table() + " SET deletedAt=? WHERE pk=? AND sk=? AND deletedAt is MISSING")
               .parameters(List.of(
@@ -458,7 +499,11 @@ import dev.apres.scaffolding.util.Default;
               ))
               .build()
       );
+
+      this.deleteTimer.wrap(ddbOperation).run();
+
     } catch (final ConditionalCheckFailedException cause) {
+      this.deleteFailures.increment();
       throw new ItemNotFoundException(
           SimpleMessage.of(
               "could not delete item {}, an item the id {} in the collection {} does not exist",
@@ -469,6 +514,7 @@ import dev.apres.scaffolding.util.Default;
           cause
       );
     } catch (final SdkException cause) {
+      this.deleteFailures.increment();
       throw new DbException(
           SimpleMessage.of(
               "could not delete {} with id {} in the collection {}",
@@ -511,6 +557,7 @@ import dev.apres.scaffolding.util.Default;
     } catch (final ItemAlreadyExistsException e) {
       return this.update(outputClass, identifier, collection, inputClass, item);
     } catch (final DbException e) {
+      this.updateFailures.increment();
       throw new DbException(
           SimpleMessage.of(
               "could not upsert {} with id {} in the collection {}",
@@ -543,14 +590,17 @@ import dev.apres.scaffolding.util.Default;
         .addKeyValue(LOG_ENTITY, entityClass.getSimpleName())
         .log();
 
+    // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Count the number of items in the collection.
+    // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var prefix = EntityIdentifier.prefix(EntityName.fromClass(entityClass));
+    final var deletedAtNotExists = "attribute_not_exists(deletedAt)";
+    final int count;
+
     try {
-
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-      // Count the number of items in the collection.
+      // Prepare the count request.
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-      final var prefix = EntityIdentifier.prefix(EntityName.fromClass(entityClass));
-      final var deletedAtNotExists = "attribute_not_exists(deletedAt)";
-
       final var countRequest = QueryRequest.builder()
           .tableName(this.config.table())
           .select(Select.COUNT)
@@ -564,9 +614,23 @@ import dev.apres.scaffolding.util.Default;
           .filterExpression(deletedAtNotExists)
           .build();
 
-      final var countResponse = this.client.query(countRequest);
-      final int count = countResponse.count();
+      final Supplier<QueryResponse> countOp = () -> this.client.query(countRequest);
+      final var countResponse = this.listCountTimer.wrap(countOp).get();
+      count = countResponse.count();
 
+    } catch (final SdkException cause) {
+      this.listCountFailures.increment();
+      throw new DbException(
+          SimpleMessage.of(
+              "could not list {} in the collection {}",
+              pluralize(entityClass.getSimpleName()),
+              collection.toString()
+          ),
+          cause
+      );
+    }
+
+    try {
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // Prepare the query request.
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -591,7 +655,8 @@ import dev.apres.scaffolding.util.Default;
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // Execute the query.
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-      final var results = table.query(request);
+      final Supplier<PageIterable<EnhancedDocument>> queryOp = () -> table.query(request);
+      final var results = this.listQueryTimer.wrap(queryOp).get();
       var data = StreamSupport.stream(results.spliterator(), false)
           .flatMap((page) -> page.items().stream());
 
@@ -611,6 +676,7 @@ import dev.apres.scaffolding.util.Default;
           .build();
 
     } catch (final SdkException cause) {
+      this.listQueryFailures.increment();
       throw new DbException(
           SimpleMessage.of(
               "could not list {} in the collection {}",
@@ -710,8 +776,9 @@ import dev.apres.scaffolding.util.Default;
     // Execute the request
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     try {
-      table.putItem(request);
+      this.createTimer.wrap(() -> table.putItem(request)).run();
     } catch (final ConditionalCheckFailedException cause) {
+      this.createFailures.increment();
       throw new ItemAlreadyExistsException(
           SimpleMessage.of(
               "could not create item {}, an item already exists with the id {} in the collection {}",
@@ -722,6 +789,7 @@ import dev.apres.scaffolding.util.Default;
           cause
       );
     } catch (final SdkException cause) {
+      this.createFailures.increment();
       throw new DbException(
           SimpleMessage.of(
               "could not create {} in the collection {}",
@@ -786,6 +854,47 @@ import dev.apres.scaffolding.util.Default;
         new StringSerializedInput(json),
         clazz
     );
+  }
+
+  /**
+   * Configures all metrics used by the connector.
+   */
+  private void configureMetrics() {
+    this.listCountTimer = operationTimer("list.count");
+    this.listQueryTimer = operationTimer("list.query");
+    this.createTimer = operationTimer("create");
+    this.retrieveTimer = operationTimer("retrieve");
+    this.updateTimer = operationTimer("update");
+    this.deleteTimer = operationTimer("delete");
+
+    this.listCountFailures = operationFailures("list.count");
+    this.listQueryFailures = operationFailures("list.query");
+    this.createFailures = operationFailures("create");
+    this.retrieveFailures = operationFailures("retrieve");
+    this.updateFailures = operationFailures("update");
+    this.deleteFailures = operationFailures("delete");
+  }
+
+  private Timer operationTimer(
+      @Nonnull final String operation
+  ) {
+    return monitoringManager.registry()
+        .timer(
+            "dynamodb.requests",
+            "db", this.config.name(),
+            "operation", operation
+        );
+  }
+
+  private Counter operationFailures(
+      @Nonnull final String operation
+  ) {
+    return monitoringManager.registry()
+        .counter(
+            "dynamodb.request.failures",
+            "db", this.config.name(),
+            "operation", operation
+        );
   }
 
 }

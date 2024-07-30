@@ -8,6 +8,7 @@ import com.google.common.annotations.VisibleForTesting;
 
 import dev.apres.scaffolding.db.table.BaseTableDbConnectorProvider;
 import dev.apres.scaffolding.db.table.TableDbConnector;
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.json.JsonModule.Json;
 import dev.apres.scaffolding.util.Check;
@@ -18,6 +19,8 @@ import dev.apres.scaffolding.util.Check;
   @VisibleForTesting
   Serde serde;
 
+  private MonitoringManager monitoringManager;
+
   @Inject
     /* default */ DynamoDbConnectorProvider() {
     super();
@@ -27,7 +30,7 @@ import dev.apres.scaffolding.util.Check;
   @Override
   protected TableDbConnector connector(@Nonnull final DynamoDbConfig config) {
     Check.notNull(config, "config");
-    final var connector = new DynamoDbConnector(config);
+    final var connector = new DynamoDbConnector(config, monitoringManager);
     connector.configure(serde);
     connector.init();
 
@@ -36,9 +39,11 @@ import dev.apres.scaffolding.util.Check;
 
   @Inject
     /* default */ void configure(
-      @Json final Serde serde
+      @Json final Serde serde,
+      @Nonnull final MonitoringManager monitoringManager
   ) {
     this.serde = serde;
+    this.monitoringManager = monitoringManager;
   }
 
 }
