@@ -8,8 +8,6 @@ import dagger.Component;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.testcontainers.containers.GenericContainer;
-import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import dev.apres.scaffolding.date.DatesModule;
@@ -17,7 +15,6 @@ import dev.apres.scaffolding.db.sql.SqlDbConnector;
 import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
 import dev.apres.scaffolding.db.sql.jdbc.BaseJdbcConnectorTest;
 import dev.apres.scaffolding.db.sql.jdbc.JdbcConnector;
-import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
@@ -28,10 +25,7 @@ import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorph
 @Testcontainers
 class StarRocksConnectorTest extends BaseJdbcConnectorTest<StarRocksConfig> {
 
-  private static final int STAR_ROCKS_PORT = 9030;
-  private static final GenericContainer<?> STAR_ROCKS_CONTAINER = new GenericContainer<>("starrocks/allin1-ubuntu:latest")
-      .withExposedPorts(STAR_ROCKS_PORT)
-      .waitingFor(Wait.forSuccessfulCommand("grep \"Received first heartbeat\" starrocks/be/log/be.INFO"));
+  private static final StarRocksContainer<?> STAR_ROCKS_CONTAINER = new StarRocksContainer<>();
 
   private static Serde json;
   private JdbcConnector<StarRocksConfig> connector;
@@ -41,19 +35,6 @@ class StarRocksConnectorTest extends BaseJdbcConnectorTest<StarRocksConfig> {
     json = DaggerStarRocksConnectorTest_JsonComponent.create().json();
     TestWithJacksonPolymorphism.clearPolymorphicRegistry();
     STAR_ROCKS_CONTAINER.start();
-    JdbcConnector<StarRocksConfig> starRocksConnector = LogAwareSingleton.build(() -> (JdbcConnector<StarRocksConfig>) new StarRocksConnector(
-        _StarRocksConfig.builder()
-            .name("test")
-            .host(STAR_ROCKS_CONTAINER.getHost())
-            .port(STAR_ROCKS_CONTAINER.getMappedPort(STAR_ROCKS_PORT))
-            .username("root")
-            .database("information_schema")
-            .build(),
-        null
-    ));
-    starRocksConnector.init();
-    starRocksConnector.execute("CREATE DATABASE test");
-    starRocksConnector.terminate();
   }
 
   @BeforeEach
@@ -63,9 +44,9 @@ class StarRocksConnectorTest extends BaseJdbcConnectorTest<StarRocksConfig> {
         _StarRocksConfig.builder()
             .name("test")
             .host(STAR_ROCKS_CONTAINER.getHost())
-            .port(STAR_ROCKS_CONTAINER.getMappedPort(STAR_ROCKS_PORT))
-            .username("root")
-            .database("test")
+            .port(STAR_ROCKS_CONTAINER.getMappedPort(StarRocksContainer.STAR_ROCKS_PORT))
+            .username(STAR_ROCKS_CONTAINER.username())
+            .database(STAR_ROCKS_CONTAINER.database())
             .build()
     );
   }

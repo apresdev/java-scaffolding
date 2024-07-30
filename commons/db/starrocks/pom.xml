@@ -13,6 +13,11 @@
   <artifactId>db.starrocks</artifactId>
   <name>Java Scaffolding - DB - StarRocks</name>
 
+  <properties>
+    <!-- Starting the container in GitHub action can take a while -->
+    <ast.test.timeout.sec>240</ast.test.timeout.sec>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>
@@ -125,6 +130,10 @@
       <groupId>org.testcontainers</groupId>
       <artifactId>testcontainers</artifactId>
       <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.github.docker-java</groupId>
+      <artifactId>docker-java-api</artifactId>
     </dependency>
   </dependencies>
 
