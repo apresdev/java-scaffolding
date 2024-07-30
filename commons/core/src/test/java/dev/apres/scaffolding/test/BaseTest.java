@@ -2,7 +2,6 @@ package dev.apres.scaffolding.test;
 
 import java.util.function.Supplier;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
@@ -43,18 +42,6 @@ public abstract class BaseTest extends Mockito implements TestHelper, TestMockit
     configure();
   }
 
-  @AfterEach
-  void afterEachBaseTest() throws Exception {
-    reset(logger);
-
-    // Without this some of my test suites fail after the first test passes...
-    // I believe the issue is that my non-singleton class gets an orphaned logger instance, which has been reset, so all dependent mock operations
-    // return null.
-    //
-    // I'm not sure if this is the best solution here...
-    configure();
-  }
-
   void configure() {
     configureLevels();
     configureStructuredLogging();
@@ -70,23 +57,22 @@ public abstract class BaseTest extends Mockito implements TestHelper, TestMockit
     when(logger.atLevel(any(Level.class))).thenReturn(logEventBuilder);
   }
 
+  @SuppressWarnings("unchecked")
   void configureStructuredLogging() {
-    final var builder = mock(LoggingEventBuilder.class);
+    when(logger.atTrace()).thenReturn(logEventBuilder);
+    when(logger.atDebug()).thenReturn(logEventBuilder);
+    when(logger.atInfo()).thenReturn(logEventBuilder);
+    when(logger.atWarn()).thenReturn(logEventBuilder);
+    when(logger.atError()).thenReturn(logEventBuilder);
 
-    when(logger.atTrace()).thenReturn(builder);
-    when(logger.atDebug()).thenReturn(builder);
-    when(logger.atInfo()).thenReturn(builder);
-    when(logger.atWarn()).thenReturn(builder);
-    when(logger.atError()).thenReturn(builder);
-
-    when(builder.setCause(any(Throwable.class))).thenReturn(builder);
-    when(builder.addMarker(any(Marker.class))).thenReturn(builder);
-    when(builder.addArgument(any(Supplier.class))).thenReturn(builder);
-    when(builder.addArgument(any(Object.class))).thenReturn(builder);
-    when(builder.setMessage(any(Supplier.class))).thenReturn(builder);
-    when(builder.setMessage(anyString())).thenReturn(builder);
-    when(builder.addKeyValue(anyString(), any(Supplier.class))).thenReturn(builder);
-    when(builder.addKeyValue(anyString(), any(Object.class))).thenReturn(builder);
+    when(logEventBuilder.setCause(any(Throwable.class))).thenReturn(logEventBuilder);
+    when(logEventBuilder.addMarker(any(Marker.class))).thenReturn(logEventBuilder);
+    when(logEventBuilder.addArgument(any(Supplier.class))).thenReturn(logEventBuilder);
+    when(logEventBuilder.addArgument(any(Object.class))).thenReturn(logEventBuilder);
+    when(logEventBuilder.setMessage(any(Supplier.class))).thenReturn(logEventBuilder);
+    when(logEventBuilder.setMessage(anyString())).thenReturn(logEventBuilder);
+    when(logEventBuilder.addKeyValue(anyString(), any(Supplier.class))).thenReturn(logEventBuilder);
+    when(logEventBuilder.addKeyValue(anyString(), any(Object.class))).thenReturn(logEventBuilder);
   }
 
 }

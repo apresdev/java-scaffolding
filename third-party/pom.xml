@@ -81,6 +81,7 @@
     <equalsverifier.version>3.16.1</equalsverifier.version>
     <compile-testing.version>0.21.0</compile-testing.version>
     <testcontainers.version>1.19.8</testcontainers.version>
+    <docker.api.version>3.4.0</docker.api.version>
 
     <lorem.version>2.2</lorem.version>
     <javafaker.version>1.0.2</javafaker.version>
@@ -553,6 +554,12 @@
         <version>${testcontainers.version}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.github.docker-java</groupId>
+        <artifactId>docker-java-api</artifactId>
+        <version>${docker.api.version}</version>
+        <scope>test</scope>
       </dependency>
 
       <dependency>

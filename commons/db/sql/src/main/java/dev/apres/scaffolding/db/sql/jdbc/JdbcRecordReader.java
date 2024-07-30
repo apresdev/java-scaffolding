@@ -30,7 +30,7 @@ import dev.apres.scaffolding.util.Check;
 /**
  * {@link SqlRecordReader} for a JDBC {@link ResultSet}.
  */
-/* default */ class JdbcRecordReader implements SqlRecordReader {
+public class JdbcRecordReader implements SqlRecordReader {
 
   private static final int ARRAY_VALUE_INDEX = 2;
 
@@ -40,7 +40,7 @@ import dev.apres.scaffolding.util.Check;
   private final AtomicInteger metadataReadUntil = new AtomicInteger();
   private List<String> columns;
 
-  /* default */ JdbcRecordReader(Converter converter, ResultSet resultSet) {
+  protected JdbcRecordReader(Converter converter, ResultSet resultSet) {
     super();
     this.converter = converter;
     this.resultSet = resultSet;
@@ -94,13 +94,27 @@ import dev.apres.scaffolding.util.Check;
     return columns;
   }
 
+  protected ResultSet resultSet() {
+    return resultSet;
+  }
+
   @SuppressWarnings("unchecked")
-  private <T> T readArray(int index, @Nonnull ArrayType type) throws SQLException {
+  protected  <T> T readArray(int index, @Nonnull ArrayType type) throws SQLException {
     Array array = resultSet.getArray(index);
     if (array == null) {
       return (T) List.of();
     }
     return readArray(array, type);
+  }
+
+  protected <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
+    Object value = resultSet.getObject(index);
+    if (value == null) {
+      return type.cast(Map.of());
+    }
+    Check.that(value instanceof Struct)
+        .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);
+    return readStruct((Struct) value, type);
   }
 
   private <T> T readArray(@Nonnull Array array, @Nonnull ArrayType type) throws SQLException {
@@ -113,16 +127,6 @@ import dev.apres.scaffolding.util.Check;
       }
     }
     return type.cast(elements);
-  }
-
-  private <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
-    Object value = resultSet.getObject(index);
-    if (value == null) {
-      return null;
-    }
-    Check.that(value instanceof Struct)
-        .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);
-    return readStruct((Struct) value, type);
   }
 
   private <T> T readStruct(Struct sqlStruct, @Nonnull StructType type) throws SQLException {

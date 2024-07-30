@@ -432,6 +432,7 @@ class TableEndpointTest extends TestRest {
   @Model
   public interface WidgetInput extends PropertyBasedObject<WidgetInput> {
 
+    @Nonnull
     String name();
 
   }
@@ -439,6 +440,7 @@ class TableEndpointTest extends TestRest {
   @Model
   public interface Widget extends Createable, Updateable, Deleteable, Identifiable<UUID>, PropertyBasedObject<Widget> {
 
+    @Nonnull
     String name();
 
   }

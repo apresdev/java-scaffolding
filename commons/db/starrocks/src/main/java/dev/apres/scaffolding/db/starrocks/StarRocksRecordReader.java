@@ -1,0 +1,59 @@
+package dev.apres.scaffolding.db.starrocks;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
+import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.sql.jdbc.JdbcRecordReader;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.serde.Converter;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
+import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.SerdeException;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.StructType;
+import dev.apres.scaffolding.type.ValueType;
+
+/*
+ * The MySQL driver doesn't support arrays or structs, but StarRocks does.
+ * We get the data back as a String that looks like JSON, so we try to parse it as-is and hope for the best.
+ */
+/* default */ class StarRocksRecordReader extends JdbcRecordReader {
+
+  private final Serde json;
+
+  /* default */ StarRocksRecordReader(Converter converter, ResultSet resultSet, Serde json) {
+    super(converter, resultSet);
+    this.json = json;
+  }
+
+  @SuppressWarnings("unchecked")
+  @Override
+  protected <T> T readArray(int index, @Nonnull ArrayType type) throws SQLException {
+    return readAsJson(index, type, () -> (T) List.of());
+  }
+
+  @Override
+  protected <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
+    return readAsJson(index, type, () -> type.cast(Map.of()));
+  }
+
+  private <T> T readAsJson(int index, @Nonnull ValueType type, @Nullable Supplier<T> nullValue) throws SQLException {
+    String obj = resultSet().getString(index);
+    if (obj == null) {
+      return nullValue.get();
+    }
+    try {
+      Object value = json.deserialize(new StringSerializedInput(obj));
+      return type.cast(value);
+    } catch (SerdeException e) {
+      throw new DbException(SimpleMessage.of("Error de-serializing array or struct value as JSON: {}", obj), e);
+    }
+  }
+
+}
