@@ -1,9 +1,12 @@
 package dev.apres.scaffolding.db.dynamodb;
 
 import com.google.common.truth.Truth;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
+import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.test.BaseTest;
 
@@ -11,6 +14,14 @@ class DynamoDbConnectorProviderTest extends BaseTest {
 
   @Mock
   Serde serde;
+
+  @Mock
+  MonitoringManager monitoringManager;
+
+  @BeforeEach
+  void setUp() {
+    doReturn(new SimpleMeterRegistry()).when(monitoringManager).registry();
+  }
 
   @Test
   void testConnector() {
@@ -21,7 +32,7 @@ class DynamoDbConnectorProviderTest extends BaseTest {
         .build();
     final var expectedClass = DynamoDbConnector.class;
     final var provider = new DynamoDbConnectorProvider();
-    provider.configure(serde);
+    provider.configure(serde, monitoringManager);
 
     Truth.assertThat(provider.serde).isSameInstanceAs(serde);
 
