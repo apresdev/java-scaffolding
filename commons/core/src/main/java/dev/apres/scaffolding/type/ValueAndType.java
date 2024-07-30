@@ -82,8 +82,7 @@ public record ValueAndType(@Nullable Object value, @Nonnull ValueType type, @Nul
     return inferNonStringType(value, candidates);
   }
 
-  /* default */
-  static Supplier<TypeException> typeCastException(@Nonnull Object value, @Nonnull ValueType type) {
+  /* default */ static Supplier<TypeException> typeCastException(@Nonnull Object value, @Nonnull ValueType type) {
     return () -> new TypeException(SimpleMessage.of("Can't cast object of type {} ({}) to {}", value.getClass(), value, type.name()));
   }
 

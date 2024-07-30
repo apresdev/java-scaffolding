@@ -22,7 +22,7 @@ class NullTypeTest extends BaseTest {
   @Test
   void testCastNull() throws Exception {
     Object obj = NullType.INSTANCE.cast(null);
-    Truth.assertThat(obj).isEqualTo(null);
+    Truth.assertThat(obj).isEqualTo(Null.INSTANCE);
   }
 
   @Test
