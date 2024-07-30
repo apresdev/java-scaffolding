@@ -354,7 +354,7 @@ class TableEndpointTest extends TestRest {
         Truth.assertAbout(monitoringManagers())
             .that(monitoringManager)
             .hasTimerWithNameAndTagsThat(
-                "table_request_duration_seconds",
+                "resource.requests",
                 "db", "test",
                 "operation", operation
             ),
@@ -367,7 +367,7 @@ class TableEndpointTest extends TestRest {
     Truth.assertAbout(monitoringManagers())
         .that(monitoringManager)
         .hasCounterWithNameAndTagsThat(
-            "table_request_failed_total",
+            "resource.request.failures",
             "db", "test",
             "operation", operation
         )

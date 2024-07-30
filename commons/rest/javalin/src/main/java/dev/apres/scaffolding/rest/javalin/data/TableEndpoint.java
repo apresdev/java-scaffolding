@@ -363,7 +363,7 @@ public class TableEndpoint {
   ) {
     return monitoringManager.registry()
         .timer(
-            "table_request_duration_seconds",
+            "resource.requests",
             "db", db,
             "operation", operation
         );
@@ -376,7 +376,7 @@ public class TableEndpoint {
   ) {
     return monitoringManager.registry()
         .counter(
-            "table_request_failed_total",
+            "resource.request.failures",
             "db", db,
             "operation", operation
         );
