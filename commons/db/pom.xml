@@ -21,6 +21,7 @@
     <module>postgres</module>
     <module>mysql</module>
     <module>duckdb</module>
+    <module>starrocks</module>
     <module>generator</module>
 
     <!-- Table-style databases -->
@@ -75,6 +76,11 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>db.duckdb</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>db.starrocks</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

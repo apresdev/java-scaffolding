@@ -4,14 +4,16 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAccessor;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
+import com.google.common.base.Joiner;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -20,12 +22,15 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import dev.apres.scaffolding.Null;
 import dev.apres.scaffolding.date.TestDates;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
 import dev.apres.scaffolding.db.sql.jdbc.StructAsObject;
+import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.io.CloseableIterator;
 import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.type.ArrayType;
 import dev.apres.scaffolding.type.DateType;
 import dev.apres.scaffolding.type.EnumType;
@@ -61,6 +66,32 @@ public interface TestSqlDbConnector extends TestDates {
     return false;
   }
 
+  default String rewriteType(String type) {
+    return type;
+  }
+
+  default String arrayType(String type) {
+    return Messages.format("{} ARRAY", rewriteType(type));
+  }
+
+  default String arrayValue(String... elements) {
+    return Messages.format("ARRAY[{}]", Joiner.on(", ").join(elements));
+  }
+
+  default String structValue(String key, Object value, Object... rest) {
+    StringBuilder sb = new StringBuilder();
+    sb.append('{').append(key).append(':').append(value);
+    for (int i = 0; i < rest.length; i += 2) {
+      sb.append(',').append(rest[i]).append(':').append(rest[i + 1]);
+    }
+    sb.append('}');
+    return sb.toString();
+  }
+
+  default String listAgg() {
+    throw new UnsupportedBranchException(SimpleMessage.of("list agg function not defined for {}", this));
+  }
+
   default String uuidType() {
     return "UUID";
   }
@@ -86,11 +117,12 @@ public interface TestSqlDbConnector extends TestDates {
   @ParameterizedTest(name = "{0} -> {2}")
   @MethodSource("types")
   default void testReadTypes(String sqlType, List<SqlParameter<?>> parameters, ValueType javaType, Iterable<Object> expected) throws Exception {
-    connector().execute(Messages.format("CREATE TABLE t (a {})", sqlType));
+    connector().execute(Messages.format("CREATE TABLE t (id INT, a {})", rewriteType(sqlType)));
     SqlInsertQuery insert = new SqlInsertQuery("t");
-    parameters.forEach(insert::add);
+    AtomicInteger id = new AtomicInteger();
+    parameters.forEach(v -> insert.add(SqlParameter.number(id.incrementAndGet()), v));
     connector().execute(insert.query());
-    List<Object> records = connector().list("SELECT a FROM t", reader -> new SqlRecord(reader.read("a", javaType)));
+    List<Object> records = connector().list("SELECT a FROM t ORDER BY a IS NULL, a", reader -> new SqlRecord(reader.read("a", javaType)));
     Truth.assertThat(records).containsExactlyElementsIn(expected);
   }
 
@@ -98,7 +130,7 @@ public interface TestSqlDbConnector extends TestDates {
   default void testMillis() throws Exception {
     testConditional(
         supportsMillis(),
-        "TIMESTAMP",
+        rewriteType("TIMESTAMP"),
         SqlParameter.timestamp(MOCK_ZDT),
         reader -> reader.read("a", SimpleType.DATE_TIME),
         List.of(MOCK_ZDT)
@@ -109,7 +141,7 @@ public interface TestSqlDbConnector extends TestDates {
   default void testTimestampTimeZone() throws Exception {
     testConditional(
         supportsTimezone(),
-        "TIMESTAMP WITH TIME ZONE",
+        rewriteType("TIMESTAMP WITH TIME ZONE"),
         SqlParameter.timestamp(MOCK_ZDT),
         reader -> reader.read("a", DateType.ZONED_DATE_TIME),
         List.of(MOCK_ZDT)
@@ -120,7 +152,7 @@ public interface TestSqlDbConnector extends TestDates {
   default void testTimeWithTimeZone() throws Exception {
     testConditional(
         supportsTimezone(),
-        "TIME WITH TIME ZONE",
+        rewriteType("TIME WITH TIME ZONE"),
         SqlParameter.time(LocalTime.from(MOCK_ZDT.truncatedTo(ChronoUnit.SECONDS))),
         reader -> LocalTime.from(reader.read("a", DateType.TIME)),
         List.of(LocalTime.from(MOCK_ZDT.truncatedTo(ChronoUnit.SECONDS)))
@@ -131,11 +163,23 @@ public interface TestSqlDbConnector extends TestDates {
   @Test
   default void testArray() throws Exception {
     if (supportsArray()) {
-      connector().execute("CREATE TABLE t (a VARCHAR(20) ARRAY)");
-      connector().execute("INSERT INTO t VALUES (ARRAY['a', 'b', 'c'])");
+      connector().execute(Messages.format("CREATE TABLE t (id INT, a {})", arrayType("VARCHAR(20)")));
+      connector().execute(Messages.format("INSERT INTO t VALUES (1, {})", arrayValue("'a'", "'b'", "'c'")));
       List<Object> records = connector().list("SELECT a FROM t", reader -> reader.read("a", new ArrayType(SimpleType.STRING)));
       Truth.assertThat(records).hasSize(1);
       Truth.assertThat((Collection<String>) records.get(0)).containsExactly("a", "b", "c");
+    }
+  }
+
+  @SuppressWarnings("unchecked")
+  @Test
+  default void testNullArray() throws Exception {
+    if (supportsArray()) {
+      connector().execute(Messages.format("CREATE TABLE t (id INT, a {})", arrayType("VARCHAR(20)")));
+      connector().execute("INSERT INTO t VALUES (1, NULL)");
+      List<Object> records = connector().list("SELECT a FROM t", reader -> reader.read("a", new ArrayType(SimpleType.STRING)));
+      Truth.assertThat(records).hasSize(1);
+      Truth.assertThat((Collection<String>) records.get(0)).isEmpty();
     }
   }
 
@@ -146,7 +190,7 @@ public interface TestSqlDbConnector extends TestDates {
         supportsStruct(),
         "VARCHAR(20)",
         SqlParameter.string("a"),
-        "SELECT {'k1': a, 'k2': 1} AS s FROM t",
+        Messages.format("SELECT {} AS s FROM t", structValue("'a'", "a", "'b'", "1")),
         reader -> reader.read("s", struct),
         List.of(new Struct(struct, List.of("a", 1)))
     );
@@ -165,6 +209,19 @@ public interface TestSqlDbConnector extends TestDates {
   }
 
   @Test
+  default void testNullStruct() throws Exception {
+    StructType struct = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    testConditional(
+        supportsStruct(),
+        "VARCHAR(20)",
+        SqlParameter.string("a"),
+        "SELECT NULL AS s FROM t",
+        reader -> reader.read("s", struct),
+        List.of(new Struct(struct, List.of(Null.INSTANCE, Null.INSTANCE)))
+    );
+  }
+
+  @Test
   default void testStructAsObject() throws Exception {
     StructType struct = new StructType(new Attribute("k1", SimpleType.STRING), new Attribute("k2", NumberType.INT));
     ObjectType pojo = new ObjectType(MyStructPojo.class);
@@ -173,7 +230,7 @@ public interface TestSqlDbConnector extends TestDates {
         supportsStruct(),
         "VARCHAR(20)",
         SqlParameter.string("a"),
-        "SELECT {'k1': a, 'k2': 1} AS s FROM t",
+        Messages.format("SELECT {} AS s FROM t", structValue("'k1'", "a", "'k2'", "1")),
         reader -> reader.read("s", obj),
         List.of(new MyStructPojo("a", 1))
     );
@@ -197,16 +254,21 @@ public interface TestSqlDbConnector extends TestDates {
       ObjectType pojo = new ObjectType(MyStructWithArrayPojo.class);
       ValueType obj = new StructAsObject(struct, pojo);
       List<Object> records = connector().list(
-          """
-          SELECT { 'str': a, 'pojos': pojos }
-          FROM (
-            SELECT
-              a,
-              list({'k1': b, 'k2': c}) AS pojos
-            FROM t
-            GROUP BY a
-          )
-          """,
+          Messages.format(
+              """
+              SELECT {}
+              FROM (
+                SELECT
+                  a,
+                  {}({}) AS pojos
+                FROM t
+                GROUP BY a
+              ) sub
+              """,
+              structValue("'str'", "a", "'pojos'", "pojos"),
+              listAgg(),
+              structValue("'k1'", "b", "'k2'", "c")
+          ),
           reader -> reader.read(1, obj)
       );
       Truth.assertThat(records).containsExactly(
@@ -226,7 +288,7 @@ public interface TestSqlDbConnector extends TestDates {
         supportsStruct(),
         "VARCHAR(20)",
         SqlParameter.string("a"),
-        "SELECT {'pojo': {'k1': a, 'k2': 1} } AS s FROM t",
+        Messages.format("SELECT {} AS s FROM t", structValue("'pojo'", structValue("'k1'", "a", "'k2'", "1"))),
         reader -> reader.read("s", obj),
         List.of(new MyNestedStruct(new MyStructPojo("a", 1)))
     );
@@ -234,7 +296,14 @@ public interface TestSqlDbConnector extends TestDates {
 
   @Test
   default void testQueryMultipleColumns() throws Exception {
-    connector().execute("CREATE TABLE t (a VARCHAR(20), b INTEGER, c BOOLEAN, d TIMESTAMP)");
+    connector().execute(Messages.format(
+                            "CREATE TABLE t (a {}, b {}, c {}, d {})",
+                            rewriteType("VARCHAR(20)"),
+                            rewriteType("INTEGER"),
+                            rewriteType("BOOLEAN"),
+                            rewriteType("TIMESTAMP")
+                        )
+    );
     SqlInsertQuery insert = new SqlInsertQuery("t");
     insert.add(
         SqlParameter.string("a"),
@@ -251,7 +320,7 @@ public interface TestSqlDbConnector extends TestDates {
                 reader.read("a", SimpleType.STRING),
                 reader.read("b", SimpleType.NUMBER),
                 reader.read("c", SimpleType.BOOLEAN),
-                reader.read("d", SimpleType.DATE_TIME)
+                reader.read("d", DateType.ZONED_DATE_TIME)
             )
         )
     ) {
@@ -350,19 +419,6 @@ public interface TestSqlDbConnector extends TestDates {
     }
   }
 
-  private String values(int count) {
-    StringBuilder values = new StringBuilder();
-    boolean notFirst = false;
-    for (int i = 0; i < count; i++) {
-      if (notFirst) {
-        values.append(',');
-      }
-      values.append("(?)");
-      notFirst = true;
-    }
-    return values.toString();
-  }
-
   static Stream<Arguments> types() {
     return Stream.<Arguments>builder()
         .add(Arguments.of(
@@ -408,7 +464,7 @@ public interface TestSqlDbConnector extends TestDates {
         .add(Arguments.of(
             "TIMESTAMP",
             List.of(SqlParameter.object(MOCK_ZDT.truncatedTo(ChronoUnit.SECONDS)), SqlParameter.object(null)),
-            SimpleType.DATE_TIME,
+            DateType.ZONED_DATE_TIME,
             List.of(
                 new SqlRecord(MOCK_ZDT.truncatedTo(ChronoUnit.SECONDS)),
                 new SqlRecord(null)
@@ -561,7 +617,7 @@ public interface TestSqlDbConnector extends TestDates {
 
   }
 
-  record MyRecord(String str, Number num, Boolean bool, ZonedDateTime date) {}
+  record MyRecord(String str, Number num, Boolean bool, TemporalAccessor date) {}
 
   record MyStructPojo(String k1, int k2) {}
 

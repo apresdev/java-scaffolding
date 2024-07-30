@@ -33,4 +33,9 @@ class DuckDbConnectorTest extends BaseJdbcConnectorTest<DuckDbConfig> {
     return true;
   }
 
+  @Override
+  public String listAgg() {
+    return "list";
+  }
+
 }

@@ -2,6 +2,7 @@ package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Properties;
 import javax.annotation.Nonnull;
@@ -60,7 +61,7 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
   public <R> CloseableIterator<R> query(@Nonnull SqlQuery query, @Nonnull SqlRecordBuilder<? extends R> builder) {
     trace("Querying: {}", query);
     try {
-      return new JdbcRecordsIterator<>(dataSource, query, builder, rs -> new JdbcRecordReader(converter, rs));
+      return new JdbcRecordsIterator<>(dataSource, query, builder, rs -> recordReader(converter, rs));
     } catch (SQLException e) {
       throw new DbException(SimpleMessage.of("Error running {}", query), e);
     }
@@ -116,6 +117,10 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
   @SuppressWarnings("PMD.EmptyMethodInAbstractClassShouldBeAbstract")
   protected void configure(@Nonnull HikariConfig hkConfig, @Nonnull C dbConfig) {
     // no-op
+  }
+
+  protected JdbcRecordReader recordReader(Converter converter, ResultSet resultSet) {
+    return new JdbcRecordReader(converter, resultSet);
   }
 
   /* default */ void configure(@Nullable TracingManager tracingManager, @Nonnull Converter converter) {
