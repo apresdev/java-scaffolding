@@ -8,6 +8,9 @@ import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.jdbc.JdbcRecordReader;
 import dev.apres.scaffolding.message.SimpleMessage;
@@ -24,6 +27,8 @@ import dev.apres.scaffolding.type.ValueType;
  * We get the data back as a String that looks like JSON, so we try to parse it as-is and hope for the best.
  */
 /* default */ class StarRocksRecordReader extends JdbcRecordReader {
+
+  private static final Logger LOG = LoggerFactory.getLogger(StarRocksRecordReader.class);
 
   private final Serde json;
 
@@ -49,7 +54,9 @@ import dev.apres.scaffolding.type.ValueType;
       return nullValue.get();
     }
     try {
+      LOG.trace("Reading array or struct as JSON: {}", obj);
       Object value = json.deserialize(new StringSerializedInput(obj));
+      LOG.trace("Read array or struct as JSON: {}", value);
       return type.cast(value);
     } catch (SerdeException e) {
       throw new DbException(SimpleMessage.of("Error de-serializing array or struct value as JSON: {}", obj), e);
