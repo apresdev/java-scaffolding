@@ -115,7 +115,7 @@ public class JdbcRecordReader implements SqlRecordReader {
   protected <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
     Object value = resultSet.getObject(index);
     if (value == null) {
-      return type.cast(Map.of());
+      return null;
     }
     Check.that(value instanceof Struct)
         .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);

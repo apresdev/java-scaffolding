@@ -2,11 +2,12 @@ package dev.apres.scaffolding.db.sql;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 
-import com.google.common.collect.ImmutableList;
+import com.google.common.collect.Lists;
 
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.io.CloseableIterator;
@@ -68,9 +69,9 @@ public interface SqlDbConnector extends Terminable {
    * Lists the records matching the provided query.
    */
   default <R> List<R> list(@Nonnull SqlQuery query, @Nonnull SqlRecordBuilder<? extends R> builder) {
-    ImmutableList.Builder<R> list = ImmutableList.builder();
+    List<R> list = Lists.newArrayList();
     query(query, builder, list::add);
-    return list.build();
+    return Collections.unmodifiableList(list);
   }
 
   /**

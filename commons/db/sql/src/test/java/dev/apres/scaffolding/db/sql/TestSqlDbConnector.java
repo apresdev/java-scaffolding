@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
 import com.google.common.base.Joiner;
+import com.google.common.collect.Lists;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -22,7 +23,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import dev.apres.scaffolding.Null;
 import dev.apres.scaffolding.date.TestDates;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
@@ -217,7 +217,7 @@ public interface TestSqlDbConnector extends TestDates {
         SqlParameter.string("a"),
         "SELECT NULL AS s FROM t",
         reader -> reader.read("s", struct),
-        List.of(new Struct(struct, List.of(Null.INSTANCE, Null.INSTANCE)))
+        Lists.newArrayList((Object) null)
     );
   }
 

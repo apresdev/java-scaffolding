@@ -49,9 +49,7 @@ jobs:
           fi
 
       - name: Run Maven build
-        # todo re-enable test and analysis
         run: ./mvnw -B clean ${CMD}
-          -Dast.test.skip -Dast.analysis.skip
           -Plow-concurrency
           -Pgithub-packages
           -Dast.build.number=${GITHUB_RUN_NUMBER}
@@ -61,8 +59,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-#      - name: Test Report
-#        if: github.event_name == 'pull_request'
-#        uses: scacap/action-surefire-report@v1
-#        with:
-#          report_paths: '**/*-reports/TEST-*.xml'
+      - name: Test Report
+        if: github.event_name == 'pull_request'
+        uses: scacap/action-surefire-report@v1
+        with:
+          report_paths: '**/*-reports/TEST-*.xml'
