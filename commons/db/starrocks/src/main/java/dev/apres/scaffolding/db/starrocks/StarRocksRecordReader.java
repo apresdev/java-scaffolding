@@ -3,7 +3,6 @@ package dev.apres.scaffolding.db.starrocks;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -45,7 +44,7 @@ import dev.apres.scaffolding.type.ValueType;
 
   @Override
   protected <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
-    return readAsJson(index, type, () -> type.cast(Map.of()));
+    return readAsJson(index, type, () -> null);
   }
 
   private <T> T readAsJson(int index, @Nonnull ValueType type, @Nullable Supplier<T> nullValue) throws SQLException {

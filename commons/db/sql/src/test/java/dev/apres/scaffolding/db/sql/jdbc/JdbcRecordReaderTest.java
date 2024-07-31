@@ -96,7 +96,7 @@ class JdbcRecordReaderTest extends BaseTest {
     when(resultSet.getObject(1)).thenReturn(null);
     StructType type = new StructType(new Attribute("a", SimpleType.STRING), new Attribute("b", NumberType.INT));
     StructType.Struct struct = reader.read(1, type);
-    Truth.assertThat(struct).isEqualTo(type.cast(Map.of()));
+    Truth.assertThat(struct).isNull();
   }
 
   @Test
