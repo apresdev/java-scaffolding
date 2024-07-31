@@ -49,14 +49,15 @@ import dev.apres.scaffolding.type.ValueType;
   }
 
   private <T> T readAsJson(int index, @Nonnull ValueType type, @Nullable Supplier<T> nullValue) throws SQLException {
-    String obj = resultSet().getString(index);
+    Object obj = resultSet().getObject(index);
     if (obj == null) {
+      LOG.trace("Null array or struct for column index {}", index);
       return nullValue.get();
     }
     try {
-      LOG.trace("Reading array or struct as JSON: {}", obj);
-      Object value = json.deserialize(new StringSerializedInput(obj));
-      LOG.trace("Read array or struct as JSON: {}", value);
+      LOG.trace("Reading array or struct as JSON for column index {}: {}", index, obj);
+      Object value = json.deserialize(new StringSerializedInput(String.valueOf(obj)));
+      LOG.trace("Read array or struct as JSON for column index {}: {}", index, value);
       return type.cast(value);
     } catch (SerdeException e) {
       throw new DbException(SimpleMessage.of("Error de-serializing array or struct value as JSON: {}", obj), e);
