@@ -221,6 +221,45 @@ class QueryEndpointTest extends TestRest {
   }
 
   @Test
+  void testExecuteListInEmpty() throws Exception {
+    MyData record1 = _MyData.builder().col1("a").col2("b").build();
+    MyData record2 = _MyData.builder().col1("c").build();
+    when(connector.list(
+        new SqlQuery(
+            """
+            SELECT col1, col2
+            FROM table
+            WHERE col3 IN (NULL)
+              AND usr = ?
+            """,
+            SqlParameter.object("usr1")
+        ),
+        recordBuilder
+    ))
+        .thenReturn(List.of(record1, record2));
+    when(connector.count(new SqlQuery(
+        """
+        SELECT count(*)
+        FROM table
+        WHERE col3 IN (NULL)
+          AND usr = ?
+        """,
+        SqlParameter.object("usr1")
+    )))
+        .thenReturn(12L);
+
+    app.get("/auth/test", ctx -> endpoint.execute(ctx, "testListIn", Type.LIST, recordBuilder));
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      Response response = client.get("/auth/test", auth("usr1"));
+      assertResponse(response, 200,
+                     """
+                     {"status":"success","metadata":{"total":12},"data":[{"col1":"a","col2":"b"},{"col1":"c"}]}\
+                     """
+      );
+    });
+  }
+
+  @Test
   @SuppressWarnings("unchecked")
   void testExecuteException() throws Exception {
     when(connector.get(any(SqlQuery.class), any(SqlRecordBuilder.class)))

@@ -7,6 +7,7 @@ import java.util.Set;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.re2j.Pattern;
 import io.javalin.http.Context;
@@ -64,7 +65,7 @@ import dev.apres.scaffolding.resolver.Resolver;
   }
 
   private static String resolve(Collection<? super SqlParameter<?>> queryParameters, Object value) {
-    if (value == null) {
+    if (value == null || value instanceof Iterable<?> iterable && Iterables.isEmpty(iterable)) {
       return null;
     }
     if (value instanceof Iterable<?> iterable) {

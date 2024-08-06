@@ -43,7 +43,7 @@ operations:
     query: |
       SELECT __projections
       FROM ${table}
-      WHERE col3 IN (?{req.query.param})
+      WHERE col3 IN (?{req.query.param:NULL})
         AND usr = ?{ctx.auth.user}
   testListCustomCount:
     query: |
