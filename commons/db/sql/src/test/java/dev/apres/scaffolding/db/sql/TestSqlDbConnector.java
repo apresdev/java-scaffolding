@@ -197,6 +197,19 @@ public interface TestSqlDbConnector extends TestDates {
   }
 
   @Test
+  default void testStructKeyCase() throws Exception {
+    StructType struct = new StructType(new Attribute("abCd", SimpleType.STRING), new Attribute("b", NumberType.INT));
+    testConditional(
+        supportsStruct(),
+        "VARCHAR(20)",
+        SqlParameter.string("a"),
+        Messages.format("SELECT {} AS s FROM t", structValue("'ab_cd'", "a", "'b'", "1")),
+        reader -> reader.read("s", struct),
+        List.of(new Struct(struct, List.of("a", 1)))
+    );
+  }
+
+  @Test
   default void testBadStruct() throws Exception {
     connector().execute("CREATE TABLE t (a VARCHAR(20))");
     SqlInsertQuery insert = new SqlInsertQuery("t");
