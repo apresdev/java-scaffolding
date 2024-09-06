@@ -17,6 +17,9 @@ import javax.annotation.Nullable;
 import com.google.common.collect.ImmutableList;
 
 import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.type.ValueAndType;
 
 /**
  * Wrapper around a SQL query and its parameters (for a prepared statement).
@@ -132,6 +135,10 @@ public record SqlQuery(@Nonnull String sql, @Nonnull List<SqlParameter<?>> param
       }
       if (value instanceof Number number) {
         return number(number);
+      }
+      ValueAndType vt = ValueAndType.inferType(value, SimpleType.NUMBER, ObjectType.OBJECT_TYPE);
+      if (vt.type() == SimpleType.NUMBER) {
+        return number(vt.type().cast(vt.value()));
       }
       return new SqlParameter<>(value, PreparedStatement::setObject);
     }

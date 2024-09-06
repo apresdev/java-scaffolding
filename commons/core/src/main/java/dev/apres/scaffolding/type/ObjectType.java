@@ -35,4 +35,11 @@ public record ObjectType(@Nonnull Class<?> type) implements ValueType {
     return Optional.of((T) value);
   }
 
+  @Nonnull
+  @Override
+  @SuppressWarnings("unchecked")
+  public <T> Optional<T> parse(@Nonnull String value) {
+    return Optional.of((T) value);
+  }
+
 }
