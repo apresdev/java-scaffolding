@@ -223,6 +223,12 @@ class ValueAndTypeTest extends BaseTest implements TestDates {
   }
 
   @Test
+  void testInferParseAsObject() throws Exception {
+    Truth.assertThat(ValueAndType.inferType("abc", ObjectType.OBJECT_TYPE))
+        .isEqualTo(new ValueAndType("abc", new ObjectType(String.class), "abc"));
+  }
+
+  @Test
   void testTryParseAsUuid() throws Exception {
     String string = "not a uuid";
     Truth.assertThat(ValueAndType.inferType(string, SimpleType.UUID, SimpleType.STRING))
