@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import io.javalin.http.Context;
+import io.javalin.http.HandlerType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -60,6 +61,7 @@ class AuthHandlerTest extends BaseTest {
 
   @Test
   void testHandle() throws Exception {
+    when(context.method()).thenReturn(HandlerType.GET);
     when(context.path()).thenReturn("/any");
     when(context.queryParamMap()).thenReturn(Map.of("q1", List.of("v1"), "q2", List.of("1", "2")));
     when(context.headerMap()).thenReturn(Map.of("h1", "v1", "h2", "v2"));
@@ -82,6 +84,7 @@ class AuthHandlerTest extends BaseTest {
 
   @Test
   void testHandleSkipBoth() throws Exception {
+    when(context.method()).thenReturn(HandlerType.GET);
     when(context.path()).thenReturn("/test");
     handler.handle(context);
     verifyNoInteractions(authn);
@@ -90,10 +93,20 @@ class AuthHandlerTest extends BaseTest {
 
   @Test
   void testHandleSkipAuthz() throws Exception {
+    when(context.method()).thenReturn(HandlerType.GET);
     when(context.path()).thenReturn("/skip");
     handler.handle(context);
     RestRequest request = _RestRequest.builder().path("/skip").build();
     verify(authn).authenticate(request);
+    verifyNoInteractions(authz);
+  }
+
+  @Test
+  void testHandleSkipOptions() throws Exception {
+    when(context.method()).thenReturn(HandlerType.OPTIONS);
+    when(context.path()).thenReturn("/any");
+    handler.handle(context);
+    verifyNoInteractions(authn);
     verifyNoInteractions(authz);
   }
 
