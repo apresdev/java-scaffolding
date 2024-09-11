@@ -256,8 +256,6 @@ public class TableEndpoint {
       final Runnable daoOp = () -> connector.delete(outputClass, identifier, collection);
       this.deleteTimer.wrap(daoOp).run();
 
-      connector.delete(outputClass, identifier, collection);
-
       context.status(HttpStatus.NO_CONTENT);
 
     } catch (final ItemNotFoundException e) {
