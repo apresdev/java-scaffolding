@@ -180,6 +180,7 @@ class TableEndpointTest extends TestRest {
           """
       );
 
+      verify(connector, times(1)).list(any(), any(), any(), any());
       assertSuccessMetrics("list");
     });
 
@@ -198,6 +199,7 @@ class TableEndpointTest extends TestRest {
           """
       );
 
+      verify(connector, times(1)).create(any(), any(), any(), any());
       assertSuccessMetrics("create");
     });
   }
@@ -215,6 +217,7 @@ class TableEndpointTest extends TestRest {
           """
       );
 
+      verify(connector, times(1)).retrieve(any(), any(), any());
       assertSuccessMetrics("retrieve");
     });
   }
@@ -232,6 +235,7 @@ class TableEndpointTest extends TestRest {
           """
       );
 
+      verify(connector, times(1)).update(any(), any(), any(), any(), any());
       assertSuccessMetrics("update");
     });
   }
@@ -246,6 +250,7 @@ class TableEndpointTest extends TestRest {
           ""
       );
 
+      verify(connector, times(1)).delete(any(), any(), any());
       assertSuccessMetrics("delete");
     });
   }
@@ -263,6 +268,7 @@ class TableEndpointTest extends TestRest {
           """
       );
 
+      verify(connector, times(1)).upsert(any(), any(), any(), any(), any());
       assertSuccessMetrics("upsert");
     });
   }
