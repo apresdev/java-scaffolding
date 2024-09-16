@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.rest.auth.jwt;
 
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -26,6 +27,10 @@ public interface JwtConfig extends Config {
   @Nonnull
   @Property(description = "List of claims that must be present in the token")
   List<String> claims();
+
+  @Nonnull
+  @Property(description = "Claim values that must be set in the token")
+  Map<String, Object> claimValues();
 
   @Nullable
   @Property(description = "HMAC key to use to validate tokens, for test purposes only")
