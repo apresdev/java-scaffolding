@@ -14,6 +14,7 @@ import java.time.Instant;
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.BiFunction;
+import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
 import com.auth0.jwk.Jwk;
@@ -21,6 +22,7 @@ import com.auth0.jwk.JwkException;
 import com.auth0.jwk.JwkProvider;
 import com.auth0.jwk.JwkProviderBuilder;
 import com.auth0.jwt.JWT;
+import com.auth0.jwt.JWTCreator;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.AlgorithmMismatchException;
 import com.auth0.jwt.exceptions.IncorrectClaimException;
@@ -38,13 +40,14 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.config.ConfigurationException;
+import dev.apres.scaffolding.date.TestDates;
 import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.rest.RestException;
 import dev.apres.scaffolding.rest.RestStatus;
 import dev.apres.scaffolding.rest._RestError;
 import dev.apres.scaffolding.test.BaseTest;
 
-class JwtVerifierTest extends BaseTest {
+class JwtVerifierTest extends BaseTest implements TestDates {
 
   @Mock
   private JwkProvider jwkProvider1;
@@ -314,6 +317,80 @@ class JwtVerifierTest extends BaseTest {
         .isInstanceOf(MissingClaimException.class);
   }
 
+  @ParameterizedTest(name = "{1}")
+  @MethodSource("claimValueType")
+  void testWithClaimValue(
+      String name,
+      UnaryOperator<_JwtConfig.Builder> cfgValue,
+      UnaryOperator<JWTCreator.Builder> jwtValue
+  ) throws Exception {
+    _JwtConfig.Builder jwtCfg = _JwtConfig.builder()
+        .issuer("http://test1.com");
+    jwtCfg = cfgValue.apply(jwtCfg);
+    verifier = new JwtVerifier(_JwtAuthConfig.builder()
+                                   .userClaim("user")
+                                   .addJwt(jwtCfg.build())
+                                   .build());
+    JWTCreator.Builder jwt = JWT.create()
+        .withIssuer("http://test1.com")
+        .withKeyId("key1")
+        .withClaim("user", "user1");
+    jwt = jwtValue.apply(jwt);
+    Truth.assertThat(verifier.verify(jwt.sign(rsa256)))
+        .isNotNull();
+  }
+
+  @ParameterizedTest(name = "{1}")
+  @MethodSource("claimValueType")
+  void testWithMissingClaimValue(
+      String name,
+      UnaryOperator<_JwtConfig.Builder> cfgValue,
+      UnaryOperator<JWTCreator.Builder> jwtValue
+  ) throws Exception {
+    _JwtConfig.Builder jwtCfg = _JwtConfig.builder()
+        .issuer("http://test1.com");
+    jwtCfg = cfgValue.apply(jwtCfg);
+    verifier = new JwtVerifier(_JwtAuthConfig.builder()
+                                   .userClaim("user")
+                                   .addJwt(jwtCfg.build())
+                                   .build());
+    RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
+                                                                                              .withIssuer("http://test1.com")
+                                                                                              .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
+                                                                                              .sign(rsa256)));
+    assertJwtError(ex);
+    Truth.assertThat(ex)
+        .hasCauseThat()
+        .isInstanceOf(MissingClaimException.class);
+  }
+
+  @ParameterizedTest(name = "{1}")
+  @MethodSource("claimValueType")
+  void testWithBadClaimValue(
+      String name,
+      UnaryOperator<_JwtConfig.Builder> cfgValue,
+      UnaryOperator<JWTCreator.Builder> jwtValue
+  ) throws Exception {
+    _JwtConfig.Builder jwtCfg = _JwtConfig.builder()
+        .issuer("http://test1.com");
+    jwtCfg = cfgValue.apply(jwtCfg);
+    verifier = new JwtVerifier(_JwtAuthConfig.builder()
+                                   .userClaim("user")
+                                   .addJwt(jwtCfg.build())
+                                   .build());
+    RestException ex = Assertions.assertThrows(RestException.class, () -> verifier.verify(JWT.create()
+                                                                                              .withIssuer("http://test1.com")
+                                                                                              .withKeyId("key1")
+                                                                                              .withClaim("user", "user1")
+                                                                                              .withClaim(name, "bad")
+                                                                                              .sign(rsa256)));
+    assertJwtError(ex);
+    Truth.assertThat(ex)
+        .hasCauseThat()
+        .isInstanceOf(IncorrectClaimException.class);
+  }
+
   private void assertJwtError(RestException ex) {
     Truth.assertThat(ex.status()).isEqualTo(RestStatus.UNAUTHORIZED);
     Truth.assertThat(ex.errors()).containsExactly(_RestError.builder()
@@ -350,6 +427,46 @@ class JwtVerifierTest extends BaseTest {
     KeyPair keyPair = keyGen.generateKeyPair();
     Algorithm alg = builder.apply((ECPublicKey) keyPair.getPublic(), (ECPrivateKey) keyPair.getPrivate());
     return Arguments.of(alg.getName(), keyPair.getPublic(), alg);
+  }
+
+  private static Stream<Arguments> claimValueType() {
+    return Stream.<Arguments>builder()
+        .add(Arguments.of(
+            "str",
+            (UnaryOperator<_JwtConfig.Builder>) cfg -> cfg.putClaimValue("str", "val"),
+            (UnaryOperator<JWTCreator.Builder>) jwt -> jwt.withClaim("str", "val")
+        ))
+        .add(Arguments.of(
+            "bool",
+            (UnaryOperator<_JwtConfig.Builder>) cfg -> cfg.putClaimValue("bool", true),
+            (UnaryOperator<JWTCreator.Builder>) jwt -> jwt.withClaim("bool", true)
+        ))
+        .add(Arguments.of(
+            "int",
+            (UnaryOperator<_JwtConfig.Builder>) cfg -> cfg.putClaimValue("int", 1),
+            (UnaryOperator<JWTCreator.Builder>) jwt -> jwt.withClaim("int", 1)
+        ))
+        .add(Arguments.of(
+            "lng",
+            (UnaryOperator<_JwtConfig.Builder>) cfg -> cfg.putClaimValue("lng", 2L),
+            (UnaryOperator<JWTCreator.Builder>) jwt -> jwt.withClaim("lng", 2L)
+        ))
+        .add(Arguments.of(
+            "dbl",
+            (UnaryOperator<_JwtConfig.Builder>) cfg -> cfg.putClaimValue("dbl", 3.4),
+            (UnaryOperator<JWTCreator.Builder>) jwt -> jwt.withClaim("dbl", 3.4)
+        ))
+        .add(Arguments.of(
+            "dte",
+            (UnaryOperator<_JwtConfig.Builder>) cfg -> cfg.putClaimValue("dte", MOCK_ZDT),
+            (UnaryOperator<JWTCreator.Builder>) jwt -> jwt.withClaim("dte", MOCK_ZDT.toInstant())
+        ))
+        .add(Arguments.of(
+            "other",
+            (UnaryOperator<_JwtConfig.Builder>) cfg -> cfg.putClaimValue("other", 1.2f),
+            (UnaryOperator<JWTCreator.Builder>) jwt -> jwt.withClaim("other", "1.2")
+        ))
+        .build();
   }
 
 }

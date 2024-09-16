@@ -4,7 +4,10 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.security.interfaces.ECPublicKey;
 import java.security.interfaces.RSAPublicKey;
+import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Map.Entry;
+import java.util.Set;
 
 import com.auth0.jwk.InvalidPublicKeyException;
 import com.auth0.jwk.Jwk;
@@ -27,14 +30,26 @@ import dev.apres.scaffolding.registry.ConcurrentRegistry;
 import dev.apres.scaffolding.registry.Registry;
 import dev.apres.scaffolding.rest.RestException;
 import dev.apres.scaffolding.rest.RestStatus;
+import dev.apres.scaffolding.type.NumberType;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.type.ValueAndType;
+import dev.apres.scaffolding.type.ValueType;
 import dev.apres.scaffolding.unit.DurationUnit;
 import dev.apres.scaffolding.unit.UnitQuantity;
 
+@SuppressWarnings("PMD.ExcessiveImports")
 /* default */ class JwtVerifier {
 
   private static final String[] EMPTY_STRING_ARRAY = new String[0];
   private static final String JWK_ERROR = "jwt-01";
   private static final String JWT_ERROR = "jwt-02";
+  private static final String RS256_ALG = "RS256";
+  private static final String RS384_ALG = "RS384";
+  private static final String RS512_ALG = "RS512";
+  private static final String ES256_ALG = "ES256";
+  private static final String ES384_ALG = "ES384";
+  private static final String ES512_ALG = "ES512";
 
   private final Registry<String, JwkWrapper> jwkProviders = new ConcurrentRegistry<>("JWK providers");
   private final JwtAuthConfig authConfig;
@@ -61,12 +76,12 @@ import dev.apres.scaffolding.unit.UnitQuantity;
   private Algorithm algorithm(Jwk jwk) throws InvalidPublicKeyException {
     String algorithm = jwk.getAlgorithm();
     return switch (jwk.getAlgorithm()) {
-      case "RS256" -> Algorithm.RSA256((RSAPublicKey) jwk.getPublicKey(), null);
-      case "RS384" -> Algorithm.RSA384((RSAPublicKey) jwk.getPublicKey(), null);
-      case "RS512" -> Algorithm.RSA512((RSAPublicKey) jwk.getPublicKey(), null);
-      case "ES256" -> Algorithm.ECDSA256((ECPublicKey) jwk.getPublicKey(), null);
-      case "ES384" -> Algorithm.ECDSA384((ECPublicKey) jwk.getPublicKey(), null);
-      case "ES512" -> Algorithm.ECDSA512((ECPublicKey) jwk.getPublicKey(), null);
+      case RS256_ALG -> Algorithm.RSA256((RSAPublicKey) jwk.getPublicKey(), null);
+      case RS384_ALG -> Algorithm.RSA384((RSAPublicKey) jwk.getPublicKey(), null);
+      case RS512_ALG -> Algorithm.RSA512((RSAPublicKey) jwk.getPublicKey(), null);
+      case ES256_ALG -> Algorithm.ECDSA256((ECPublicKey) jwk.getPublicKey(), null);
+      case ES384_ALG -> Algorithm.ECDSA384((ECPublicKey) jwk.getPublicKey(), null);
+      case ES512_ALG -> Algorithm.ECDSA512((ECPublicKey) jwk.getPublicKey(), null);
       default -> throw new UnsupportedBranchException(SimpleMessage.of("Unsupported key algorithm for JWT: {}", algorithm));
     };
   }
@@ -96,12 +111,44 @@ import dev.apres.scaffolding.unit.UnitQuantity;
     for (String claim : config.claims()) {
       verification = verification.withClaimPresence(claim);
     }
+    for (Entry<String, Object> entry : config.claimValues().entrySet()) {
+      verification = withClaimValue(verification, entry.getKey(), entry.getValue());
+    }
     verification.withClaimPresence(authConfig.userClaim());
     String tenantClaim = authConfig.tenantClaim();
     if (tenantClaim != null) {
       verification.withClaimPresence(tenantClaim);
     }
     return verification.build();
+  }
+
+  private Verification withClaimValue(Verification verification, String claim, Object value) {
+    ValueAndType vt = ValueAndType.inferType(value, Set.of(
+        SimpleType.BOOLEAN,
+        NumberType.INT,
+        NumberType.LONG,
+        NumberType.DOUBLE,
+        SimpleType.DATE_TIME,
+        SimpleType.STRING,
+        ObjectType.OBJECT_TYPE
+    ));
+    ValueType type = vt.type();
+    if (type == SimpleType.BOOLEAN) {
+      return verification.withClaim(claim, (Boolean) type.cast(vt.value()));
+    }
+    if (type == NumberType.INT) {
+      return verification.withClaim(claim, (Integer) type.cast(vt.value()));
+    }
+    if (type == NumberType.LONG) {
+      return verification.withClaim(claim, (Long) type.cast(vt.value()));
+    }
+    if (type == NumberType.DOUBLE) {
+      return verification.withClaim(claim, (Double) type.cast(vt.value()));
+    }
+    if (type == SimpleType.DATE_TIME) {
+      return verification.withClaim(claim, ((ZonedDateTime) type.cast(vt.value())).toInstant());
+    }
+    return verification.withClaim(claim, String.valueOf(value));
   }
 
   private static JwkProvider jwkProvider(JwtConfig config) {
