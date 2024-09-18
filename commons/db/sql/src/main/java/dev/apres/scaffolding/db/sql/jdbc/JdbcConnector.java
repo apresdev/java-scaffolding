@@ -4,11 +4,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Properties;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.sql.DataSource;
 
+import com.google.common.collect.Iterables;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import io.micrometer.observation.ObservationRegistry;
@@ -53,6 +55,19 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
       executeWithConnection(connection -> executeWithStatement(connection, query));
     } catch (SQLException e) {
       throw new DbException(SimpleMessage.of("Error executing {}", query), e);
+    }
+  }
+
+  @Override
+  public void execute(@Nonnull SqlQuery query, @Nonnull Iterable<String> initQueries) {
+    if (Iterables.isEmpty(initQueries)) {
+      execute(query);
+    } else {
+      try {
+        executeWithConnection(connection -> executeMultiple(connection, initQueries, query));
+      } catch (SQLException e) {
+        throw new DbException(SimpleMessage.of("Error executing {}", query), e);
+      }
     }
   }
 
@@ -130,6 +145,15 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
     this.converter = converter;
   }
 
+  private boolean executeMultiple(Connection connection, Iterable<String> initQueries, SqlQuery query) throws SQLException {
+    for (String initQuery : initQueries) {
+      trace("Executing: {}", initQuery);
+      executeWithStatement(connection, initQuery);
+    }
+    trace("Executing: {}", query);
+    return executeWithStatement(connection, query);
+  }
+
   private <R> R executeWithConnection(SqlFunction<? super Connection, R> operation) throws SQLException {
     try (Connection connection = dataSource.getConnection()) {
       return operation.apply(connection);
@@ -140,6 +164,14 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
     try (PreparedStatement statement = connection.prepareStatement(query.sql())) {
       query.applyParameters(statement);
       return statement.execute();
+    }
+  }
+
+  private boolean executeWithStatement(Connection connection, String query) {
+    try (Statement statement = connection.createStatement()) {
+      return statement.execute(query);
+    } catch (SQLException e) {
+      throw new DbException(SimpleMessage.of("Error executing {}", query), e);
     }
   }
 
