@@ -27,6 +27,13 @@ public interface SqlDbConnector extends Terminable {
   void execute(@Nonnull SqlQuery query);
 
   /**
+   * Executes the given query, running first the {@code initQueries} using the same connection.
+   *
+   * <p>This can be used for instance to switch database with {@code USE <db>}.
+   */
+  void execute(@Nonnull SqlQuery query, @Nonnull Iterable<String> initQueries);
+
+  /**
    * Executes the given query, using the provided {@link SqlRecordBuilder} to build a record for each record in the results.
    */
   <R> CloseableIterator<R> query(@Nonnull SqlQuery query, @Nonnull SqlRecordBuilder<? extends R> builder);
