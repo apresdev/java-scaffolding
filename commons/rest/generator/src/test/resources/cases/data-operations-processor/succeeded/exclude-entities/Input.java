@@ -15,7 +15,7 @@ import dev.apres.scaffolding.rest.generator.Table.OperationsPattern;
             table = @Table(
                 db = "oltp",
                 entities = @EntityPattern(
-                    excludeEntities = { "MyData", "MyTypes", "MyNested"}
+                    excludeEntities = { "MyData", "MyTypes", "MyNested", "ReadOnlyEntity"}
                 ),
                 operations = @OperationsPattern(
                     includeAll = true

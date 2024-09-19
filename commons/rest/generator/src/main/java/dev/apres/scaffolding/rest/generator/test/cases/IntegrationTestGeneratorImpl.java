@@ -152,7 +152,12 @@ import dev.apres.scaffolding.util.Default;
 
     // Generate the models needs for the test cases.
     generateModel(context, entity);
-    generateModel(context, entity + "Input");
+
+    // Generate the input model if and only if the model exists.
+    final var inputEntity = entity + "Input";
+    if (openApiProvider.get().getComponents().getSchemas().containsKey(inputEntity)) {
+      generateModel(context, inputEntity);
+    }
 
     JavaPoet.writeGenerated(
         context.processorContext().filer(),
