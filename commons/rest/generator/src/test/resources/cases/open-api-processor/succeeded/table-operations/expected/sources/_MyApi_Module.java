@@ -12,6 +12,12 @@ import javax.annotation.processing.Generated;
 interface _MyApi_Module {
   @Provides
   @IntoSet
+  static Endpoint provideListReadOnlyEntitiesEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
+    return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/read-only-entities").handler(endpoint::listReadOnlyEntities);
+  }
+
+  @Provides
+  @IntoSet
   static Endpoint provideListGlobalEntitiesEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
     return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/global-entities").handler(endpoint::listGlobalEntities);
   }

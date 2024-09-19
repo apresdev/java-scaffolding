@@ -139,14 +139,29 @@ import dev.apres.scaffolding.util.Default;
     );
   }
 
+  @SuppressWarnings("rawtypes")
   @Nonnull
   protected ClassName inputClass(
       @Nonnull final TestGeneratorContext context,
       @Nonnull final String entity
   ) {
+
+    // The default input class should be the <entity>Input schema; however, if no input schema exists then we still want to be able to generate test
+    // models, so we should use the output model instead.
+    var inputClassName = Messages.format("{}Input", CaseFormats.toPascalCase(entity));
+    try {
+      // For now, the best way to check if the input model exists is to attempt to resolve a schema reference to it.
+      this.resolver.resolve(new Schema().$ref(Messages.format("#/components/schemas/{}", inputClassName)));
+    } catch (final InvalidArgumentException e) {
+      // If the resolver could not find the input entity then we should use the output entity.  This is suboptimal as it doesn't fully represent the
+      // entity lifecycle; however, for the purposes of testing, it should be sufficient.  The biggest concern is that the mutation timestamps may be
+      // generated and passed into the createTableItem.  The table connector must ensure that these values are overridden/deleted correctly.
+      inputClassName = CaseFormats.toPascalCase(entity);
+    }
+
     return ClassName.get(
         context.packageName() + ".models",
-        Messages.format("{}Input", CaseFormats.toPascalCase(entity))
+        inputClassName
     );
   }
 

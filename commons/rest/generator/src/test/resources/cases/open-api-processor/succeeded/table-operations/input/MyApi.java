@@ -12,6 +12,7 @@ import dev.apres.scaffolding.rest.generator.test.OpenApiTest;
             implementation = OpenApi.Implementation.TABLE,
             db = "oltp",
             operations = {
+                @OpenApi.Operation(value = "listReadOnlyEntities", action = Action.LIST, entity = "ReadOnlyEntity"),
                 @OpenApi.Operation(value = "listGlobalEntities", action = Action.LIST, entity = "GlobalEntity"),
                 @OpenApi.Operation(value = "createGlobalEntity", action = Action.CREATE, entity = "GlobalEntity"),
                 @OpenApi.Operation(value = "retrieveGlobalEntity", action = Action.RETRIEVE, entity = "GlobalEntity"),
