@@ -2,6 +2,7 @@ package dev.apres.scaffolding.rest.generator.test.cases;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -18,11 +19,13 @@ import com.squareup.javapoet.MethodSpec;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.media.Schema;
 
+import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.rest.generator.Action;
 import dev.apres.scaffolding.rest.generator.operation.index.OperationIndex.PathOperation;
 import dev.apres.scaffolding.rest.generator.schema.resolver.Resolver;
+import dev.apres.scaffolding.rest.generator.source.table.BaseOperationGenerator;
 import dev.apres.scaffolding.rest.generator.source.table.TableKeyGenerator;
 import dev.apres.scaffolding.rest.generator.test.models.ModelGenerator;
 import dev.apres.scaffolding.util.CaseFormats;
@@ -31,9 +34,6 @@ import dev.apres.scaffolding.util.Default;
 /* default */ abstract class ActionTestGenerator implements TestGenerator {
 
   private static final Pattern PATH_PARAMETER = Pattern.compile("^\\{.+\\}$");
-  private static final String SCHEMA_LOCATION = "#/components/schemas";
-  private static final String DEFAULT_IDENTIFIER = SCHEMA_LOCATION + "/EntityIdentifier";
-  private static final String UUID_FORMAT = "uuid";
 
   protected static final ClassName Generate = ClassName.get("dev.apres.scaffolding.generator.data", "Generate");
   protected static final ClassName Assertions = ClassName.get("org.junit.jupiter.api", "Assertions");
@@ -95,7 +95,8 @@ import dev.apres.scaffolding.util.Default;
     generated.addStatement(generatorFrom(methodName));
 
     final var paramIds = extractPathParameters(operation.path()).stream()
-        .filter(paramId -> isNaturalIdentifier(entity) || !paramId.equalsIgnoreCase(Messages.format("{}Id", entity)))
+        .filter(paramId -> BaseOperationGenerator.isNaturalIdentifier(resolver, entity)
+                           || !paramId.equalsIgnoreCase(Messages.format("{}Id", entity)))
         .toList();
 
     generatePathParameters(context, paramIds, operation.operation(), entity)
@@ -303,12 +304,20 @@ import dev.apres.scaffolding.util.Default;
     // Add the code to generate the table key
     final var tableKey = generateTableKey(context, entity, paramIds);
 
+    final CodeBlock idProvider;
+    if (BaseOperationGenerator.isNaturalIdentifier(resolver, entity)) {
+      idProvider = CodeBlock.of("final $T<$T, ?> idProvider = entity -> $LId", Function.class, inputClass, CaseFormats.toCamelCase(entity));
+    } else {
+      idProvider = CodeBlock.of("final $T<$T, ?> idProvider = $T::defaultIdentifier", Function.class, inputClass, TableDbConnector.class);
+    }
+
     return
         CodeBlock.of(
             """
             $L
 
             final var createInput = $T.generate(generator);
+            $L;
 
             // Add the item directly to the database.
             final var created = createTableItem(
@@ -316,12 +325,14 @@ import dev.apres.scaffolding.util.Default;
                 $T.class,
                 collection,
                 $T.class,
-                createInput
+                createInput,
+                idProvider
             );
 
             """.trim(),
             tableKey,
             generatorClass(context, inputClass),
+            idProvider,
             outputClass,
             inputClass
         );
@@ -350,18 +361,6 @@ import dev.apres.scaffolding.util.Default;
       @Nonnull final ClassName inputClass
   ) {
     return null;
-  }
-
-  private boolean isNaturalIdentifier(String entity) {
-    final Schema<?> schema;
-    try {
-      schema = resolver.resolve(new Schema<>().$ref(Messages.format("{}/{}Identifier", SCHEMA_LOCATION, CaseFormats.toPascalCase(entity))));
-    } catch (InvalidArgumentException e) {
-      // ignore
-      return false;
-    }
-    String ref = schema.get$ref();
-    return !(DEFAULT_IDENTIFIER.equals(ref) || UUID_FORMAT.equals(schema.getFormat()));
   }
 
 }

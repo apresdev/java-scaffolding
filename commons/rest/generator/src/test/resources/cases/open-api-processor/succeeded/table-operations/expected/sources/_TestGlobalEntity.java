@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.rest.generator.test;
 
 import dev.apres.scaffolding.db.table.EntityIdentifier;
+import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TestTableConnector;
 import dev.apres.scaffolding.db.table._TableKey;
 import dev.apres.scaffolding.generator.data.Generate;
@@ -13,6 +14,7 @@ import dev.apres.scaffolding.rest.javalin.data.Global;
 import dev.apres.scaffolding.rest.javalin.data._Global;
 import java.lang.Exception;
 import java.lang.String;
+import java.util.function.Function;
 import java.util.stream.IntStream;
 import javax.annotation.Nonnull;
 import javax.annotation.processing.Generated;
@@ -76,7 +78,8 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
                                GlobalEntity.class,
                                collection,
                                GlobalEntityInput.class,
-                               item
+                               item,
+                               TableDbConnector::defaultIdentifier
                            )
                        )
     );
@@ -123,6 +126,7 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         .build();
 
     final var createInput = _GlobalEntityInput_Generator.generate(generator);
+    final Function<GlobalEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
 
     // Add the item directly to the database.
     final var created = createTableItem(
@@ -130,7 +134,8 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         GlobalEntity.class,
         collection,
         GlobalEntityInput.class,
-        createInput
+        createInput,
+        idProvider
     );
 
     // Next, retrieve the item
@@ -159,6 +164,7 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         .build();
 
     final var createInput = _GlobalEntityInput_Generator.generate(generator);
+    final Function<GlobalEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
 
     // Add the item directly to the database.
     final var created = createTableItem(
@@ -166,7 +172,8 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         GlobalEntity.class,
         collection,
         GlobalEntityInput.class,
-        createInput
+        createInput,
+        idProvider
     );
 
     // Next, update the item
@@ -197,6 +204,7 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         .build();
 
     final var createInput = _GlobalEntityInput_Generator.generate(generator);
+    final Function<GlobalEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
 
     // Add the item directly to the database.
     final var created = createTableItem(
@@ -204,7 +212,8 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         GlobalEntity.class,
         collection,
         GlobalEntityInput.class,
-        createInput
+        createInput,
+        idProvider
     );
 
     // Next, delete the item

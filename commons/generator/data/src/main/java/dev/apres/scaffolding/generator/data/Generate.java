@@ -88,7 +88,7 @@ public class Generate {
     // normally generate values within the expected size in only a few attempts.
     String generated;
     do {
-      generated = generateWords(min, random.nextInt(min, max));
+      generated = generateWords(min, random.nextInt(min, max + 1));
     } while (generated.length() < min || generated.length() > max);
 
     return generated;

@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.rest.generator.test;
 
 import dev.apres.scaffolding.db.table.EntityIdentifier;
+import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TestTableConnector;
 import dev.apres.scaffolding.db.table._TableKey;
 import dev.apres.scaffolding.generator.data.Generate;
@@ -13,6 +14,7 @@ import dev.apres.scaffolding.rest.javalin.data.Tenant;
 import dev.apres.scaffolding.rest.javalin.data._Tenant;
 import java.lang.Exception;
 import java.lang.String;
+import java.util.function.Function;
 import java.util.stream.IntStream;
 import javax.annotation.Nonnull;
 import javax.annotation.processing.Generated;
@@ -75,7 +77,8 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
                                NaturalEntity.class,
                                collection,
                                NaturalEntityInput.class,
-                               item
+                               item,
+                               TableDbConnector::defaultIdentifier
                            )
                        )
     );
@@ -122,6 +125,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
 
 
     final var createInput = _NaturalEntityInput_Generator.generate(generator);
+    final Function<NaturalEntityInput, ?> idProvider = entity -> naturalEntityId;
 
     // Add the item directly to the database.
     final var created = createTableItem(
@@ -129,7 +133,8 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
         NaturalEntity.class,
         collection,
         NaturalEntityInput.class,
-        createInput
+        createInput,
+        idProvider
     );
     // Next, retrieve the item
     final var output = retrieveResource(
@@ -157,6 +162,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
 
 
     final var createInput = _NaturalEntityInput_Generator.generate(generator);
+    final Function<NaturalEntityInput, ?> idProvider = entity -> naturalEntityId;
 
     // Add the item directly to the database.
     final var created = createTableItem(
@@ -164,7 +170,8 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
         NaturalEntity.class,
         collection,
         NaturalEntityInput.class,
-        createInput
+        createInput,
+        idProvider
     );
     // Next, update the item
     final var updateInput = _NaturalEntityInput_Generator.generate(generator);
@@ -194,6 +201,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
 
 
     final var createInput = _NaturalEntityInput_Generator.generate(generator);
+    final Function<NaturalEntityInput, ?> idProvider = entity -> naturalEntityId;
 
     // Add the item directly to the database.
     final var created = createTableItem(
@@ -201,7 +209,8 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
         NaturalEntity.class,
         collection,
         NaturalEntityInput.class,
-        createInput
+        createInput,
+        idProvider
     );
     // Next, delete the item
     deleteResource(

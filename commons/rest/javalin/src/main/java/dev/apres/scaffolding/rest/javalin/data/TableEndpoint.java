@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.rest.javalin.data;
 
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import javax.annotation.Nonnull;
@@ -122,16 +123,17 @@ public class TableEndpoint {
    * @param <InputT> The data type of the input item (representing all writable properties).
    * @param <OutputT> The full data type of the item representing the current server state.
    */
-  public <InputT extends PropertyBasedObject<InputT>, OutputT extends Createable> void create(
+  public <InputT extends PropertyBasedObject<InputT>, IdentifierT, OutputT extends Createable> void create(
       @Nonnull final Context context,
       @Nonnull final Class<OutputT> outputClass,
       @Nonnull final TableKey collection,
       @Nonnull final Class<InputT> inputClass,
-      @Nonnull final InputT input
+      @Nonnull final InputT input,
+      @Nonnull final Function<InputT, IdentifierT> idProvider
   ) {
 
     try {
-      final Supplier<OutputT> daoOp = () -> connector.create(outputClass, collection, inputClass, input);
+      final Supplier<OutputT> daoOp = () -> connector.create(outputClass, collection, inputClass, input, idProvider);
       final var output = this.createTimer.wrap(daoOp).get();
 
       context.status(HttpStatus.CREATED);

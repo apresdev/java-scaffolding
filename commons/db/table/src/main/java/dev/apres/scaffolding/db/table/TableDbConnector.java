@@ -1,5 +1,7 @@
 package dev.apres.scaffolding.db.table;
 
+import java.util.UUID;
+import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -19,13 +21,15 @@ public interface TableDbConnector extends Terminable {
    * @param collection The key for the collection that the model should be created in (this should be the partition key)
    * @param inputClass The type of input entity that is being created.
    * @param item The input data for the model.
+   * @param idProvider The identifier provider function
    * @return the newly created model.
    */
-  <InputT extends PropertyBasedObject<InputT>, OutputT extends Createable> OutputT create(
+  <InputT extends PropertyBasedObject<InputT>, IdentifierT, OutputT extends Createable> OutputT create(
       @Nonnull Class<OutputT> outputClass,
       @Nonnull TableKey collection,
       @Nonnull Class<InputT> inputClass,
-      @Nonnull InputT item
+      @Nonnull InputT item,
+      @Nonnull Function<InputT, IdentifierT> idProvider
   );
 
   /**
@@ -106,5 +110,12 @@ public interface TableDbConnector extends Terminable {
       @Nullable Integer limit,
       @Nullable Integer offset
   );
+
+  static <InputT, IdT> IdT defaultIdentifier(InputT input) {
+    if (input instanceof final Identifiable<?> identifiable) {
+      return (IdT) identifiable.id();
+    }
+    return (IdT) UUID.randomUUID().toString();
+  }
 
 }

@@ -86,7 +86,7 @@ class TableEndpointTest extends TestRest {
                 .updatedAt(CREATED_AT)
                 .build()
     )
-        .when(connector).create(any(), any(), any(), any());
+        .when(connector).create(any(), any(), any(), any(), any());
 
     doAnswer(
         invocationOnMock ->
@@ -140,7 +140,12 @@ class TableEndpointTest extends TestRest {
     );
     app.post(
         "/widgets", ctx -> endpoint.create(
-            ctx, Widget.class, TableKey.parse("tenant:123"), WidgetInput.class, ctx.bodyAsClass(WidgetInput.class)
+            ctx,
+            Widget.class,
+            TableKey.parse("tenant:123"),
+            WidgetInput.class,
+            ctx.bodyAsClass(WidgetInput.class),
+            TableDbConnector::defaultIdentifier
         ));
     app.get(
         "/widgets/{widgetId}",
@@ -199,7 +204,7 @@ class TableEndpointTest extends TestRest {
           """
       );
 
-      verify(connector, times(1)).create(any(), any(), any(), any());
+      verify(connector, times(1)).create(any(), any(), any(), any(), any());
       assertSuccessMetrics("create");
     });
   }
@@ -299,7 +304,7 @@ class TableEndpointTest extends TestRest {
   @Test
   void testCreateConflict() {
 
-    doThrow(new ItemAlreadyExistsException("item already exists")).when(connector).create(any(), any(), any(), any());
+    doThrow(new ItemAlreadyExistsException("item already exists")).when(connector).create(any(), any(), any(), any(), any());
 
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
       final var response = create().apply(client);
@@ -324,7 +329,7 @@ class TableEndpointTest extends TestRest {
   ) {
 
     doThrow(new DbException("random error")).when(connector).list(any(), any(), any(), any());
-    doThrow(new DbException("random error")).when(connector).create(any(), any(), any(), any());
+    doThrow(new DbException("random error")).when(connector).create(any(), any(), any(), any(), any());
     doThrow(new DbException("random error")).when(connector).retrieve(any(), any(), any());
     doThrow(new DbException("random error")).when(connector).update(any(), any(), any(), any(), any());
     doThrow(new DbException("random error")).when(connector).delete(any(), any(), any());

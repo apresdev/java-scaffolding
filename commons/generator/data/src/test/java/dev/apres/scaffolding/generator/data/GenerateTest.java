@@ -73,6 +73,21 @@ class GenerateTest extends BaseTest {
   }
 
   @Test
+  void testStringWithSameMinMax() {
+    // Note, I recreate the random from the same seed per test, so we don't want to parameterize this test to run it multiple times.
+    IntStream.rangeClosed(1, 100).forEach(round -> {
+      final var minLength = 3;
+      final var maxLength = 3;
+
+      final var output = generate.string(maxLength, minLength);
+
+      Truth.assertThat(output).isNotNull();
+      Truth.assertThat(output.length()).isAtLeast(minLength);
+      Truth.assertThat(output.length()).isAtMost(maxLength);
+    });
+  }
+
+  @Test
   void testStringConditionsNotMet() {
     assertThrows(InvalidArgumentException.class, () -> generate.string(2, 6));
   }

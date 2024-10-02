@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.db.table;
 
 import java.util.Objects;
+import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -46,14 +47,16 @@ public interface TestTableConnector {
    * @param collection The key for the collection that the model should be created in (this should be the partition key)
    * @param inputClass The type of input entity that is being created.
    * @param item The input data for the model.
+   * @param idProvider The identifier profider function
    * @return the newly created model.
    */
-  default <InputT extends PropertyBasedObject<InputT>, OutputT extends Createable> OutputT createTableItem(
+  default <InputT extends PropertyBasedObject<InputT>, IdentifierT, OutputT extends Createable> OutputT createTableItem(
       @Nonnull final String source,
       @Nonnull final Class<OutputT> outputClass,
       @Nonnull final TableKey collection,
       @Nonnull final Class<InputT> inputClass,
-      @Nonnull final InputT item
+      @Nonnull final InputT item,
+      @Nonnull final Function<InputT, IdentifierT> idProvider
   ) {
 
     // Look up the test table connector for the given source.
@@ -65,7 +68,13 @@ public interface TestTableConnector {
         .isNotNull();
 
     // Create the item directly in the table.
-    final var output = Objects.requireNonNull(connector(source)).create(outputClass, collection, inputClass, item);
+    final var output = Objects.requireNonNull(connector(source)).create(
+        outputClass,
+        collection,
+        inputClass,
+        item,
+        idProvider
+    );
     Truth.assertWithMessage("expected item to have been created")
         .that(output)
         .isNotNull();

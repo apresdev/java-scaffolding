@@ -7,7 +7,6 @@ import java.net.URI;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.StreamSupport;
@@ -246,11 +245,12 @@ import dev.apres.scaffolding.util.Default;
   }
 
   @Override
-  public <InputT extends PropertyBasedObject<InputT>, OutputT extends Createable> OutputT create(
+  public <InputT extends PropertyBasedObject<InputT>, IdentifierT, OutputT extends Createable> OutputT create(
       @Nonnull final Class<OutputT> outputClass,
       @Nonnull final TableKey collection,
       @Nonnull final Class<InputT> inputClass,
-      @Nonnull final InputT item
+      @Nonnull final InputT item,
+      @Nonnull final Function<InputT, IdentifierT> idProvider
   ) {
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Pre-Conditions
@@ -273,13 +273,7 @@ import dev.apres.scaffolding.util.Default;
         collection,
         outputClass,
         item,
-        input -> {
-          if (input instanceof final Identifiable<?> identifiable) {
-            return identifiable.id();
-          } else {
-            return UUID.randomUUID().toString();
-          }
-        }
+        obj -> idProvider.apply((InputT) obj)
     );
   }
 
