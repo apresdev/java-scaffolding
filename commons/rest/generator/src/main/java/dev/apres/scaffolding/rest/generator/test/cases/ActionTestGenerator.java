@@ -2,6 +2,7 @@ package dev.apres.scaffolding.rest.generator.test.cases;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -18,11 +19,13 @@ import com.squareup.javapoet.MethodSpec;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.media.Schema;
 
+import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.rest.generator.Action;
 import dev.apres.scaffolding.rest.generator.operation.index.OperationIndex.PathOperation;
 import dev.apres.scaffolding.rest.generator.schema.resolver.Resolver;
+import dev.apres.scaffolding.rest.generator.source.table.BaseOperationGenerator;
 import dev.apres.scaffolding.rest.generator.source.table.TableKeyGenerator;
 import dev.apres.scaffolding.rest.generator.test.models.ModelGenerator;
 import dev.apres.scaffolding.util.CaseFormats;
@@ -31,6 +34,7 @@ import dev.apres.scaffolding.util.Default;
 /* default */ abstract class ActionTestGenerator implements TestGenerator {
 
   private static final Pattern PATH_PARAMETER = Pattern.compile("^\\{.+\\}$");
+
   protected static final ClassName Generate = ClassName.get("dev.apres.scaffolding.generator.data", "Generate");
   protected static final ClassName Assertions = ClassName.get("org.junit.jupiter.api", "Assertions");
   protected static final ClassName Test = ClassName.get("org.junit.jupiter.api", "Test");
@@ -91,7 +95,8 @@ import dev.apres.scaffolding.util.Default;
     generated.addStatement(generatorFrom(methodName));
 
     final var paramIds = extractPathParameters(operation.path()).stream()
-        .filter(paramId -> !paramId.equalsIgnoreCase(entity + "Id"))
+        .filter(paramId -> BaseOperationGenerator.isNaturalIdentifier(resolver, entity)
+                           || !paramId.equalsIgnoreCase(Messages.format("{}Id", entity)))
         .toList();
 
     generatePathParameters(context, paramIds, operation.operation(), entity)
@@ -299,12 +304,20 @@ import dev.apres.scaffolding.util.Default;
     // Add the code to generate the table key
     final var tableKey = generateTableKey(context, entity, paramIds);
 
+    final CodeBlock idProvider;
+    if (BaseOperationGenerator.isNaturalIdentifier(resolver, entity)) {
+      idProvider = CodeBlock.of("final $T<$T, ?> idProvider = entity -> $LId", Function.class, inputClass, CaseFormats.toCamelCase(entity));
+    } else {
+      idProvider = CodeBlock.of("final $T<$T, ?> idProvider = $T::defaultIdentifier", Function.class, inputClass, TableDbConnector.class);
+    }
+
     return
         CodeBlock.of(
             """
             $L
 
             final var createInput = $T.generate(generator);
+            $L;
 
             // Add the item directly to the database.
             final var created = createTableItem(
@@ -312,12 +325,14 @@ import dev.apres.scaffolding.util.Default;
                 $T.class,
                 collection,
                 $T.class,
-                createInput
+                createInput,
+                idProvider
             );
 
             """.trim(),
             tableKey,
             generatorClass(context, inputClass),
+            idProvider,
             outputClass,
             inputClass
         );

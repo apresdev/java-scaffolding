@@ -21,6 +21,8 @@ import javax.annotation.processing.Generated;
                 @OpenApi.Operation( value="deleteGlobalEntity", action=Action.DELETE, entity="GlobalEntity" ),
                 @OpenApi.Operation( value="createTenantEntity", action=Action.CREATE, entity="TenantEntity" ),
                 @OpenApi.Operation( value="deleteTenantEntity", action=Action.DELETE, entity="TenantEntity" ),
+                @OpenApi.Operation( value="createNaturalEntity", action=Action.CREATE, entity="NaturalEntity" ),
+                @OpenApi.Operation( value="deleteNaturalEntity", action=Action.DELETE, entity="NaturalEntity" ),
                 @OpenApi.Operation( value="createUserEntity", action=Action.CREATE, entity="UserEntity" ),
                 @OpenApi.Operation( value="deleteUserEntity", action=Action.DELETE, entity="UserEntity" ),
                 @OpenApi.Operation( value="upsertSingletonEntity", action=Action.UPSERT, entity="SingletonEntity" )

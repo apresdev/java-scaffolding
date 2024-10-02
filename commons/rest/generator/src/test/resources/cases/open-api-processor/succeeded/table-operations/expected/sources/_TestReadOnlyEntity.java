@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.rest.generator.test;
 
 import dev.apres.scaffolding.db.table.EntityIdentifier;
+import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TestTableConnector;
 import dev.apres.scaffolding.db.table._TableKey;
 import dev.apres.scaffolding.generator.data.Generate;
@@ -65,7 +66,8 @@ interface _TestReadOnlyEntity extends TestTableConnector, TestResource {
                                ReadOnlyEntity.class,
                                collection,
                                ReadOnlyEntity.class,
-                               item
+                               item,
+                               TableDbConnector::defaultIdentifier
                            )
                        )
     );

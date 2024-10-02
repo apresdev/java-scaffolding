@@ -34,9 +34,12 @@ import dev.apres.scaffolding.util.Check;
 import dev.apres.scaffolding.util.English;
 
 @SuppressWarnings({ "rawtypes", "CPD-START", "PMD.ExcessiveImports" })
-abstract class BaseOperationGenerator implements OperationGenerator {
+public abstract class BaseOperationGenerator implements OperationGenerator {
 
   private static final Pattern PATH_PARAMETER = Pattern.compile("^\\{.+\\}$");
+  private static final String SCHEMA_LOCATION = "#/components/schemas";
+  private static final String DEFAULT_IDENTIFIER = SCHEMA_LOCATION + "/EntityIdentifier";
+
   protected static final CodeBlock NEWLINE = CodeBlock.of("\n");
   @Nonnull
   private final OperationIndex operationIndex;
@@ -157,9 +160,14 @@ abstract class BaseOperationGenerator implements OperationGenerator {
         );
   }
 
+  @Nonnull
+  protected boolean hasNaturalIdentifier(@Nonnull final Operation operation) {
+    return isNaturalIdentifier(resolver, operation.entity());
+  }
+
   private Schema getSchema(@Nonnull final Operation operation) {
     return resolver.resolve(
-        new Schema().$ref("#/components/schemas/" + operation.entity())
+        new Schema().$ref(Messages.format("{}/{}", SCHEMA_LOCATION, operation.entity()))
     );
   }
 
@@ -235,7 +243,7 @@ abstract class BaseOperationGenerator implements OperationGenerator {
         .findAny()
         .orElseThrow(() -> new InvalidArgumentException(
             Messages.format(
-                "could not find a item parameter in operation {} that matches {}",
+                "could not find an item parameter in operation {} that matches {}",
                 operation.value(),
                 idSchema.get$ref()
             )
@@ -284,6 +292,18 @@ abstract class BaseOperationGenerator implements OperationGenerator {
         .orElseThrow(() -> new InvalidArgumentException(notFound.get()));
   }
 
+  public static boolean isNaturalIdentifier(final Resolver resolver, final String entity) {
+    final Schema<?> schema;
+    try {
+      schema = resolver.resolve(new Schema<>().$ref(Messages.format("{}/{}Identifier", SCHEMA_LOCATION, CaseFormats.toPascalCase(entity))));
+    } catch (InvalidArgumentException e) {
+      // ignore
+      return false;
+    }
+    String ref = schema.get$ref();
+    return !DEFAULT_IDENTIFIER.equals(ref);
+  }
+
   /**
    * Returns the schema for the identifier property of the given entity schema.
    *
@@ -292,7 +312,7 @@ abstract class BaseOperationGenerator implements OperationGenerator {
    * @return the schema for the identifier property of the given entity schema.
    */
   @Nonnull
-  private static Schema getIdSchema(@Nonnull final Operation operation, @Nonnull final Schema schema) {
+  protected static Schema getIdSchema(@Nonnull final Operation operation, @Nonnull final Schema schema) {
     // TODO: This may be buggy, currently I'm assuming all entity schemas have an id parameter who's schema is $ref:
     //  "#/components/schemas/<Entity>Identifier"
     final var idSchema = (Schema) schema.getProperties().get("id");

@@ -8,6 +8,7 @@ import javax.inject.Inject;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 
+import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.rest.generator.Action;
 import dev.apres.scaffolding.rest.generator.operation.index.OperationIndex.PathOperation;
@@ -87,6 +88,7 @@ import dev.apres.scaffolding.util.CaseFormats;
     // Add the code to generate the table key
     final var tableKey = generateTableKey(context, entity, paramIds);
 
+    // todo need to provide the proper identifier for entities with natural identifiers
     return CodeBlock.of(
         """
         $L
@@ -106,7 +108,8 @@ import dev.apres.scaffolding.util.CaseFormats;
                 $T.class,
                 collection,
                 $T.class,
-                item
+                item,
+                $T::defaultIdentifier
             )
           )
         );
@@ -122,7 +125,8 @@ import dev.apres.scaffolding.util.CaseFormats;
         // Add each item directly to the database.
         Assertions,
         outputClass,
-        inputClass
+        inputClass,
+        TableDbConnector.class
     );
   }
 
