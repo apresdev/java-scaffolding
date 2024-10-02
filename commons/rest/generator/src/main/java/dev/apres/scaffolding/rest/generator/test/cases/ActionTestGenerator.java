@@ -31,6 +31,10 @@ import dev.apres.scaffolding.util.Default;
 /* default */ abstract class ActionTestGenerator implements TestGenerator {
 
   private static final Pattern PATH_PARAMETER = Pattern.compile("^\\{.+\\}$");
+  private static final String SCHEMA_LOCATION = "#/components/schemas";
+  private static final String DEFAULT_IDENTIFIER = SCHEMA_LOCATION + "/EntityIdentifier";
+  private static final String UUID_FORMAT = "uuid";
+
   protected static final ClassName Generate = ClassName.get("dev.apres.scaffolding.generator.data", "Generate");
   protected static final ClassName Assertions = ClassName.get("org.junit.jupiter.api", "Assertions");
   protected static final ClassName Test = ClassName.get("org.junit.jupiter.api", "Test");
@@ -91,7 +95,7 @@ import dev.apres.scaffolding.util.Default;
     generated.addStatement(generatorFrom(methodName));
 
     final var paramIds = extractPathParameters(operation.path()).stream()
-        .filter(paramId -> !paramId.equalsIgnoreCase(entity + "Id"))
+        .filter(paramId -> isNaturalIdentifier(entity) || !paramId.equalsIgnoreCase(Messages.format("{}Id", entity)))
         .toList();
 
     generatePathParameters(context, paramIds, operation.operation(), entity)
@@ -346,6 +350,18 @@ import dev.apres.scaffolding.util.Default;
       @Nonnull final ClassName inputClass
   ) {
     return null;
+  }
+
+  private boolean isNaturalIdentifier(String entity) {
+    final Schema<?> schema;
+    try {
+      schema = resolver.resolve(new Schema<>().$ref(Messages.format("{}/{}Identifier", SCHEMA_LOCATION, CaseFormats.toPascalCase(entity))));
+    } catch (InvalidArgumentException e) {
+      // ignore
+      return false;
+    }
+    String ref = schema.get$ref();
+    return !(DEFAULT_IDENTIFIER.equals(ref) || UUID_FORMAT.equals(schema.getFormat()));
   }
 
 }

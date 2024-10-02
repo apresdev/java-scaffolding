@@ -78,6 +78,36 @@ interface _MyApi_Module {
 
   @Provides
   @IntoSet
+  static Endpoint provideListNaturalEntitiesEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
+    return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/natural-entities").handler(endpoint::listNaturalEntities);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideCreateNaturalEntityEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
+    return new Endpoint.Companion.EndpointBuilder(HandlerType.POST, "/natural-entities/{naturalEntityId}").handler(endpoint::createNaturalEntity);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideRetrieveNaturalEntityEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
+    return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/natural-entities/{naturalEntityId}").handler(endpoint::retrieveNaturalEntity);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideUpdateNaturalEntityEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
+    return new Endpoint.Companion.EndpointBuilder(HandlerType.PUT, "/natural-entities/{naturalEntityId}").handler(endpoint::updateNaturalEntity);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideDeleteNaturalEntityEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
+    return new Endpoint.Companion.EndpointBuilder(HandlerType.DELETE, "/natural-entities/{naturalEntityId}").handler(endpoint::deleteNaturalEntity);
+  }
+
+  @Provides
+  @IntoSet
   static Endpoint provideListUserEntitiesEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
     return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/collection/{collectionId}/user-entities").handler(endpoint::listUserEntities);
   }

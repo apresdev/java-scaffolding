@@ -235,7 +235,7 @@ abstract class BaseOperationGenerator implements OperationGenerator {
         .findAny()
         .orElseThrow(() -> new InvalidArgumentException(
             Messages.format(
-                "could not find a item parameter in operation {} that matches {}",
+                "could not find an item parameter in operation {} that matches {}",
                 operation.value(),
                 idSchema.get$ref()
             )

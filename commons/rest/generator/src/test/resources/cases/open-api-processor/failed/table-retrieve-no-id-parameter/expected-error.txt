@@ -1,1 +1,1 @@
-could not find a item parameter in operation retrieveWidget that matches #/components/schemas/WidgetIdentifier
+could not find an item parameter in operation retrieveWidget that matches #/components/schemas/WidgetIdentifier

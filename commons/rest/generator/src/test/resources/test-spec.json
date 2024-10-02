@@ -613,6 +613,170 @@
         }
       }
     },
+    "/natural-entities": {
+      "get": {
+        "operationId": "listNaturalEntities",
+        "summary": "Lists all natural entities.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "description": "Creates a natural entity.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/natural-entities/{naturalEntityId}": {
+      "post": {
+        "operationId": "createNaturalEntity",
+        "summary": "Creates a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Creates a foo.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateNaturalEntityRequest"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CreateNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "get": {
+        "operationId": "retrieveNaturalEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Updates a natural entity.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RetrieveNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateNaturalEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateNaturalEntityRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteNaturalEntity",
+        "summary": "Deletes a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Deletes a foo.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
     "/collection/{collectionId}/user-entities": {
       "get": {
         "operationId": "listUserEntities",
@@ -894,6 +1058,14 @@
           "$ref": "#/components/schemas/TenantEntityIdentifier"
         }
       },
+      "NaturalEntityIdParameter": {
+        "in": "path",
+        "name": "naturalEntityId",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/NaturalEntityIdentifier"
+        }
+      },
       "UserEntityIdParameter": {
         "in": "path",
         "name": "userEntityId",
@@ -944,6 +1116,28 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/TenantEntityInput"
+            }
+          }
+        }
+      },
+      "CreateNaturalEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NaturalEntityInput"
+            }
+          }
+        }
+      },
+      "UpdateNaturalEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NaturalEntityInput"
             }
           }
         }
@@ -1156,6 +1350,42 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/UpdateTenantEntityResponse"
+            }
+          }
+        }
+      },
+      "ListNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListNaturalEntityResponse"
+            }
+          }
+        }
+      },
+      "CreateNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateNaturalEntityResponse"
+            }
+          }
+        }
+      },
+      "RetrieveNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RetrieveNaturalEntityResponse"
+            }
+          }
+        }
+      },
+      "UpdateNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateNaturalEntityResponse"
             }
           }
         }
@@ -1619,6 +1849,45 @@
         },
         "x-apres-ownership": "tenant"
       },
+      "NaturalEntityInput": {
+        "type": "object",
+        "properties": {
+          "bar": {
+            "type": "string"
+          }
+        }
+      },
+      "NaturalEntityIdentifier": {
+        "type": "string",
+        "regex": "[a-z]{5}"
+      },
+      "NaturalEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/NaturalEntityIdentifier"
+          },
+          "bar": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "x-apres-ownership": "tenant"
+      },
       "UserEntityInput": {
         "type": "object",
         "properties": {
@@ -1756,7 +2025,7 @@
         }
       },
       "State": {
-        "$ref": "@/components/schemas/Named"
+        "$ref": "#/components/schemas/Named"
       },
       "Named": {
         "type": "object",
@@ -1899,6 +2168,65 @@
           },
           "data": {
             "$ref": "#/components/schemas/TenantEntity"
+          }
+        }
+      },
+      "ListNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NaturalEntity"
+            }
+          }
+        }
+      },
+      "CreateNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NaturalEntity"
+          }
+        }
+      },
+      "RetrieveNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NaturalEntity"
+          }
+        }
+      },
+      "UpdateNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NaturalEntity"
           }
         }
       },
