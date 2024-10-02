@@ -40,6 +40,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
            + "    readOnly: true\n"
            + "    example: null\n"
            + "  id:\n"
+           + "    pattern: \"[a-z]{5}\"\n"
            + "    example: null\n"
            + "  updatedAt:\n"
            + "    format: date-time\n"
@@ -99,7 +100,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
   default void testCreateNaturalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(4821560112656203559L);
-    final var naturalEntityId = generator.string(null, null);
+    final var naturalEntityId = generator.pattern("[a-z]{5}");
     createResource(
         Messages.format(
             "/natural-entities/{}", naturalEntityId
@@ -117,7 +118,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
   default void testRetrieveNaturalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(-327362036778080564L);
-    final var naturalEntityId = generator.string(null, null);
+    final var naturalEntityId = generator.pattern("[a-z]{5}");
     // Generate a collection identifier for the table
     final var collection = _TableKey.builder()
         .addEntity(EntityIdentifier.of(Tenant.class, _Tenant.builder().id(tenant()).build()))
@@ -154,7 +155,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
   default void testUpdateNaturalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(9221440071838282554L);
-    final var naturalEntityId = generator.string(null, null);
+    final var naturalEntityId = generator.pattern("[a-z]{5}");
     // Generate a collection identifier for the table
     final var collection = _TableKey.builder()
         .addEntity(EntityIdentifier.of(Tenant.class, _Tenant.builder().id(tenant()).build()))
@@ -193,7 +194,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
   default void testDeleteNaturalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(1818286737828571745L);
-    final var naturalEntityId = generator.string(null, null);
+    final var naturalEntityId = generator.pattern("[a-z]{5}");
     // Generate a collection identifier for the table
     final var collection = _TableKey.builder()
         .addEntity(EntityIdentifier.of(Tenant.class, _Tenant.builder().id(tenant()).build()))

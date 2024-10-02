@@ -39,7 +39,6 @@ public abstract class BaseOperationGenerator implements OperationGenerator {
   private static final Pattern PATH_PARAMETER = Pattern.compile("^\\{.+\\}$");
   private static final String SCHEMA_LOCATION = "#/components/schemas";
   private static final String DEFAULT_IDENTIFIER = SCHEMA_LOCATION + "/EntityIdentifier";
-  private static final String UUID_FORMAT = "uuid";
 
   protected static final CodeBlock NEWLINE = CodeBlock.of("\n");
   @Nonnull
@@ -302,7 +301,7 @@ public abstract class BaseOperationGenerator implements OperationGenerator {
       return false;
     }
     String ref = schema.get$ref();
-    return !(DEFAULT_IDENTIFIER.equals(ref) || UUID_FORMAT.equals(schema.getFormat()));
+    return !DEFAULT_IDENTIFIER.equals(ref);
   }
 
   /**

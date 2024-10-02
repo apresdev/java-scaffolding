@@ -1039,7 +1039,7 @@
         "name": "globalEntityId",
         "required": true,
         "schema": {
-          "$ref": "#/components/schemas/GlobalEntityIdentifier"
+          "$ref": "#/components/schemas/EntityIdentifier"
         }
       },
       "CollectionIdParameter": {
@@ -1055,7 +1055,7 @@
         "name": "tenantEntityId",
         "required": true,
         "schema": {
-          "$ref": "#/components/schemas/TenantEntityIdentifier"
+          "$ref": "#/components/schemas/EntityIdentifier"
         }
       },
       "NaturalEntityIdParameter": {
@@ -1071,7 +1071,7 @@
         "name": "userEntityId",
         "required": true,
         "schema": {
-          "$ref": "#/components/schemas/UserEntityIdentifier"
+          "$ref": "#/components/schemas/EntityIdentifier"
         }
       }
     },
@@ -1780,7 +1780,7 @@
         "type": "string",
         "format": "uuid"
       },
-      "GlobalEntityIdentifier": {
+      "EntityIdentifier": {
         "type": "string",
         "format": "uuid"
       },
@@ -1788,7 +1788,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "$ref": "#/components/schemas/GlobalEntityIdentifier"
+            "$ref": "#/components/schemas/EntityIdentifier"
           },
           "foo": {
             "type": "string"
@@ -1818,15 +1818,11 @@
           }
         }
       },
-      "TenantEntityIdentifier": {
-        "type": "string",
-        "format": "uuid"
-      },
       "TenantEntity": {
         "type": "object",
         "properties": {
           "id": {
-            "$ref": "#/components/schemas/TenantEntityIdentifier"
+            "$ref": "#/components/schemas/EntityIdentifier"
           },
           "bar": {
             "type": "string"
@@ -1859,7 +1855,7 @@
       },
       "NaturalEntityIdentifier": {
         "type": "string",
-        "regex": "[a-z]{5}"
+        "pattern": "[a-z]{5}"
       },
       "NaturalEntity": {
         "type": "object",
@@ -1896,15 +1892,11 @@
           }
         }
       },
-      "UserEntityIdentifier": {
-        "type": "string",
-        "format": "uuid"
-      },
       "UserEntity": {
         "type": "object",
         "properties": {
           "id": {
-            "$ref": "#/components/schemas/UserEntityIdentifier"
+            "$ref": "#/components/schemas/EntityIdentifier"
           },
           "baz": {
             "type": "string"
@@ -1958,7 +1950,7 @@
         ],
         "properties": {
           "id": {
-            "$ref": "#/components/schemas/GlobalEntityIdentifier"
+            "$ref": "#/components/schemas/EntityIdentifier"
           },
           "values": {
             "type": "array",
