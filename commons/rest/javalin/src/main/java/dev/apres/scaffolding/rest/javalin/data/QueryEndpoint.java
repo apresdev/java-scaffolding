@@ -149,7 +149,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
   private SqlQuery count(QueryOperation operation, Context context) {
     String count = operation.count();
     if (count == null) {
-      return ParameterHandler.sqlSource(operation.query().replace(PROJECTION_PLACEHOLDER, "count(*)"), context);
+      return ParameterHandler.sqlSource("/* count */ " + operation.query().replace(PROJECTION_PLACEHOLDER, "count(*)"), context);
     }
     return ParameterHandler.sqlSource(count, context);
   }
