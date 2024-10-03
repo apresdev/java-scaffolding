@@ -18,6 +18,7 @@ import javax.annotation.Nullable;
 import com.google.common.collect.ImmutableList;
 import com.google.re2j.Pattern;
 
+import dev.apres.scaffolding.context.Context;
 import dev.apres.scaffolding.date.Dates;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.resolver.PatternReplacementResolver;
@@ -47,6 +48,15 @@ public record SqlQuery(@Nonnull String sql, @Nonnull List<SqlParameter<?>> param
     for (SqlParameter<?> parameter : parameters()) {
       parameter.set(statement, index++);
     }
+  }
+
+  public String commentedSql() {
+    return Messages.format(
+        "/* instance={} version={} */ {}",
+        Context.get().get(Context.INSTANCE_KEY),
+        Context.get().get(Context.VERSION_KEY),
+        sql()
+    );
   }
 
   @Override

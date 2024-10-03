@@ -10,11 +10,14 @@ import java.util.NoSuchElementException;
 import javax.sql.DataSource;
 
 import com.google.common.truth.Truth;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
+import dev.apres.scaffolding.context.Context;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.SqlQuery;
 import dev.apres.scaffolding.serde.Converter;
@@ -38,11 +41,24 @@ class JdbcRecordsIteratorTest extends BaseTest {
   @Mock
   private Converter converter;
 
+  @BeforeAll
+  static void beforeAll() throws Exception {
+    Context.get().set(Context.INSTANCE_KEY, "test");
+    Context.get().set(Context.VERSION_KEY, "v1");
+  }
+
   @BeforeEach
   void beforeEach() throws Exception {
     when(ds.getConnection()).thenReturn(connection);
-    when(connection.prepareStatement("sql")).thenReturn(statement);
+    when(connection.prepareStatement("/* instance=test version=v1 */ sql")).thenReturn(statement);
     when(statement.executeQuery()).thenReturn(resultSet);
+    Context.get().set(Context.INSTANCE_KEY, "test");
+    Context.get().set(Context.VERSION_KEY, "v1");
+  }
+
+  @AfterEach
+  void afterEach() throws Exception {
+    Context.reset();
   }
 
   @Test
@@ -148,7 +164,7 @@ class JdbcRecordsIteratorTest extends BaseTest {
 
   @Test
   void testStatementException() throws Exception {
-    when(connection.prepareStatement("bad")).thenThrow(new SQLException("bad query"));
+    when(connection.prepareStatement("/* instance=test version=v1 */ bad")).thenThrow(new SQLException("bad query"));
     try (
         JdbcRecordsIterator<String> iterator = new JdbcRecordsIterator<>(
             ds,
@@ -166,7 +182,7 @@ class JdbcRecordsIteratorTest extends BaseTest {
 
   @Test
   void testQueryException() throws Exception {
-    when(connection.prepareStatement("bad")).thenReturn(badStatement);
+    when(connection.prepareStatement("/* instance=test version=v1 */ bad")).thenReturn(badStatement);
     when(badStatement.executeQuery()).thenThrow(new SQLException("bad query"));
     try (
         JdbcRecordsIterator<String> iterator = new JdbcRecordsIterator<>(
