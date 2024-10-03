@@ -253,7 +253,7 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
     ));
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("Error executing SqlQuery[sql=bad SQL, parameters=[]]");
+        .isEqualTo("Error executing SqlQuery[sql=bad SQL]");
   }
 
   private void createTableAndInsert() {
