@@ -161,7 +161,7 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
   }
 
   private boolean executeWithStatement(Connection connection, SqlQuery query) throws SQLException {
-    try (PreparedStatement statement = connection.prepareStatement(query.sql())) {
+    try (PreparedStatement statement = connection.prepareStatement(query.commentedSql())) {
       query.applyParameters(statement);
       return statement.execute();
     }

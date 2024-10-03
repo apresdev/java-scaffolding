@@ -83,7 +83,7 @@ class QueryEndpointTest extends TestRest {
                                      """, SqlParameter.object("val"), SqlParameter.object(String.valueOf(limit))), recordBuilder))
         .thenReturn(List.of(record1, record2));
     when(connector.count(new SqlQuery("""
-                                      SELECT count(*)
+                                      /* count */ SELECT count(*)
                                       FROM table
                                       WHERE col3 = ?
                                       """, SqlParameter.object("val"))))
@@ -156,7 +156,7 @@ class QueryEndpointTest extends TestRest {
         .thenReturn(List.of(record1, record2));
     when(connector.count(new SqlQuery(
         """
-        SELECT count(*)
+        /* count */ SELECT count(*)
         FROM table
         WHERE col3 IN (?, ?, ?)
           AND usr = ?
@@ -199,7 +199,7 @@ class QueryEndpointTest extends TestRest {
         .thenReturn(List.of(record1, record2));
     when(connector.count(new SqlQuery(
         """
-        SELECT count(*)
+        /* count */ SELECT count(*)
         FROM table
         WHERE col3 IN (?)
           AND usr = ?
@@ -239,7 +239,7 @@ class QueryEndpointTest extends TestRest {
         .thenReturn(List.of(record1, record2));
     when(connector.count(new SqlQuery(
         """
-        SELECT count(*)
+        /* count */ SELECT count(*)
         FROM table
         WHERE col3 IN (NULL)
           AND usr = ?
@@ -319,7 +319,7 @@ class QueryEndpointTest extends TestRest {
         sqlRecordBuilder.capture()
     )).thenReturn(List.of(record1, record2));
     when(connector.count(new SqlQuery("""
-                                      SELECT count(*)
+                                      /* count */ SELECT count(*)
                                       FROM table
                                       WHERE col3 = ?
                                       """, SqlParameter.object("val"))))
