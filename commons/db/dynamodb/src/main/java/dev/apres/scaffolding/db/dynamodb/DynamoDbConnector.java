@@ -188,7 +188,7 @@ import dev.apres.scaffolding.util.Default;
     final var accessKey = Default.as(this.config.accessKey(), "");
     final var secretKey = Default.as(this.config.secretKey(), "");
 
-    log().atInfo()
+    log().atDebug()
         .setMessage("initializing connector")
         .addKeyValue(LOG_NAME, this.config.name())
         .addKeyValue(LOG_TABLE, this.config.table())
