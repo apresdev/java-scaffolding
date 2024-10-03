@@ -71,6 +71,7 @@
     <commons-codec.version>1.17.0</commons-codec.version>
 
     <aws.java.sdk.version>2.26.13</aws.java.sdk.version>
+    <aws-lambda-java-events.version>3.0.0</aws-lambda-java-events.version>
 
     <opentest4j.version>1.3.0</opentest4j.version>
     <apiguardian.version>1.1.2</apiguardian.version>
@@ -469,6 +470,12 @@
         <version>${aws.java.sdk.version}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>com.amazonaws</groupId>
+        <artifactId>aws-lambda-java-events</artifactId>
+        <version>${aws-lambda-java-events.version}</version>
       </dependency>
 
       <!-- Test dependencies -->
