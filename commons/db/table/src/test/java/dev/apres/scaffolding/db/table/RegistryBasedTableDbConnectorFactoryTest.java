@@ -1,8 +1,11 @@
 package dev.apres.scaffolding.db.table;
 
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
 
 import java.util.Map;
+import java.util.Set;
 
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
@@ -10,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
 import dev.apres.scaffolding.test.TestMockito;
 
 class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
@@ -24,6 +28,8 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
   private TableDbConnector childConnector1;
   @Mock
   private TableDbConnector connector2;
+  @Mock
+  private SimpleRuleEngineProvider ruleEngineProvider;
 
   private TableDbConnectorFactory factory;
   private DbConfig1 config1;
@@ -36,7 +42,9 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
         Map.of(
             DbConfig1.class, provider1,
             DbConfig2.class, provider2
-        )
+        ),
+        Set.of(),
+        ruleEngineProvider
     );
 
     final DbConfig1 config1Child = _DbConfig1.builder()
@@ -53,9 +61,9 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
         .table("test2")
         .build();
 
-    when(provider1.provide(config1)).thenReturn(connector1);
-    when(provider1.provide(config1Child)).thenReturn(childConnector1);
-    when(provider2.provide(config2)).thenReturn(connector2);
+    doReturn(connector1).when(provider1).provide(eq(config1), any());
+    doReturn(childConnector1).when(provider1).provide(eq(config1Child), any());
+    doReturn(connector2).when(provider2).provide(eq(config2), any());
   }
 
   @Test

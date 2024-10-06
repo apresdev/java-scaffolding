@@ -42,6 +42,14 @@
       <groupId>${project.groupId}</groupId>
       <artifactId>config</artifactId>
     </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>rule.api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>rule.simple</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>com.google.guava</groupId>

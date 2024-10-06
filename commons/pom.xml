@@ -24,6 +24,7 @@
     <module>observability</module>
     <module>db</module>
     <module>rest</module>
+    <module>rule</module>
     <module>queue</module>
     <module>app</module>
     <module>test</module>

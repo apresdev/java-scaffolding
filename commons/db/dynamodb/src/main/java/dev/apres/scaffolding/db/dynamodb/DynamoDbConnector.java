@@ -1,12 +1,13 @@
 package dev.apres.scaffolding.db.dynamodb;
 
 import static dev.apres.scaffolding.util.English.pluralize;
-import static java.util.Map.entry;
 
 import java.net.URI;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.StreamSupport;
@@ -15,6 +16,8 @@ import javax.annotation.Nullable;
 import javax.inject.Inject;
 
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.collect.Iterables;
+import com.google.common.collect.Maps;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.Timer;
 import org.slf4j.Logger;
@@ -30,7 +33,6 @@ import software.amazon.awssdk.enhanced.dynamodb.Key;
 import software.amazon.awssdk.enhanced.dynamodb.TableMetadata;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 import software.amazon.awssdk.enhanced.dynamodb.document.EnhancedDocument;
-import software.amazon.awssdk.enhanced.dynamodb.model.GetItemEnhancedRequest;
 import software.amazon.awssdk.enhanced.dynamodb.model.PageIterable;
 import software.amazon.awssdk.enhanced.dynamodb.model.PutItemEnhancedRequest;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
@@ -40,7 +42,6 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
-import software.amazon.awssdk.services.dynamodb.model.ExecuteStatementRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryResponse;
 import software.amazon.awssdk.services.dynamodb.model.Select;
@@ -48,6 +49,7 @@ import software.amazon.awssdk.services.dynamodb.model.Select;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
 import dev.apres.scaffolding.db.ItemNotFoundException;
+import dev.apres.scaffolding.db.dynamodb.filters.FilterExpressionCompiler;
 import dev.apres.scaffolding.db.table.EntityIdentifier;
 import dev.apres.scaffolding.db.table.EntityName;
 import dev.apres.scaffolding.db.table.TableDbConnector;
@@ -55,6 +57,10 @@ import dev.apres.scaffolding.db.table.TableKey;
 import dev.apres.scaffolding.db.table.TableListResponse;
 import dev.apres.scaffolding.db.table._EntityIdentifier;
 import dev.apres.scaffolding.db.table._TableListResponse;
+import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
+import dev.apres.scaffolding.db.table.filters.Expressions;
+import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
+import dev.apres.scaffolding.db.table.filters.rule.TableFilterDecision;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
@@ -63,10 +69,10 @@ import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.log.LogAware;
 import dev.apres.scaffolding.log.Logs;
-import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.property.PropertyBasedObject;
+import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerializationContext;
@@ -98,6 +104,12 @@ import dev.apres.scaffolding.util.Default;
    * The log property name for the DynamoDb entity class.
    */
   private static final String LOG_ENTITY = "entity";
+  public static final String SK = "sk";
+  public static final String PK = "pk";
+  public static final String DELETED_AT = "deletedAt";
+  public static final String UPDATED_AT = "updatedAt";
+  public static final String CREATED_AT = "createdAt";
+  public static final String VERSION = "version";
   /**
    * The name of the inputClass method argument.
    */
@@ -131,6 +143,10 @@ import dev.apres.scaffolding.util.Default;
    */
   @Nonnull
   private final MonitoringManager monitoringManager;
+
+  @Nonnull
+  private final RuleEngine<TableFacts, TableFilterDecision> ruleEngine;
+
   /**
    * The DynamoDB client, used for raw DynamoDB commands.
    */
@@ -176,9 +192,14 @@ import dev.apres.scaffolding.util.Default;
    *
    * @param config The configuration used to control which DynamoDB table to connect to.
    */
-  /* default */ DynamoDbConnector(@Nonnull final DynamoDbConfig config, @Nonnull final MonitoringManager monitoringManager) {
+  /* default */ DynamoDbConnector(
+      @Nonnull final DynamoDbConfig config,
+      @Nonnull final MonitoringManager monitoringManager,
+      @Nonnull final RuleEngine<TableFacts, TableFilterDecision> ruleEngine
+  ) {
     this.config = config;
     this.monitoringManager = monitoringManager;
+    this.ruleEngine = ruleEngine;
   }
 
   @Override
@@ -238,6 +259,12 @@ import dev.apres.scaffolding.util.Default;
     // Also build the enhanced client.
     this.enhancedClient = DynamoDbEnhancedClient.builder()
         .dynamoDbClient(this.client)
+        .extensions(
+            // Ensures all entities are versioned.
+            new DynamoDbVersionExtension(),
+            // Adds condition expressions to prevent writes to unauthorized entities.
+            new DynamoDbFilterExtension(this.config.name(), this.ruleEngine)
+        )
         .build();
 
     this.table = this.buildTable();
@@ -297,40 +324,55 @@ import dev.apres.scaffolding.util.Default;
         .addKeyValue(LOG_ENTITY, entityClass.getSimpleName())
         .log();
 
+    final var itemId = _EntityIdentifier.builder()
+        .entity(EntityName.fromClass(entityClass))
+        .identifier(identifier)
+        .build();
+
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Execute GetItem
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     try {
-      final Supplier<EnhancedDocument> ddbOperation = () -> table.getItem(
-          GetItemEnhancedRequest.builder()
-              .key(
-                  Key.builder()
-                      .partitionValue(collection.toString())
-                      .sortValue(
-                          _EntityIdentifier.builder()
-                              .entity(EntityName.fromClass(entityClass))
-                              .identifier(identifier)
-                              .build()
-                              .toString()
-                      )
-                      .build()
+
+      //noinspection OptionalGetWithoutIsPresent
+      final var filterExpression = this.applyFilters(
+              collection,
+              itemId.entity(),
+              Expressions.attributeNotExists(DELETED_AT)
+          )
+          .get();
+
+      final var request = QueryEnhancedRequest.builder()
+          .queryConditional(
+              QueryConditional
+                  .keyEqualTo(
+                      Key.builder()
+                          .partitionValue(collection.toString())
+                          .sortValue(itemId.toString())
+                          .build()
+                  )
+          )
+          .filterExpression(filterExpression)
+          .build();
+
+      final Supplier<EnhancedDocument> ddbOperation = () -> {
+        final var document = Iterables.getFirst(table.query(request).items(), null);
+        if (null == document) {
+          this.retrieveFailures.increment();
+          throw new ItemNotFoundException(
+              SimpleMessage.of(
+                  "could not retrieve item {}, an item the id {} in the collection {} does not exist",
+                  entityClass.getSimpleName(),
+                  identifier,
+                  collection.toString()
               )
-              .build()
-      );
+          );
+        }
+
+        return document;
+      };
 
       final var document = this.retrieveTimer.wrap(ddbOperation).get();
-
-      if (document == null || document.getString("deletedAt") != null) {
-        this.retrieveFailures.increment();
-        throw new ItemNotFoundException(
-            SimpleMessage.of(
-                "could not retrieve item {}, an item the id {} in the collection {} does not exist",
-                entityClass.getSimpleName(),
-                identifier,
-                collection.toString()
-            )
-        );
-      }
 
       return this.buildItem(entityClass, document);
 
@@ -381,12 +423,12 @@ import dev.apres.scaffolding.util.Default;
     builder.putString("id", identifier);
 
     // Set the mutation timestamps.
-    builder.putString("updatedAt", now.toString());
-    builder.remove("deletedAt");
+    builder.putString(UPDATED_AT, now.toString());
+    builder.remove(DELETED_AT);
 
     // Set the partition and sort keys automatically
-    builder.putString("pk", collection.toString());
-    builder.putString("sk", _EntityIdentifier.builder()
+    builder.putString(PK, collection.toString());
+    builder.putString(SK, _EntityIdentifier.builder()
         .entity(EntityName.fromClass(entityClass))
         .identifier(identifier)
         .build()
@@ -482,29 +524,23 @@ import dev.apres.scaffolding.util.Default;
         .build();
 
     try {
-      // Note, I'm using PartiQL instead of the extended client since I want to perform the update as a single atomic operation, conditional
-      // on the item existing and not being in a deleted state.
-      final Runnable ddbOperation = () -> {
-        this.client.executeStatement(
-            ExecuteStatementRequest.builder()
-                .statement(
-                    Messages.format(
-                        """
-                        UPDATE "{}" SET deletedAt=? WHERE pk=? AND sk=? AND deletedAt is MISSING
-                        """.trim(),
-                        // We are not escaping the table name because the config does not allow quotes in the table name.
-                        // See DynamoDbConfig.validateTableName()
-                        this.config.table()
-                    )
-                )
-                .parameters(List.of(
-                    AttributeValue.fromS(now.toString()),
-                    AttributeValue.fromS(collection.toString()),
-                    AttributeValue.fromS(itemId.toString())
-                ))
-                .build()
-        );
-      };
+      final var document = EnhancedDocument.builder()
+          .putString("pk", collection.toString())
+          .putString("sk", itemId.toString())
+          .putString(DELETED_AT, now.toString())
+          .build();
+
+      final Runnable ddbOperation = () ->
+          this.table.updateItemWithResponse(
+              UpdateItemEnhancedRequest.builder(EnhancedDocument.class)
+                  .item(document)
+                  .conditionExpression(
+                      Expression.builder()
+                          .expression("attribute_exists(pk) and attribute_exists(sk) and attribute_not_exists(deletedAt)")
+                          .build()
+                  )
+                  .build()
+          );
 
       this.deleteTimer.wrap(ddbOperation).run();
 
@@ -599,11 +635,31 @@ import dev.apres.scaffolding.util.Default;
     // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Count the number of items in the collection.
     // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    final var prefix = EntityIdentifier.prefix(EntityName.fromClass(entityClass));
-    final var deletedAtNotExists = "attribute_not_exists(deletedAt)";
+    final var entityName = EntityName.fromClass(entityClass);
+    final var prefix = EntityIdentifier.prefix(entityName);
+
+    final var deletedAtNotExists = Expressions.attributeNotExists(DELETED_AT);
+
+    //noinspection OptionalGetWithoutIsPresent
+    final var filterExpression = this.applyFilters(
+            collection, entityName,
+            deletedAtNotExists
+        )
+        .get();
+
     final int count;
 
     try {
+      final var expressionAttributeValues = Maps.<String, AttributeValue>newLinkedHashMap();
+      expressionAttributeValues.put(":pk", AttributeValue.builder().s(collection.toString()).build());
+      expressionAttributeValues.put(":sk", AttributeValue.builder().s(prefix).build());
+
+      if (null != filterExpression.expressionValues()) {
+        expressionAttributeValues.putAll(
+            filterExpression.expressionValues()
+        );
+      }
+
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // Prepare the count request.
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -611,13 +667,12 @@ import dev.apres.scaffolding.util.Default;
           .tableName(this.config.table())
           .select(Select.COUNT)
           .keyConditionExpression("pk = :pk and begins_with(sk, :sk)")
-          .expressionAttributeValues(
-              Map.ofEntries(
-                  entry(":pk", AttributeValue.builder().s(collection.toString()).build()),
-                  entry(":sk", AttributeValue.builder().s(prefix).build())
-              )
+          .expressionAttributeNames(
+              Optional.ofNullable(filterExpression.expressionNames())
+                  .orElse(Map.of())
           )
-          .filterExpression(deletedAtNotExists)
+          .expressionAttributeValues(expressionAttributeValues)
+          .filterExpression(filterExpression.expression())
           .build();
 
       final Supplier<QueryResponse> countOp = () -> this.client.query(countRequest);
@@ -650,12 +705,8 @@ import dev.apres.scaffolding.util.Default;
                           .build()
                   )
           )
-          .filterExpression(
-              Expression.builder()
-                  .expression(deletedAtNotExists)
-                  .build()
-          )
           .scanIndexForward(true)
+          .filterExpression(filterExpression)
           .build();
 
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -716,6 +767,33 @@ import dev.apres.scaffolding.util.Default;
     this.serde = serde;
   }
 
+  private Optional<Expression> applyFilters(
+      @Nonnull final TableKey collection,
+      @Nonnull final EntityName entityName,
+      @Nonnull final ConditionalExpression... expressions
+  ) {
+
+    // First add all hard coded conditionals
+    final var result = new ArrayList<>(List.of(expressions));
+
+    // Next, add all run time conditionals.
+    this.filter(collection, entityName).ifPresent(result::add);
+
+    // If there are no conditionals, then return an empty optional.
+    if (result.isEmpty()) {
+      return Optional.empty();
+    }
+
+    // Otherwise return an optional of either the single conditional, or all conditionals "AND"ed together.
+    return Optional.of(
+        FilterExpressionCompiler.compile(
+            result.size() == 1
+            ? result.get(0)
+            : Expressions.and(result)
+        )
+    );
+  }
+
   private void appendAncestralKeys(@Nonnull final TableKey collection, @Nonnull final EnhancedDocument.Builder document) {
     for (final var entityIdentifier : collection.entities()) {
       document.putString(
@@ -751,13 +829,13 @@ import dev.apres.scaffolding.util.Default;
     final var id = identifier.toString();
 
     // Set the mutation timestamps.
-    builder.putString("createdAt", now.toString());
-    builder.putString("updatedAt", now.toString());
-    builder.remove("deletedAt");
+    builder.putString(CREATED_AT, now.toString());
+    builder.putString(UPDATED_AT, now.toString());
+    builder.remove(DELETED_AT);
 
     // Set the partition and sort keys automatically
-    builder.putString("pk", collection.toString());
-    builder.putString("sk", _EntityIdentifier.builder()
+    builder.putString(PK, collection.toString());
+    builder.putString(SK, _EntityIdentifier.builder()
         .entity(EntityName.fromClass(entityClass))
         .identifier(id)
         .build()
@@ -822,8 +900,8 @@ import dev.apres.scaffolding.util.Default;
     return this.enhancedClient.table(
         config.table(),
         TableSchema.documentSchemaBuilder()
-            .addIndexPartitionKey(TableMetadata.primaryIndexName(), "pk", AttributeValueType.S)
-            .addIndexSortKey(TableMetadata.primaryIndexName(), "sk", AttributeValueType.S)
+            .addIndexPartitionKey(TableMetadata.primaryIndexName(), PK, AttributeValueType.S)
+            .addIndexSortKey(TableMetadata.primaryIndexName(), SK, AttributeValueType.S)
             .attributeConverterProviders(AttributeConverterProvider.defaultProvider())
             .build()
     );
@@ -850,8 +928,8 @@ import dev.apres.scaffolding.util.Default;
 
     final var sanitized = EnhancedDocument.builder()
         .json(enhancedDocument.toJson())
-        .remove("pk")
-        .remove("sk")
+        .remove(PK)
+        .remove(SK)
         .build();
 
     final var json = sanitized.toJson();
@@ -901,6 +979,29 @@ import dev.apres.scaffolding.util.Default;
             "db", this.config.name(),
             "operation", operation
         );
+  }
+
+  private Optional<ConditionalExpression> filter(@Nonnull final TableKey collection, @Nonnull final EntityName entityName) {
+
+    final var facts = TableFacts.from(this.config.name(), collection, entityName);
+    final var decisions = this.ruleEngine.execute(facts);
+
+    if (decisions.isEmpty()) {
+      return Optional.empty();
+    }
+
+    if (decisions.size() == 1) {
+      return Optional.of(decisions.get(0).conditionalExpression());
+    }
+
+    return Optional.of(
+        Expressions.and(
+            decisions.stream()
+                .map(TableFilterDecision::conditionalExpression)
+                .toList()
+        )
+    );
+
   }
 
 }
