@@ -8,6 +8,8 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import com.amazonaws.services.lambda.runtime.events.DynamodbEvent;
 import com.amazonaws.services.lambda.runtime.events.models.dynamodb.AttributeValue;
@@ -27,7 +29,8 @@ import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.util.Firsts;
 
-public class DynamoDbChangeEventParser implements TableChangeEventParser {
+@Singleton
+/* default */ class DynamoDbChangeEventParser implements TableChangeEventParser {
 
   /**
    * The JSON Mapper used to deserialize the lambda DynamoDB change event. Note, I'm not using the Serde framework here as we need specific features
@@ -36,6 +39,11 @@ public class DynamoDbChangeEventParser implements TableChangeEventParser {
   private static final JsonMapper MAPPER = JsonMapper.builder()
       .configure(MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES, true)
       .build();
+
+  @Inject
+  /* default */ DynamoDbChangeEventParser() {
+    super();
+  }
 
   @Nonnull
   @Override
