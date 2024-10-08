@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.rest.auth.jwt;
 
 import java.util.List;
+import java.util.Set;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
@@ -8,6 +9,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
 import org.mockito.MockedConstruction;
 
 import dev.apres.scaffolding.config.ConfigChangedEvent;
@@ -21,13 +23,17 @@ import dev.apres.scaffolding.test.BaseTest;
 
 class JwtAuthenticationHandlerTest extends BaseTest {
 
+  @Mock
+  JwtProcessor jwtProcessor;
   private MockedConstruction<JwtVerifier> verifier;
   private JwtAuthConfig config;
   private JwtAuthenticationHandler handler;
 
   @BeforeEach
   void beforeEach() throws Exception {
-    handler = new JwtAuthenticationHandler();
+    doReturn(0).when(jwtProcessor).order();
+
+    handler = new JwtAuthenticationHandler(Set.of(jwtProcessor));
     config = _JwtAuthConfig.builder()
         .userClaim("user")
         .tenantClaim("tenant")
@@ -63,6 +69,8 @@ class JwtAuthenticationHandlerTest extends BaseTest {
     Truth.assertThat(AuthContext.get().tenant()).hasValue("tenant1");
     Truth.assertThat(AuthContext.get().scheme()).hasValue("Bearer");
     Truth.assertThat(AuthContext.get().token()).hasValue("token");
+
+    verify(jwtProcessor, times(1)).process(any());
   }
 
   @Test
