@@ -68,6 +68,27 @@ class DynamoDbConfigTest extends BaseTest {
 
   }
 
+  @Test
+  void testInitConditionsNotMetInvalidTable() {
+
+    final var cause = assertThrows(
+        InvalidArgumentException.class,
+        () -> _DynamoDbConfig.builder()
+            .name("myConnector")
+            .table("my")
+            .region("us-east-1")
+            .secretKey("my.secret.key")
+            .build()
+    );
+
+    Truth.assertThat(cause)
+        .hasMessageThat()
+        .isEqualTo(
+            "DynamoDb table names must be between 3 and 255 characters and must only contain alpha, numeric, underscore, hyphens, or dots"
+        );
+
+  }
+
   static final Stream<Arguments> missingKeys() {
     return Stream.of(
         Arguments.of(null, ""),
