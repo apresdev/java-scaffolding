@@ -33,6 +33,7 @@ public class SqlRecordProcessor extends AbstractProcessor {
     ProcessorContext context = new ProcessorContext(processingEnv);
     RecordBuilderProcessor processor = new RecordBuilderProcessor(context);
     for (Element element : roundEnv.getElementsAnnotatedWith(SqlRecord.class)) {
+      context.info(SimpleMessage.of("SqlRecordProcessor - Processing {}", element));
       TypeElement type = (TypeElement) element;
       // @SqlRecord can only be applied to @Model objects
       if (type.getAnnotation(Model.class) == null) {

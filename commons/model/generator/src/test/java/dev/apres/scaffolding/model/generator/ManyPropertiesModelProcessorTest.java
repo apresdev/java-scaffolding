@@ -32,7 +32,9 @@ class ManyPropertiesModelProcessorTest extends BaseModelProcessorTest {
     }
     source.append('}');
     compile(source(source.toString())).compilesWithoutError()
-        .withNoteCount(1)
+        .withNoteCount(2)
+        .withNoteContaining("ModelProcessor - Processing dev.apres.scaffolding.model.generator.test.MyModel")
+        .and()
         .withNoteContaining("""
                             Writing generated class dev.apres.scaffolding.model.generator.test._MyModel_Model \
                             for dev.apres.scaffolding.model.generator.test.MyModel""");

@@ -39,7 +39,9 @@ class BaseModelProcessorTest extends BaseTest implements TestAnnotationProcessor
         .withWarningCount(2)
         .withWarningContaining(NO_PROC_FOR_ANNOT)
         .and()
-        .withNoteCount(1)
+        .withNoteCount(2)
+        .withNoteContaining("ModelProcessor - Processing dev.apres.scaffolding.model.generator.test.MyModel")
+        .and()
         .withNoteContaining("Writing generated class dev.apres.scaffolding.model.generator.test._MyModel_Model "
                             + "for dev.apres.scaffolding.model.generator.test.MyModel")
         .and()

@@ -139,7 +139,7 @@ class SingularDeserializerModelProcessorTest extends BaseModelProcessorTest {
                """)
     )
         .compilesWithoutError()
-        .withNoteCount(1)
+        .withNoteCount(2)
         .and()
         .generatesSources(
             expected(Messages.format(

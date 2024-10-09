@@ -21,7 +21,7 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
 
     compile(contract, impl1, impl2)
         .compilesWithoutError()
-        .withNoteCount(4)
+        .withNoteCount(6)
         .and()
         .generatesSources(expectedImpl1Model, expectedImpl2Model, expectedImpl1Module, expectedImpl2Module);
 
@@ -38,7 +38,7 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
 
     compile(contract, impl1, impl2)
         .compilesWithoutError()
-        .withNoteCount(2)
+        .withNoteCount(4)
         .and()
         .generatesSources(expectedImpl1Model, expectedImpl2Model);
   }
@@ -90,7 +90,7 @@ class PolymorphismModelProcessorTest extends BaseModelProcessorTest {
                                Polymorphic type identifier specified for dev.apres.scaffolding.model.generator.test.MyImpl, \
                                but it doesn't implement any class annotated with dev.apres.scaffolding.serde.jackson.polymorphism.JacksonTypeInfo""")
         .and()
-        .withNoteCount(1)
+        .withNoteCount(2)
         .and()
         .generatesSources(expectedModel);
   }

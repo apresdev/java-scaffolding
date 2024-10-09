@@ -28,6 +28,7 @@ import dev.apres.scaffolding.generator.annotproc.ProcessorException;
 import dev.apres.scaffolding.generator.java.JavaPoet;
 import dev.apres.scaffolding.generator.java.ProcessedType;
 import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.rest.generator.OpenApi.Implementation;
 import dev.apres.scaffolding.rest.generator.OpenApi.Operation;
 import dev.apres.scaffolding.rest.generator.operation.index.OperationIndex;
@@ -54,6 +55,7 @@ public class DataOperationsProcessor extends AbstractProcessor {
   public boolean process(final Set<? extends TypeElement> annotations, final RoundEnvironment roundEnv) {
     final ProcessorContext context = new ProcessorContext(processingEnv);
     for (final Element element : roundEnv.getElementsAnnotatedWith(DataOperations.class)) {
+      context.info(SimpleMessage.of("DataOperationsProcessor - Processing {}", element));
       try {
         process(context, (TypeElement) element);
       } catch (final InvalidArgumentException | ProcessorException e) {
