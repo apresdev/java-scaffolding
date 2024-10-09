@@ -20,6 +20,7 @@ import com.google.common.collect.ImmutableMultimap;
 
 import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
 import dev.apres.scaffolding.generator.java.ProcessedType;
+import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.rest.generator.DaggerGeneratorComponent;
 import dev.apres.scaffolding.rest.generator.OpenApi;
 import dev.apres.scaffolding.rest.generator.test.cases._TestGeneratorContext;
@@ -30,12 +31,14 @@ import dev.apres.scaffolding.rest.generator.test.cases._TestGeneratorContext;
 public class OpenApiTestProcessor extends AbstractProcessor {
 
   @Override
+  @SuppressWarnings("PMD.GuardLogStatement")
   public boolean process(final Set<? extends TypeElement> annotations, final RoundEnvironment roundEnv) {
 
     final var context = new ProcessorContext(processingEnv);
 
     // Find and process all elements that are annotated with @OpenApiTest
     for (final var openApiTestElement : roundEnv.getElementsAnnotatedWith(OpenApiTest.class)) {
+      context.info(SimpleMessage.of("OpenApiTestProcessor - Processing {}", openApiTestElement));
       processOpenApiTest(context, openApiTestElement);
     }
 

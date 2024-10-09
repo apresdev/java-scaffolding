@@ -54,6 +54,7 @@ public class AppProcessor extends AbstractProcessor {
 
   private void processApp(RoundEnvironment roundEnv, ProcessorContext context, Collection<? super ClassName> configs) {
     for (Element element : roundEnv.getElementsAnnotatedWith(App.class)) {
+      context.info(SimpleMessage.of("AppProcessor - @App - Processing {}", element));
       TypeElement type = (TypeElement) element;
       if (type.getKind() != ElementKind.INTERFACE) {
         context.error(SimpleMessage.of("App components must be declared as an interface, can't process: {}", type));
@@ -65,6 +66,7 @@ public class AppProcessor extends AbstractProcessor {
 
   private void collectConfigs(RoundEnvironment roundEnv, ProcessorContext context, Collection<? super ClassName> configs) {
     for (Element element : roundEnv.getElementsAnnotatedWith(App.Config.class)) {
+      context.info(SimpleMessage.of("AppProcessor - @Config - Processing {}", element));
       TypeElement type = (TypeElement) element;
       boolean invalid = true;
       if (type.getKind() == ElementKind.INTERFACE) {

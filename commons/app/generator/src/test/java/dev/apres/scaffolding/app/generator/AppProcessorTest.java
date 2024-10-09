@@ -399,7 +399,7 @@ class AppProcessorTest extends BaseTest implements TestAnnotationProcessor {
         )
     )
         .compilesWithoutError()
-        .withNoteCount(2)
+        .withNoteCount(4)
         .and()
         .generatesSources(
             javaFile(
