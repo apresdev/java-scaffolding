@@ -46,4 +46,9 @@ public interface DynamoDbConfig extends TableDbConfig {
     }
   }
 
+  @Value.Check
+  default void validateTableName() {
+    DynamoDbRestrictions.tableName(table());
+  }
+
 }

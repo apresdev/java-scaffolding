@@ -63,6 +63,7 @@ import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.log.LogAware;
 import dev.apres.scaffolding.log.Logs;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.property.PropertyBasedObject;
@@ -483,16 +484,27 @@ import dev.apres.scaffolding.util.Default;
     try {
       // Note, I'm using PartiQL instead of the extended client since I want to perform the update as a single atomic operation, conditional
       // on the item existing and not being in a deleted state.
-      final Runnable ddbOperation = () -> this.client.executeStatement(
-          ExecuteStatementRequest.builder()
-              .statement("UPDATE " + this.config.table() + " SET deletedAt=? WHERE pk=? AND sk=? AND deletedAt is MISSING")
-              .parameters(List.of(
-                  AttributeValue.fromS(now.toString()),
-                  AttributeValue.fromS(collection.toString()),
-                  AttributeValue.fromS(itemId.toString())
-              ))
-              .build()
-      );
+      final Runnable ddbOperation = () -> {
+        this.client.executeStatement(
+            ExecuteStatementRequest.builder()
+                .statement(
+                    Messages.format(
+                        """
+                        UPDATE "{}" SET deletedAt=? WHERE pk=? AND sk=? AND deletedAt is MISSING
+                        """.trim(),
+                        // We are not escaping the table name because the config does not allow quotes in the table name.
+                        // See DynamoDbConfig.validateTableName()
+                        this.config.table()
+                    )
+                )
+                .parameters(List.of(
+                    AttributeValue.fromS(now.toString()),
+                    AttributeValue.fromS(collection.toString()),
+                    AttributeValue.fromS(itemId.toString())
+                ))
+                .build()
+        );
+      };
 
       this.deleteTimer.wrap(ddbOperation).run();
 
