@@ -43,6 +43,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
   private Map<String, QueryOperation> operations;
   private Map<String, QueryOperation> reports;
   private Map<String, List<ColumnMetadata>> reportsMetadata;
+  private Map<String, String> variables;
   private SqlDbConnector connector;
 
   protected abstract InputStreamSupplier queries();
@@ -97,6 +98,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
     if (!reports.isEmpty()) {
       reportsMetadata = Reports.reportsMetadata(getClass(), serde);
     }
+    this.variables = spec.variables();
   }
 
   private RestResponse<?> list(QueryOperation operation, Context context, SqlRecordBuilder<?> recordBuilder) {
@@ -139,7 +141,7 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
     if (projections != null) {
       query = query.replace(PROJECTION_PLACEHOLDER, projections);
     }
-    return ParameterHandler.sqlSource(query + paging, context);
+    return ParameterHandler.sqlSource(variables, query + paging, context);
   }
 
   private String paging(QueryOperation operation) {
@@ -149,9 +151,9 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
   private SqlQuery count(QueryOperation operation, Context context) {
     String count = operation.count();
     if (count == null) {
-      return ParameterHandler.sqlSource("/* count */ " + operation.query().replace(PROJECTION_PLACEHOLDER, "count(*)"), context);
+      return ParameterHandler.sqlSource(variables, "/* count */ " + operation.query().replace(PROJECTION_PLACEHOLDER, "count(*)"), context);
     }
-    return ParameterHandler.sqlSource(count, context);
+    return ParameterHandler.sqlSource(variables, count, context);
   }
 
 }
