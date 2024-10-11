@@ -68,6 +68,12 @@ class ValueAndTypeTest extends BaseTest implements TestDates {
   }
 
   @Test
+  void testInferEmptyString() throws Exception {
+    Truth.assertThat(ValueAndType.inferType(""))
+        .isEqualTo(new ValueAndType("", SimpleType.STRING, ""));
+  }
+
+  @Test
   void testInferBoolean() throws Exception {
     Truth.assertThat(ValueAndType.inferType(true))
         .isEqualTo(new ValueAndType(true, SimpleType.BOOLEAN));

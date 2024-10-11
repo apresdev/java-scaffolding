@@ -109,6 +109,9 @@ public record ValueAndType(@Nullable Object value, @Nonnull ValueType type, @Nul
   }
 
   private static ValueAndType inferStringType(String value, Iterable<? extends ValueType> candidates) {
+    if (value.isEmpty()) {
+      return new ValueAndType(value, SimpleType.STRING, value);
+    }
     String toParse = value;
     int lastChar = value.length() - 1;
     if (value.charAt(0) == QUOTE && value.charAt(lastChar) == QUOTE) {
