@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
@@ -43,6 +44,7 @@ import software.amazon.awssdk.services.dynamodb.model.KeyType;
 import software.amazon.awssdk.services.dynamodb.model.ProvisionedThroughput;
 import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
 
+import dev.apres.scaffolding.context.AuthContext;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
@@ -57,6 +59,9 @@ import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.monitoring.TimerSubject;
+import dev.apres.scaffolding.rule.RuleEngine;
+import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
+import dev.apres.scaffolding.rule.simple.SimpleRuleModule;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.json.JsonModule;
@@ -64,6 +69,7 @@ import dev.apres.scaffolding.serde.jackson.json.JsonModule.Json;
 import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
 import dev.apres.scaffolding.test.BaseTest;
 
+@SuppressWarnings({ "PMD.CouplingBetweenObjects" })
 class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacksonPolymorphism {
 
   static final String TABLE_UNDER_TEST = "myTestTable";
@@ -108,24 +114,26 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
   @Mock
   Terminator terminator;
 
-  JsonComponent jsonComponent;
+  TestComponent testComponent;
 
   SimpleMeterRegistry meterRegistry;
 
   @Mock
   MonitoringManager monitoringManager;
 
-  protected JsonComponent jsonComponent() {
-    return DaggerDynamoDbConnectorIntegrationTest_JsonComponent.create();
+  protected TestComponent testComponent() {
+    return DaggerDynamoDbConnectorIntegrationTest_TestComponent.create();
   }
 
   @BeforeEach
   void setupTest() {
 
+    AuthContext.get().clear();
+
     meterRegistry = new SimpleMeterRegistry();
     doReturn(meterRegistry).when(monitoringManager).registry();
 
-    jsonComponent = jsonComponent();
+    testComponent = testComponent();
 
     // Configure DynamoDB to connect to localstack.
     config = _DynamoDbConfig.builder()
@@ -138,8 +146,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         .build();
 
     // Create the connector.
-    connector = new DynamoDbConnector(config, monitoringManager);
-    connector.configure(jsonComponent.jsonSerde());
+    connector = new DynamoDbConnector(config, monitoringManager, RuleEngine.empty());
+    connector.configure(testComponent.jsonSerde());
 
     // Test termination prior to initialization.
     connector.terminate();
@@ -172,7 +180,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
               .table("testBuildWithoutLocalStackTable")
               .region("us-east-1")
               .build(),
-          monitoringManager
+          monitoringManager,
+          RuleEngine.empty()
       );
 
       dynamoDbConnector.init();
@@ -219,7 +228,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getString("phone").isEqualTo("555-555-5555"),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
     );
   }
 
@@ -260,7 +270,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getString("regDate").isNotNull(),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
     );
 
   }
@@ -302,7 +313,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getInteger("id").isEqualTo(16_548),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
     );
   }
 
@@ -343,7 +355,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getBoolean("id").isEqualTo(true),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
     );
 
   }
@@ -425,7 +438,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getList("items", EnhancedType.of(String.class)).hasSize(3),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
     );
 
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -470,7 +484,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getList("items", EnhancedType.of(String.class)).isEmpty(),
         item -> item.getString("createdAt").isEqualTo(output2.createdAt().toString()),
         item -> item.getString("updatedAt").isEqualTo(output2.updatedAt().toString()),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(2)
     );
 
   }
@@ -511,7 +526,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getString("regDate").isNotNull(),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
     );
 
     connector.delete(TestCustomer.class, output.id(), collection);
@@ -530,7 +546,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getString("regDate").isNotNull(),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNotNull()
+        item -> item.getString("deletedAt").isNotNull(),
+        item -> item.getInteger("version").isEqualTo(2)
     );
 
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -733,7 +750,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getString("phone").isEqualTo("123-456-7890"),
         item -> item.getString("createdAt").isNotNull(),
         item -> item.getString("updatedAt").isNotNull(),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
     );
 
     // Ensure the item does exist.
@@ -771,7 +789,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         item -> item.getString("phone").isEqualTo("555-555-5555"),
         item -> item.getString("createdAt").isEqualTo(fromUpdate.createdAt().toString()),
         item -> item.getString("updatedAt").isEqualTo(fromUpdate.updatedAt().toString()),
-        item -> item.getString("deletedAt").isNull()
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(2)
     );
 
     // Ensure the item does exist.
@@ -970,6 +989,122 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     }
   }
 
+  @Test
+  void testListFilters() {
+    final var collection = TableKey.parse("tenant:testListFilters");
+    final var harness = new DynamoDbConnector(
+        config,
+        monitoringManager,
+        testComponent.simpleRuleEngineProvider().provide(
+            Set.of(
+                new GuestCustomersCanOnlyViewSelf()
+            )
+        )
+    );
+    harness.configure(testComponent.jsonSerde());
+    harness.init();
+
+    // Create a collection of customers.
+    final var inputs = List.of(
+        _TestComplexInput.builder()
+            .name("John Smith")
+            .owners(List.of("john", "foo"))
+            .coordinates(_Coordinates.builder().longitude(1.0).latitude(1.0).build())
+            .build(),
+        _TestComplexInput.builder()
+            .name("Jane Doe")
+            .owners(List.of("jane", "bar"))
+            .coordinates(_Coordinates.builder().longitude(2.0).latitude(2.0).build())
+            .build(),
+        _TestComplexInput.builder()
+            .name("Mark Twain")
+            .owners(List.of("mark", "foo"))
+            .coordinates(_Coordinates.builder().longitude(3.0).latitude(3.0).build())
+            .build(),
+        _TestComplexInput.builder()
+            .name("Art Vandelay")
+            .owners(List.of("art", "bar"))
+            .coordinates(_Coordinates.builder().longitude(4.0).latitude(4.0).build())
+            .build()
+    );
+
+    final var outputs = inputs.stream().map(
+            input -> harness.create(TestComplex.class, collection, TestComplexInput.class, input, TableDbConnector::defaultIdentifier)
+        )
+        .toList();
+
+    outputs.forEach(
+        input -> assertDoesNotThrow(
+            () -> harness.retrieve(TestComplex.class, input.id(), collection)
+        )
+    );
+
+    final var fullList = harness.list(TestComplex.class, collection, null, null);
+    Truth.assertThat(fullList.count()).isEqualTo(inputs.size());
+
+    final var testUser = "mark";
+
+    AuthContext.get().user(testUser);
+    AuthContext.get().group("guest");
+
+    // Test list.
+    final var redactedList = harness.list(TestComplex.class, collection, null, null);
+    Truth.assertThat(redactedList.count()).isEqualTo(1);
+
+    final var output = redactedList.data().toList().get(0);
+    Truth.assertThat(output.name()).isEqualTo("Mark Twain");
+    Truth.assertThat(output.coordinates().latitude()).isEqualTo(3.0);
+
+    // Test retrieve.
+    outputs.forEach(
+        input -> {
+          if (input.owners().contains(testUser)) {
+            assertDoesNotThrow(
+                () -> harness.retrieve(TestComplex.class, input.id(), collection)
+            );
+          } else {
+            assertThrows(
+                ItemNotFoundException.class,
+                () -> harness.retrieve(TestComplex.class, input.id(), collection)
+            );
+          }
+        }
+    );
+
+    // Test update.
+    outputs.forEach(
+        (final TestComplex input) -> {
+          if (input.owners().contains(testUser)) {
+            assertDoesNotThrow(
+                () -> harness.update(TestComplex.class, input.id(), collection, TestComplexInput.class, input)
+            );
+          } else {
+            assertThrows(
+                ItemNotFoundException.class,
+                () -> harness.update(TestComplex.class, input.id(), collection, TestComplexInput.class, input)
+            );
+          }
+        }
+    );
+
+    // Test delete.
+    outputs.forEach(
+        (final TestComplex input) -> {
+          if (input.owners().contains(testUser)) {
+            assertDoesNotThrow(
+                () -> harness.delete(TestComplex.class, input.id(), collection)
+            );
+          } else {
+            assertThrows(
+                ItemNotFoundException.class,
+                () -> harness.delete(TestComplex.class, input.id(), collection)
+            );
+          }
+        }
+    );
+
+  }
+
   private void assertSuccessMetrics(@Nonnull final String operation) {
     assertMetrics(operation, 1, 0);
   }
@@ -1082,13 +1217,16 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
       modules = {
           DefaultJacksonModule.class,
           JsonModule.class,
-          DatesModule.class
+          DatesModule.class,
+          SimpleRuleModule.class
       }
   )
-  interface JsonComponent {
+  interface TestComponent {
 
     @Json
     Serde jsonSerde();
+
+    SimpleRuleEngineProvider simpleRuleEngineProvider();
 
   }
 

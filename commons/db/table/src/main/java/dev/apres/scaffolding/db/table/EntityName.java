@@ -23,4 +23,11 @@ public interface EntityName {
         .build();
   }
 
+  static EntityName of(@Nonnull final String name) {
+    Check.notEmpty(name, "name");
+    return _EntityName.builder()
+        .name(name)
+        .build();
+  }
+
 }

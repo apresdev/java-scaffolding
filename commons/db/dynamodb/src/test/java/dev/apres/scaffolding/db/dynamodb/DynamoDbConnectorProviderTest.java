@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.test.BaseTest;
 
@@ -36,7 +37,7 @@ class DynamoDbConnectorProviderTest extends BaseTest {
 
     Truth.assertThat(provider.serde).isSameInstanceAs(serde);
 
-    final var output = provider.connector(config);
+    final var output = provider.connector(config, RuleEngine.empty());
 
     Truth.assertThat(output).isInstanceOf(expectedClass);
   }

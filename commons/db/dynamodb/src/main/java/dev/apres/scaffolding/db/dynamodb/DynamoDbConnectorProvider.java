@@ -8,7 +8,10 @@ import com.google.common.annotations.VisibleForTesting;
 
 import dev.apres.scaffolding.db.table.BaseTableDbConnectorProvider;
 import dev.apres.scaffolding.db.table.TableDbConnector;
+import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
+import dev.apres.scaffolding.db.table.filters.rule.TableFilterDecision;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.json.JsonModule.Json;
 import dev.apres.scaffolding.util.Check;
@@ -28,9 +31,18 @@ import dev.apres.scaffolding.util.Check;
 
   @Nonnull
   @Override
-  protected TableDbConnector connector(@Nonnull final DynamoDbConfig config) {
+  protected TableDbConnector connector(
+      @Nonnull final DynamoDbConfig config,
+      @Nonnull final RuleEngine<TableFacts, TableFilterDecision> ruleEngine
+  ) {
     Check.notNull(config, "config");
-    final var connector = new DynamoDbConnector(config, monitoringManager);
+    Check.notNull(ruleEngine, "ruleEngine");
+
+    final var connector = new DynamoDbConnector(
+        config,
+        monitoringManager,
+        ruleEngine
+    );
     connector.configure(serde);
     connector.init();
 
