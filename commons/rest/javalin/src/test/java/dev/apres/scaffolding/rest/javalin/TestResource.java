@@ -48,6 +48,17 @@ public interface TestResource extends TestHttp {
 
   }
 
+  /**
+   * Lists all resources from the backend and validates the data model using the given schema.
+   *
+   * @param path The path to the resource collection.
+   * @param outputClass The class representing the entity.
+   * @param schema The JSON schema used to validate the entities from the backend.
+   * @param <T> The entity type.
+   * @return The list of resources from the backend.
+   * @throws IOException if an I/O error occurs while communicating with the backend.
+   * @throws InterruptedException if the operation was interrupted
+   */
   default <T> List<T> listResource(
       @Nonnull final String path,
       @Nonnull final Class<T> outputClass,
@@ -66,6 +77,36 @@ public interface TestResource extends TestHttp {
     Truth.assertThat(output).isNotNull();
 
     output.forEach(item -> validate(item, schema));
+
+    return output;
+
+  }
+
+  /**
+   * Lists all resources from the backend.
+   *
+   * @param path The path to the resource collection.
+   * @param outputClass The class representing the entity.
+   * @param <T> The entity type.
+   * @return The list of resources from the backend.
+   * @throws IOException if an I/O error occurs while communicating with the backend.
+   * @throws InterruptedException if the operation was interrupted
+   */
+  default <T> List<T> listResource(
+      @Nonnull final String path,
+      @Nonnull final Class<T> outputClass
+  ) throws IOException, InterruptedException {
+    final var response = get(path);
+
+    // Receive the response.
+    final RestResponse<List<T>> data = read(
+        response,
+        TypeWrapper.of(List.class, outputClass),
+        200
+    );
+
+    final var output = data.data();
+    Truth.assertThat(output).isNotNull();
 
     return output;
 
@@ -198,6 +239,31 @@ public interface TestResource extends TestHttp {
     validate(output, schema);
     return output;
 
+  }
+
+  /**
+   * Removes all resources from the backend following the standard list + CRUD syntax (e.g. GET on the collection to list, then DELETE on the
+   * collection + id to remove.
+   *
+   * @param collectionPath The path to the collection.
+   * @param clazz The class representing the entity.
+   * @param <I> The Identifier type.
+   * @param <T> The entity type.
+   * @throws IOException if an I/O error occurs while communicating with the backend.
+   * @throws InterruptedException if the operation was interrupted
+   */
+  default <I, T extends Identifiable<I>> void removeAllResources(
+      @Nonnull final String collectionPath,
+      @Nonnull final Class<T> clazz
+  ) throws IOException,
+           InterruptedException {
+
+    // Next, list the items from the collection
+    final var resources = listResource(collectionPath, clazz);
+
+    for (final var resource : resources) {
+      deleteResource(Messages.format("{}/{}", collectionPath, resource.id().toString()));
+    }
   }
 
   default <I, O> void assertInputMatchesOutput(

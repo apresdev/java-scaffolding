@@ -10,14 +10,17 @@ import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpRequest.Builder;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodySubscribers;
+import java.util.List;
 import java.util.Map;
 import java.util.function.UnaryOperator;
 import javax.annotation.Nonnull;
 
 import com.google.common.truth.Truth;
+import io.javalin.http.HttpStatus;
 
 import dev.apres.scaffolding.flags.EnumFlags;
 import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.rest.RestError;
 import dev.apres.scaffolding.rest.RestResponse;
 import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
 import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
@@ -116,6 +119,53 @@ public interface TestHttp {
     );
     Truth.assertThat(data.status()).isEqualTo(ApiStatus.success);
     return data;
+  }
+
+  /**
+   * Asserts that an HTTP response returns a {@link RestError}.
+   *
+   * @param response The HTTP response.
+   * @param expectedStatus The expected HTTP response status.
+   * @return The actual HTTP response
+   */
+  @Nonnull
+  default RestResponse<List<RestError>> assertErrorResponse(@Nonnull final HttpResponse<InputStream> response, final HttpStatus expectedStatus) {
+    return assertErrorResponse(response, expectedStatus.getCode());
+  }
+
+  /**
+   * Asserts that an HTTP response returns a {@link RestError}.
+   *
+   * @param response The HTTP response.
+   * @param expectedStatusCode The expected HTTP response status code.
+   * @return The actual HTTP response
+   */
+  @Nonnull
+  default RestResponse<List<RestError>> assertErrorResponse(@Nonnull final HttpResponse<InputStream> response, final int expectedStatusCode) {
+
+    Truth.assertThat(response.statusCode()).isEqualTo(expectedStatusCode);
+
+    final RestResponse<List<RestError>> data = json().deserialize(
+        new StreamSerializedInput(IoSuppliers.from(response.body())),
+        TypeWrapper.builder(RestResponse.class)
+            .addParameter(TypeWrapper.of(List.class, RestError.class))
+            .build()
+    );
+
+    Truth.assertThat(data.status()).isEqualTo(ApiStatus.failure);
+
+    return data;
+  }
+
+  /**
+   * Asserts that an HTTP response returns a "404 Not Found" with the appropriate {@link RestError}.
+   *
+   * @param response The HTTP response.
+   * @return The actual HTTP response
+   */
+  @Nonnull
+  default RestResponse<List<RestError>> assertNotFound(@Nonnull final HttpResponse<InputStream> response) {
+    return assertErrorResponse(response, HttpStatus.NOT_FOUND);
   }
 
 }
