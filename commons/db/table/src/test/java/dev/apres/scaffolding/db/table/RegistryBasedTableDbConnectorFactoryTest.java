@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
 import dev.apres.scaffolding.test.TestMockito;
 
@@ -30,6 +31,8 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
   private TableDbConnector connector2;
   @Mock
   private SimpleRuleEngineProvider ruleEngineProvider;
+  @Mock
+  private RuleEngine<?, ?> ruleEngine;
 
   private TableDbConnectorFactory factory;
   private DbConfig1 config1;
@@ -37,12 +40,16 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
 
   @BeforeEach
   @SuppressWarnings("deprecation")
-  void beforeEach() throws Exception {
+  void beforeEach() {
+
+    doReturn(ruleEngine).when(ruleEngineProvider).provide(any());
+
     factory = new RegistryBasedTableDbConnectorFactory(
         Map.of(
             DbConfig1.class, provider1,
             DbConfig2.class, provider2
         ),
+        Set.of(),
         Set.of(),
         ruleEngineProvider
     );
@@ -67,24 +74,39 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
   }
 
   @Test
-  void testConnector() throws Exception {
-    Truth.assertThat(factory.connector(config1)).isSameInstanceAs(connector1);
-    Truth.assertThat(factory.connector(config2)).isSameInstanceAs(connector2);
+  void testConnector1() {
+    final var connector = factory.connector(config1);
+    Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
+    final var accessControlledConnector = (AccessControlledTableConnector) connector;
+
+    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(connector1);
   }
 
   @Test
-  void testChildConnector() throws Exception {
-    Truth.assertThat(factory.connector(config1, "child")).isSameInstanceAs(childConnector1);
+  void testConnector2() {
+    final var connector = factory.connector(config2);
+    Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
+    final var accessControlledConnector = (AccessControlledTableConnector) connector;
+
+    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(connector2);
   }
 
   @Test
-  void testMissingChildConnector() throws Exception {
-    Truth.assertThat(factory.connector(config1, "missing")).isSameInstanceAs(connector1);
+  void testChildConnector() {
+    final var connector = factory.connector(config1, "child");
+    Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
+    final var accessControlledConnector = (AccessControlledTableConnector) connector;
+
+    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(childConnector1);
   }
 
   @Test
-  void testTableDbConnector() throws Exception {
-    Truth.assertThat(factory.connector(config2)).isSameInstanceAs(connector2);
+  void testMissingChildConnector() {
+    final var connector = factory.connector(config1, "missing");
+    Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
+    final var accessControlledConnector = (AccessControlledTableConnector) connector;
+
+    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(connector1);
   }
 
   @Model

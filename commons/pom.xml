@@ -28,6 +28,7 @@
     <module>queue</module>
     <module>app</module>
     <module>test</module>
+    <module>testing</module>
     <module>bom</module>
     <module>pom</module>
   </modules>

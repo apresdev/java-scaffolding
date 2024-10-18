@@ -13,6 +13,7 @@ import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.Timer;
 
 import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.db.AccessForbiddenException;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
 import dev.apres.scaffolding.db.ItemNotFoundException;
@@ -103,7 +104,9 @@ public class TableEndpoint {
               .data(response.data().collect(Collectors.toList()))
               .build()
       );
-
+    } catch (final AccessForbiddenException e) {
+      this.listFailures.increment();
+      throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
     } catch (final DbException e) {
       this.listFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error retrieving data from the database"), e);
@@ -145,6 +148,9 @@ public class TableEndpoint {
               .build()
       );
 
+    } catch (final AccessForbiddenException e) {
+      this.createFailures.increment();
+      throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
     } catch (final ItemAlreadyExistsException e) {
       this.createFailures.increment();
       throw new RestException(RestStatus.CONFLICT, conflict(), e);
@@ -182,6 +188,9 @@ public class TableEndpoint {
               .build()
       );
 
+    } catch (final AccessForbiddenException e) {
+      this.retrieveFailures.increment();
+      throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
     } catch (final ItemNotFoundException e) {
       this.retrieveFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
@@ -228,6 +237,9 @@ public class TableEndpoint {
               .build()
       );
 
+    } catch (final AccessForbiddenException e) {
+      this.updateFailures.increment();
+      throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
     } catch (final ItemNotFoundException e) {
       this.updateFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
@@ -260,6 +272,9 @@ public class TableEndpoint {
 
       context.status(HttpStatus.NO_CONTENT);
 
+    } catch (final AccessForbiddenException e) {
+      this.deleteFailures.increment();
+      throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
     } catch (final ItemNotFoundException e) {
       this.deleteFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
@@ -306,6 +321,9 @@ public class TableEndpoint {
               .build()
       );
 
+    } catch (final AccessForbiddenException e) {
+      this.upsertFailures.increment();
+      throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
     } catch (final ItemNotFoundException e) {
       this.upsertFailures.increment();
       throw new RestException(RestStatus.NOT_FOUND, notFound(identifier), e);
@@ -350,6 +368,10 @@ public class TableEndpoint {
 
   private UserMessage conflict() {
     return UserMessage.of("conflict", "could not complete request, an item with the same id already exists");
+  }
+
+  private UserMessage forbidden() {
+    return UserMessage.of("forbidden", "could not complete request, insufficient privileges");
   }
 
   private UserMessage notFound(@Nonnull final String identifier) {

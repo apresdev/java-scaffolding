@@ -25,6 +25,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.db.AccessForbiddenException;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
 import dev.apres.scaffolding.db.ItemNotFoundException;
@@ -301,6 +302,31 @@ class TableEndpointTest extends TestRest {
     });
   }
 
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("forbidden")
+  void testAccessDenied(@Nonnull final String operation, @Nonnull final Function<HttpClient, Response> testCase) {
+
+    doThrow(new AccessForbiddenException("forbidden")).when(connector).list(any(), any(), any(), any());
+    doThrow(new AccessForbiddenException("forbidden")).when(connector).create(any(), any(), any(), any(), any());
+    doThrow(new AccessForbiddenException("forbidden")).when(connector).retrieve(any(), any(), any());
+    doThrow(new AccessForbiddenException("forbidden")).when(connector).update(any(), any(), any(), any(), any());
+    doThrow(new AccessForbiddenException("forbidden")).when(connector).delete(any(), any(), any());
+    doThrow(new AccessForbiddenException("forbidden")).when(connector).upsert(any(), any(), any(), any(), any());
+
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      final var response = testCase.apply(client);
+      assertResponse(
+          response,
+          HttpStatus.FORBIDDEN.getCode(),
+          """
+          {"status":"failure","data":[{"message":"forbidden","description":"could not complete request, insufficient privileges"}]}\
+          """
+      );
+
+      assertFailureMetrics(operation);
+    });
+  }
+
   @Test
   void testCreateConflict() {
 
@@ -417,6 +443,22 @@ class TableEndpointTest extends TestRest {
    */
   private static Stream<Arguments> notFound() {
     return Stream.of(
+        Arguments.of("retrieve", retrieve()),
+        Arguments.of("update", update()),
+        Arguments.of("delete", delete()),
+        Arguments.of("upsert", upsert())
+    );
+  }
+
+  /**
+   * Returns the operations that should return a "403 Forbidden".
+   *
+   * @return the operations that should return a "403 Forbidden".
+   */
+  private static Stream<Arguments> forbidden() {
+    return Stream.of(
+        Arguments.of("list", list()),
+        Arguments.of("create", create()),
         Arguments.of("retrieve", retrieve()),
         Arguments.of("update", update()),
         Arguments.of("delete", delete()),

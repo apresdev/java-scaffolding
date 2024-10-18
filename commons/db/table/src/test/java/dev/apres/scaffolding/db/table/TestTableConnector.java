@@ -8,6 +8,8 @@ import javax.annotation.Nullable;
 import com.google.common.truth.Truth;
 
 import dev.apres.scaffolding.entity.Createable;
+import dev.apres.scaffolding.entity.Deleteable;
+import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 
@@ -82,6 +84,33 @@ public interface TestTableConnector {
     // Return the newly created item.
     return output;
 
+  }
+
+  /**
+   * Purges a collection in a {@link TableDbConnector}.
+   *
+   * @param source The table source.
+   * @param entityClass The type of output entity that is being created.
+   * @param collection The key for the collection that the model should be created in (this should be the partition key)
+   */
+  default <IdentifierT, OutputT extends Deleteable & Identifiable<IdentifierT>> void purgeCollection(
+      @Nonnull final String source,
+      @Nonnull final Class<OutputT> entityClass,
+      @Nonnull final TableKey collection
+  ) {
+
+    // Look up the test table connector for the given source.
+    final var connector = connector(source);
+    Truth.assertWithMessage(
+            Messages.format("expected a table connector at source {}", source)
+        )
+        .that(connector)
+        .isNotNull();
+
+    Objects.requireNonNull(connector)
+        .list(entityClass, collection, null, null)
+        .data()
+        .forEach(item -> connector.delete(entityClass, item.id().toString(), collection));
   }
 
 }

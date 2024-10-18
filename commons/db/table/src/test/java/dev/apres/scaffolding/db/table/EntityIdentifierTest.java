@@ -13,6 +13,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
 import dev.apres.scaffolding.test.BaseTest;
 
@@ -128,7 +129,12 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("entity must match pattern");
+        .startsWith(
+            Messages.format(
+                "entity [{}] must match pattern",
+                input + "entity"
+            )
+        );
 
     exception = assertThrows(
         InvalidArgumentException.class,
@@ -140,7 +146,12 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("entity must match pattern");
+        .startsWith(
+            Messages.format(
+                "entity [{}] must match pattern",
+                input + "entity"
+            )
+        );
 
     // Test invalid identifiers
     exception = assertThrows(
@@ -150,7 +161,12 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("identifier must match pattern");
+        .startsWith(
+            Messages.format(
+                "identifier [{}] must match pattern",
+                input + "valid"
+            )
+        );
 
     exception = assertThrows(
         InvalidArgumentException.class,
@@ -162,7 +178,12 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("identifier must match pattern");
+        .startsWith(
+            Messages.format(
+                "identifier [{}] must match pattern",
+                input + "valid"
+            )
+        );
   }
 
   private static Stream<String> invalidInputs() {

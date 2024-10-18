@@ -1,0 +1,83 @@
+package dev.apres.scaffolding.rule.algorithm;
+
+import static dev.apres.scaffolding.rule.access.AccessControlDecisions.allow;
+import static dev.apres.scaffolding.rule.access.AccessControlDecisions.deny;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.List;
+import java.util.stream.Stream;
+import javax.annotation.Nonnull;
+
+import com.google.common.truth.Truth;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.rule.access.AccessControlDecision;
+
+class OptimisticAccessCombiningAlgorithmTest {
+
+  @SuppressWarnings("DataFlowIssue")
+  @Test
+  void testCombinedNullDecisions() {
+    final var cause = assertThrows(
+        InvalidArgumentException.class,
+        () -> new OptimisticAccessCombiningAlgorithm().combine(null)
+    );
+
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("decisions must not be null");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("combine")
+  void testCombine(
+      @Nonnull final String ignored,
+      @Nonnull final List<AccessControlDecision> input,
+      @Nonnull final AccessControlDecision expected
+  ) {
+
+    final var harness = new OptimisticAccessCombiningAlgorithm();
+    final var output = harness.combine(input);
+
+    Truth.assertThat(output).isEqualTo(List.of(expected));
+  }
+
+  @Nonnull
+  static Stream<Arguments> combine() {
+    return Stream.of(
+        Arguments.of(
+            "allow when empty",
+            List.<AccessControlDecision>of(),
+            allow()
+        ),
+        Arguments.of(
+            "allow when contains deny and allow",
+            List.of(deny(), allow(), deny(), allow()),
+            allow()
+        ),
+        Arguments.of(
+            "allow when contains a single allow",
+            List.of(allow()),
+            allow()
+        ),
+        Arguments.of(
+            "allow when contains only allows",
+            List.of(allow(), allow()),
+            allow()
+        ),
+        Arguments.of(
+            "deny when contains a single deny",
+            List.of(deny(), deny()),
+            deny()
+        ),
+        Arguments.of(
+            "deny when contains only denies",
+            List.of(deny(), deny()),
+            deny()
+        )
+    );
+  }
+
+}

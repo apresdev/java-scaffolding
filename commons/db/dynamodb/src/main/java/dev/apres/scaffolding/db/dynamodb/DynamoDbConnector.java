@@ -33,6 +33,7 @@ import software.amazon.awssdk.enhanced.dynamodb.Key;
 import software.amazon.awssdk.enhanced.dynamodb.TableMetadata;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 import software.amazon.awssdk.enhanced.dynamodb.document.EnhancedDocument;
+import software.amazon.awssdk.enhanced.dynamodb.document.EnhancedDocument.Builder;
 import software.amazon.awssdk.enhanced.dynamodb.model.PageIterable;
 import software.amazon.awssdk.enhanced.dynamodb.model.PutItemEnhancedRequest;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
@@ -44,6 +45,7 @@ import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryResponse;
+import software.amazon.awssdk.services.dynamodb.model.ReturnValuesOnConditionCheckFailure;
 import software.amazon.awssdk.services.dynamodb.model.Select;
 
 import dev.apres.scaffolding.db.DbException;
@@ -69,6 +71,7 @@ import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.log.LogAware;
 import dev.apres.scaffolding.log.Logs;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.property.PropertyBasedObject;
@@ -301,7 +304,7 @@ import dev.apres.scaffolding.util.Default;
         collection,
         outputClass,
         item,
-        obj -> idProvider.apply((InputT) obj)
+        idProvider
     );
   }
 
@@ -767,6 +770,47 @@ import dev.apres.scaffolding.util.Default;
     this.serde = serde;
   }
 
+  @VisibleForTesting
+  boolean isDeleted(@Nullable final Map<String, AttributeValue> item) {
+    if (null == item) {
+      return false;
+    }
+
+    final var attributeValue = item.get(DELETED_AT);
+    if (null == attributeValue) {
+      return false;
+    }
+
+    final var deletedAt = attributeValue.s();
+
+    return null != deletedAt && !deletedAt.isEmpty();
+
+  }
+
+  @VisibleForTesting
+  Optional<ConditionalExpression> filter(@Nonnull final TableKey collection, @Nonnull final EntityName entityName) {
+
+    final var facts = TableFacts.from(this.config.name(), collection, entityName);
+    final var decisions = this.ruleEngine.execute(facts);
+
+    if (decisions.isEmpty()) {
+      return Optional.empty();
+    }
+
+    if (decisions.size() == 1) {
+      return Optional.of(decisions.get(0).conditionalExpression());
+    }
+
+    return Optional.of(
+        Expressions.and(
+            decisions.stream()
+                .map(TableFilterDecision::conditionalExpression)
+                .toList()
+        )
+    );
+
+  }
+
   private Optional<Expression> applyFilters(
       @Nonnull final TableKey collection,
       @Nonnull final EntityName entityName,
@@ -803,7 +847,7 @@ import dev.apres.scaffolding.util.Default;
     }
   }
 
-  private <InputT, OutputT extends InputT, IdentifierT> OutputT doCreate(
+  private <InputT, OutputT, IdentifierT> OutputT doCreate(
       @Nonnull final TableKey collection,
       @Nonnull final Class<OutputT> entityClass,
       @Nonnull final InputT item,
@@ -817,14 +861,7 @@ import dev.apres.scaffolding.util.Default;
     final var builder = this.buildDocument(collection, item);
 
     // Auto-generate an id from a random UUID if and only if no natural identifier is given.
-    final var identifier = idProvider.apply(item);
-    if (identifier instanceof final Number n) {
-      builder.putNumber("id", n);
-    } else if (identifier instanceof final Boolean b) {
-      builder.putBoolean("id", b);
-    } else {
-      builder.putString("id", identifier.toString());
-    }
+    final var identifier = generateIdentifier(item, idProvider, builder);
 
     final var id = identifier.toString();
 
@@ -850,6 +887,7 @@ import dev.apres.scaffolding.util.Default;
     final var request =
         PutItemEnhancedRequest.builder(EnhancedDocument.class)
             .item(document)
+            .returnValuesOnConditionCheckFailure(ReturnValuesOnConditionCheckFailure.ALL_OLD)
             .conditionExpression(
                 Expression.builder()
                     .expression("attribute_not_exists(pk) and attribute_not_exists(sk)")
@@ -860,9 +898,47 @@ import dev.apres.scaffolding.util.Default;
     // Execute the request
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     try {
-      this.createTimer.wrap(() -> table.putItem(request)).run();
+
+      // Try to create the item. If we get a conditional check fail it is because an item already exists; however, it could have been soft-deleted.
+      // As such we should check and "undelete" the item (which continues the version history).
+      try {
+        this.createTimer.wrap(() -> table.putItem(request)).run();
+      } catch (final ConditionalCheckFailedException cause) {
+
+        // Check if it was soft-deleted.
+        if (isDeleted(cause.item())) {
+
+          // If so, then undelete the item.
+          return undelete(
+              collection,
+              entityClass,
+              item,
+              // Re-use the supplied identifier.  This guards against non-idempotent idProviders.
+              entity -> identifier,
+              // Pass the current version.  This ensures that we continue re-using the same item and guards against concurrent undeletes.
+              Integer.parseInt(cause.item().get(VERSION).n())
+          );
+        } else {
+          this.createFailures.increment();
+
+          throw new ItemAlreadyExistsException(
+              SimpleMessage.of(
+                  "could not create item {}, an item already exists with the id {} in the collection {}",
+                  entityClass.getSimpleName(),
+                  id,
+                  collection.toString()
+              ),
+              cause
+          );
+        }
+      }
+
     } catch (final ConditionalCheckFailedException cause) {
       this.createFailures.increment();
+
+      // This is a race condition for undelete.  Two users attempt to create a previously deleted item at the same time.  Both fail the first check
+      // since a soft-deleted item exists in the table.  Both users attempt to undelete the item.  The first caller wins, the second caller fails
+      // the version check.
       throw new ItemAlreadyExistsException(
           SimpleMessage.of(
               "could not create item {}, an item already exists with the id {} in the collection {}",
@@ -883,6 +959,81 @@ import dev.apres.scaffolding.util.Default;
           cause
       );
     }
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Deserialize the response.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    return this.buildItem(entityClass, document);
+  }
+
+  @SuppressWarnings("CPD-START")
+  private <InputT, OutputT extends InputT, IdentifierT> OutputT undelete(
+      @Nonnull final TableKey collection,
+      @Nonnull final Class<OutputT> entityClass,
+      @Nonnull final InputT item,
+      @Nonnull final Function<InputT, IdentifierT> idProvider,
+      final int version
+  ) {
+    final var now = Instant.now();
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Build the enhanced document.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var builder = this.buildDocument(collection, item);
+
+    // Auto-generate an id from a random UUID if and only if no natural identifier is given.
+    final var identifier = idProvider.apply(item);
+    if (identifier instanceof final Number n) {
+      builder.putNumber("id", n);
+    } else if (identifier instanceof final Boolean b) {
+      builder.putBoolean("id", b);
+    } else {
+      builder.putString("id", identifier.toString());
+    }
+
+    final var id = identifier.toString();
+
+    // Set the mutation timestamps.
+    builder.putNumber(VERSION, version);
+    builder.putString(CREATED_AT, now.toString());
+    builder.putString(UPDATED_AT, now.toString());
+    builder.remove(DELETED_AT);
+
+    // Set the partition and sort keys automatically
+    builder.putString(PK, collection.toString());
+    builder.putString(SK, _EntityIdentifier.builder()
+        .entity(EntityName.fromClass(entityClass))
+        .identifier(id)
+        .build()
+        .toString()
+    );
+
+    final var document = builder.build();
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Prepare the request
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var request =
+        PutItemEnhancedRequest.builder(EnhancedDocument.class)
+            .item(document)
+            .returnValuesOnConditionCheckFailure(ReturnValuesOnConditionCheckFailure.ALL_OLD)
+            .conditionExpression(
+                Expression.builder()
+                    .expression(
+                        // The item must exists, and it must be soft-deleted.
+                        Messages.format(
+                            "attribute_exists({}) and attribute_exists({}) and attribute_exists({})",
+                            PK, SK, DELETED_AT
+                        )
+                    )
+                    .build()
+            ).build();
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Execute the request
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    this.createTimer.wrap(() -> table.putItem(request)).run();
 
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Deserialize the response.
@@ -981,27 +1132,22 @@ import dev.apres.scaffolding.util.Default;
         );
   }
 
-  private Optional<ConditionalExpression> filter(@Nonnull final TableKey collection, @Nonnull final EntityName entityName) {
-
-    final var facts = TableFacts.from(this.config.name(), collection, entityName);
-    final var decisions = this.ruleEngine.execute(facts);
-
-    if (decisions.isEmpty()) {
-      return Optional.empty();
+  @VisibleForTesting
+  @Nonnull
+  static <InputT, IdentifierT> IdentifierT generateIdentifier(
+      final @Nonnull InputT item,
+      final @Nonnull Function<InputT, IdentifierT> idProvider,
+      final Builder builder
+  ) {
+    final var identifier = idProvider.apply(item);
+    if (identifier instanceof final Number n) {
+      builder.putNumber("id", n);
+    } else if (identifier instanceof final Boolean b) {
+      builder.putBoolean("id", b);
+    } else {
+      builder.putString("id", identifier.toString());
     }
-
-    if (decisions.size() == 1) {
-      return Optional.of(decisions.get(0).conditionalExpression());
-    }
-
-    return Optional.of(
-        Expressions.and(
-            decisions.stream()
-                .map(TableFilterDecision::conditionalExpression)
-                .toList()
-        )
-    );
-
+    return identifier;
   }
 
 }

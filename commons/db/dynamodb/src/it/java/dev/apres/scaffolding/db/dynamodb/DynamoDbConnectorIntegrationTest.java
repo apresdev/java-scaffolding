@@ -68,6 +68,7 @@ import dev.apres.scaffolding.serde.jackson.json.JsonModule;
 import dev.apres.scaffolding.serde.jackson.json.JsonModule.Json;
 import dev.apres.scaffolding.serde.jackson.polymorphism.TestWithJacksonPolymorphism;
 import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.testing.containers.LocalStackExtension;
 
 @SuppressWarnings({ "PMD.CouplingBetweenObjects" })
 class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacksonPolymorphism {
@@ -562,6 +563,104 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         ItemNotFoundException.class,
         () -> connector.delete(TestCustomer.class, output.id(), collection)
     );
+  }
+
+  @Test
+  void testUndelete() {
+    final var collection = TableKey.parse("tenant:testUndelete");
+    final TestCustomerInput input = _TestCustomerInput.builder()
+        .id("testDelete")
+        .email("user@domain.com")
+        .name("domain")
+        .regDate(ZonedDateTime.now())
+        .build();
+
+    final var output = connector.create(TestCustomer.class, collection, TestCustomerInput.class, input, TableDbConnector::defaultIdentifier);
+
+    assertSuccessMetrics("create");
+
+    Truth.assertThat(output).isNotNull();
+    Truth.assertThat(output.email()).isNotNull();
+    Truth.assertThat(output.createdAt()).isNotNull();
+    Truth.assertThat(output.updatedAt()).isNotNull();
+    Truth.assertThat(output.updatedAt()).isEqualTo(output.createdAt());
+    Truth.assertThat(output.deletedAt()).isNull();
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Ensure there actually is a record in the DynamoDB table.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var expectedPartitionKey = collection.toString();
+    final var expectedSortKey = EntityIdentifier.of(TestCustomer.class, "testDelete").toString();
+
+    assertAll(
+        DynamoDbTableSubject.assertThat(connector.table).item(expectedPartitionKey, expectedSortKey),
+        Subject::isNotNull,
+        item -> item.getString("id").isEqualTo("testDelete"),
+        item -> item.getString("email").isEqualTo("user@domain.com"),
+        item -> item.getString("name").isEqualTo("domain"),
+        item -> item.getString("regDate").isNotNull(),
+        item -> item.getString("createdAt").isNotNull(),
+        item -> item.getString("updatedAt").isNotNull(),
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(1)
+    );
+
+    connector.delete(TestCustomer.class, output.id(), collection);
+
+    assertSuccessMetrics("delete");
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Ensure there actually still is a record in the DynamoDB table, however, now the deletedAt has been set.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    assertAll(
+        DynamoDbTableSubject.assertThat(connector.table).item(expectedPartitionKey, expectedSortKey),
+        Subject::isNotNull,
+        item -> item.getString("id").isEqualTo("testDelete"),
+        item -> item.getString("email").isEqualTo("user@domain.com"),
+        item -> item.getString("name").isEqualTo("domain"),
+        item -> item.getString("regDate").isNotNull(),
+        item -> item.getString("createdAt").isNotNull(),
+        item -> item.getString("updatedAt").isNotNull(),
+        item -> item.getString("deletedAt").isNotNull(),
+        item -> item.getInteger("version").isEqualTo(2)
+    );
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Ensure we can no longer find the soft-deleted record.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    assertThrows(
+        ItemNotFoundException.class,
+        () -> connector.retrieve(TestCustomer.class, output.id(), collection)
+    );
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Re-create the record.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var reCreated = connector.create(TestCustomer.class, collection, TestCustomerInput.class, input, TableDbConnector::defaultIdentifier);
+
+    Truth.assertThat(reCreated).isNotNull();
+    Truth.assertThat(reCreated.email()).isNotNull();
+    Truth.assertThat(reCreated.createdAt()).isNotNull();
+    Truth.assertThat(reCreated.updatedAt()).isNotNull();
+    Truth.assertThat(reCreated.updatedAt()).isEqualTo(reCreated.createdAt());
+    Truth.assertThat(reCreated.deletedAt()).isNull();
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Ensure there the record was in the DynamoDB table, however, now the deletedAt has null and the version number continues from where it left off.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    assertAll(
+        DynamoDbTableSubject.assertThat(connector.table).item(expectedPartitionKey, expectedSortKey),
+        Subject::isNotNull,
+        item -> item.getString("id").isEqualTo("testDelete"),
+        item -> item.getString("email").isEqualTo("user@domain.com"),
+        item -> item.getString("name").isEqualTo("domain"),
+        item -> item.getString("regDate").isNotNull(),
+        item -> item.getString("createdAt").isNotNull(),
+        item -> item.getString("updatedAt").isNotNull(),
+        item -> item.getString("deletedAt").isNull(),
+        item -> item.getInteger("version").isEqualTo(3)
+    );
+
   }
 
   @Test

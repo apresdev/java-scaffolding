@@ -7,6 +7,7 @@ import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.Multibinds;
 
+import dev.apres.scaffolding.db.table.filters.rule.TableAccessRule;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterRule;
 import dev.apres.scaffolding.rule.simple.SimpleRuleModule;
 
@@ -25,5 +26,8 @@ public interface TableDbModule {
 
   @Multibinds
   Set<TableFilterRule> multiBindTableFilterRules();
+
+  @Multibinds
+  Set<TableAccessRule> multiBindTableAccessRule();
 
 }

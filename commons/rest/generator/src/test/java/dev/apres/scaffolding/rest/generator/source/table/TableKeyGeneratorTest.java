@@ -146,7 +146,7 @@ class TableKeyGeneratorTest implements TestUtilities {
 
     Truth.assertThat(cause)
         .hasMessageThat()
-        .isEqualTo("invalid ownership type");
+        .isEqualTo("invalid ownership type Unknown");
   }
 
   private static CodeBlock tenant() {
