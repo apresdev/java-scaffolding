@@ -14,8 +14,11 @@ import dev.apres.scaffolding.util.Check;
  *
  * <p>The algorithm accepts: a {@code sieveClass} which it used to declare the types of decisions that should be combined, and a {@code delegate}
  * decision combining algorithm that should combine the sieved decisions.
- *
- * <p>All decisions that are not of the {@code sieveClass} will remain in the list, in their relative order.
+ * <ul>
+ *   <li>all decisions before the first decision matching the sieve class remain in order at the beginning of the list</li>
+ *   <li>then you get the combined decisions from all the sieve decisions</li>
+ *   <li>then the non-sieve decisions found after the first sieve one</li>
+ * </ul>
  *
  * @param <T> The base decision type.
  * @param <S> The sieved decision type.
