@@ -17,17 +17,17 @@ public interface TableFacts extends Facts {
    * The event types.
    */
   enum Action {
-    /** An item was created. */
+    /** Listing a collection of items. */
     List(true, false),
-    /** An item was created. */
+    /** Creating an item. */
     Create(false, true),
-    /** An item was updated. */
+    /** Retrieving an item. */
     Retrieve(true, false),
-    /** An item was updated. */
+    /** Updating an item. */
     Update(false, true),
-    /** An item was deleted. */
+    /** Deleting an item. */
     Delete(false, true),
-    /** An item was deleted. */
+    /** Upserting an item. */
     Upsert(false, true);
 
     private final boolean isRead;
