@@ -15,11 +15,16 @@
   <name>Java Scaffolding - Testing</name>
 
   <modules>
+    <module>bom</module>
     <module>containers</module>
   </modules>
 
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>testing.bom</artifactId>
+      </dependency>
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>testing.containers</artifactId>
