@@ -25,6 +25,7 @@ import com.google.common.collect.Lists;
 import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
+import com.squareup.javapoet.FieldSpec;
 import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeName;
@@ -119,7 +120,8 @@ import dev.apres.scaffolding.util.Loop;
       if (openApiProvider.get().getComponents().getSchemas().containsKey(modelName + "Input")) {
         generateSchemaComponent(
             context.processorContext(), modelName + "Input", annotation, context.packageName(), List.of(), getSchema(modelName + "Input", path),
-            false);
+            false
+        );
       }
     }
 
@@ -146,6 +148,44 @@ import dev.apres.scaffolding.util.Loop;
             Generated.class,
             JavaPoet.arrayInitializer(Stream.of(ClassName.get(TableModelGenerator.class)))
         ))
+        .addField(
+            FieldSpec.builder(
+                    ParameterizedTypeName.get(
+                        ClassName.get(Set.class),
+                        ParameterizedTypeName.get(
+                            ClassName.get(Class.class),
+                            WildcardTypeName.subtypeOf(Object.class)
+                        )
+                    ),
+                    "ENTITIES",
+                    Modifier.PRIVATE, Modifier.STATIC, Modifier.FINAL
+                )
+                .addJavadoc(
+                    """
+                    The enumerated set of all known entity models.
+                    """
+                )
+                .initializer(
+                    """
+                    $T.of(
+                        $L
+                    );
+                    """,
+                    ClassName.get(Set.class),
+                    modelNames.stream()
+                        .map(
+                            name -> CodeBlock
+                                .of(
+                                    "$T.class",
+                                    ClassName.get(modelsPackage, name)
+                                )
+                        )
+                        .collect(
+                            CodeBlock.joining(",\n    ")
+                        )
+                )
+                .build()
+        )
         .addMethod(
             MethodSpec.constructorBuilder()
                 .addModifiers(Modifier.PRIVATE)
@@ -179,25 +219,7 @@ import dev.apres.scaffolding.util.Loop;
                         )
                     )
                 )
-                .addCode(
-                    """
-                    return $T.of(
-                        $L
-                    );
-                    """,
-                    ClassName.get(Set.class),
-                    modelNames.stream()
-                        .map(
-                            name -> CodeBlock
-                                .of(
-                                    "$T.class",
-                                    ClassName.get(modelsPackage, name)
-                                )
-                        )
-                        .collect(
-                            CodeBlock.joining(",\n    ")
-                        )
-                )
+                .addCode("return ENTITIES;")
                 .build()
         );
 
