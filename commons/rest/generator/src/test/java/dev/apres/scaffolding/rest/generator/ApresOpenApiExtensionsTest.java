@@ -54,11 +54,18 @@ class ApresOpenApiExtensionsTest implements TestUtilities {
         )
     ).isEqualTo(OwnershipType.Global);
 
-    Truth.assertThat(
-        ApresOpenApiExtensions.ownershipType(
+  }
+
+  @Test
+  void testOwnershipTypeInvalid() {
+    final var cause = assertThrows(
+        InvalidArgumentException.class,
+        () -> ApresOpenApiExtensions.ownershipType(
             new Schema<>().extensions(Map.of("x-apres-ownership", "invalid"))
         )
-    ).isEqualTo(OwnershipType.Unknown);
+    );
+
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("invalid ownership type invalid");
   }
 
   @Test

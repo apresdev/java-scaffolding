@@ -12,7 +12,6 @@ import io.swagger.v3.oas.models.media.Schema;
 
 import dev.apres.scaffolding.db.table.EntityIdentifier;
 import dev.apres.scaffolding.db.table._TableKey;
-import dev.apres.scaffolding.entity.OwnershipType;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.rest.generator.ApresOpenApiExtensions;
@@ -51,17 +50,14 @@ public final class TableKeyGenerator {
     // First, add all ownership entity identifiers.
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     final var ownershipType = ApresOpenApiExtensions.ownershipType(schema);
-    if (OwnershipType.Global.equals(ownershipType)) {
-      codeBlocks.add(CodeBlock.of("addEntity($L)", global()));
-    } else if (OwnershipType.Tenant.equals(ownershipType)) {
-      codeBlocks.add(CodeBlock.of("addEntity($L)", tenant(tenantSource)));
-    } else if (OwnershipType.User.equals(ownershipType)) {
-      codeBlocks.add(CodeBlock.of("addEntity($L)", tenant(tenantSource)));
-      codeBlocks.add(CodeBlock.of("addEntity($L)", user(userSource)));
-    } else {
-      throw new InvalidArgumentException(
-          Messages.format("invalid ownership type {}", ownershipType)
-      );
+    switch (ownershipType) {
+      case Global -> codeBlocks.add(CodeBlock.of("addEntity($L)", global()));
+      case Tenant -> codeBlocks.add(CodeBlock.of("addEntity($L)", tenant(tenantSource)));
+      case User -> {
+        codeBlocks.add(CodeBlock.of("addEntity($L)", tenant(tenantSource)));
+        codeBlocks.add(CodeBlock.of("addEntity($L)", user(userSource)));
+      }
+      default -> throw new InvalidArgumentException(Messages.format("invalid ownership type {}", ownershipType));
     }
 
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

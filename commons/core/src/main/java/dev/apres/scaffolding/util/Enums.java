@@ -4,7 +4,7 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 
 /**
- * A utility class for working with enums
+ * A utility class for working with enums.
  */
 public final class Enums {
 
@@ -26,7 +26,7 @@ public final class Enums {
    * @param enumClass The enum class.
    * @param name The name of the enumerated name to lookup.
    * @param <T> The enumerated class type.
-   * @return an {@link Optional<T>} containing the enum matching the given name, or {@link Optional#empty()} if no enumerated name matched.
+   * @return an {@link Optional} containing the enum matching the given name, or {@link Optional#empty()} if no enumerated name matched.
    */
   @Nonnull
   public static <T extends Enum<T>> Optional<T> fromName(@Nonnull final Class<T> enumClass, @Nonnull final String name) {
