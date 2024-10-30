@@ -304,6 +304,10 @@ public abstract class BaseOperationGenerator implements OperationGenerator {
     return !DEFAULT_IDENTIFIER.equals(ref);
   }
 
+  public static Schema entitySchema(final Resolver resolver, final String entity) {
+    return resolver.resolve(new Schema<>().$ref(Messages.format("{}/{}", SCHEMA_LOCATION, CaseFormats.toPascalCase(entity))));
+  }
+
   /**
    * Returns the schema for the identifier property of the given entity schema.
    *

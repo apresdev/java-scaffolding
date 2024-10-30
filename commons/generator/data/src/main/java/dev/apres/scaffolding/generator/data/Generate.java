@@ -12,16 +12,19 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
+import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.github.javafaker.Faker;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.Iterables;
+import com.google.common.collect.Sets;
 import com.mifmif.common.regex.Generex;
 import com.thedeanda.lorem.Lorem;
 import com.thedeanda.lorem.LoremIpsum;
 
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.util.Check;
 import dev.apres.scaffolding.util.Default;
@@ -36,6 +39,7 @@ public class Generate {
    * The average word length in the lorum generator.
    */
   private static final double AVERAGE_WORD_LENGTH = 7.0;
+  private static final int MAX_UNIQUE_ATTEMPTS = 1_000;
   public static final String CHOICES = "choices";
   /**
    * The random number generator.
@@ -232,10 +236,6 @@ public class Generate {
   }
 
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  // Boolean generators
-  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Randomly select from collections.
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   @Nonnull
@@ -243,6 +243,10 @@ public class Generate {
     Check.notNull(choices, CHOICES);
     return Iterables.get(choices, random.nextInt(choices.size()));
   }
+
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  // Boolean generators
+  // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
   @SafeVarargs
   @Nonnull
@@ -269,6 +273,50 @@ public class Generate {
     final var maxWords = (int) Math.ceil((double) maxLength / AVERAGE_WORD_LENGTH);
 
     return lorem.getWords(minWords, maxWords + 1);
+  }
+
+  /**
+   * Creates a supplier that wraps a concrete supplier that ensures that every supplied value is unique.
+   *
+   * @param generator The supplier of generated values.
+   * @param <T> The supplied value type.
+   * @return a unique value.
+   */
+  @Nonnull
+  public static <T> Supplier<T> unique(@Nonnull final Supplier<T> generator) {
+    Check.notNull(generator, "generator");
+
+    // Keep track of all observed values.
+    final var observed = Sets.<T>newLinkedHashSet();
+
+    return () -> {
+
+      // Keep trying to generate a unique value.
+      for (var i = 0; i < MAX_UNIQUE_ATTEMPTS; i++) {
+
+        // Generate a new value.
+        final var generated = generator.get();
+
+        // Verify that we have not already generated this value.
+        if (!observed.contains(generated)) {
+          // Track the generated value and return it to the caller.
+          observed.add(generated);
+          return generated;
+        }
+
+        // Otherwise, then try again.
+
+      }
+
+      // We hit the max attempts without generating a unique value, throw an exception.
+      throw new UniqueGeneratorException(
+          Messages.format(
+              "could not generate unique value, max attempts [{}] reached, key space size [{}]",
+              MAX_UNIQUE_ATTEMPTS, observed.size()
+          )
+      );
+    };
+
   }
 
 }

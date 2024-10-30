@@ -59,6 +59,13 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>testing</artifactId>
+        <version>${project.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
 
       <dependency>
         <groupId>${project.groupId}</groupId>
@@ -233,6 +240,8 @@
                 <ignoredUnusedDeclaredDependency>org.testcontainers:junit-jupiter
                 </ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>org.testcontainers:testcontainers
+                </ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>org.testcontainers:localstack
                 </ignoredUnusedDeclaredDependency>
               </ignoredUnusedDeclaredDependencies>
               <ignoredNonTestScopedDependencies>

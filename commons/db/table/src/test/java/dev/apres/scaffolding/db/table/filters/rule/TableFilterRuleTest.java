@@ -25,7 +25,7 @@ class TableFilterRuleTest extends BaseTest {
   @Mock
   ConditionalExpression conditionalExpression;
 
-  MyFilterRule rule = new MyFilterRule();
+  final MyFilterRule rule = new MyFilterRule();
 
   @Test
   void testThen() {
@@ -80,13 +80,13 @@ class TableFilterRuleTest extends BaseTest {
     @Override
     public boolean when(@Nonnull final TableFacts facts) {
 
-      if (!hasGroup("targetGroup", facts)) {
+      if (!hasGroup(facts, "targetGroup")) {
         return false;
       }
 
-      return isEntity(TableFilterRuleTest.class, facts)
-             || isEntity("Foo", facts)
-             || isEntity(EntityName.of("Bar"), facts);
+      return isEntity(facts, TableFilterRuleTest.class)
+             || isEntity(facts, "Foo")
+             || isEntity(facts, EntityName.of("Bar"));
     }
 
     @Override

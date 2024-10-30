@@ -1,7 +1,6 @@
 package dev.apres.scaffolding.rest.generator.test;
 
 import dev.apres.scaffolding.db.table.EntityIdentifier;
-import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TestTableConnector;
 import dev.apres.scaffolding.db.table._TableKey;
 import dev.apres.scaffolding.generator.data.Generate;
@@ -13,6 +12,7 @@ import dev.apres.scaffolding.rest.javalin.data.Global;
 import dev.apres.scaffolding.rest.javalin.data._Global;
 import java.lang.Exception;
 import java.lang.String;
+import java.util.function.Function;
 import java.util.stream.IntStream;
 import javax.annotation.Nonnull;
 import javax.annotation.processing.Generated;
@@ -50,6 +50,11 @@ interface _TestReadOnlyEntity extends TestTableConnector, TestResource {
         .addEntity(EntityIdentifier.of(Global.class, _Global.builder().build()))
         .build();
 
+    // Create a unique id generator.
+    final var idGenerator = Generate.unique( () -> generator.uuid() );
+
+    // Have the id provider generate unique ids.
+    final Function<ReadOnlyEntity, ?> idProvider = entity -> idGenerator.get();
 
     // Generate a collection of input items
     final var input = IntStream.rangeClosed(1, 10)
@@ -57,6 +62,9 @@ interface _TestReadOnlyEntity extends TestTableConnector, TestResource {
                        _ReadOnlyEntity_Generator.generate(generator)
         )
         .toList();
+
+    // Clear the contents of the target collection.
+    purgeCollection("", ReadOnlyEntity.class, collection );
 
     // Add each item directly to the database.
     input.forEach( item ->
@@ -67,7 +75,7 @@ interface _TestReadOnlyEntity extends TestTableConnector, TestResource {
                                collection,
                                ReadOnlyEntity.class,
                                item,
-                               TableDbConnector::defaultIdentifier
+                               idProvider
                            )
                        )
     );

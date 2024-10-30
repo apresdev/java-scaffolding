@@ -8,6 +8,7 @@ import com.google.common.base.Splitter;
 import org.immutables.value.Value;
 
 import dev.apres.scaffolding.entity.Identifiable;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
@@ -139,8 +140,8 @@ public interface EntityIdentifier {
 
   @Value.Check
   default void check() {
-    Check.matches(PART_PATTERN, this.entity().name(), "entity");
-    Check.matches(PART_PATTERN, this.identifier(), "identifier");
+    Check.matches(PART_PATTERN, this.entity().name(), Messages.format("entity [{}]", this.entity().name()));
+    Check.matches(PART_PATTERN, this.identifier(), Messages.format("identifier [{}]", this.identifier()));
   }
 
   /**

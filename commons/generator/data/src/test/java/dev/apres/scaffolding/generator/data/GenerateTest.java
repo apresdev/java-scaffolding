@@ -10,8 +10,10 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 
+import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Sets;
 import com.google.common.truth.Truth;
 import com.google.re2j.Pattern;
 import org.apache.commons.validator.routines.DomainValidator;
@@ -290,6 +292,54 @@ class GenerateTest extends BaseTest {
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(pattern.matcher(output).matches()).isTrue();
 
+  }
+
+  @Test
+  void testUnique() {
+    final var regex = "[A-Z_]+";
+    final var pattern = Pattern.compile(regex);
+    final var output = Sets.<String>newLinkedHashSet();
+    final var generators = Generate.unique(() -> generate.pattern(regex));
+    final var total = 20;
+
+    for (var i = 0; i < total; i++) {
+      output.add(generators.get());
+    }
+
+    for (final var item : output) {
+      Truth.assertThat(pattern.matcher(item).matches()).isTrue();
+    }
+
+    Truth.assertThat(output).hasSize(total);
+  }
+
+  @SuppressWarnings("DataFlowIssue")
+  @Test
+  void testUniqueNullSupplier() {
+    final var cause = assertThrows(
+        InvalidArgumentException.class,
+        () -> Generate.unique(null)
+    );
+
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("generator must not be null");
+  }
+
+  @Test
+  void testUniqueMaxAttempts() {
+    final var cause = assertThrows(
+        UniqueGeneratorException.class,
+        () -> {
+          final var generators = Generate.unique(Suppliers.ofInstance("test"));
+
+          // The first id should pass.
+          Truth.assertThat(generators.get()).isEqualTo("test");
+
+          // The second id should fail (the supplier we gave has a max key space size of 1
+          generators.get();
+        }
+    );
+
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("could not generate unique value, max attempts [1000] reached, key space size [1]");
   }
 
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

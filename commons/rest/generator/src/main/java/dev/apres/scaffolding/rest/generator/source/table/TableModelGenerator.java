@@ -7,6 +7,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -24,15 +25,19 @@ import com.google.common.collect.Lists;
 import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
+import com.squareup.javapoet.FieldSpec;
 import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
+import com.squareup.javapoet.WildcardTypeName;
 import io.swagger.v3.oas.models.media.Schema;
 
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
+import dev.apres.scaffolding.entity.Entity;
 import dev.apres.scaffolding.entity.Identifiable;
+import dev.apres.scaffolding.entity.OwnershipType;
 import dev.apres.scaffolding.entity.Updateable;
 import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
 import dev.apres.scaffolding.generator.java.JavaPoet;
@@ -61,7 +66,7 @@ import dev.apres.scaffolding.util.Loop;
  * The {@link TableModelGenerator} is used to create model interfaces for all entities that are managed by a {@link Implementation#TABLE}
  * {@link Source}.
  */
-@SuppressWarnings({ "PMD.ExcessiveImports" })
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.CouplingBetweenObjects" })
     /* */ class TableModelGenerator implements ModelGenerator {
 
   /**
@@ -110,13 +115,119 @@ import dev.apres.scaffolding.util.Loop;
       final var path = List.<String>of();
 
       generateSchemaComponent(
-          context.processorContext(), modelName, annotation, context.packageName(), ENTITY_INTERFACES, getSchema(modelName, path));
+          context.processorContext(), modelName, annotation, context.packageName(), ENTITY_INTERFACES, getSchema(modelName, path), true);
 
       if (openApiProvider.get().getComponents().getSchemas().containsKey(modelName + "Input")) {
         generateSchemaComponent(
-            context.processorContext(), modelName + "Input", annotation, context.packageName(), List.of(), getSchema(modelName + "Input", path));
+            context.processorContext(), modelName + "Input", annotation, context.packageName(), List.of(), getSchema(modelName + "Input", path),
+            false
+        );
       }
     }
+
+    // Create a helper class that enumerates all known entities.
+    generateModelIndex(context, modelNames);
+  }
+
+  private void generateModelIndex(
+      @Nonnull final OperationGeneratorContext context,
+      @Nonnull final Set<String> modelNames
+  ) {
+    // TODO: Move where the Index class is placed.  This could, in theory, collide with a model named "Index"
+    final var modelsPackage = context.packageName() + ".models";
+    final var className = ClassName.get(context.packageName(), "_Entities");
+
+    final var generated = TypeSpec.classBuilder(className)
+        .addModifiers(Modifier.PUBLIC, Modifier.FINAL)
+        .addJavadoc(
+            """
+            A utility class used to index all known entity models.
+            """
+        )
+        .addAnnotation(JavaPoet.annotation(
+            Generated.class,
+            JavaPoet.arrayInitializer(Stream.of(ClassName.get(TableModelGenerator.class)))
+        ))
+        .addField(
+            FieldSpec.builder(
+                    ParameterizedTypeName.get(
+                        ClassName.get(Set.class),
+                        ParameterizedTypeName.get(
+                            ClassName.get(Class.class),
+                            WildcardTypeName.subtypeOf(Object.class)
+                        )
+                    ),
+                    "ENTITIES",
+                    Modifier.PRIVATE, Modifier.STATIC, Modifier.FINAL
+                )
+                .addJavadoc(
+                    """
+                    The enumerated set of all known entity models.
+                    """
+                )
+                .initializer(
+                    """
+                    $T.of(
+                        $L
+                    );
+                    """,
+                    ClassName.get(Set.class),
+                    modelNames.stream()
+                        .map(
+                            name -> CodeBlock
+                                .of(
+                                    "$T.class",
+                                    ClassName.get(modelsPackage, name)
+                                )
+                        )
+                        .collect(
+                            CodeBlock.joining(",\n    ")
+                        )
+                )
+                .build()
+        )
+        .addMethod(
+            MethodSpec.constructorBuilder()
+                .addModifiers(Modifier.PRIVATE)
+                .addJavadoc(
+                    """
+                    Hide the constructor of this utility class.
+                    """
+                )
+                .addCode(
+                    """
+                    throw new $T();
+                    """,
+                    ClassName.get(AssertionError.class)
+                )
+                .build()
+        )
+        .addMethod(
+            MethodSpec.methodBuilder("entities")
+                .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
+                .addJavadoc(
+                    """
+                    Provides the enumerated set of all known entity models.
+                    """
+                )
+                .returns(
+                    ParameterizedTypeName.get(
+                        ClassName.get(Set.class),
+                        ParameterizedTypeName.get(
+                            ClassName.get(Class.class),
+                            WildcardTypeName.subtypeOf(Object.class)
+                        )
+                    )
+                )
+                .addCode("return ENTITIES;")
+                .build()
+        );
+
+    JavaPoet.writeGenerated(
+        context.processorContext().filer(), context.processorContext()::info, context.processorContext()::error,
+        generated, className, "Index"
+    );
+
   }
 
   private <T> TypeName generate(
@@ -190,7 +301,7 @@ import dev.apres.scaffolding.util.Loop;
     if (OBJECT.equalsIgnoreCase(schema.getType())) {
 
       // If it is, then generate a new class for the schema component.
-      return generateSchemaComponent(context, modelName, annotation, packageName, List.of(), schema);
+      return generateSchemaComponent(context, modelName, annotation, packageName, List.of(), schema, false);
     }
 
     // Otherwise, return the generated type from the referenced schema.
@@ -210,7 +321,7 @@ import dev.apres.scaffolding.util.Loop;
     final var propertyName = innerModelName(path);
     final var modelName = baseModelName + "Inner" + CaseFormats.toPascalCase(propertyName);
 
-    return generateClass(context, annotation, packageName, schema, modelName, List.of());
+    return generateClass(context, annotation, packageName, schema, modelName, List.of(), false);
   }
 
   @Nonnull
@@ -270,9 +381,10 @@ import dev.apres.scaffolding.util.Loop;
       @Nonnull final OpenApi annotation,
       @Nonnull final String packageName,
       @Nonnull final List<OptionalSuperInterface> superInterfaces,
-      @Nonnull final Schema schema
+      @Nonnull final Schema schema,
+      final boolean isEntity
   ) {
-    return generateClass(context, annotation, packageName, schema, modelName, superInterfaces);
+    return generateClass(context, annotation, packageName, schema, modelName, superInterfaces, isEntity);
   }
 
   @Nonnull
@@ -282,7 +394,8 @@ import dev.apres.scaffolding.util.Loop;
       @Nonnull final String packageName,
       @Nonnull final Schema<T> schema,
       @Nonnull final String modelName,
-      @Nonnull final List<OptionalSuperInterface> superInterfaces
+      @Nonnull final List<OptionalSuperInterface> superInterfaces,
+      final boolean isEntity
   ) {
     final var interfaceName = CaseFormats.toPascalCase(modelName);
     final var className = ClassName.get(packageName + ".models", interfaceName);
@@ -306,6 +419,20 @@ import dev.apres.scaffolding.util.Loop;
         )
         //        .addAnnotations(modelAnnotations(processedType))
         .addSuperinterface(ParameterizedTypeName.get(ClassName.get(PropertyBasedObject.class), className));
+
+    // Add the model's Ownership Type.
+    if (isEntity) {
+      generated.addAnnotation(
+          JavaPoet.annotation(
+              Entity.class,
+              CodeBlock.of(
+                  "ownership=$T.$L",
+                  OwnershipType.class,
+                  ApresOpenApiExtensions.ownershipType(schema)
+              )
+          )
+      );
+    }
 
     // Add all optional super interfaces that apply to this schema.
     superInterfaces.stream()

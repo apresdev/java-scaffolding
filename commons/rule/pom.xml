@@ -53,6 +53,16 @@
         <artifactId>rule.simple</artifactId>
         <version>${project.version}</version>
       </dependency>
+
+      <!-- Expose First-Party Test jars. -->
+      <dependency>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>rule.simple</artifactId>
+        <version>${project.version}</version>
+        <type>test-jar</type>
+        <scope>test</scope>
+      </dependency>
+
     </dependencies>
   </dependencyManagement>
 

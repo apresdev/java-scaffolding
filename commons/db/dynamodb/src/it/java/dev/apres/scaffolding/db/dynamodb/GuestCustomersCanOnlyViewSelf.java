@@ -13,8 +13,8 @@ public class GuestCustomersCanOnlyViewSelf extends TableFilterRule {
 
   @Override
   public boolean when(@Nonnull final TableFacts facts) {
-    return hasGroup("guest", facts)
-           && isEntity(TestComplex.class, facts);
+    return hasGroup(facts, "guest")
+           && isEntity(facts, TestComplex.class);
 
   }
 

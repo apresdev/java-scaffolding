@@ -56,12 +56,12 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
   default void testListGlobalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(7202991127713165961L);
-
     // Generate a collection identifier for the table
     final var collection = _TableKey.builder()
         .addEntity(EntityIdentifier.of(Global.class, _Global.builder().build()))
         .build();
 
+    final Function<GlobalEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
 
     // Generate a collection of input items
     final var input = IntStream.rangeClosed(1, 10)
@@ -69,6 +69,9 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
                        _GlobalEntityInput_Generator.generate(generator)
         )
         .toList();
+
+    // Clear the contents of the target collection.
+    purgeCollection("", GlobalEntity.class, collection );
 
     // Add each item directly to the database.
     input.forEach( item ->
@@ -79,11 +82,10 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
                                collection,
                                GlobalEntityInput.class,
                                item,
-                               TableDbConnector::defaultIdentifier
+                               idProvider
                            )
                        )
     );
-
     // Next, list the items from the collection
     final var output = listResource(
         Messages.format(
@@ -101,7 +103,6 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
   default void testCreateGlobalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(-7073506175278614561L);
-
     createResource(
         Messages.format(
             "/global-entities"
@@ -119,11 +120,11 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
   default void testRetrieveGlobalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(-664255542341313088L);
-
     // Generate a collection identifier for the table
     final var collection = _TableKey.builder()
         .addEntity(EntityIdentifier.of(Global.class, _Global.builder().build()))
         .build();
+
 
     final var createInput = _GlobalEntityInput_Generator.generate(generator);
     final Function<GlobalEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
@@ -137,7 +138,6 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         createInput,
         idProvider
     );
-
     // Next, retrieve the item
     final var output = retrieveResource(
         Messages.format(
@@ -146,7 +146,6 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         GlobalEntity.class,
         getGlobalEntitySchema()
     );
-
     assertInputMatchesOutput(createInput, output);
   }
 
@@ -157,11 +156,11 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
   default void testUpdateGlobalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(-8134457973425893178L);
-
     // Generate a collection identifier for the table
     final var collection = _TableKey.builder()
         .addEntity(EntityIdentifier.of(Global.class, _Global.builder().build()))
         .build();
+
 
     final var createInput = _GlobalEntityInput_Generator.generate(generator);
     final Function<GlobalEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
@@ -175,7 +174,6 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         createInput,
         idProvider
     );
-
     // Next, update the item
     final var updateInput = _GlobalEntityInput_Generator.generate(generator);
     final var output = updateResource(
@@ -186,7 +184,6 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         updateInput,
         getGlobalEntitySchema()
     );
-
     assertInputMatchesOutput(updateInput, output);
   }
 
@@ -197,11 +194,11 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
   default void testDeleteGlobalEntity() throws Exception {
     // Generate the input parameters
     final var generator = new Generate(2247252552186285687L);
-
     // Generate a collection identifier for the table
     final var collection = _TableKey.builder()
         .addEntity(EntityIdentifier.of(Global.class, _Global.builder().build()))
         .build();
+
 
     final var createInput = _GlobalEntityInput_Generator.generate(generator);
     final Function<GlobalEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
@@ -215,7 +212,6 @@ interface _TestGlobalEntity extends TestTableConnector, TestResource {
         createInput,
         idProvider
     );
-
     // Next, delete the item
     deleteResource(
         Messages.format(

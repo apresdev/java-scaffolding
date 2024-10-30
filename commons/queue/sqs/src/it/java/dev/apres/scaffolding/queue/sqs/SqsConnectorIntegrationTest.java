@@ -16,9 +16,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.mockito.Mock;
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
-import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
-import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sqs.SqsClient;
 import software.amazon.awssdk.services.sqs.model.CreateQueueRequest;
 import software.amazon.awssdk.services.sqs.model.DeleteMessageBatchRequest;
@@ -27,7 +24,6 @@ import software.amazon.awssdk.services.sqs.model.GetQueueUrlRequest;
 import software.amazon.awssdk.services.sqs.model.ReceiveMessageRequest;
 import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
 
-import dev.apres.scaffolding.db.dynamodb.LocalStackExtension;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
@@ -35,6 +31,7 @@ import dev.apres.scaffolding.queue.QueueConsumer;
 import dev.apres.scaffolding.queue.QueueConsumerException;
 import dev.apres.scaffolding.queue.QueueMessage;
 import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.testing.containers.LocalStackExtension;
 
 class SqsConnectorIntegrationTest extends BaseTest {
 
@@ -42,6 +39,7 @@ class SqsConnectorIntegrationTest extends BaseTest {
 
   @RegisterExtension
   static final LocalStackExtension localstack = LocalStackExtension.builder()
+      .withSqs()
       .build();
 
   SqsClient sqs;
@@ -282,18 +280,7 @@ class SqsConnectorIntegrationTest extends BaseTest {
     meterRegistry = new SimpleMeterRegistry();
     doReturn(meterRegistry).when(monitoringManager).registry();
 
-    sqs = SqsClient.builder()
-        .endpointOverride(localstack.endpoint())
-        .region(Region.of(localstack.region()))
-        .credentialsProvider(
-            StaticCredentialsProvider.create(
-                AwsBasicCredentials.create(
-                    localstack.accessKey(),
-                    localstack.secretKey()
-                )
-            )
-        )
-        .build();
+    sqs = localstack.sqs();
   }
 
   String createQueue(@Nonnull final String queue) {

@@ -111,11 +111,12 @@ public interface TableDbConnector extends Terminable {
       @Nullable Integer offset
   );
 
-  static <InputT, IdT> IdT defaultIdentifier(InputT input) {
+  @SuppressWarnings("unchecked")
+  static <InputT, IdentifierT> IdentifierT defaultIdentifier(final InputT input) {
     if (input instanceof final Identifiable<?> identifiable) {
-      return (IdT) identifiable.id();
+      return (IdentifierT) identifiable.id();
     }
-    return (IdT) UUID.randomUUID().toString();
+    return (IdentifierT) UUID.randomUUID().toString();
   }
 
 }

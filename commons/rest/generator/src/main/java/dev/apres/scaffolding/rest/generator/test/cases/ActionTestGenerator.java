@@ -40,11 +40,11 @@ import dev.apres.scaffolding.util.Default;
   protected static final ClassName Test = ClassName.get("org.junit.jupiter.api", "Test");
   protected static final ClassName TestResource = ClassName.get("dev.apres.scaffolding.rest.javalin", "TestResource");
   @Nonnull
+  protected final Resolver resolver;
+  @Nonnull
+  protected final ModelGenerator modelGenerator;
+  @Nonnull
   private final Action action;
-  @Nonnull
-  private final Resolver resolver;
-  @Nonnull
-  private final ModelGenerator modelGenerator;
 
   protected ActionTestGenerator(
       @Nonnull final Action action,

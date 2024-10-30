@@ -5,10 +5,9 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import com.google.common.base.Ascii;
-import com.google.common.base.Enums;
 import io.swagger.v3.oas.models.media.Schema;
 
+import dev.apres.scaffolding.entity.OwnershipType;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.util.Check;
 
@@ -60,33 +59,13 @@ public final class ApresOpenApiExtensions {
    */
   private static final String DATA_CLASSIFICATION_SENSITIVE = "sensitive";
 
-  public enum OwnershipType {
-    /**
-     * Global entities are managed or owned by the system and are available to all users.
-     */
-    GLOBAL,
-    /**
-     * Tenant entities are managed or owned by a given tenant and are available only to users within a given tenant.
-     */
-    TENANT,
-    /**
-     * User entities are managed or owned by a given user and are available to that specific user (or someone impersonating the user).
-     */
-    USER,
-
-    /**
-     * The entity type is unknown.
-     */
-    UNKNOWN
-  }
-
   private ApresOpenApiExtensions() {
     throw new AssertionError();
   }
 
   /**
    * Returns the {@link OwnershipType} for the current schema, based on the value of the "x-apres-ownership" extension.  Defaults to
-   * {@link OwnershipType#GLOBAL} if not present.
+   * {@link OwnershipType#Global} if not present.
    *
    * @param schema The schema to evaluate.
    * @param <T> the schema type
@@ -95,9 +74,8 @@ public final class ApresOpenApiExtensions {
   @Nonnull
   public static <T> OwnershipType ownershipType(@Nonnull final Schema<T> schema) {
     return getExtension(X_APRES_OWNERSHIP, String.class, schema)
-        .map(Ascii::toUpperCase)
-        .map(v -> Enums.getIfPresent(OwnershipType.class, v).or(OwnershipType.UNKNOWN))
-        .orElse(OwnershipType.GLOBAL);
+        .map(OwnershipType::from)
+        .orElse(OwnershipType.Global);
   }
 
   @SuppressWarnings("unchecked")

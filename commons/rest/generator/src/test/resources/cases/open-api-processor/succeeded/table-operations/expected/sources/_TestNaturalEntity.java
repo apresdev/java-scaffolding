@@ -1,7 +1,6 @@
 package dev.apres.scaffolding.rest.generator.test;
 
 import dev.apres.scaffolding.db.table.EntityIdentifier;
-import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TestTableConnector;
 import dev.apres.scaffolding.db.table._TableKey;
 import dev.apres.scaffolding.generator.data.Generate;
@@ -62,6 +61,11 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
         .addEntity(EntityIdentifier.of(Tenant.class, _Tenant.builder().id(tenant()).build()))
         .build();
 
+    // Create a unique id generator.
+    final var idGenerator = Generate.unique( () -> generator.pattern("[a-z]{5}") );
+
+    // Have the id provider generate unique ids.
+    final Function<NaturalEntityInput, ?> idProvider = entity -> idGenerator.get();
 
     // Generate a collection of input items
     final var input = IntStream.rangeClosed(1, 10)
@@ -69,6 +73,9 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
                        _NaturalEntityInput_Generator.generate(generator)
         )
         .toList();
+
+    // Clear the contents of the target collection.
+    purgeCollection("", NaturalEntity.class, collection );
 
     // Add each item directly to the database.
     input.forEach( item ->
@@ -79,7 +86,7 @@ interface _TestNaturalEntity extends TestTableConnector, TestResource {
                                collection,
                                NaturalEntityInput.class,
                                item,
-                               TableDbConnector::defaultIdentifier
+                               idProvider
                            )
                        )
     );

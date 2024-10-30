@@ -95,7 +95,7 @@ class IntegrationTestGeneratorImplTest extends BaseTest implements TestOpenApi {
     openApi.getComponents().getSchemas().remove("Entity");
 
     final var cause = assertThrows(InvalidArgumentException.class, () -> harness.generate(context));
-    Truth.assertThat(cause).hasMessageThat().isEqualTo("schema [Entity] was not defined");
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("schema [Entity] has no properties");
   }
 
 }

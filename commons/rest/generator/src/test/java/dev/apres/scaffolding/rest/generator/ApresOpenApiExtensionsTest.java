@@ -9,8 +9,8 @@ import com.google.common.truth.Truth;
 import io.swagger.v3.oas.models.media.Schema;
 import org.junit.jupiter.api.Test;
 
+import dev.apres.scaffolding.entity.OwnershipType;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
-import dev.apres.scaffolding.rest.generator.ApresOpenApiExtensions.OwnershipType;
 import dev.apres.scaffolding.test.TestUtilities;
 
 @SuppressWarnings("unchecked")
@@ -22,43 +22,50 @@ class ApresOpenApiExtensionsTest implements TestUtilities {
         ApresOpenApiExtensions.ownershipType(
             new Schema<>()
         )
-    ).isEqualTo(OwnershipType.GLOBAL);
+    ).isEqualTo(OwnershipType.Global);
 
     Truth.assertThat(
         ApresOpenApiExtensions.ownershipType(
             new Schema<>().extensions(Map.of())
         )
-    ).isEqualTo(OwnershipType.GLOBAL);
+    ).isEqualTo(OwnershipType.Global);
 
     Truth.assertThat(
         ApresOpenApiExtensions.ownershipType(
             new Schema<>().extensions(Map.of("x-apres-ownership", "global"))
         )
-    ).isEqualTo(OwnershipType.GLOBAL);
+    ).isEqualTo(OwnershipType.Global);
 
     Truth.assertThat(
         ApresOpenApiExtensions.ownershipType(
             new Schema<>().extensions(Map.of("x-apres-ownership", "tenant"))
         )
-    ).isEqualTo(OwnershipType.TENANT);
+    ).isEqualTo(OwnershipType.Tenant);
 
     Truth.assertThat(
         ApresOpenApiExtensions.ownershipType(
             new Schema<>().extensions(Map.of("x-apres-ownership", "user"))
         )
-    ).isEqualTo(OwnershipType.USER);
+    ).isEqualTo(OwnershipType.User);
 
     Truth.assertThat(
         ApresOpenApiExtensions.ownershipType(
             new Schema<>().extensions(Map.of("x-apres-ownership", 123))
         )
-    ).isEqualTo(OwnershipType.GLOBAL);
+    ).isEqualTo(OwnershipType.Global);
 
-    Truth.assertThat(
-        ApresOpenApiExtensions.ownershipType(
+  }
+
+  @Test
+  void testOwnershipTypeInvalid() {
+    final var cause = assertThrows(
+        InvalidArgumentException.class,
+        () -> ApresOpenApiExtensions.ownershipType(
             new Schema<>().extensions(Map.of("x-apres-ownership", "invalid"))
         )
-    ).isEqualTo(OwnershipType.UNKNOWN);
+    );
+
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("invalid ownership type invalid");
   }
 
   @Test
