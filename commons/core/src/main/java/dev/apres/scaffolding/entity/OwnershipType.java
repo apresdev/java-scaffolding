@@ -2,6 +2,8 @@ package dev.apres.scaffolding.entity;
 
 import javax.annotation.Nonnull;
 
+import dev.apres.scaffolding.util.Enums;
+
 /**
  * The types of ownership strategies.
  */
@@ -39,12 +41,6 @@ public enum OwnershipType {
    * @return the {@link OwnershipType} or {@link OwnershipType#Unknown} if it cannot be matched.
    */
   public static OwnershipType from(@Nonnull final String name) {
-    for (final var ownershipType : OwnershipType.values()) {
-      if (ownershipType.name().equalsIgnoreCase(name)) {
-        return ownershipType;
-      }
-    }
-
-    return Unknown;
+    return Enums.fromName(OwnershipType.class, name).orElse(Unknown);
   }
 }
