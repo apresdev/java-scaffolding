@@ -3,6 +3,7 @@ package dev.apres.scaffolding.rest.javalin.auth;
 import java.util.List;
 import java.util.Map;
 
+import com.google.common.truth.Truth;
 import io.javalin.http.Context;
 import io.javalin.http.HandlerType;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +17,7 @@ import dev.apres.scaffolding.http.HttpQueryStringParameters.HttpQueryStringParam
 import dev.apres.scaffolding.rest.RestRequest;
 import dev.apres.scaffolding.rest._PathBasedConfig;
 import dev.apres.scaffolding.rest._RestRequest;
+import dev.apres.scaffolding.rest.auth.AuthConfig;
 import dev.apres.scaffolding.rest.auth.AuthenticationHandler;
 import dev.apres.scaffolding.rest.auth.AuthorizationHandler;
 import dev.apres.scaffolding.rest.auth._AuthConfig;
@@ -35,28 +37,30 @@ class AuthHandlerTest extends BaseTest {
   @BeforeEach
   void beforeEach() throws Exception {
     handler = new AuthHandler(authn, authz);
-    handler.configure(_AuthConfig.builder()
-                          .addAuthentication(_PathBasedConfig.builder()
-                                                 .path("/test")
-                                                 .state(State.OFF)
-                                                 .build())
-                          .addAuthentication(_PathBasedConfig.builder()
-                                                 .path("/.*")
-                                                 .state(State.ON)
-                                                 .build())
-                          .addAuthorization(_PathBasedConfig.builder()
-                                                .path("/test")
-                                                .state(State.OFF)
-                                                .build())
-                          .addAuthorization(_PathBasedConfig.builder()
-                                                .path("/skip")
-                                                .state(State.OFF)
-                                                .build())
-                          .addAuthorization(_PathBasedConfig.builder()
-                                                .path("/.*")
-                                                .state(State.ON)
-                                                .build())
-                          .build());
+    AuthConfig conifg = _AuthConfig.builder()
+        .addAuthentication(_PathBasedConfig.builder()
+                               .path("/test")
+                               .state(State.OFF)
+                               .build())
+        .addAuthentication(_PathBasedConfig.builder()
+                               .path("/.*")
+                               .state(State.ON)
+                               .build())
+        .addAuthorization(_PathBasedConfig.builder()
+                              .path("/test")
+                              .state(State.OFF)
+                              .build())
+        .addAuthorization(_PathBasedConfig.builder()
+                              .path("/skip")
+                              .state(State.OFF)
+                              .build())
+        .addAuthorization(_PathBasedConfig.builder()
+                              .path("/.*")
+                              .state(State.ON)
+                              .build())
+        .build();
+    handler.configure(conifg);
+    Truth.assertThat(getField(conifg.publisher().get(), List.class)).containsExactly(handler);
   }
 
   @Test
