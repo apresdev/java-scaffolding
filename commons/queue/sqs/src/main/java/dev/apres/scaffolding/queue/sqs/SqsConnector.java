@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -28,12 +29,15 @@ import software.amazon.awssdk.services.sqs.model.Message;
 import software.amazon.awssdk.services.sqs.model.ReceiveMessageRequest;
 import software.amazon.awssdk.services.sqs.model.ReceiveMessageResponse;
 
+import dev.apres.scaffolding.config.ConfigChangedEvent;
+import dev.apres.scaffolding.config.common.ToggleConfig.State;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 import dev.apres.scaffolding.log.LogAware;
 import dev.apres.scaffolding.log.Logs;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.pubsub.Subscriber;
 import dev.apres.scaffolding.queue.QueueConnector;
 import dev.apres.scaffolding.queue.QueueConsumer;
 import dev.apres.scaffolding.queue.QueueConsumerException;
@@ -47,7 +51,7 @@ import dev.apres.scaffolding.util.Loop;
  * A {@link QueueConnector} that works with the AWS Simple Queue Service (SQS).
  */
 @SuppressWarnings({ "PMD.ExcessiveImports" })
-    /* default */ class SqsConnector implements QueueConnector, Initializable, LogAware {
+    /* default */ class SqsConnector implements QueueConnector, Initializable, LogAware, Subscriber<ConfigChangedEvent> {
 
   /**
    * The logger for the class.
@@ -73,11 +77,6 @@ import dev.apres.scaffolding.util.Loop;
    * The Message Identifier logging attribute key.
    */
   private static final String LOG_MESSAGE_ID = "messageId";
-  /**
-   * The SQS Queue configuration.
-   */
-  @Nonnull
-  private final SqsConfig config;
 
   /**
    * The monitoring manager used to manage all connector metrics.
@@ -86,11 +85,29 @@ import dev.apres.scaffolding.util.Loop;
   private final MonitoringManager monitoringManager;
 
   /**
+   * Tracks the subscriptions managed by this connector.
+   */
+  private final List<QueueConsumerSubscription> subscriptions = Lists.newArrayList();
+  /**
+   * Tracks the consumers that subscribed to this connector.
+   */
+  private final List<QueueConsumer> consumers = Lists.newArrayList();
+  /**
+   * Lock to safely update the config when it is changed.
+   */
+  private final Object lock = new Object();
+
+  /**
    * The SQS client.
    */
   @VisibleForTesting
   SqsAsyncClient sqs;
 
+  /**
+   * The SQS Queue configuration.
+   */
+  @Nonnull
+  private SqsConfig config;
   /**
    * The Terminator registered with this connector (uses to ensure all subscriptions are terminated in the lifecycle hook).
    */
@@ -110,76 +127,19 @@ import dev.apres.scaffolding.util.Loop;
 
   /**
    * Creates an instance of a SqsQueueConnector.
-   *
-   * @param config The SQS Queue configuration.
    */
-  /* default */ SqsConnector(@Nonnull final SqsConfig config, @Nonnull final MonitoringManager monitoringManager) {
-    this.config = config;
+  /* default */ SqsConnector(@Nonnull final MonitoringManager monitoringManager) {
+    super();
     this.monitoringManager = monitoringManager;
   }
 
   @Override
   public QueueConsumerSubscription subscribe(@Nonnull final QueueConsumer consumer) {
-
     Check.notNull(consumer, "consumer");
-
-    // Lookup the QueueURL
-    final String queueUrl;
-    try {
-      queueUrl = this.sqs
-          .getQueueUrl(
-              GetQueueUrlRequest.builder()
-                  .queueName(this.config.queue())
-                  .build()
-          )
-          .get()
-          .queueUrl();
-    } catch (final InterruptedException | ExecutionException e) {
-      throw new QueueConsumerException("failed to retrieve queue URL", e);
+    consumers.add(consumer);
+    synchronized (lock) {
+      return internalSubscribe(consumer);
     }
-
-    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // Fork the polling thread
-    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    final var running = new AtomicBoolean(true);
-    final var asyncOp = new AtomicReference<Future<?>>(new CompletableFuture<DeleteMessageBatchResponse>());
-    final var executor = Executors.newSingleThreadExecutor();
-
-    executor.submit(() -> this.pollMessages(consumer, queueUrl, running, asyncOp));
-
-    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    // Return the closeable that can be used to shut down the consumer
-    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    final var subscription = new QueueConsumerSubscription() {
-      @Override
-      public void close() {
-        this.terminate();
-      }
-
-      @Override
-      public void terminate() {
-        // Set the running flag to false, this will cause the polling thread to gracefully exit the polling loop.
-        running.set(false);
-
-        // Cancel the current receiveMessage future.   This should wake up the polling thread if it is blocking...
-        // This isn't guaranteed to wake up the thread, there is a race condition between the running check and the atomic Reference set...
-        asyncOp.get().cancel(true);
-
-        // Shutdown the executor.  This waits for the running thread to stop.
-        executor.shutdown();
-      }
-
-      @Override
-      public void register(@Nonnull final Terminator terminator) {
-        terminator.registerBefore(this, SqsConnector.class);
-      }
-    };
-
-    // Register the subscription with the connector's terminator.
-    subscription.register(this.terminator);
-
-    // Return the subscription.
-    return subscription;
   }
 
   @Override
@@ -204,6 +164,35 @@ import dev.apres.scaffolding.util.Loop;
   public void init() {
     this.configureSqsClient();
     this.configureMetrics();
+  }
+
+  @Override
+  @SuppressWarnings("PMD.CloseResource")
+  public void onEvent(@Nonnull final ConfigChangedEvent event) {
+    this.config = event.newConfig();
+    // when the config changes
+    synchronized (lock) {
+      // shutdown all current subscriptions
+      for (QueueConsumerSubscription subscription : subscriptions) {
+        subscription.close();
+      }
+      subscriptions.clear();
+      // close the SQS client
+      terminate();
+      // re-configure the SQS client and metrics to account for the config change
+      this.configureSqsClient();
+      this.configureMetrics();
+      // re-subscribe the consumers
+      for (QueueConsumer consumer : consumers) {
+        internalSubscribe(consumer);
+      }
+    }
+  }
+
+  /* default */ SqsConnector configure(@Nonnull final SqsConfig config) {
+    config.register(this);
+    this.config = config;
+    return this;
   }
 
   private void configureSqsClient() {
@@ -265,6 +254,46 @@ import dev.apres.scaffolding.util.Loop;
         );
   }
 
+  private QueueConsumerSubscription internalSubscribe(@Nonnull final QueueConsumer consumer) {
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Fork the polling thread
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var running = new AtomicBoolean(true);
+    final var asyncOp = new AtomicReference<Future<?>>(new CompletableFuture<DeleteMessageBatchResponse>());
+    final var executor = Executors.newSingleThreadExecutor();
+    final var queueUrl = queueUrl();
+    executor.submit(() -> this.pollMessages(consumer, queueUrl, running, asyncOp));
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Return the closeable that can be used to shut down the consumer
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var subscription = new SqsQueueConsumerSubscription(running, asyncOp, executor);
+
+    // Register the subscription with the connector's terminator.
+    subscription.register(this.terminator);
+
+    // add the subscription to the list so that they can be updated when the config changes
+    subscriptions.add(subscription);
+
+    // Return the subscription.
+    return subscription;
+  }
+
+  private String queueUrl() {
+    try {
+      return this.sqs
+          .getQueueUrl(
+              GetQueueUrlRequest.builder()
+                  .queueName(this.config.queue())
+                  .build()
+          )
+          .get()
+          .queueUrl();
+    } catch (final InterruptedException | ExecutionException e) {
+      throw new QueueConsumerException("failed to retrieve queue URL", e);
+    }
+  }
+
   /**
    * The main processing loop for the connector.
    * <p/>
@@ -283,7 +312,7 @@ import dev.apres.scaffolding.util.Loop;
     final var batchSize = Default.as(this.config.batchSize(), SqsLimits.MAX_BATCH_SIZE);
     final var waitTimeSeconds = Default.as(this.config.waitTimeSeconds(), SqsLimits.MAX_LONG_POLL_SECONDS);
 
-    while (running.get()) {
+    while (running.get() && config.state() == State.ON) {
 
       // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       // Poll the queue for messages
@@ -432,6 +461,34 @@ import dev.apres.scaffolding.util.Loop;
 
             }
         );
+  }
+
+  private record SqsQueueConsumerSubscription(AtomicBoolean running, AtomicReference<Future<?>> asyncOp, ExecutorService executor)
+      implements QueueConsumerSubscription {
+
+    @Override
+    public void close() {
+      this.terminate();
+    }
+
+    @Override
+    public void terminate() {
+      // Set the running flag to false, this will cause the polling thread to gracefully exit the polling loop.
+      running.set(false);
+
+      // Cancel the current receiveMessage future.   This should wake up the polling thread if it is blocking...
+      // This isn't guaranteed to wake up the thread, there is a race condition between the running check and the atomic Reference set...
+      asyncOp.get().cancel(true);
+
+      // Shutdown the executor.  This waits for the running thread to stop.
+      executor.shutdown();
+    }
+
+    @Override
+    public void register(@Nonnull final Terminator terminator) {
+      terminator.registerBefore(this, SqsConnector.class);
+    }
+
   }
 
 }
