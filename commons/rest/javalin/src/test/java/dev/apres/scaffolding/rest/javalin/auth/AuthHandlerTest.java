@@ -34,6 +34,7 @@ class AuthHandlerTest extends BaseTest {
 
   private AuthHandler handler;
 
+  @SuppressWarnings("deprecation")
   @BeforeEach
   void beforeEach() throws Exception {
     handler = new AuthHandler(authn, authz);
