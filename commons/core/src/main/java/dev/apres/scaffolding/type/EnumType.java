@@ -1,11 +1,11 @@
 package dev.apres.scaffolding.type;
 
-import java.util.EnumSet;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.util.Check;
+import dev.apres.scaffolding.util.Enums;
 
 /**
  * {@link ValueType} for any {@link Enum}.
@@ -30,7 +30,7 @@ public record EnumType<E extends Enum<E>>(@Nonnull Class<E> enumType) implements
   @Nonnull
   @Override
   public ValueType rawType(@Nonnull Object value, @Nonnull Iterable<? extends ValueType> candidates) {
-    Class<?> type = value.getClass();
+    Class<?> type = value instanceof Class<?> clazz ? clazz : value.getClass();
     Check.that(Enum.class.isAssignableFrom(type))
         .otherwise(() -> SimpleMessage.of("Can't create EnumType for {}", value), TypeException::new);
     if (!type.isEnum()) {
@@ -42,13 +42,9 @@ public record EnumType<E extends Enum<E>>(@Nonnull Class<E> enumType) implements
 
   @Nonnull
   @Override
-  public <T> Optional<T> parse(@Nonnull String value) {
+  public Optional<E> parse(@Nonnull String value) {
     if (enumType.isEnum()) {
-      for (E enumValue : EnumSet.allOf(enumType)) {
-        if (enumValue.toString().equalsIgnoreCase(value)) {
-          return Optional.of((T) enumValue);
-        }
-      }
+      return Enums.fromName(enumType, value);
     }
     return Optional.empty();
   }

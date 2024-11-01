@@ -25,7 +25,7 @@ public record ObjectType(@Nonnull Class<?> type) implements ValueType {
   @Nonnull
   @Override
   public ValueType rawType(@Nonnull Object value, @Nonnull Iterable<? extends ValueType> candidates) {
-    return new ObjectType(value.getClass());
+    return new ObjectType(value instanceof Class<?> clazz ? clazz : value.getClass());
   }
 
   @Nonnull

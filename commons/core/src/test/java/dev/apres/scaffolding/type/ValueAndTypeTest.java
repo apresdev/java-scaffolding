@@ -13,6 +13,7 @@ import java.time.temporal.TemporalAccessor;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -28,6 +29,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import dev.apres.scaffolding.date.TestDates;
 import dev.apres.scaffolding.test.BaseTest;
 
+@SuppressWarnings("PMD.CouplingBetweenObjects")
 class ValueAndTypeTest extends BaseTest implements TestDates {
 
   enum TestEnum1 {
@@ -257,6 +259,18 @@ class ValueAndTypeTest extends BaseTest implements TestDates {
     Assertions.assertThrows(TypeException.class, () -> ValueAndType.inferType("bad", SimpleType.BOOLEAN));
   }
 
+  @ParameterizedTest
+  @MethodSource("typeFor")
+  void testTypeFor(Class<?> type, ValueType valueType) throws Exception {
+    Truth.assertThat(ValueAndType.typeFor(type)).isEqualTo(valueType);
+  }
+
+  @ParameterizedTest
+  @MethodSource("parameterizedTypeFor")
+  void testParameterizedTypeFor(Class<?> type, List<ValueType> arguments, ValueType valueType) throws Exception {
+    Truth.assertThat(ValueAndType.parameterizedTypeFor(type, arguments)).isEqualTo(valueType);
+  }
+
   private static Stream<Arguments> numbers() {
     return Stream.<Arguments>builder()
         .add(Arguments.of((short) 1))
@@ -306,6 +320,51 @@ class ValueAndTypeTest extends BaseTest implements TestDates {
         .build();
   }
 
+  private static Stream<Arguments> typeFor() {
+    return Stream.<Arguments>builder()
+        .add(Arguments.of(String.class, SimpleType.STRING))
+        .add(Arguments.of(Short.class, NumberType.SHORT))
+        .add(Arguments.of(short.class, NumberType.SHORT))
+        .add(Arguments.of(Integer.class, NumberType.INT))
+        .add(Arguments.of(int.class, NumberType.INT))
+        .add(Arguments.of(Long.class, NumberType.LONG))
+        .add(Arguments.of(long.class, NumberType.LONG))
+        .add(Arguments.of(BigInteger.class, NumberType.BIG_INTEGER))
+        .add(Arguments.of(Float.class, NumberType.FLOAT))
+        .add(Arguments.of(float.class, NumberType.FLOAT))
+        .add(Arguments.of(Double.class, NumberType.DOUBLE))
+        .add(Arguments.of(double.class, NumberType.DOUBLE))
+        .add(Arguments.of(BigDecimal.class, NumberType.BIG_DECIMAL))
+        .add(Arguments.of(Boolean.class, SimpleType.BOOLEAN))
+        .add(Arguments.of(boolean.class, SimpleType.BOOLEAN))
+        .add(Arguments.of(UUID.class, SimpleType.UUID))
+        .add(Arguments.of(ZonedDateTime.class, DateType.ZONED_DATE_TIME))
+        .add(Arguments.of(LocalDate.class, DateType.DATE))
+        .add(Arguments.of(LocalTime.class, DateType.TIME))
+        .add(Arguments.of(byte[].class, SimpleType.BINARY))
+        .add(Arguments.of(Iterable.class, ArrayType.ARRAY_TYPE))
+        .add(Arguments.of(Set.class, ArrayType.ARRAY_TYPE))
+        .add(Arguments.of(List.class, ArrayType.ARRAY_TYPE))
+        .add(Arguments.of(Map.class, DictType.DICT_TYPE))
+        .add(Arguments.of(TestEnum1.class, new EnumType<>(TestEnum1.class)))
+        .add(Arguments.of(MyObject.class, new ObjectType(MyObject.class)))
+        .build();
+  }
+
+  private static Stream<Arguments> parameterizedTypeFor() {
+    return Stream.<Arguments>builder()
+        .add(Arguments.of(List.class, List.of(SimpleType.STRING), new ArrayType(SimpleType.STRING)))
+        .add(Arguments.of(Map.class, List.of(SimpleType.STRING, SimpleType.NUMBER), new DictType(SimpleType.STRING, SimpleType.NUMBER)))
+        .add(Arguments.of(
+            MyParameterizedObject.class,
+            List.of(SimpleType.STRING, NumberType.INT, SimpleType.BOOLEAN),
+            new ParameterizedObjectType(MyParameterizedObject.class, List.of(SimpleType.STRING, NumberType.INT, SimpleType.BOOLEAN))
+        ))
+        .build();
+  }
+
   private static class MyObject {}
+
+  private static class MyParameterizedObject<A, B, C> {}
 
 }
