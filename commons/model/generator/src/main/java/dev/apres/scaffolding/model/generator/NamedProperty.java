@@ -42,7 +42,7 @@ import dev.apres.scaffolding.model.annotation.Model.PropertyUsage;
     List<String> aliasesBuilder = Lists.newArrayList();
     if (annotation == null) {
       this.usage = PropertyUsage.READ_WRITE;
-      this.computed = false;
+      this.computed = property.check();
     } else {
       this.usage = annotation.usage();
       this.computed = annotation.type().computed();
