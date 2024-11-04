@@ -9,6 +9,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.test.TestModelObject;
 
@@ -36,6 +37,24 @@ class ArrayTypeTest extends BaseTest implements TestModelObject<ArrayType> {
   void testElementType() throws Exception {
     Truth.assertThat(instances().instance1().elementType()).isEqualTo(SimpleType.STRING);
     Truth.assertThat(instances().otherInstance().elementType()).isEqualTo(SimpleType.NUMBER);
+  }
+
+  @Test
+  void testArguments() throws Exception {
+    Truth.assertThat(instances().instance1().arguments()).containsExactly(SimpleType.STRING);
+  }
+
+  @Test
+  void testForArguments() throws Exception {
+    Truth.assertThat(instances().instance1().forArguments(List.of(SimpleType.NUMBER)).arguments()).containsExactly(SimpleType.NUMBER);
+  }
+
+  @Test
+  void testForBadArguments() throws Exception {
+    Assertions.assertThrows(
+        InvalidArgumentException.class,
+        () -> instances().instance1().forArguments(List.of(SimpleType.STRING, SimpleType.NUMBER))
+    );
   }
 
   @Test

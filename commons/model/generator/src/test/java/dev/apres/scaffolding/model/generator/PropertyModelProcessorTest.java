@@ -3,6 +3,7 @@ package dev.apres.scaffolding.model.generator;
 import java.util.List;
 import java.util.stream.Stream;
 
+import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.truth.Truth;
@@ -16,6 +17,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.util.Loop;
 
 class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
@@ -60,8 +62,11 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
         import com.google.common.collect.ImmutableList;
+        import com.google.common.collect.ImmutableMap;
         import com.google.common.collect.ImmutableSet;
         import dev.apres.scaffolding.property.PropertyResolver;
+        import dev.apres.scaffolding.type.ValueAndType;
+        import dev.apres.scaffolding.type.ValueType;
         import java.lang.Iterable;
         import java.lang.Object;
         import java.lang.Override;
@@ -94,6 +99,12 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .add("child")
             .build();
 
+          private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
+            .put("children", ValueAndType.parameterizedTypeFor(Iterable.class, ImmutableList.<ValueType>builder()
+              .add(ValueAndType.typeFor(String.class))
+              .build()))
+            .build();
+
           @Override
           @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#children", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
@@ -119,7 +130,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           @SuppressWarnings({ "unchecked", "cast" })
           public <V> MyModel withTopLevel(String name, V value) {
             return switch(name) {
-              case "children", "child" -> withChildren((Iterable<String>) value);
+              case "children", "child" -> withChildren(PROPERTY_TYPES.get("children").cast(value));
               default -> throw PropertyResolver.INSTANCE.unknown(name, getClass());
             }
             ;
@@ -174,7 +185,15 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
   @ParameterizedTest
   @MethodSource("parameterizedProperties")
-  void testWithAllowPropertyAccessByNameParameterizedProperty(List<String> imports, String type, String withType) throws Exception {
+  void testWithAllowPropertyAccessByNameParameterizedProperty(
+      List<String> imports,
+      String type,
+      String withType,
+      String rawType,
+      List<String> argumentTypes
+  ) throws Exception {
+    var argEntries = Loop.map(argumentTypes, arg -> Messages.format(".add(ValueAndType.typeFor({}))", arg));
+    String args = Joiner.on("\n  ").join(argEntries);
     String expected = Messages.format(
         """
         package dev.apres.scaffolding.model.generator.test;
@@ -193,6 +212,12 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
           private static final Set<String> ALL_PROPERTIES = ImmutableSet.<String>builder()
             .addAll(PROPERTIES)
+            .build();
+
+          private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
+            .put("property", ValueAndType.parameterizedTypeFor({}.class, ImmutableList.<ValueType>builder()
+              {}
+              .build()))
             .build();
 
           @Override
@@ -219,7 +244,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           @SuppressWarnings({ "unchecked", "cast" })
           public <V> MyModel withTopLevel(String name, V value) {
             return switch(name) {
-              case "property" -> withProperty(({}) value);
+              case "property" -> withProperty(PROPERTY_TYPES.get("property").cast(value));
               default -> throw PropertyResolver.INSTANCE.unknown(name, getClass());
             }
             ;
@@ -251,7 +276,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             return entries.build();
           }
         }
-        """, accessByNameImports(imports), defaultGeneratedModelAnnotations(), type, withType, withType);
+        """, accessByNameImports(imports), defaultGeneratedModelAnnotations(), rawType, args, type, withType);
     String source = Messages.format(
         """
         package dev.apres.scaffolding.model.generator.test;
@@ -310,8 +335,11 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                       import com.fasterxml.jackson.annotation.JsonProperty;
                       import com.fasterxml.jackson.databind.annotation.JsonSerialize;
                       import com.google.common.collect.ImmutableList;
+                      import com.google.common.collect.ImmutableMap;
                       import com.google.common.collect.ImmutableSet;
                       import dev.apres.scaffolding.property.PropertyResolver;
+                      import dev.apres.scaffolding.type.ValueAndType;
+                      import dev.apres.scaffolding.type.ValueType;
                       import java.lang.Iterable;
                       import java.lang.Object;
                       import java.lang.Override;
@@ -355,6 +383,14 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                           .addAll(PROPERTIES)
                           .build();
 
+                        private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
+                          .put("str", ValueAndType.typeFor(String.class))
+                          .put("any", ValueAndType.parameterizedTypeFor(Map.class, ImmutableList.<ValueType>builder()
+                            .add(ValueAndType.typeFor(String.class))
+                            .add(ValueAndType.typeFor(String.class))
+                            .build()))
+                          .build();
+
                         @Override
                         @Generated({
                           "dev.apres.scaffolding.model.generator.test.MyModel#str",
@@ -395,7 +431,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                         @SuppressWarnings({ "unchecked", "cast" })
                         public <V> MyModel withTopLevel(String name, V value) {
                           return switch(name) {
-                            case "str" -> withStr((String) value);
+                            case "str" -> withStr(PROPERTY_TYPES.get("str").cast(value));
                             default -> throw PropertyResolver.INSTANCE.unknown(name, getClass());
                           }
                           ;
@@ -487,6 +523,11 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             .addAll(PROPERTIES)
             .build();
 
+          private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
+            .put("str", ValueAndType.typeFor(String.class))
+            .put("other", ValueAndType.typeFor(String.class))
+            .build();
+
           @Override
           @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#str", "dev.apres.scaffolding.model.generator.ModelProcessor" })
           @Nonnull
@@ -574,8 +615,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
         import com.google.common.collect.ImmutableList;
+        import com.google.common.collect.ImmutableMap;
         import com.google.common.collect.ImmutableSet;
         import dev.apres.scaffolding.property.PropertyResolver;
+        import dev.apres.scaffolding.type.ValueType;
         import java.lang.Iterable;
         import java.lang.Object;
         import java.lang.Override;
@@ -599,6 +642,9 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
           private static final Set<String> ALL_PROPERTIES = ImmutableSet.<String>builder()
             .addAll(PROPERTIES)
+            .build();
+
+          private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
             .build();
 
           @Override
@@ -779,8 +825,11 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         "com.fasterxml.jackson.annotation.JsonProperty",
         "com.fasterxml.jackson.databind.annotation.JsonSerialize",
         "com.google.common.collect.ImmutableList",
+        "com.google.common.collect.ImmutableMap",
         "com.google.common.collect.ImmutableSet",
         "dev.apres.scaffolding.property.PropertyResolver",
+        "dev.apres.scaffolding.type.ValueAndType",
+        "dev.apres.scaffolding.type.ValueType",
         "java.lang.Iterable",
         "java.lang.Object",
         "java.lang.Override",
@@ -828,11 +877,15 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           .addAll(PROPERTIES)
           .build();
 
+        private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
+            .put("{}", ValueAndType.typeFor({}.class))
+            .build();
+
         @Override
         @Generated({ "dev.apres.scaffolding.model.generator.test.MyModel#{}", "dev.apres.scaffolding.model.generator.ModelProcessor" })
         {}@JsonProperty("{}")
         public abstract {} {}();
-        """, name, name, nonNull, name, type, name);
+        """, name, name, type, name, nonNull, name, type, name);
   }
 
   private String readOnlyImpl() {
@@ -856,7 +909,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
            @SuppressWarnings({ "unchecked", "cast" })
            public <V> MyModel withTopLevel(String name, V value) {
              return switch(name) {
-               case "str" -> withStr((String) value);
+               case "str" -> withStr(PROPERTY_TYPES.get("str").cast(value));
                default -> throw PropertyResolver.INSTANCE.unknown(name, getClass());
              }
              ;
@@ -916,7 +969,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         @SuppressWarnings({ "unchecked", "cast" })
         public <V> MyModel withTopLevel(String name, V value) {
           return switch(name) {
-            case "{}" -> with{}(({}) value);
+            case "{}" -> with{}(PROPERTY_TYPES.get("{}").cast(value));
             default -> throw PropertyResolver.INSTANCE.unknown(name, getClass());
           }
           ;
@@ -947,7 +1000,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           entries.add(new AbstractMap.SimpleImmutableEntry<>("{}", {}()));
           return entries.build();
         }
-        """, StringUtils.capitalize(name), type, name, name, cast, name, name, StringUtils.capitalize(name), type, name, name);
+        """, StringUtils.capitalize(name), type, name, name, cast, name, name, StringUtils.capitalize(name), name, name, name);
   }
 
   private String sourceWithAny(String valueType, String annotation) {
@@ -981,7 +1034,10 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
         import com.google.common.collect.ImmutableList;
+        import com.google.common.collect.ImmutableMap;
         import com.google.common.collect.ImmutableSet;
+        import dev.apres.scaffolding.type.ValueAndType;
+        import dev.apres.scaffolding.type.ValueType;
         import java.lang.Iterable;
         import java.lang.Object;
         import java.lang.Override;
@@ -1007,6 +1063,14 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
           private static final Set<String> ALL_PROPERTIES = ImmutableSet.<String>builder()
             .addAll(PROPERTIES)
+            .build();
+
+          private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
+            .put("str", ValueAndType.typeFor(String.class))
+            .put("any", ValueAndType.parameterizedTypeFor(Map.class, ImmutableList.<ValueType>builder()
+              .add(ValueAndType.typeFor(String.class))
+              .add(ValueAndType.typeFor({}.class))
+            .build()))
             .build();
 
           @Override
@@ -1042,8 +1106,8 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           @SuppressWarnings({ "unchecked", "cast" })
           public <V> MyModel withTopLevel(String name, V value) {
             return switch(name) {
-              case "str" -> withStr((String) value);
-              case "any" -> withAny((Map<String, {}>) value);
+              case "str" -> withStr(PROPERTY_TYPES.get("str").cast(value));
+              case "any" -> withAny(PROPERTY_TYPES.get("any").cast(value));
               default -> (MyModel) with("any." + name, value);
             }
             ;
@@ -1087,7 +1151,7 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
             return entries.build();
           }
         }
-        """, defaultGeneratedModelAnnotations(), annotation, valueType, valueWildcard, valueWildcard);
+        """, defaultGeneratedModelAnnotations(), valueType, annotation, valueType, valueWildcard, valueWildcard);
   }
 
   private String genericExpected() {
@@ -1098,8 +1162,11 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         import com.fasterxml.jackson.annotation.JsonProperty;
         import com.fasterxml.jackson.databind.annotation.JsonSerialize;
         import com.google.common.collect.ImmutableList;
+        import com.google.common.collect.ImmutableMap;
         import com.google.common.collect.ImmutableSet;
         import dev.apres.scaffolding.property.PropertyResolver;
+        import dev.apres.scaffolding.type.ValueAndType;
+        import dev.apres.scaffolding.type.ValueType;
         import java.lang.Integer;
         import java.lang.Iterable;
         import java.lang.Object;
@@ -1127,6 +1194,14 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
 
           private static final Set<String> ALL_PROPERTIES = ImmutableSet.<String>builder()
             .addAll(PROPERTIES)
+            .build();
+
+          private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()
+            .put("str", ValueAndType.typeFor(String.class))
+            .put("children", ValueAndType.parameterizedTypeFor(Map.class, ImmutableList.<ValueType>builder()
+              .add(ValueAndType.typeFor(String.class))
+              .add(ValueAndType.typeFor(Integer.class))
+              .build()))
             .build();
 
           @Override
@@ -1162,8 +1237,8 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
           @SuppressWarnings({ "unchecked", "cast" })
           public <V> MyModel withTopLevel(String name, V value) {
             return switch(name) {
-              case "str" -> withStr((String) value);
-              case "children" -> withChildren((Map<String, ? extends Integer>) value);
+              case "str" -> withStr(PROPERTY_TYPES.get("str").cast(value));
+              case "children" -> withChildren(PROPERTY_TYPES.get("children").cast(value));
               default -> throw PropertyResolver.INSTANCE.unknown(name, getClass());
             }
             ;
@@ -1204,8 +1279,11 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
                        .add("com.fasterxml.jackson.annotation.JsonProperty")
                        .add("com.fasterxml.jackson.databind.annotation.JsonSerialize")
                        .add("com.google.common.collect.ImmutableList")
+                       .add("com.google.common.collect.ImmutableMap")
                        .add("com.google.common.collect.ImmutableSet")
                        .add("dev.apres.scaffolding.property.PropertyResolver")
+                       .add("dev.apres.scaffolding.type.ValueAndType")
+                       .add("dev.apres.scaffolding.type.ValueType")
                        .add("java.lang.Iterable")
                        .add("java.lang.Object")
                        .add("java.lang.Override")
@@ -1231,7 +1309,9 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
         stream.add(Arguments.of(
             List.of("java.util." + collectionType, "java.lang." + finalType),
             Messages.format("{}<{}>", collectionType, finalType),
-            Messages.format("Iterable<{}>", finalType)
+            Messages.format("Iterable<{}>", finalType),
+            "Iterable",
+            List.of(Messages.format("{}.class", finalType))
         ));
       }
     }
@@ -1240,12 +1320,16 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
       stream.add(Arguments.of(
           List.of("java.util." + collectionType),
           Messages.format("{}<MyModel>", collectionType),
-          "Iterable<? extends MyModel>"
+          "Iterable<? extends MyModel>",
+          "Iterable",
+          List.of("MyModel.class")
       ));
       stream.add(Arguments.of(
           List.of("java.util." + collectionType),
           Messages.format("{}<Object>", collectionType),
-          "Iterable<?>"
+          "Iterable<?>",
+          "Iterable",
+          List.of("Object.class")
       ));
     }
 
@@ -1253,35 +1337,47 @@ class PropertyModelProcessorTest extends BaseModelProcessorTest {
       stream.add(Arguments.of(
           List.of("java.util.Map", "java.lang." + finalType),
           Messages.format("Map<String, {}>", finalType),
-          Messages.format("Map<String, ? extends {}>", finalType)
+          Messages.format("Map<String, ? extends {}>", finalType),
+          "Map",
+          List.of("String.class", Messages.format("{}.class", finalType))
       ));
       stream.add(Arguments.of(
           List.of("java.util.Map", "java.lang." + finalType),
           Messages.format("Map<{}, String>", finalType),
-          Messages.format("Map<{}, ? extends String>", finalType)
+          Messages.format("Map<{}, ? extends String>", finalType),
+          "Map",
+          List.of(Messages.format("{}.class", finalType), "String.class")
       ));
     }
 
     stream.add(Arguments.of(
         List.of("java.util.Map"),
         "Map<String, MyModel>",
-        "Map<String, ? extends MyModel>"
+        "Map<String, ? extends MyModel>",
+        "Map",
+        List.of("String.class", "MyModel.class")
     ));
     stream.add(Arguments.of(
         List.of("java.util.Map"),
         "Map<String, Object>",
-        "Map<String, ?>"
+        "Map<String, ?>",
+        "Map",
+        List.of("String.class", "Object.class")
     ));
 
     stream.add(Arguments.of(
         List.of("java.util.Map"),
         "Map<MyModel, String>",
-        "Map<? extends MyModel, ? extends String>"
+        "Map<? extends MyModel, ? extends String>",
+        "Map",
+        List.of("MyModel.class", "String.class")
     ));
     stream.add(Arguments.of(
         List.of("java.util.Map"),
         "Map<Object, String>",
-        "Map<?, ? extends String>"
+        "Map<?, ? extends String>",
+        "Map",
+        List.of("Object.class", "String.class")
     ));
 
     return stream.build();

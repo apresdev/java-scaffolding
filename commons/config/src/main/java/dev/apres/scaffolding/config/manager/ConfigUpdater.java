@@ -62,7 +62,7 @@ import dev.apres.scaffolding.pubsub.NotifyOnChangedValuePublisher;
 
   private Iterable<String> updatedProperties(Config source, Config updated, Property key) {
     if (key == null) {
-      // the config object itself was modified, check was properties within it were changed
+      // the config object itself was modified, check what properties within it were changed
       if (updated == null) {
         // the config was removed, all properties from the source config were changed
         return source.propertyNames();

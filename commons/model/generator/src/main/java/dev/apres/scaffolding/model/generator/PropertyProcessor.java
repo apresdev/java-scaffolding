@@ -3,6 +3,7 @@ package dev.apres.scaffolding.model.generator;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.function.Function;
@@ -14,6 +15,7 @@ import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Types;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
@@ -23,6 +25,7 @@ import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeName;
 import com.squareup.javapoet.TypeSpec;
 import com.squareup.javapoet.TypeVariableName;
+import com.squareup.javapoet.WildcardTypeName;
 
 import dev.apres.scaffolding.flags.EnumFlags;
 import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
@@ -32,10 +35,12 @@ import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.property.PropertyResolver;
+import dev.apres.scaffolding.type.ValueAndType;
+import dev.apres.scaffolding.type.ValueType;
 import dev.apres.scaffolding.util.Loop;
 
 // processor to implement PropertyBasedObject, if enabled
-@SuppressWarnings("PMD.ExcessiveImports")
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.CouplingBetweenObjects" })
 /* default */ final class PropertyProcessor implements DelegateTypeProcessor {
 
   // name of the parameter for the name of the property to lookup
@@ -49,10 +54,12 @@ import dev.apres.scaffolding.util.Loop;
   private static final String WRITABLE_PROPERTIES = "WRITABLE_PROPERTIES";
   private static final String PROPERTIES = "PROPERTIES";
   private static final String ALL_PROPERTIES = "ALL_PROPERTIES";
+  private static final String PROPERTY_TYPES = "PROPERTY_TYPES";
 
   // frequently used types for the code generation
   private static final TypeName STRING = ClassName.get(String.class);
   private static final TypeName SET_OF_STRINGS = ParameterizedTypeName.get(Set.class, String.class);
+  private static final TypeName MAP_OF_VALUE_TYPES = ParameterizedTypeName.get(Map.class, String.class, ValueType.class);
   private static final TypeName ITERABLE_OF_ENTRIES = ParameterizedTypeName.get(
       ClassName.get(Iterable.class),
       ParameterizedTypeName.get(ClassName.get(Entry.class), STRING, ClassName.get(Object.class))
@@ -92,7 +99,8 @@ import dev.apres.scaffolding.util.Loop;
                   .flatMap(Collection::stream)
                   .collect(ImmutableSet.toImmutableSet()),
               PROPERTIES
-          ));
+          ))
+          .addField(buildPropertyValueTypeMap(properties));
 
       // the type of the model class
       TypeName type = TypeName.get(modelType.processed().type().asType());
@@ -146,7 +154,7 @@ import dev.apres.scaffolding.util.Loop;
     );
   }
 
-  // generates: private static final Set<String NAME = ImmutableSet.<String>builder()...
+  // generates: private static final Set<String> NAME = ImmutableSet.<String>builder()...
   private FieldSpec buildConstantSetOfProperties(String name, Iterable<String> values, String appendTo) {
     return FieldSpec.builder(SET_OF_STRINGS, name)
         .addModifiers(Modifier.PRIVATE, Modifier.STATIC, Modifier.FINAL)
@@ -170,6 +178,50 @@ import dev.apres.scaffolding.util.Loop;
       codeBlock.add("  .add($S)\n", value);
     }
     return codeBlock.add("  .build()").build();
+  }
+
+  // generates: private static final Map<String, ValueType> PROPERTY_TYPES = ImmutableMap.<String, ValueType>builder()...
+  private FieldSpec buildPropertyValueTypeMap(Iterable<? extends NamedProperty> properties) {
+    return FieldSpec.builder(MAP_OF_VALUE_TYPES, PROPERTY_TYPES)
+        .addModifiers(Modifier.PRIVATE, Modifier.STATIC, Modifier.FINAL)
+        .initializer(buildMapOfValueTypes(properties))
+        .build();
+  }
+
+  // generates:
+  // ImmutableMap.<String, ValueType>builder()
+  //   .put("name1", ValueAndType.typeFor(Type1.class))
+  //   .put("name2", ValueAndType.typeFor(Type2.class))
+  //   ...
+  //   .build()
+  private CodeBlock buildMapOfValueTypes(Iterable<? extends NamedProperty> properties) {
+    CodeBlock.Builder codeBlock = CodeBlock.builder();
+    codeBlock.add("$T.<$T, $T>builder()\n", ImmutableMap.class, String.class, ValueType.class);
+    for (NamedProperty property : properties) {
+      codeBlock.add("  .put($S, $L)\n", property.name(), buildPropertyValueType(property.type()));
+    }
+    return codeBlock.add("  .build()").build();
+  }
+
+  // generates: ValueAndType.typeFor(MyType.class)
+  private CodeBlock buildPropertyValueType(TypeName type) {
+    if (type instanceof ParameterizedTypeName parameterizedType) {
+      CodeBlock.Builder arguments = CodeBlock.builder()
+          .add("$T.<$T>builder()", ImmutableList.class, ValueType.class);
+      for (TypeName argument : parameterizedType.typeArguments) {
+        arguments.add("\n    .add($L)", buildPropertyValueType(argument));
+      }
+      return CodeBlock.of(
+          "$T.parameterizedTypeFor($T.class, $L)",
+          ValueAndType.class,
+          parameterizedType.rawType,
+          arguments.add("\n  .build()").build()
+      );
+    }
+    if (type instanceof WildcardTypeName wildcardType) {
+      return buildPropertyValueType(wildcardType.upperBounds.get(0));
+    }
+    return CodeBlock.of("$T.typeFor($T.class)", ValueAndType.class, type);
   }
 
   // generates: public abstract MyModel withMyProperty(MyPropertyType myProperty);
@@ -242,7 +294,13 @@ import dev.apres.scaffolding.util.Loop;
                      .builder()
                      .add("$L;", switchBlock(
                          properties,
-                         property -> CodeBlock.of("with$L(($T) $L)", property.capitalizedName(), property.type(), VALUE),
+                         property -> CodeBlock.of(
+                             "with$L($L.get($S).cast($L))",
+                             property.capitalizedName(),
+                             PROPERTY_TYPES,
+                             property.name(),
+                             VALUE
+                         ),
                          any -> CodeBlock.of("($T) with(\"$L.\" + $L, $L)", type, any, NAME, VALUE),
                          true
                      ))

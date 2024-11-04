@@ -46,6 +46,7 @@ import dev.apres.scaffolding.rest.auth.AuthorizationHandler;
 
   @Inject
   /* default */ void configure(AuthConfig config) {
+    config.register(this);
     this.config = config;
   }
 

@@ -149,6 +149,17 @@ class MyPropertyModelTest extends BaseTest implements TestGeneratedModelObject<M
   }
 
   @Test
+  void testWithPropertyCastValue() throws Exception {
+    MyPropertyModel model = instances().instance1();
+    Truth.assertThat(model.with("int", "2"))
+        .isEqualTo(_MyPropertyModel
+                       .builder()
+                       .from(model)
+                       .num(2)
+                       .build());
+  }
+
+  @Test
   void testPropertyNames() throws Exception {
     Truth.assertThat(instances().instance1().propertyNames()).containsExactly("str", "num", "child", "values", "map");
   }

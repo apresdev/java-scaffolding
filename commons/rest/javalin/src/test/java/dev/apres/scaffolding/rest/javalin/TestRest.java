@@ -11,6 +11,8 @@ import java.net.http.HttpResponse.BodySubscribers;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import javax.inject.Singleton;
 
 import com.auth0.jwt.JWT;
@@ -35,6 +37,7 @@ import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.config._EmptyAppConfig;
 import dev.apres.scaffolding.config.common.ToggleConfig.State;
+import dev.apres.scaffolding.config.manager.ConfigManager;
 import dev.apres.scaffolding.config.manager.ConfigModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.date.TestDates;
@@ -45,6 +48,7 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.monitoring.MetricExporter;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.property.Property;
 import dev.apres.scaffolding.rest.RestConfig;
 import dev.apres.scaffolding.rest.RestConfig.RestLogConfig;
 import dev.apres.scaffolding.rest.RestServer;
@@ -316,6 +320,24 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     @Provides
     static OtelConfig provideOtelConfig(OtelTracingConfig config) {
       return config.otel();
+    }
+
+    @Provides
+    static ConfigManager provideConfigManager() {
+      return new ConfigManager() {
+        private AppConfig config = _EmptyAppConfig.builder().process("test").build();
+
+        @Nonnull
+        @Override
+        public <C extends AppConfig> C config() {
+          return (C) config;
+        }
+
+        @Override
+        public void update(@Nonnull Property property, @Nullable Object value) {
+          config = (AppConfig) config.with(property, value);
+        }
+      };
     }
 
   }

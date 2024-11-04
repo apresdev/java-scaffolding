@@ -24,8 +24,8 @@ import dev.apres.scaffolding.util.Check;
   @Override
   protected QueueConnector connector(@Nonnull final SqsConfig config) {
     Check.notNull(config, "config");
-    final var connector = new SqsConnector(config, monitoringManager);
-    //    connector.configure(serde);
+    final var connector = new SqsConnector(monitoringManager);
+    connector.configure(config);
     connector.init();
 
     return connector;

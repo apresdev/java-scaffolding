@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.type;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
 import javax.annotation.Nonnull;
@@ -28,6 +29,23 @@ public record ValueAndType(@Nullable Object value, @Nonnull ValueType type, @Nul
       .add(SimpleType.values())
       .add(ObjectType.OBJECT_TYPE)
       .build();
+  private static final Iterable<ValueType> DEFAULT_TYPES_FOR = ImmutableList.<ValueType>builder()
+      .add(EnumType.ENUM_TYPE)
+      .add(ArrayType.ARRAY_TYPE)
+      .add(DictType.DICT_TYPE)
+      .add(NumberType.values())
+      .add(DateType.values())
+      .add(SimpleType.values())
+      .add(ObjectType.OBJECT_TYPE)
+      .build();
+  private static final Map<Class<?>, Class<?>> BOXED_TYPES = Map.of(
+      short.class, Short.class,
+      int.class, Integer.class,
+      long.class, Long.class,
+      float.class, Float.class,
+      double.class, Double.class,
+      boolean.class, Boolean.class
+  );
   private static final char QUOTE = '"';
 
   public ValueAndType(@Nullable Object value, @Nonnull ValueType type) {
@@ -82,7 +100,48 @@ public record ValueAndType(@Nullable Object value, @Nonnull ValueType type, @Nul
     return inferNonStringType(value, candidates);
   }
 
-  /* default */ static Supplier<TypeException> typeCastException(@Nonnull Object value, @Nonnull ValueType type) {
+  @Nonnull
+  public static ValueType typeFor(@Nonnull Class<?> type) {
+    return typeFor(type, DEFAULT_TYPES_FOR);
+  }
+
+  @Nonnull
+  public static ValueType typeFor(@Nonnull Class<?> type, @Nonnull Iterable<? extends ValueType> candidates) {
+    Class<?> typeToLookup = type;
+    if (typeToLookup.isPrimitive()) {
+      typeToLookup = BOXED_TYPES.get(typeToLookup);
+    }
+    for (ValueType candidate : candidates) {
+      if (candidate.javaType().isAssignableFrom(typeToLookup)) {
+        return candidate.rawType(typeToLookup, candidates);
+      }
+    }
+    return new ObjectType(typeToLookup);
+  }
+
+  @Nonnull
+  public static ValueType parameterizedTypeFor(@Nonnull Class<?> parameterizedType, @Nonnull List<ValueType> arguments) {
+    return parameterizedTypeFor(parameterizedType, arguments, DEFAULT_TYPES_FOR);
+  }
+
+  @Nonnull
+  public static ValueType parameterizedTypeFor(
+      @Nonnull Class<?> parameterizedType,
+      @Nonnull List<ValueType> arguments,
+      @Nonnull Iterable<? extends ValueType> candidates
+  ) {
+    ValueType rawType = typeFor(parameterizedType, DEFAULT_TYPES_FOR);
+    if (rawType instanceof ParameterizedValueType parameterizedValueType) {
+      return parameterizedValueType.forArguments(arguments);
+    }
+    if (rawType instanceof ObjectType objectType) {
+      return new ParameterizedObjectType(objectType.type(), arguments);
+    }
+    return rawType;
+  }
+
+  /* default */
+  static Supplier<TypeException> typeCastException(@Nonnull Object value, @Nonnull ValueType type) {
     return () -> new TypeException(SimpleMessage.of("Can't cast object of type {} ({}) to {}", value.getClass(), value, type.name()));
   }
 

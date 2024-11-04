@@ -3,6 +3,8 @@ package dev.apres.scaffolding.queue.sqs;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.List;
+import java.util.concurrent.BlockingDeque;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.LinkedBlockingDeque;
@@ -24,6 +26,8 @@ import software.amazon.awssdk.services.sqs.model.GetQueueUrlRequest;
 import software.amazon.awssdk.services.sqs.model.ReceiveMessageRequest;
 import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
 
+import dev.apres.scaffolding.config.ConfigChangedEvent;
+import dev.apres.scaffolding.config.common.ToggleConfig.State;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
@@ -34,8 +38,6 @@ import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.testing.containers.LocalStackExtension;
 
 class SqsConnectorIntegrationTest extends BaseTest {
-
-  static final String QUEUE_UNDER_TEST = "myTestQueue";
 
   @RegisterExtension
   static final LocalStackExtension localstack = LocalStackExtension.builder()
@@ -57,14 +59,13 @@ class SqsConnectorIntegrationTest extends BaseTest {
   void testInitNoLocalStack() {
 
     assertDoesNotThrow(
-        () -> new SqsConnector(
-            _SqsConfig.builder()
-                .name("testInitNoLocalStack")
-                .region("us-east-1")
-                .queue("testInitNoLocalStack")
-                .build(),
-            monitoringManager
-        ).init()
+        () -> new SqsConnector(monitoringManager)
+            .configure(_SqsConfig.builder()
+                           .name("testInitNoLocalStack")
+                           .region("us-east-1")
+                           .queue("testInitNoLocalStack")
+                           .build())
+            .init()
     );
   }
 
@@ -74,8 +75,69 @@ class SqsConnectorIntegrationTest extends BaseTest {
   @Test
   void testPublish() throws Exception {
     final var queueName = "testPublish";
+    testPublish(connector(queueName), queueName);
+  }
+
+  /**
+   * Tests re-configuring the connector with existing subscribers.
+   */
+  @Test
+  void testReconfigure() throws Exception {
+    final var queueName1 = "testReconfigure1";
+    SqsConnector connector = connector(queueName1);
+    // CHECKSTYLE.OFF: VariableDeclarationUsageDistance
+    BlockingDeque<QueueMessage> channel = testPublish(connector, queueName1);
+    // CHECKSTYLE.ON: VariableDeclarationUsageDistance
+    final var queueName2 = "testReconfigure2";
+    String queueUrl = createQueue(queueName2);
+    connector.onEvent(new ConfigChangedEvent(_SqsConfig.builder()
+                                                 .endpoint(localstack.endpoint().toString())
+                                                 .accessKey(localstack.accessKey())
+                                                 .secretKey(localstack.secretKey())
+                                                 .region(localstack.region())
+                                                 .name(queueName1)
+                                                 .queue(queueName2)
+                                                 .build(), List.of("queue")));
+
+    // Publish a message on the original queue name, should not be consumed.
+    sqs.sendMessage(
+        SendMessageRequest.builder()
+            .queueUrl(sqs.getQueueUrl(
+                    GetQueueUrlRequest.builder()
+                        .queueName(queueName1)
+                        .build()
+                )
+                          .queueUrl())
+            .messageBody("This is a message on the old queue name")
+            .build()
+    );
+
+    // Publish a message on the new queue name, should be consumed.
+    final var newMessage = sqs.sendMessage(
+        SendMessageRequest.builder()
+            .queueUrl(queueUrl)
+            .messageBody("This is a message on the new queue name")
+            .build()
+    );
+
+    // make sure we've consumed the messages
+    Thread.sleep(100);
+
+    final var msg = channel.poll(5, TimeUnit.SECONDS);
+    Truth.assertThat(msg).isNotNull();
+    Truth.assertThat(msg.id()).isEqualTo(newMessage.messageId());
+    Truth.assertThat(msg.payload()).isEqualTo("This is a message on the new queue name");
+
+  }
+
+  /**
+   * Tests that when the config is not enabled, we're not consuming from the queue.
+   */
+  @Test
+  void testDisabled() throws Exception {
+    final var queueName = "testDisabled";
+    final var harness = connector(queueName, false);
     final var queueUrl = createQueue(queueName);
-    final var harness = connector(queueName);
 
     // Create a queue consumer that delivers the message to a future.
     final var channel = new LinkedBlockingDeque<QueueMessage>();
@@ -89,18 +151,10 @@ class SqsConnectorIntegrationTest extends BaseTest {
     // Subscribe to the connector.
     try (var ignored = harness.subscribe(consumer)) {
       // Publish the message.
-      final var result1 = sqs.sendMessage(
+      sqs.sendMessage(
           SendMessageRequest.builder()
               .queueUrl(queueUrl)
               .messageBody("This is the first message")
-              .build()
-      );
-
-      // Publish the message.
-      final var result2 = sqs.sendMessage(
-          SendMessageRequest.builder()
-              .queueUrl(queueUrl)
-              .messageBody("This is the second message")
               .build()
       );
 
@@ -108,17 +162,9 @@ class SqsConnectorIntegrationTest extends BaseTest {
       // consumer un-blocks this thread...
       Thread.sleep(100);
 
-      // Verify the message contents
+      // Verify we didn't consume anything
       final var msg1 = channel.poll(5, TimeUnit.SECONDS);
-      Truth.assertThat(msg1).isNotNull();
-      Truth.assertThat(msg1.id()).isEqualTo(result1.messageId());
-      Truth.assertThat(msg1.payload()).isEqualTo("This is the first message");
-
-      // Verify the message contents
-      final var msg2 = channel.poll(5, TimeUnit.SECONDS);
-      Truth.assertThat(msg2).isNotNull();
-      Truth.assertThat(msg2.id()).isEqualTo(result2.messageId());
-      Truth.assertThat(msg2.payload()).isEqualTo("This is the second message");
+      Truth.assertThat(msg1).isNull();
     }
   }
 
@@ -244,13 +290,17 @@ class SqsConnectorIntegrationTest extends BaseTest {
   @Test
   void testRegister() {
     final var terminator = mock(Terminator.class);
-    final var connector = new SqsConnector(mock(SqsConfig.class), mock(MonitoringManager.class));
+    final var connector = new SqsConnector(mock(MonitoringManager.class)).configure(mock(SqsConfig.class));
 
     connector.register(terminator);
     verify(terminator, times(1)).register(connector, Priority.HIGH);
   }
 
   SqsConnector connector(@Nonnull final String queue) {
+    return connector(queue, true);
+  }
+
+  SqsConnector connector(@Nonnull final String queue, final boolean enabled) {
     // Configure Sqs to connect to localstack.
     final var config = _SqsConfig.builder()
         .endpoint(localstack.endpoint().toString())
@@ -259,10 +309,11 @@ class SqsConnectorIntegrationTest extends BaseTest {
         .region(localstack.region())
         .name(queue)
         .queue(queue)
+        .state(enabled ? State.ON : State.OFF)
         .build();
 
     // Create the connector.
-    final var sqsConnector = new SqsConnector(config, monitoringManager);
+    final var sqsConnector = new SqsConnector(monitoringManager).configure(config);
     sqsConnector.register(terminator);
 
     // Test termination prior to initialization.
@@ -297,6 +348,55 @@ class SqsConnectorIntegrationTest extends BaseTest {
         )
         .queueUrl();
 
+  }
+
+  private LinkedBlockingDeque<QueueMessage> testPublish(final SqsConnector harness, final String queueName) throws Exception {
+    final var queueUrl = createQueue(queueName);
+
+    // Create a queue consumer that delivers the message to a future.
+    final var channel = new LinkedBlockingDeque<QueueMessage>();
+    final var consumer = new QueueConsumer() {
+      @Override
+      public void consume(final QueueMessage message) {
+        channel.offer(message);
+      }
+    };
+
+    // Subscribe to the connector.
+    try (var ignored = harness.subscribe(consumer)) {
+      // Publish the message.
+      final var result1 = sqs.sendMessage(
+          SendMessageRequest.builder()
+              .queueUrl(queueUrl)
+              .messageBody("This is the first message")
+              .build()
+      );
+
+      // Publish the message.
+      final var result2 = sqs.sendMessage(
+          SendMessageRequest.builder()
+              .queueUrl(queueUrl)
+              .messageBody("This is the second message")
+              .build()
+      );
+
+      // This is suboptimal.  I'm trying to force the consumer loop to invoke a second blocking call to receiveMessages to ensure that closing the
+      // consumer un-blocks this thread...
+      Thread.sleep(100);
+
+      // Verify the message contents
+      final var msg1 = channel.poll(5, TimeUnit.SECONDS);
+      Truth.assertThat(msg1).isNotNull();
+      Truth.assertThat(msg1.id()).isEqualTo(result1.messageId());
+      Truth.assertThat(msg1.payload()).isEqualTo("This is the first message");
+
+      // Verify the message contents
+      final var msg2 = channel.poll(5, TimeUnit.SECONDS);
+      Truth.assertThat(msg2).isNotNull();
+      Truth.assertThat(msg2.id()).isEqualTo(result2.messageId());
+      Truth.assertThat(msg2.payload()).isEqualTo("This is the second message");
+    }
+    return channel;
   }
 
 }

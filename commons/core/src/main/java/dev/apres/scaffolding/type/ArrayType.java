@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.type;
 
 import java.lang.reflect.Array;
+import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -10,13 +11,15 @@ import com.google.common.collect.ImmutableList;
 
 import dev.apres.scaffolding.flags.EnumFlags;
 import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.util.Check;
 import dev.apres.scaffolding.util.Loop;
 import dev.apres.scaffolding.util.Loop.IterableOption;
 
 /**
  * {@link ValueType} to represent an array of values, where elements are themselves of a given {@link ValueType}.
  */
-public record ArrayType(@Nonnull ValueType elementType) implements ValueType {
+public record ArrayType(@Nonnull ValueType elementType) implements ParameterizedValueType {
 
   private static final char OPEN_ARRAY = '[';
   private static final char CLOSE_ARRAY = ']';
@@ -40,6 +43,9 @@ public record ArrayType(@Nonnull ValueType elementType) implements ValueType {
   @Override
   @SuppressWarnings("PMD.CompareObjectsWithEquals")
   public ValueType rawType(@Nonnull Object value, @Nonnull Iterable<? extends ValueType> candidates) {
+    if (value instanceof Class) {
+      return ARRAY_TYPE;
+    }
     ValueType type = NullType.INSTANCE;
     if (value instanceof Iterable<?> iterable) {
       for (Object element : iterable) {
@@ -89,6 +95,20 @@ public record ArrayType(@Nonnull ValueType elementType) implements ValueType {
       return Optional.ofNullable(cast(arrayToList(value)));
     }
     return Optional.empty();
+  }
+
+  @Nonnull
+  @Override
+  public List<ValueType> arguments() {
+    return List.of(elementType);
+  }
+
+  @Nonnull
+  @Override
+  public ParameterizedValueType forArguments(@Nonnull List<ValueType> arguments) {
+    Check.that(arguments.size() == 1)
+        .otherwise(() -> SimpleMessage.of("An array type should define exactly one type argument"));
+    return new ArrayType(arguments.get(0));
   }
 
   /* default */

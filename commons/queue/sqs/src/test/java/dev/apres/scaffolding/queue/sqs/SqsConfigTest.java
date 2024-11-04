@@ -44,6 +44,7 @@ class SqsConfigTest extends BaseTest implements TestInheritedConfig<SqsConfig> {
            name: myConnector
            queue: myQueue
            region: us-east-1
+           state: on
            """;
   }
 
