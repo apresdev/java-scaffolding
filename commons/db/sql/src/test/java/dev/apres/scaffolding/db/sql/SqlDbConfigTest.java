@@ -5,11 +5,11 @@ import java.util.Map;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Test;
 
-import dev.apres.scaffolding.config.TestConfig;
+import dev.apres.scaffolding.config.TestInheritedConfig;
 import dev.apres.scaffolding.test.BaseTest;
 
 @SuppressWarnings("unchecked")
-class SqlDbConfigTest extends BaseTest implements TestConfig<TestSqlConfig> {
+class SqlDbConfigTest extends BaseTest implements TestInheritedConfig<TestSqlConfig> {
 
   @Override
   public InstanceWrapper<TestSqlConfig> instances() {
@@ -31,16 +31,6 @@ class SqlDbConfigTest extends BaseTest implements TestConfig<TestSqlConfig> {
             .putNested("child", Map.of("port", 1234))
             .build()
     );
-  }
-
-  @Override
-  public String[] equalsIgnoredFields() {
-    return new String[] { "publisher", "children" };
-  }
-
-  @Override
-  public Flags flags() {
-    return TestConfig.super.flags().allowNulls();
   }
 
   @Override

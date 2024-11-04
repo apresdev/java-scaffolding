@@ -12,6 +12,7 @@ import javax.lang.model.type.TypeMirror;
 import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.MethodSpec.Builder;
 import com.squareup.javapoet.TypeName;
+import org.immutables.value.Value;
 
 import dev.apres.scaffolding.generator.annotproc.ParameterizedTypes;
 import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
@@ -74,14 +75,16 @@ import dev.apres.scaffolding.util.Check;
     this.parameterizedTypes = new ParameterizedTypes(parent.context(), variableTypes);
     builder.returns(parameterizedTypes.resolve(TypeName.get(processed.method().getReturnType())));
 
-    if (processed.method().getModifiers().contains(Modifier.DEFAULT)) {
-      builder.addStatement(
-          "return $T.super.$L()",
-          parent.context().types().erasure(parent.processed().type().asType()),
-          processed.method().getSimpleName().toString()
-      );
-    } else {
-      builder.addModifiers(Modifier.ABSTRACT);
+    if (!check()) {
+      if (processed.method().getModifiers().contains(Modifier.DEFAULT)) {
+        builder.addStatement(
+            "return $T.super.$L()",
+            parent.context().types().erasure(parent.processed().type().asType()),
+            processed.method().getSimpleName().toString()
+        );
+      } else {
+        builder.addModifiers(Modifier.ABSTRACT);
+      }
     }
     for (DelegatePropertyProcessor processor : processors) {
       processor.process(this);
@@ -115,6 +118,10 @@ import dev.apres.scaffolding.util.Check;
 
   /* default */ boolean any() {
     return isAny(processed.annotation());
+  }
+
+  /* default */ boolean check() {
+    return processed.method().getAnnotation(Value.Check.class) != null;
   }
 
   @Nonnull

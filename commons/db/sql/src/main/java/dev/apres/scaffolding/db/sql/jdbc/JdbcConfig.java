@@ -2,6 +2,7 @@ package dev.apres.scaffolding.db.sql.jdbc;
 
 import java.util.Map;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import dev.apres.scaffolding.db.DbConfig;
 import dev.apres.scaffolding.model.annotation.Model.Property;
@@ -20,6 +21,10 @@ public interface JdbcConfig extends DbConfig {
   @Nonnull
   @Property(description = "Properties to set for the JDBC connection")
   Map<String, String> properties();
+
+  @Nullable
+  @Property(description = "The SQL statement to run to init a SQL connection")
+  String initSql();
 
   @Property(description = "The maximum size of the connection pool")
   default int maxPoolSize() {

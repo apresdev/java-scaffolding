@@ -25,7 +25,7 @@ import dev.apres.scaffolding.message.SimpleMessage;
       annotation = Optional.of(Nullable.class);
     } else if (!method.getReturnType().getKind().isPrimitive()) {
       annotation = Optional.of(Nonnull.class);
-      if (method.getAnnotation(Nonnull.class) == null) {
+      if (method.getAnnotation(Nonnull.class) == null && !property.check()) {
         property.parent().context().warn(SimpleMessage.of(
             "{} doesn't define @Nonnull or @Nullable, it is recommended to explicitly declare it for all model properties. Assuming @Nonnull.",
             property.processed()
