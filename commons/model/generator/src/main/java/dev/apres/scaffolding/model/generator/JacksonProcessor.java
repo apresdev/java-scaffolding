@@ -100,7 +100,7 @@ import dev.apres.scaffolding.model.annotation.Model.PropertyUsage;
     if (notAny) {
       if (processed.isTransient()) {
         property.builder().addAnnotation(JSON_IGNORE);
-      } else {
+      } else if (!property.check()) {
         property.builder().addAnnotation(JavaPoet.annotation(JSON_PROPERTY, CodeBlock.of("$S", processed.name())));
       }
     }

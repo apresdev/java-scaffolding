@@ -13,11 +13,11 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.testcontainers.shaded.org.checkerframework.checker.nullness.qual.Nullable;
 
-import dev.apres.scaffolding.config.TestConfig;
+import dev.apres.scaffolding.config.TestInheritedConfig;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.test.BaseTest;
 
-class SqsConfigTest extends BaseTest implements TestConfig<SqsConfig> {
+class SqsConfigTest extends BaseTest implements TestInheritedConfig<SqsConfig> {
 
   @Override
   public InstanceWrapper<SqsConfig> instances() {
@@ -45,16 +45,6 @@ class SqsConfigTest extends BaseTest implements TestConfig<SqsConfig> {
            queue: myQueue
            region: us-east-1
            """;
-  }
-
-  @Override
-  public String[] equalsIgnoredFields() {
-    return new String[] { "publisher", "children" };
-  }
-
-  @Override
-  public Flags flags() {
-    return TestConfig.super.flags().allowNulls();
   }
 
   @Override

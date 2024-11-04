@@ -62,6 +62,7 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
         .host("localhost")
         .maxPoolSize(50)
         .minIdle(10)
+        .initSql("SET mode='test'")
         .putProperty("k", "v")
         .build());
     List<HikariConfig> configs = constructionMock(HikariConfig.class).constructed();
@@ -82,6 +83,7 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
     verify(config).setMinimumIdle(10);
     verify(config).setLeakDetectionThreshold(60_000L);
     verify(config).setPoolName("test");
+    verify(config).setConnectionInitSql("SET mode='test'");
   }
 
   @Test

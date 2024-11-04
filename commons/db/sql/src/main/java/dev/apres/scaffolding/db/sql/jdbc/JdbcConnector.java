@@ -102,6 +102,10 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
 
     configure(hkConfig, config);
     hkConfig.setPoolName(config.name());
+    String initSql = config.initSql();
+    if (initSql != null) {
+      hkConfig.setConnectionInitSql(initSql);
+    }
     hikariDataSource = new HikariDataSource(hkConfig);
 
     if (registry == null) {

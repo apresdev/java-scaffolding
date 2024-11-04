@@ -10,6 +10,7 @@ import javax.lang.model.element.Modifier;
 import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.CodeBlock;
 import org.immutables.value.Value.Auxiliary;
+import org.immutables.value.Value.Check;
 import org.immutables.value.Value.Default;
 import org.immutables.value.Value.Derived;
 import org.immutables.value.Value.Immutable;
@@ -62,8 +63,22 @@ import dev.apres.scaffolding.model.annotation.Model.Transient;
     valueAnnotation(processed.type()).ifPresent(a -> property.builder().addAnnotation(a));
 
     // for properties providing a default value, add @Default, unless it's a computed value already marked with @Derived or @Lazy
-    if (property.processed().method().getModifiers().contains(Modifier.DEFAULT) && !processed.type().computed()) {
-      property.builder().addAnnotation(Default.class);
+    if (processed.method().getModifiers().contains(Modifier.DEFAULT) && !processed.type().computed()) {
+      if (property.check()) {
+        GeneratedModel parent = property.parent();
+        property.builder().addAnnotation(Check.class)
+            .returns(property.parent().name())
+            // CHECKSTYLE.OFF: Indentation
+            .addStatement(
+                "return ($T) $T.super.$L()",
+                parent.name(),
+                parent.context().types().erasure(parent.processed().type().asType()),
+                processed.method().getSimpleName().toString()
+            );
+        // CHECKSTYLE.ON: Indentation
+      } else {
+        property.builder().addAnnotation(Default.class);
+      }
     }
 
     // add @Redacted if the property is a secret

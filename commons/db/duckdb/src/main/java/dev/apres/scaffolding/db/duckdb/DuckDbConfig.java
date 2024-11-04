@@ -1,9 +1,13 @@
 package dev.apres.scaffolding.db.duckdb;
 
+import java.util.TimeZone;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import org.immutables.value.Value.Check;
+
 import dev.apres.scaffolding.db.sql.jdbc.JdbcConfig;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.model.annotation.Model.Property;
 import dev.apres.scaffolding.model.annotation.Model.PropertyType;
@@ -18,6 +22,8 @@ public interface DuckDbConfig extends JdbcConfig {
 
   @Nullable
   UnitQuantity<ByteUnit> memoryLimit();
+
+  DuckDbConfig withInitSql(String initSql);
 
   default boolean readOnly() {
     return false;
@@ -34,6 +40,16 @@ public interface DuckDbConfig extends JdbcConfig {
       jdbcUrl.append(path);
     }
     return jdbcUrl.toString();
+  }
+
+  @Check
+  default DuckDbConfig normalize() {
+    String initSql = initSql();
+    if (initSql != null && initSql.contains("SET timeZone='")) {
+      return this;
+    }
+    String setTimeZone = Messages.format("SET timeZone='{}'", TimeZone.getDefault().getID());
+    return withInitSql(initSql == null ? setTimeZone : Messages.format("{};{}", initSql, setTimeZone));
   }
 
 }
