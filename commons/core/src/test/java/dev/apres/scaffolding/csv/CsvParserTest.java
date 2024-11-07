@@ -39,6 +39,20 @@ class CsvParserTest extends BaseTest {
   }
 
   @Test
+  void testParseFileWithUtf8Chars() throws Exception {
+    List<List<String>> entries = parser.readStream(new ByteArrayInputStream("""
+                                                                            Arabic,بعض النصوص بلغات مختلفة
+                                                                            Japanese,異なる言語のテキスト
+                                                                            Chinese,一些不同语言的文本
+                                                                            """.getBytes(StandardCharsets.UTF_8)));
+    Truth.assertThat(entries).containsExactly(
+        List.of("Arabic", "بعض النصوص بلغات مختلفة"),
+        List.of("Japanese", "異なる言語のテキスト"),
+        List.of("Chinese", "一些不同语言的文本")
+    );
+  }
+
+  @Test
   void testParseFileSkipHeader() throws Exception {
     List<List<String>> entries = parser.readStream(
         new ByteArrayInputStream(
