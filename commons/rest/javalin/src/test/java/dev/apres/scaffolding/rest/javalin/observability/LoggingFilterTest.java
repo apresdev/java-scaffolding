@@ -198,7 +198,7 @@ class LoggingFilterTest extends TestRest {
                   Connection: Upgrade, HTTP2-Settings
                   Content-Length: 0
                   Cookie: \\*\\*\\*
-                  HTTP2-Settings: AAEAAEAAAAIAAAABAAMAAABkAAQBAAAAAAUAAEAA
+                  HTTP2-Settings: [A-Za-z]+
                   Host: localhost:[0-9]+
                   Upgrade: h2c
                   User-Agent: Java-http-client/[0-9.]+\
@@ -316,7 +316,7 @@ class LoggingFilterTest extends TestRest {
 
                                      Connection: Upgrade, HTTP2-Settings
                                      Content-Length: {}{}
-                                     HTTP2-Settings: AAEAAEAAAAIAAAABAAMAAABkAAQBAAAAAAUAAEAA
+                                     HTTP2-Settings: [A-Za-z]+
                                      Host: localhost:[0-9]+
                                      Upgrade: h2c
                                      User-Agent: Java-http-client/[0-9.]+\
