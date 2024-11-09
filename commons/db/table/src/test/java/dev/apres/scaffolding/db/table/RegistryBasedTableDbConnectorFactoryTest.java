@@ -13,6 +13,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.validation.ValidationProvider;
+import dev.apres.scaffolding.model.validation.Validators;
 import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
 import dev.apres.scaffolding.test.TestMockito;
@@ -32,6 +34,8 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
   @Mock
   private SimpleRuleEngineProvider ruleEngineProvider;
   @Mock
+  private ValidationProvider validationProvider;
+  @Mock
   private RuleEngine<?, ?> ruleEngine;
 
   private TableDbConnectorFactory factory;
@@ -42,6 +46,7 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
   @SuppressWarnings("deprecation")
   void beforeEach() {
 
+    doReturn(Validators.alwaysValid()).when(validationProvider).provide(any());
     doReturn(ruleEngine).when(ruleEngineProvider).provide(any());
 
     factory = new RegistryBasedTableDbConnectorFactory(
@@ -51,7 +56,8 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
         ),
         Set.of(),
         Set.of(),
-        ruleEngineProvider
+        ruleEngineProvider,
+        validationProvider
     );
 
     final DbConfig1 config1Child = _DbConfig1.builder()
@@ -78,8 +84,9 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
     final var connector = factory.connector(config1);
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
+    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
 
-    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(connector1);
+    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(connector1);
   }
 
   @Test
@@ -87,8 +94,9 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
     final var connector = factory.connector(config2);
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
+    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
 
-    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(connector2);
+    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(connector2);
   }
 
   @Test
@@ -96,8 +104,9 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
     final var connector = factory.connector(config1, "child");
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
+    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
 
-    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(childConnector1);
+    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(childConnector1);
   }
 
   @Test
@@ -105,8 +114,9 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
     final var connector = factory.connector(config1, "missing");
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
+    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
 
-    Truth.assertThat(accessControlledConnector.delegate).isSameInstanceAs(connector1);
+    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(connector1);
   }
 
   @Model

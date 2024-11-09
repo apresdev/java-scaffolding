@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.rest.javalin.data;
 
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
@@ -15,6 +16,7 @@ import io.micrometer.core.instrument.Timer;
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.db.AccessForbiddenException;
 import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.InvalidItemException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
 import dev.apres.scaffolding.db.ItemNotFoundException;
 import dev.apres.scaffolding.db.table.TableDbConnector;
@@ -25,17 +27,22 @@ import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.entity.Updateable;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.model.validation.ValidationError;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.property.PropertyBasedObject;
+import dev.apres.scaffolding.rest.RestError;
 import dev.apres.scaffolding.rest.RestException;
 import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
 import dev.apres.scaffolding.rest.RestStatus;
 import dev.apres.scaffolding.rest._Metadata;
+import dev.apres.scaffolding.rest._RestError;
 import dev.apres.scaffolding.rest._RestResponse;
 import dev.apres.scaffolding.rest.javalin.JavalinRestException;
 
-@SuppressWarnings({ "PMD.ExcessiveImports" })
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GodClass" })
 public class TableEndpoint {
 
   private static final String DB_ERROR = "db_error";
@@ -134,7 +141,6 @@ public class TableEndpoint {
       @Nonnull final InputT input,
       @Nonnull final Function<InputT, IdentifierT> idProvider
   ) {
-
     try {
       final Supplier<OutputT> daoOp = () -> connector.create(outputClass, collection, inputClass, input, idProvider);
       final var output = this.createTimer.wrap(daoOp).get();
@@ -148,6 +154,9 @@ public class TableEndpoint {
               .build()
       );
 
+    } catch (final InvalidItemException e) {
+      this.createFailures.increment();
+      throw new RestException(RestStatus.BAD_REQUEST, badRequest(), asRestErrors(e.validationErrors()), e);
     } catch (final AccessForbiddenException e) {
       this.createFailures.increment();
       throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
@@ -226,6 +235,7 @@ public class TableEndpoint {
 
     try {
       final Supplier<OutputT> daoOp = () -> connector.update(outputClass, identifier, collection, inputClass, input);
+
       final var output = this.updateTimer.wrap(daoOp).get();
 
       context.status(HttpStatus.OK);
@@ -237,6 +247,9 @@ public class TableEndpoint {
               .build()
       );
 
+    } catch (final InvalidItemException e) {
+      this.updateFailures.increment();
+      throw new RestException(RestStatus.BAD_REQUEST, badRequest(), asRestErrors(e.validationErrors()), e);
     } catch (final AccessForbiddenException e) {
       this.updateFailures.increment();
       throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
@@ -321,6 +334,9 @@ public class TableEndpoint {
               .build()
       );
 
+    } catch (final InvalidItemException e) {
+      this.upsertFailures.increment();
+      throw new RestException(RestStatus.BAD_REQUEST, badRequest(), asRestErrors(e.validationErrors()), e);
     } catch (final AccessForbiddenException e) {
       this.upsertFailures.increment();
       throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
@@ -366,6 +382,10 @@ public class TableEndpoint {
     this.upsertFailures = operationFailures(monitoringManager, db, "upsert");
   }
 
+  private Message badRequest() {
+    return SimpleMessage.of("invalid request body");
+  }
+
   private UserMessage conflict() {
     return UserMessage.of("conflict", "could not complete request, an item with the same id already exists");
   }
@@ -376,6 +396,12 @@ public class TableEndpoint {
 
   private UserMessage notFound(@Nonnull final String identifier) {
     return UserMessage.of("not_found", "no item exists with id {}", identifier);
+  }
+
+  private static List<RestError> asRestErrors(@Nonnull final List<ValidationError> validationErrors) {
+    return validationErrors.stream()
+        .map(validationError -> (RestError) _RestError.builder().path(validationError.path()).message(validationError.message()).build())
+        .toList();
   }
 
   private static Timer operationTimer(

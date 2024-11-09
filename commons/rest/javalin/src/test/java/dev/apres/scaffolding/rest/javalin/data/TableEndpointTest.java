@@ -3,6 +3,7 @@ package dev.apres.scaffolding.rest.javalin.data;
 import static dev.apres.scaffolding.monitoring.MonitoringManagerSubject.monitoringManagers;
 
 import java.time.ZonedDateTime;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
@@ -27,6 +28,7 @@ import org.mockito.Mock;
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.db.AccessForbiddenException;
 import dev.apres.scaffolding.db.DbException;
+import dev.apres.scaffolding.db.InvalidItemException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
 import dev.apres.scaffolding.db.ItemNotFoundException;
 import dev.apres.scaffolding.db.table.TableDbConfig;
@@ -40,6 +42,7 @@ import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.entity.Updateable;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.model.validation.ValidationError;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.monitoring.TimerSubject;
 import dev.apres.scaffolding.property.PropertyBasedObject;
@@ -280,6 +283,29 @@ class TableEndpointTest extends TestRest {
   }
 
   @ParameterizedTest(name = "{0}")
+  @MethodSource("badRequest")
+  void testBadRequest(@Nonnull final String operation, @Nonnull final Function<HttpClient, Response> testCase) {
+
+    final var errors = List.of(ValidationError.from("not recognized", "name"));
+    doThrow(new InvalidItemException(WidgetInput.class, errors)).when(connector).create(any(), any(), any(), any(), any());
+    doThrow(new InvalidItemException(WidgetInput.class, errors)).when(connector).update(any(), any(), any(), any(), any());
+    doThrow(new InvalidItemException(WidgetInput.class, errors)).when(connector).upsert(any(), any(), any(), any(), any());
+
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      final var response = testCase.apply(client);
+      assertResponse(
+          response,
+          HttpStatus.BAD_REQUEST.getCode(),
+          """
+          {"status":"failure","data":[{"message":"not recognized","path":"name"}]}\
+          """
+      );
+
+      assertFailureMetrics(operation);
+    });
+  }
+
+  @ParameterizedTest(name = "{0}")
   @MethodSource("notFound")
   void testNotFound(@Nonnull final String operation, @Nonnull final Function<HttpClient, Response> testCase) {
 
@@ -434,6 +460,31 @@ class TableEndpointTest extends TestRest {
 
   private static Function<HttpClient, Response> upsert() {
     return client -> client.put("/upsert/widgets/" + ID, _WidgetInput.builder().name("testUpsert").build());
+  }
+
+  private static Function<HttpClient, Response> createInvalid() {
+    return client -> client.post("/widgets", _WidgetInput.builder().name("invalid").build());
+  }
+
+  private static Function<HttpClient, Response> updateInvalid() {
+    return client -> client.put("/widgets/" + ID, _WidgetInput.builder().name("invalid").build());
+  }
+
+  private static Function<HttpClient, Response> upsertInvalid() {
+    return client -> client.put("/upsert/widgets/" + ID, _WidgetInput.builder().name("invalid").build());
+  }
+
+  /**
+   * Returns the operations that should return a "400 Bad Request".
+   *
+   * @return the operations that should return a "400 Bad Request".
+   */
+  private static Stream<Arguments> badRequest() {
+    return Stream.of(
+        Arguments.of("create", createInvalid()),
+        Arguments.of("update", updateInvalid()),
+        Arguments.of("upsert", upsertInvalid())
+    );
   }
 
   /**
