@@ -17,18 +17,18 @@ import dev.apres.scaffolding.util.Check;
   /**
    * The fixed length of the landlord {@code cognito:group} prefix.
    */
-  public static final int COGNITO_GROUP_PREFIX_LEN = 44;
+  /* default */ static final int COGNITO_GROUP_PREFIX_LEN = 44;
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Base claims.
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  public static final String CLAIM_COGNITO_GROUPS = "cognito:groups";
+  /* default */ static final String CLAIM_COGNITO_GROUPS = "cognito:groups";
 
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Impersonation claims.
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  public static final String CLAIM_IMPERSONATE_SUB = "custom:impersonate_sub";
-  public static final String CLAIM_IMPERSONATE_TENANT = "custom:impersonate_tenant";
-  public static final String CLAIM_IMPERSONATE_GROUP = "custom:impersonate_group";
+  /* default */ static final String CLAIM_IMPERSONATE_SUB = "custom:impersonate_sub";
+  /* default */ static final String CLAIM_IMPERSONATE_TENANT = "custom:impersonate_tenant";
+  /* default */ static final String CLAIM_IMPERSONATE_GROUP = "custom:impersonate_group";
 
   /**
    * Creates an instance of a LandlordJwtProcessor.
