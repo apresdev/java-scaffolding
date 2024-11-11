@@ -351,6 +351,13 @@ public class TableEndpoint {
   }
 
   /**
+   * Exposes the connector for sub-classes.
+   */
+  protected TableDbConnector connector() {
+    return connector;
+  }
+
+  /**
    * Configures all injectable configuration dependencies.
    *
    * @param factory the table connector factory.

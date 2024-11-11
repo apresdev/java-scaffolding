@@ -14,15 +14,22 @@ import io.javalin.config.JavalinConfig;
 import io.javalin.json.JsonMapper;
 
 import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.rest.RestException;
+import dev.apres.scaffolding.rest.RestStatus;
 import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
 import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
+import dev.apres.scaffolding.serde.SerdeException;
 import dev.apres.scaffolding.serde.SerializationContext;
 import dev.apres.scaffolding.serde.jackson.json.JsonModule.Json;
 import dev.apres.scaffolding.type.TypeWrapper;
 
 @Singleton
     /* default */ class SerdeJsonMapper implements JsonMapper {
+
+  private static final String BAD_REQUEST_BODY = "bad_request_body";
 
   private final Serde serde;
 
@@ -35,7 +42,11 @@ import dev.apres.scaffolding.type.TypeWrapper;
   @Nonnull
   @Override
   public <T> T fromJsonString(@Nonnull final String json, @Nonnull final Type targetType) {
-    return serde.deserialize(new StringSerializedInput(json), TypeWrapper.of(targetType));
+    try {
+      return serde.deserialize(new StringSerializedInput(json), TypeWrapper.of(targetType));
+    } catch (SerdeException e) {
+      throw new RestException(RestStatus.BAD_REQUEST, errorMessage(e.message()), e);
+    }
   }
 
   @Nonnull
@@ -73,6 +84,17 @@ import dev.apres.scaffolding.type.TypeWrapper;
             SerializationContext.of().withIncludeEmpty(true)
         )
         .writeTo(IoSuppliers.from(outputStream));
+  }
+
+  private UserMessage errorMessage(Message message) {
+    if (message instanceof UserMessage userMessage) {
+      return userMessage;
+    }
+    return UserMessage.of(
+        BAD_REQUEST_BODY,
+        message,
+        "Error reading request body"
+    );
   }
 
   static /* default */ void configure(final JavalinConfig config, final SerdeJsonMapper jsonMapper) {
