@@ -4,8 +4,6 @@ import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import com.google.common.annotations.VisibleForTesting;
-
 import dev.apres.scaffolding.context.AuthContext;
 import dev.apres.scaffolding.db.AccessForbiddenException;
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
@@ -14,7 +12,6 @@ import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.entity.Updateable;
-import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.rule.RuleEngine;
@@ -30,18 +27,13 @@ import dev.apres.scaffolding.util.Firsts;
  *
  * <p>All access control decisions are made by the provided {@link RuleEngine}.
  */
-/* default */ class AccessControlledTableConnector implements TableDbConnector {
+/* default */ class AccessControlledTableConnector extends DelegatedTableConnector {
 
   /**
    * The decision combining algorithm.
    */
   private static final DecisionCombiningAlgorithm<AccessControlDecision> combiner = DecisionCombiningAlgorithms.pessimistic();
-  /**
-   * The delegated TableDbConnector.
-   */
-  @VisibleForTesting
-  @Nonnull
-  final TableDbConnector delegate;
+
   /**
    * The name of the table being guarded.
    */
@@ -65,25 +57,12 @@ import dev.apres.scaffolding.util.Firsts;
       @Nonnull final TableDbConnector delegate,
       @Nonnull final RuleEngine<TableFacts, AccessControlDecision> ruleEngine
   ) {
-
+    super(delegate);
     Check.notEmpty(db, "db");
-    Check.notNull(delegate, "delegate");
     Check.notNull(ruleEngine, "ruleEngine");
 
     this.db = db;
-    this.delegate = delegate;
     this.ruleEngine = ruleEngine;
-  }
-
-  @Override
-  public void terminate() {
-    // Do nothing.
-    // Note - the delegate connector registers with the Terminator via the delegated register call.
-  }
-
-  @Override
-  public void register(@Nonnull final Terminator terminator) {
-    this.delegate.register(terminator);
   }
 
   @Override
@@ -95,7 +74,7 @@ import dev.apres.scaffolding.util.Firsts;
       @Nonnull final Function<InputT, IdentifierT> idProvider
   ) {
     guard(collection, EntityName.fromClass(outputClass), Action.Create);
-    return this.delegate.create(outputClass, collection, inputClass, item, idProvider);
+    return super.create(outputClass, collection, inputClass, item, idProvider);
   }
 
   @Override
@@ -105,7 +84,7 @@ import dev.apres.scaffolding.util.Firsts;
       @Nonnull final TableKey collection
   ) {
     guard(collection, EntityName.fromClass(entityClass), Action.Retrieve);
-    return this.delegate.retrieve(entityClass, identifier, collection);
+    return super.retrieve(entityClass, identifier, collection);
   }
 
   @Override
@@ -117,7 +96,7 @@ import dev.apres.scaffolding.util.Firsts;
       @Nonnull final InputT item
   ) {
     guard(collection, EntityName.fromClass(outputClass), Action.Update);
-    return this.delegate.update(outputClass, identifier, collection, inputClass, item);
+    return super.update(outputClass, identifier, collection, inputClass, item);
   }
 
   @Override
@@ -127,7 +106,7 @@ import dev.apres.scaffolding.util.Firsts;
       @Nonnull final TableKey collection
   ) {
     guard(collection, EntityName.fromClass(entityClass), Action.Delete);
-    this.delegate.delete(entityClass, identifier, collection);
+    super.delete(entityClass, identifier, collection);
   }
 
   @Override
@@ -139,7 +118,7 @@ import dev.apres.scaffolding.util.Firsts;
       @Nonnull final InputT item
   ) {
     guard(collection, EntityName.fromClass(outputClass), Action.Upsert);
-    return this.delegate.upsert(outputClass, identifier, collection, inputClass, item);
+    return super.upsert(outputClass, identifier, collection, inputClass, item);
   }
 
   @Override
@@ -150,7 +129,7 @@ import dev.apres.scaffolding.util.Firsts;
       @Nullable final Integer offset
   ) {
     guard(collection, EntityName.fromClass(entityClass), Action.List);
-    return this.delegate.list(entityClass, collection, limit, offset);
+    return super.list(entityClass, collection, limit, offset);
   }
 
   /**

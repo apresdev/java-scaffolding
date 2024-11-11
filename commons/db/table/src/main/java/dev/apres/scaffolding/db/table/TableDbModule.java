@@ -9,11 +9,13 @@ import dagger.multibindings.Multibinds;
 
 import dev.apres.scaffolding.db.table.filters.rule.TableAccessRule;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterRule;
+import dev.apres.scaffolding.model.validation.ValidationModule;
 import dev.apres.scaffolding.rule.simple.SimpleRuleModule;
 
 @Module(
     includes = {
-        SimpleRuleModule.class
+        SimpleRuleModule.class,
+        ValidationModule.class
     }
 )
 public interface TableDbModule {

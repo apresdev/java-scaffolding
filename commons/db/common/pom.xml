@@ -30,6 +30,10 @@
       <groupId>${project.groupId}</groupId>
       <artifactId>model.api</artifactId>
     </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>model.validation</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>${project.groupId}</groupId>
