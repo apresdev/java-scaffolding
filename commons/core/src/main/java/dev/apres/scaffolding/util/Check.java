@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.util;
 
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -149,7 +150,7 @@ public final class Check {
 
     private final boolean value;
 
-    private Assertion(boolean value) {
+    private Assertion(final boolean value) {
       super();
       this.value = value;
     }
@@ -161,7 +162,7 @@ public final class Check {
      * @return a new assertion with the new test value
      */
     @Nonnull
-    public Assertion or(boolean test) {
+    public Assertion or(final boolean test) {
       if (value || test) {
         return TRUE;
       }
@@ -175,7 +176,7 @@ public final class Check {
      * @return a new assertion with the new test value
      */
     @Nonnull
-    public Assertion and(boolean test) {
+    public Assertion and(final boolean test) {
       if (value && test) {
         return TRUE;
       }
@@ -189,7 +190,7 @@ public final class Check {
      *
      * @param error the error message
      */
-    public void otherwise(@Nonnull Supplier<? extends Message> error) {
+    public void otherwise(@Nonnull final Supplier<? extends Message> error) {
       otherwise(error, InvalidArgumentException::new);
     }
 
@@ -200,7 +201,10 @@ public final class Check {
      * @param exception the exception constructor to use
      * @param <E> the type of the exception to throw
      */
-    public <E extends RuntimeException> void otherwise(@Nonnull Supplier<? extends Message> error, @Nonnull Function<? super Message, E> exception) {
+    public <E extends RuntimeException> void otherwise(
+        @Nonnull final Supplier<? extends Message> error,
+        @Nonnull final Function<? super Message, E> exception
+    ) {
       otherwiseThrow(() -> exception.apply(error.get()));
     }
 
@@ -210,9 +214,24 @@ public final class Check {
      * @param exception the exception
      * @param <E> the type of the exception
      */
-    public <E extends RuntimeException> void otherwiseThrow(@Nonnull Supplier<E> exception) {
+    public <E extends RuntimeException> void otherwiseThrow(@Nonnull final Supplier<E> exception) {
       if (!value) {
         throw exception.get();
+      }
+    }
+
+    /**
+     * Error handler to notify when the condition of this assertion is not met.
+     *
+     * @param error the error message
+     * @param handler the error handler
+     */
+    public <E extends RuntimeException> void otherwiseHandle(
+        @Nonnull final Supplier<? extends Message> error,
+        @Nonnull final Consumer<? super Message> handler
+    ) {
+      if (!value) {
+        handler.accept(error.get());
       }
     }
 

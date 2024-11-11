@@ -61,7 +61,9 @@ import dev.apres.scaffolding.rest.auth.jwt.JwtAuthConfig;
 import dev.apres.scaffolding.rest.auth.jwt.JwtModule;
 import dev.apres.scaffolding.rest.auth.jwt._JwtAuthConfig;
 import dev.apres.scaffolding.rest.auth.jwt._JwtConfig;
+import dev.apres.scaffolding.rest.javalin.error.JavalinExceptionModule;
 import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerdeException;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
@@ -196,9 +198,14 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected JWTCreator.Builder jwt(String user) {
+    return jwt(user, "test");
+  }
+
+  protected JWTCreator.Builder jwt(String user, String tenant) {
     return JWT.create()
         .withIssuer("http://apres.dev")
-        .withClaim("user", user);
+        .withClaim("user", user)
+        .withClaim("tenant", tenant);
   }
 
   protected String sign(JWTCreator.Builder jwt) {
@@ -206,7 +213,11 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected Consumer<Request.Builder> auth(String user) {
-    return req -> req.header("authorization", "Bearer " + sign(jwt(user)));
+    return auth(jwt(user));
+  }
+
+  protected Consumer<Request.Builder> auth(JWTCreator.Builder jwt) {
+    return req -> req.header("authorization", "Bearer " + sign(jwt));
   }
 
   protected <T> HttpResponse<T> request(String path, BodySubscriber<T> bodySubscriber) throws Exception {
@@ -233,6 +244,13 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     Truth.assertThat(body).isEqualTo(expected);
   }
 
+  protected <T> void assertResponse(Response response, int status, Class<T> type, T expected) throws Exception {
+    String body = response.body().string();
+    Truth.assertWithMessage("Response with body " + body).that(response.code()).isEqualTo(status);
+    var deserializedBody = json().deserialize(new StringSerializedInput(body), type);
+    Truth.assertThat(deserializedBody).isEqualTo(expected);
+  }
+
   @Module(
       includes = {
           JavalinModule.class,
@@ -242,7 +260,8 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
           TerminatorModule.class,
           OtelDefaultModule.class,
           JwtModule.class,
-          NoAuthzModule.class
+          NoAuthzModule.class,
+          JavalinExceptionModule.class
       }
   )
   public interface TestRestModule {
@@ -287,6 +306,7 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
                             .build()
                     )
                     .userClaim("user")
+                    .tenantClaim("tenant")
                     .addJwt(_JwtConfig.builder()
                                 .issuer("http://apres.dev")
                                 .hmac("secret")
