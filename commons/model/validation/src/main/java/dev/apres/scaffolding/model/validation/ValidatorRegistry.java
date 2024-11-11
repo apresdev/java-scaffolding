@@ -5,8 +5,8 @@ import javax.annotation.Nonnull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import dev.apres.scaffolding.registry.ConcurrentRegistry;
-import dev.apres.scaffolding.registry.Registry;
+import dev.apres.scaffolding.registry.ClassRegistry;
+import dev.apres.scaffolding.registry.ConcurrentClassRegistry;
 import dev.apres.scaffolding.util.Check;
 
 /**
@@ -20,7 +20,7 @@ import dev.apres.scaffolding.util.Check;
    * The registry of validators.
    */
   @Nonnull
-  private final Registry<Class<?>, Validator<?>> registry;
+  private final ClassRegistry<Validator<?>> registry;
 
   /**
    * Creates an instance of a ValidatorRegistry.
@@ -28,7 +28,7 @@ import dev.apres.scaffolding.util.Check;
   @Inject
   /* default */ ValidatorRegistry(@Nonnull final Map<Class<?>, Validator<?>> validators) {
     Check.notNull(validators, "validators");
-    this.registry = new ConcurrentRegistry<>("model.validators");
+    this.registry = new ConcurrentClassRegistry<>("model.validators", Validators.alwaysValid());
     this.registry.registerAll(validators);
   }
 
@@ -37,10 +37,7 @@ import dev.apres.scaffolding.util.Check;
   @Nonnull
   public <T> Validator<T> provide(@Nonnull final Class<T> modelClass) {
     Check.notNull(modelClass, "modelClass");
-    return (Validator<T>) this.registry.getOrDefault(
-        modelClass,
-        Validators.alwaysValid()
-    );
+    return (Validator<T>) this.registry.find(modelClass);
   }
 
 }
