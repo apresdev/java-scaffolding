@@ -452,8 +452,8 @@
             <!-- Dagger-generated classes -->
             <!-- constructors with @Inject -->
             <exclude>**/*_Factory.java</exclude>
-            <!-- Static @Provides methods in dagger module, assuming method name matches 'provide*' and module name matches '*Module' -->
-            <exclude>**/*Module_Provide*Factory.java</exclude>
+            <!-- Static @Provides methods in dagger module, assuming method name matches 'provide*' -->
+            <exclude>**/*_Provide*Factory.java</exclude>
             <!-- Bind to map with class key -->
             <exclude>**/*Module_Bind*MapKey.java</exclude>
             <!-- Dagger generated code for @Inject on methods -->
@@ -606,7 +606,7 @@
                 <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:app.generator</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>com.google.dagger:dagger-compiler</ignoredUnusedDeclaredDependency>
                 <!-- ignore apres test module -->
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:test</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:testing.bom</ignoredUnusedDeclaredDependency>
               </ignoredUnusedDeclaredDependencies>
             </configuration>
           </execution>
