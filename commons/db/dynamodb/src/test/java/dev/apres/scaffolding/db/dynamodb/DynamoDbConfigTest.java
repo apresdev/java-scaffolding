@@ -77,7 +77,6 @@ class DynamoDbConfigTest extends BaseTest {
             .name("myConnector")
             .table("my")
             .region("us-east-1")
-            .secretKey("my.secret.key")
             .build()
     );
 

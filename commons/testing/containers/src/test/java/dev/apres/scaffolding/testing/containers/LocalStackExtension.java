@@ -3,10 +3,12 @@ package dev.apres.scaffolding.testing.containers;
 import java.net.URI;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 
 import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
 import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -19,6 +21,8 @@ import software.amazon.awssdk.awscore.client.builder.AwsClientBuilder;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.CreateTableRequest;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.CreateBucketRequest;
 import software.amazon.awssdk.services.sqs.SqsClient;
 import software.amazon.awssdk.services.sqs.model.CreateQueueRequest;
 
@@ -29,6 +33,7 @@ import dev.apres.scaffolding.util.Check;
  */
 public final class LocalStackExtension implements BeforeAllCallback, AfterAllCallback {
 
+  public static final String S3_SKIP_SIG_VALIDATION = "S3_SKIP_SIGNATURE_VALIDATION";
   /**
    * The list of enabled AWS services.
    */
@@ -37,6 +42,10 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
    * The list of hooks to run AFTER the container is started but before all other tests.
    */
   private final List<Consumer<LocalStackContainer>> beforeHooks;
+  /**
+   * The collection of environment variables to set on the container.
+   */
+  private final Map<String, String> env;
 
   /**
    * The localstack container.
@@ -50,6 +59,7 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
    * @param beforeHooks The list of hooks to run AFTER the container is started but before all other tests.
    */
   private LocalStackExtension(
+      @Nonnull final Map<String, String> env,
       @Nonnull final List<LocalStackContainer.Service> services,
       @Nonnull final List<Consumer<LocalStackContainer>> beforeHooks
   ) {
@@ -58,6 +68,7 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
 
     this.services = List.copyOf(services);
     this.beforeHooks = List.copyOf(beforeHooks);
+    this.env = Map.copyOf(env);
   }
 
   /**
@@ -71,7 +82,9 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
     // Instantiate the container instance.
     final var imageName = DockerImageName.parse("localstack/localstack:3.4");
 
-    container = new LocalStackContainer(imageName);
+    container = new LocalStackContainer(imageName)
+        .withEnv(this.env);
+
     services.forEach(container::withServices);
 
     // Start localstack
@@ -195,6 +208,10 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
   public static class Builder {
 
     /**
+     * Any configured environment variables.
+     */
+    private final Map<String, String> env;
+    /**
      * The list of services to enable.
      */
     private final List<Service> services;
@@ -209,6 +226,7 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
     private Builder() {
       this.services = Lists.newArrayList();
       this.beforeHooks = Lists.newArrayList();
+      this.env = Maps.newHashMap();
     }
 
     /**
@@ -239,6 +257,15 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
      */
     public Builder withSqs() {
       return this.withServices(Service.SQS);
+    }
+
+    /**
+     * Adds the {@link Service#S3} service.
+     *
+     * @return The ongoing builder.
+     */
+    public Builder withS3() {
+      return this.withServices(Service.S3);
     }
 
     /**
@@ -292,12 +319,56 @@ public final class LocalStackExtension implements BeforeAllCallback, AfterAllCal
     }
 
     /**
+     * Adds the {@link Service#S3} service and registers a hook to create a bucket AFTER the container is started but before all tests.
+     *
+     * @param name The name of the SQS queue.
+     * @return The ongoing builder.
+     */
+    public Builder withS3Bucket(@Nonnull final String name) {
+      return withS3Bucket(
+          CreateBucketRequest.builder()
+              .bucket(name)
+              .build()
+      );
+    }
+
+    /**
+     * Adds the {@link Service#S3} service and registers a hook to create a bucket AFTER the container is started but before all tests.
+     *
+     * @param request The client request used to create the SQS queue.
+     * @return The ongoing builder.
+     */
+    public Builder withS3Bucket(@Nonnull final CreateBucketRequest request) {
+      beforeHooks.add(
+          container -> {
+            try (var s3 = client(S3Client.builder(), container)) {
+              s3.createBucket(request);
+            }
+          }
+      );
+
+      return this.withS3();
+    }
+
+    /**
+     * Used to toggle validation of S3 pre-signed URL request signature.
+     *
+     * @param enabled Flag indicating if S3 signature validation is enabled. Disabled by default.
+     * @return The ongoing builder.
+     */
+    public Builder withS3SignatureValidation(final boolean enabled) {
+      env.put(S3_SKIP_SIG_VALIDATION, enabled ? "0" : "1");
+
+      return this.withS3();
+    }
+
+    /**
      * Builds the LocalStackExtension.
      *
      * @return The newly built LocalStackExtension.
      */
     public LocalStackExtension build() {
-      return new LocalStackExtension(services, beforeHooks);
+      return new LocalStackExtension(env, services, beforeHooks);
     }
 
   }

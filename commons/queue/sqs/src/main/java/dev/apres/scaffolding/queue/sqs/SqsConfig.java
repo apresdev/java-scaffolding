@@ -1,10 +1,10 @@
 package dev.apres.scaffolding.queue.sqs;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import org.immutables.value.Value;
 
+import dev.apres.scaffolding.cloud.aws.AwsConfig;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.model.annotation.Model.Property;
@@ -13,27 +13,11 @@ import dev.apres.scaffolding.util.Check;
 import dev.apres.scaffolding.util.Default;
 
 @Model(typeIdentifier = "sqs")
-public interface SqsConfig extends QueueConfig {
+public interface SqsConfig extends QueueConfig, AwsConfig {
 
   @Nonnull
   @Property(description = "The name to the SQS queue.")
   String queue();
-
-  @Nonnull
-  @Property(description = "The AWS region for the SQS queue.")
-  String region();
-
-  @Nullable
-  @Model.Property(description = "The AWS endpoint to use for AWS connections.")
-  String endpoint();
-
-  @Nullable
-  @Model.Property(description = "The AWS access key, used to authenticate with AWS")
-  String accessKey();
-
-  @Nullable
-  @Model.Property(description = "The AWS secret key, used to authenticate with AWS")
-  String secretKey();
 
   @Nonnull
   @Model.Property(description = "The maximum number of messages to receive in a batch.")

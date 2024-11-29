@@ -56,6 +56,10 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>cloud.aws</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>observability.monitoring.common</artifactId>
     </dependency>
 
@@ -183,10 +187,7 @@
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>regions</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>software.amazon.awssdk</groupId>
-      <artifactId>auth</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>com.amazonaws</groupId>
