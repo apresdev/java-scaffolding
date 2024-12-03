@@ -2,7 +2,6 @@ package dev.apres.scaffolding.db.dynamodb;
 
 import static dev.apres.scaffolding.util.English.pluralize;
 
-import java.net.URI;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,8 +20,6 @@ import com.google.common.collect.Maps;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.Timer;
 import org.slf4j.Logger;
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
-import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.core.exception.SdkException;
 import software.amazon.awssdk.enhanced.dynamodb.AttributeConverterProvider;
 import software.amazon.awssdk.enhanced.dynamodb.AttributeValueType;
@@ -39,8 +36,8 @@ import software.amazon.awssdk.enhanced.dynamodb.model.PutItemEnhancedRequest;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryConditional;
 import software.amazon.awssdk.enhanced.dynamodb.model.QueryEnhancedRequest;
 import software.amazon.awssdk.enhanced.dynamodb.model.UpdateItemEnhancedRequest;
-import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import software.amazon.awssdk.services.dynamodb.DynamoDbClientBuilder;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
@@ -48,6 +45,7 @@ import software.amazon.awssdk.services.dynamodb.model.QueryResponse;
 import software.amazon.awssdk.services.dynamodb.model.ReturnValuesOnConditionCheckFailure;
 import software.amazon.awssdk.services.dynamodb.model.Select;
 
+import dev.apres.scaffolding.cloud.aws.AwsConnector;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
 import dev.apres.scaffolding.db.ItemNotFoundException;
@@ -81,11 +79,10 @@ import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerializationContext;
 import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
-import dev.apres.scaffolding.util.Default;
 
 // The majority of imports are from the DynamoDB client libraries.  Not much we can do about this.
 @SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GuardLogStatement", "PMD.GodClass", "PMD.TooManyFields" })
-    /* default */  class DynamoDbConnector implements TableDbConnector, Initializable, LogAware {
+    /* default */  class DynamoDbConnector implements TableDbConnector, Initializable, LogAware, AwsConnector<DynamoDbClientBuilder, DynamoDbClient> {
 
   /**
    * The logger for the class.
@@ -208,56 +205,8 @@ import dev.apres.scaffolding.util.Default;
   @Override
   public void init() {
 
-    // Extract the optional parameters.
-    final var endpoint = Default.as(this.config.endpoint(), "");
-    final var accessKey = Default.as(this.config.accessKey(), "");
-    final var secretKey = Default.as(this.config.secretKey(), "");
-
-    log().atDebug()
-        .setMessage("initializing connector")
-        .addKeyValue(LOG_NAME, this.config.name())
-        .addKeyValue(LOG_TABLE, this.config.table())
-        .log();
-
-    // Configure an instance of the standard DynamoDbClient.
-    final var builder = DynamoDbClient.builder()
-        .region(Region.of(this.config.region()));
-
-    // Initialize the endpoint.
-    // This is mostly used for testing purposes.
-    if (!endpoint.isEmpty()) {
-
-      log().atInfo()
-          .setMessage("overriding endpoint")
-          .addKeyValue(LOG_NAME, this.config.name())
-          .addKeyValue(LOG_ENDPOINT, this.config.endpoint())
-          .log();
-
-      builder.endpointOverride(
-          URI.create(endpoint)
-      );
-    }
-
-    // Initialize the credential provider.
-    // This is mostly used for testing purposes.
-    if (!accessKey.isEmpty()) {
-      log().atInfo()
-          .setMessage("using static credentials")
-          .addKeyValue(LOG_NAME, this.config.name())
-          .log();
-
-      builder.credentialsProvider(
-          StaticCredentialsProvider.create(
-              AwsBasicCredentials.create(
-                  accessKey,
-                  secretKey
-              )
-          )
-      );
-    }
-
     // Build the client.
-    this.client = builder.build();
+    this.client = buildAwsClient(this.config, DynamoDbClient.builder());
 
     // Also build the enhanced client.
     this.enhancedClient = DynamoDbEnhancedClient.builder()

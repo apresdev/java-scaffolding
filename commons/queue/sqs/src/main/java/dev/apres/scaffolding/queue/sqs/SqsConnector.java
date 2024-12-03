@@ -1,6 +1,5 @@
 package dev.apres.scaffolding.queue.sqs;
 
-import java.net.URI;
 import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -17,10 +16,8 @@ import com.google.common.collect.Lists;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.Timer;
 import org.slf4j.Logger;
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
-import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
-import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sqs.SqsAsyncClient;
+import software.amazon.awssdk.services.sqs.SqsAsyncClientBuilder;
 import software.amazon.awssdk.services.sqs.model.DeleteMessageBatchRequest;
 import software.amazon.awssdk.services.sqs.model.DeleteMessageBatchRequestEntry;
 import software.amazon.awssdk.services.sqs.model.DeleteMessageBatchResponse;
@@ -29,6 +26,7 @@ import software.amazon.awssdk.services.sqs.model.Message;
 import software.amazon.awssdk.services.sqs.model.ReceiveMessageRequest;
 import software.amazon.awssdk.services.sqs.model.ReceiveMessageResponse;
 
+import dev.apres.scaffolding.cloud.aws.AwsConnector;
 import dev.apres.scaffolding.config.ConfigChangedEvent;
 import dev.apres.scaffolding.config.common.ToggleConfig.State;
 import dev.apres.scaffolding.lifecycle.Initializable;
@@ -51,7 +49,8 @@ import dev.apres.scaffolding.util.Loop;
  * A {@link QueueConnector} that works with the AWS Simple Queue Service (SQS).
  */
 @SuppressWarnings({ "PMD.ExcessiveImports" })
-    /* default */ class SqsConnector implements QueueConnector, Initializable, LogAware, Subscriber<ConfigChangedEvent> {
+    /* default */ class SqsConnector implements QueueConnector, AwsConnector<SqsAsyncClientBuilder, SqsAsyncClient>, Initializable, LogAware,
+    Subscriber<ConfigChangedEvent> {
 
   /**
    * The logger for the class.
@@ -196,42 +195,7 @@ import dev.apres.scaffolding.util.Loop;
   }
 
   private void configureSqsClient() {
-    // Extract the optional parameters.
-    final var endpoint = Default.as(this.config.endpoint(), "");
-    final var accessKey = Default.as(this.config.accessKey(), "");
-    final var secretKey = Default.as(this.config.secretKey(), "");
-
-    log().atInfo()
-        .setMessage("initializing sqs connector")
-        .addKeyValue(LOG_QUEUE, config.queue())
-        .addKeyValue(LOG_REGION, config.region())
-        .log();
-
-    final var builder = SqsAsyncClient.builder()
-        .region(Region.of(this.config.region()));
-
-    // Initialize the endpoint.
-    // This is mostly used for testing purposes.
-    if (!endpoint.isEmpty()) {
-      builder.endpointOverride(
-          URI.create(endpoint)
-      );
-    }
-
-    // Initialize the credential provider.
-    // This is mostly used for testing purposes.
-    if (!accessKey.isEmpty()) {
-      builder.credentialsProvider(
-          StaticCredentialsProvider.create(
-              AwsBasicCredentials.create(
-                  accessKey,
-                  secretKey
-              )
-          )
-      );
-    }
-
-    this.sqs = builder.build();
+    this.sqs = this.buildAwsClient(this.config, SqsAsyncClient.builder());
   }
 
   private void configureMetrics() {
