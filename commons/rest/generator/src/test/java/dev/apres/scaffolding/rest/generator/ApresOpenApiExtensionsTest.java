@@ -2,6 +2,7 @@ package dev.apres.scaffolding.rest.generator;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -262,6 +263,43 @@ class ApresOpenApiExtensionsTest implements TestUtilities {
   }
 
   @Test
+  void testRequiresOneOf() throws IOException {
+    Truth.assertThat(
+        ApresOpenApiExtensions.requiresOneOf(
+            new Schema<>()
+        )
+    ).isEmpty();
+
+    Truth.assertThat(
+        ApresOpenApiExtensions.requiresOneOf(
+            new Schema<>().extensions(Map.of())
+        )
+    ).isEmpty();
+
+    Truth.assertThat(
+        ApresOpenApiExtensions.requiresOneOf(
+            new Schema<>().extensions(Map.of("x-apres-requires-one-of", List.of(List.of("foo"), List.of("bar"))))
+        )
+    ).isEqualTo(List.of(List.of("foo"), List.of("bar")));
+
+    Truth.assertThat(
+        ApresOpenApiExtensions.requiresOneOf(
+            new Schema<>().extensions(Map.of("x-apres-requires-one-of", 123))
+        )
+    ).isEmpty();
+
+    final var cause = assertThrows(
+        InvalidArgumentException.class,
+        () ->
+            ApresOpenApiExtensions.requiresOneOf(
+                new Schema<>().extensions(Map.of("x-apres-requires-one-of", List.of(123)))
+            )
+    );
+
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("cannot cast Integer to List");
+  }
+
+  @Test
   void testExamples() {
 
     Truth.assertThat(
@@ -305,6 +343,7 @@ class ApresOpenApiExtensionsTest implements TestUtilities {
     assertThrows(InvalidArgumentException.class, () -> ApresOpenApiExtensions.dataClassification(null));
     assertThrows(InvalidArgumentException.class, () -> ApresOpenApiExtensions.sensitive(null));
     assertThrows(InvalidArgumentException.class, () -> ApresOpenApiExtensions.examples(null));
+    assertThrows(InvalidArgumentException.class, () -> ApresOpenApiExtensions.requiresOneOf(null));
   }
 
 }
