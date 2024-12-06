@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import dev.apres.scaffolding.entity.OwnershipType;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.test.TestUtilities;
+import dev.apres.scaffolding.type.TypeException;
 
 @SuppressWarnings("unchecked")
 class ApresOpenApiExtensionsTest implements TestUtilities {
@@ -289,14 +290,14 @@ class ApresOpenApiExtensionsTest implements TestUtilities {
     ).isEmpty();
 
     final var cause = assertThrows(
-        InvalidArgumentException.class,
+        TypeException.class,
         () ->
             ApresOpenApiExtensions.requiresOneOf(
                 new Schema<>().extensions(Map.of("x-apres-requires-one-of", List.of(123)))
             )
     );
 
-    Truth.assertThat(cause).hasMessageThat().isEqualTo("cannot cast Integer to List");
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("Can't cast object of type class java.lang.Integer (123) to STRING[]");
   }
 
   @Test

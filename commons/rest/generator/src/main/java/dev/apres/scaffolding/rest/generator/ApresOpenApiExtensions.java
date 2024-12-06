@@ -7,11 +7,11 @@ import javax.annotation.Nullable;
 
 import io.swagger.v3.oas.models.media.Schema;
 
-import dev.apres.scaffolding.collection.Lists;
 import dev.apres.scaffolding.entity.OwnershipType;
 import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.util.Check;
-import dev.apres.scaffolding.util.Classes;
 
 @SuppressWarnings({ "PMD.LongVariable" })
 public final class ApresOpenApiExtensions {
@@ -99,11 +99,7 @@ public final class ApresOpenApiExtensions {
       return List.of();
     }
 
-    for (var scenario : requiresOneOf) {
-      Lists.cast(String.class, Classes.cast(List.class, scenario));
-    }
-
-    return List.copyOf(requiresOneOf);
+    return new ArrayType(new ArrayType(SimpleType.STRING)).cast(requiresOneOf);
   }
 
   @SuppressWarnings("unchecked")

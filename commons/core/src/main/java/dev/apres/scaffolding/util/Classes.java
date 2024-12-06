@@ -2,9 +2,7 @@ package dev.apres.scaffolding.util;
 
 import java.util.Optional;
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
-import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.registry.ConcurrentRegistry;
 import dev.apres.scaffolding.registry.Registry;
 
@@ -38,31 +36,6 @@ public final class Classes {
   @Nonnull
   public static String simpleName(@Nonnull Class<?> type) {
     return SIMPLE_NAMES.getOrCreate(type, type::getSimpleName);
-  }
-
-  /**
-   * Casts an object to the expected class.
-   *
-   * @param type The class to cast the object to.
-   * @param obj The object to cast.
-   * @param <T> The type to cast to.
-   * @return The object cast as the given type.
-   * @throws dev.apres.scaffolding.exception.InvalidArgumentException if the object is not an instance of the given class.
-   */
-  @SuppressWarnings("unchecked")
-  @Nullable
-  public static <T> T cast(@Nonnull final Class<T> type, @Nullable final Object obj) {
-
-    if (obj == null) {
-      return null;
-    }
-
-    Check.that(type.isInstance(obj))
-        .otherwise(
-            () -> SimpleMessage.of("cannot cast {} to {}", simpleName(obj.getClass()), simpleName(type))
-        );
-
-    return (T) obj;
   }
 
   private static Optional<Class<?>> internalLoadIfPresent(String name) {

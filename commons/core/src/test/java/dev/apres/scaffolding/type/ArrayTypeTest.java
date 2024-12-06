@@ -71,6 +71,14 @@ class ArrayTypeTest extends BaseTest implements TestModelObject<ArrayType> {
   }
 
   @Test
+  void testCastListOfLists() throws Exception {
+    List<List<String>> list = List.of(List.of("a", "b"), List.of("c"));
+    List<List<String>> cast = ArrayType.ARRAY_TYPE.cast(list);
+    Truth.assertThat(cast).containsExactly(List.of("a", "b"), List.of("c"));
+    Assertions.assertThrows(UnsupportedOperationException.class, () -> cast.add(List.of("d")));
+  }
+
+  @Test
   void testCastListWithNullValues() throws Exception {
     List<String> list = Lists.newArrayList();
     list.add("a");
