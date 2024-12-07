@@ -7,6 +7,8 @@ import java.util.Set;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.re2j.Pattern;
 import io.javalin.http.Context;
@@ -39,19 +41,20 @@ import dev.apres.scaffolding.resolver.Resolver;
   }
 
   @SuppressWarnings("PMD.UseConcurrentHashMap")
-  /* default */ static SqlQuery sqlSource(String query, Context ctx) {
+  /* default */ static SqlQuery sqlSource(Map<String, String> variables, String query, Context ctx) {
     List<SqlParameter<?>> queryParameters = Lists.newArrayList();
-    Map<String, Object> data = Map.of(
-        REQUEST_KEY, new RequestWrapper(ctx),
-        CONTEXT_KEY, dev.apres.scaffolding.context.Context.get()
-    );
+    Map<String, Object> data = ImmutableMap.<String, Object>builder()
+        .put(REQUEST_KEY, new RequestWrapper(ctx))
+        .put(CONTEXT_KEY, dev.apres.scaffolding.context.Context.get())
+        .putAll(variables)
+        .build();
     Resolver variableResolver = new PatternReplacementResolver(VARIABLE_PATTERN, key -> String.valueOf(resolve(data, key)));
     Resolver sqlParameterResolver = new PatternReplacementResolver(
         SQL_PARAMETER_PATTERN,
         param -> resolve(queryParameters, resolve(data, param))
     );
     try {
-      String resolvedQuery = (String) variableResolver.resolve(query);
+      String  resolvedQuery = (String) variableResolver.resolve(query);
       resolvedQuery = (String) sqlParameterResolver.resolve(resolvedQuery);
       return new SqlQuery(resolvedQuery, queryParameters);
     } catch (ParameterizedRuntimeException e) {
@@ -64,7 +67,7 @@ import dev.apres.scaffolding.resolver.Resolver;
   }
 
   private static String resolve(Collection<? super SqlParameter<?>> queryParameters, Object value) {
-    if (value == null) {
+    if (value == null || value instanceof Iterable<?> iterable && Iterables.isEmpty(iterable)) {
       return null;
     }
     if (value instanceof Iterable<?> iterable) {

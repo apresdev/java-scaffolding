@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.rest;
 
 import dev.apres.scaffolding.http.HttpHeaders.HttpHeadersBuilder;
+import dev.apres.scaffolding.http.HttpMethod;
 import dev.apres.scaffolding.http.HttpQueryStringParameters.HttpQueryStringParametersBuilder;
 import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
 import dev.apres.scaffolding.test.BaseTest;
@@ -23,6 +24,7 @@ class RestRequestTest extends BaseTest implements TestGeneratedModelObject<RestR
                          .httpHeaders())
             .build(),
         _RestRequest.builder()
+            .method(HttpMethod.POST)
             .path("/test2")
             .parameters(new HttpQueryStringParametersBuilder()
                             .put("q1", "v1")

@@ -29,6 +29,18 @@ public interface SerializationContext extends ContentContext {
   SerializationContext withIncludeNulls(boolean includeNulls);
 
   /**
+   * Updates the inclusions of empty values in the serialized output.
+   *
+   * <p>By default {@code null} or empty values (empty optionals, empty lists, empty maps, empty strings, ...) are ignored.
+   *
+   * @param includeEmpty {@code true} to include empty values in the serialized output, {@code false} otherwise
+   * @return the updated context
+   */
+  @CheckReturnValue
+  @Nonnull
+  SerializationContext withIncludeEmpty(boolean includeEmpty);
+
+  /**
    * Prettifies the serialized output for human consumption, disabled by default.
    *
    * @param pretty {@code true} to prettify the output, {@code false} otherwise.
@@ -63,6 +75,16 @@ public interface SerializationContext extends ContentContext {
    * @return {@code true} if {@code null} and empty values are included in the serialized output, {@code false} otherwise
    */
   default boolean includeNulls() {
+    return false;
+  }
+
+  /**
+   * Defines whether empty values (empty optionals, empty lists, empty maps, empty strings, ...) are included in the serialized output or not. By
+   * default, they are not included.
+   *
+   * @return {@code true} if empty values are included in the serialized output, {@code false} otherwise
+   */
+  default boolean includeEmpty() {
     return false;
   }
 
@@ -104,7 +126,7 @@ public interface SerializationContext extends ContentContext {
    * @return the context
    */
   @Nonnull
-  static SerializationContext of(@Nonnull TypeWrapper type) {
+  static SerializationContext of(@Nonnull final TypeWrapper type) {
     return _SerializationContext.builder().type(type).build();
   }
 

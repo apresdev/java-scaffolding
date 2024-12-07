@@ -1,10 +1,16 @@
 package dev.apres.scaffolding.db.table;
 
+import java.util.UUID;
+import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import dev.apres.scaffolding.entity.MutableEntity;
+import dev.apres.scaffolding.entity.Createable;
+import dev.apres.scaffolding.entity.Deleteable;
+import dev.apres.scaffolding.entity.Identifiable;
+import dev.apres.scaffolding.entity.Updateable;
 import dev.apres.scaffolding.lifecycle.Terminable;
+import dev.apres.scaffolding.property.PropertyBasedObject;
 
 public interface TableDbConnector extends Terminable {
 
@@ -15,24 +21,26 @@ public interface TableDbConnector extends Terminable {
    * @param collection The key for the collection that the model should be created in (this should be the partition key)
    * @param inputClass The type of input entity that is being created.
    * @param item The input data for the model.
+   * @param idProvider The identifier provider function
    * @return the newly created model.
    */
-  <InputT, OutputT extends InputT> OutputT create(
+  <InputT extends PropertyBasedObject<InputT>, IdentifierT, OutputT extends Createable> OutputT create(
       @Nonnull Class<OutputT> outputClass,
       @Nonnull TableKey collection,
       @Nonnull Class<InputT> inputClass,
-      @Nonnull InputT item
+      @Nonnull InputT item,
+      @Nonnull Function<InputT, IdentifierT> idProvider
   );
 
   /**
-   * Creates a new model instance.
+   * Retrieves an existing model instance.
    *
    * @param entityClass The type of entity that is being created.
    * @param identifier The identifier for the item in the collection that should be retrieved.
    * @param collection The key for the collection that the model should be created in (this should be the partition key)
    * @return the newly created model.
    */
-  <T extends MutableEntity> T retrieve(
+  <I, T extends Identifiable<I>> T retrieve(
       @Nonnull Class<T> entityClass,
       @Nonnull String identifier,
       @Nonnull TableKey collection
@@ -48,7 +56,7 @@ public interface TableDbConnector extends Terminable {
    * @param item The input data for the model.
    * @return the newly created model.
    */
-  <InputT, OutputT extends InputT> OutputT update(
+  <IdT, InputT extends PropertyBasedObject<InputT>, OutputT extends Updateable & Identifiable<IdT>> OutputT update(
       @Nonnull Class<OutputT> outputClass,
       @Nonnull String identifier,
       @Nonnull TableKey collection,
@@ -63,7 +71,7 @@ public interface TableDbConnector extends Terminable {
    * @param identifier The identifier for the item in the collection that should be updated (this should be the sort key).
    * @param collection The key for the collection that the model should be deleted in (this should be the partition key)
    */
-  <T extends MutableEntity> void delete(
+  <I, T extends Deleteable & Identifiable<I>> void delete(
       @Nonnull Class<T> entityClass,
       @Nonnull String identifier,
       @Nonnull TableKey collection
@@ -79,7 +87,7 @@ public interface TableDbConnector extends Terminable {
    * @param item The input data for the model.
    * @return the newly created model.
    */
-  <InputT, OutputT extends InputT> OutputT upsert(
+  <IdT, InputT extends PropertyBasedObject<InputT>, OutputT extends Createable & Updateable & Identifiable<IdT>> OutputT upsert(
       @Nonnull Class<OutputT> outputClass,
       @Nonnull String identifier,
       @Nonnull TableKey collection,
@@ -96,11 +104,19 @@ public interface TableDbConnector extends Terminable {
    * @param offset The maximum number of items to return in the list.
    * @return the stream of models for the given collection key.
    */
-  <T extends MutableEntity> TableListResponse<T> list(
+  <T> TableListResponse<T> list(
       @Nonnull Class<T> entityClass,
       @Nonnull TableKey collection,
       @Nullable Integer limit,
       @Nullable Integer offset
   );
+
+  @SuppressWarnings("unchecked")
+  static <InputT, IdentifierT> IdentifierT defaultIdentifier(final InputT input) {
+    if (input instanceof final Identifiable<?> identifiable) {
+      return (IdentifierT) identifiable.id();
+    }
+    return (IdentifierT) UUID.randomUUID().toString();
+  }
 
 }

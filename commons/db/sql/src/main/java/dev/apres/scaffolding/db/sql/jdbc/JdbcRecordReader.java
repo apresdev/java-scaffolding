@@ -11,9 +11,12 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import dev.apres.scaffolding.date.Dates;
 import dev.apres.scaffolding.db.DbException;
@@ -30,7 +33,9 @@ import dev.apres.scaffolding.util.Check;
 /**
  * {@link SqlRecordReader} for a JDBC {@link ResultSet}.
  */
-/* default */ class JdbcRecordReader implements SqlRecordReader {
+public class JdbcRecordReader implements SqlRecordReader {
+
+  private static final Logger LOG = LoggerFactory.getLogger(JdbcRecordReader.class);
 
   private static final int ARRAY_VALUE_INDEX = 2;
 
@@ -40,7 +45,7 @@ import dev.apres.scaffolding.util.Check;
   private final AtomicInteger metadataReadUntil = new AtomicInteger();
   private List<String> columns;
 
-  /* default */ JdbcRecordReader(Converter converter, ResultSet resultSet) {
+  protected JdbcRecordReader(Converter converter, ResultSet resultSet) {
     super();
     this.converter = converter;
     this.resultSet = resultSet;
@@ -94,13 +99,27 @@ import dev.apres.scaffolding.util.Check;
     return columns;
   }
 
+  protected ResultSet resultSet() {
+    return resultSet;
+  }
+
   @SuppressWarnings("unchecked")
-  private <T> T readArray(int index, @Nonnull ArrayType type) throws SQLException {
+  protected  <T> T readArray(int index, @Nonnull ArrayType type) throws SQLException {
     Array array = resultSet.getArray(index);
     if (array == null) {
       return (T) List.of();
     }
     return readArray(array, type);
+  }
+
+  protected <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
+    Object value = resultSet.getObject(index);
+    if (value == null) {
+      return null;
+    }
+    Check.that(value instanceof Struct)
+        .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);
+    return readStruct((Struct) value, type);
   }
 
   private <T> T readArray(@Nonnull Array array, @Nonnull ArrayType type) throws SQLException {
@@ -113,16 +132,6 @@ import dev.apres.scaffolding.util.Check;
       }
     }
     return type.cast(elements);
-  }
-
-  private <T> T readStruct(int index, @Nonnull StructType type) throws SQLException {
-    Object value = resultSet.getObject(index);
-    if (value == null) {
-      return null;
-    }
-    Check.that(value instanceof Struct)
-        .otherwise(() -> SimpleMessage.of("Can't read struct out of {}", value), DbException::new);
-    return readStruct((Struct) value, type);
   }
 
   private <T> T readStruct(Struct sqlStruct, @Nonnull StructType type) throws SQLException {
@@ -156,8 +165,15 @@ import dev.apres.scaffolding.util.Check;
     return readStructAsObject(struct, type);
   }
 
-  private <T> T readStructAsObject(StructType.Struct struct, @Nonnull StructAsObject type) {
-    return struct == null ? null : converter.convert(struct.asMap(), TypeWrapper.of(type.javaType()));
+  private <T> T readStructAsObject(@Nullable StructType.Struct struct, @Nonnull StructAsObject type) {
+    if (struct == null) {
+      return null;
+    }
+    Map<String, Object> map = struct.asMap();
+    if (LOG.isTraceEnabled()) {
+      LOG.trace("Converting {} to {}", map, type.javaType());
+    }
+    return converter.convert(map, TypeWrapper.of(type.javaType()));
   }
 
   private int index(String name) {

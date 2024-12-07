@@ -62,6 +62,7 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
         .host("localhost")
         .maxPoolSize(50)
         .minIdle(10)
+        .initSql("SET mode='test'")
         .putProperty("k", "v")
         .build());
     List<HikariConfig> configs = constructionMock(HikariConfig.class).constructed();
@@ -82,6 +83,7 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
     verify(config).setMinimumIdle(10);
     verify(config).setLeakDetectionThreshold(60_000L);
     verify(config).setPoolName("test");
+    verify(config).setConnectionInitSql("SET mode='test'");
   }
 
   @Test
@@ -211,6 +213,49 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
         r -> r.read(1, SimpleType.STRING)
     ));
     Truth.assertThat(ex).hasMessageThat().startsWith("No records found for query");
+  }
+
+  @Test
+  void testExecuteWithInitQueries() throws Exception {
+    createTableAndInsert();
+    connector.execute(
+        new SqlQuery("INSERT INTO copy SELECT * FROM t"),
+        List.of(
+            "INSERT INTO t VALUES('d'),('e')",
+            "CREATE TABLE copy (a VARCHAR(20))"
+        )
+    );
+    List<String> records = connector.list("SELECT * FROM copy", r -> r.read(1, SimpleType.STRING));
+    Truth.assertThat(records).containsExactly("a", "b", "c", "d", "e");
+  }
+
+  @Test
+  void testExecuteWithInitQueriesInitQueryError() throws Exception {
+    createTableAndInsert();
+    DbException ex = Assertions.assertThrows(DbException.class, () -> connector.execute(
+        new SqlQuery("INSERT INTO copy SELECT * FROM t"),
+        List.of(
+            "INSERT INTO t VALUES('d'),('e')",
+            "bad SQL"
+        )
+    ));
+    Truth.assertThat(ex)
+        .hasMessageThat()
+        .isEqualTo("Error executing bad SQL");
+  }
+
+  @Test
+  void testExecuteWithInitQueriesError() throws Exception {
+    createTableAndInsert();
+    DbException ex = Assertions.assertThrows(DbException.class, () -> connector.execute(
+        new SqlQuery("bad SQL"),
+        List.of(
+            "INSERT INTO t VALUES('d'),('e')"
+        )
+    ));
+    Truth.assertThat(ex)
+        .hasMessageThat()
+        .isEqualTo("Error executing SqlQuery[sql=bad SQL]");
   }
 
   private void createTableAndInsert() {

@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
 import com.google.common.truth.Truth;
@@ -13,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.test.TestUtilities;
 
@@ -131,6 +134,24 @@ class CheckTest extends BaseTest implements TestUtilities {
   void testAndAllConditionNotMet() throws Exception {
     InvalidArgumentException ex = assertThrows(InvalidArgumentException.class, () -> Check.that(false).and(false).otherwise(() -> MSG));
     Truth.assertThat(ex.message()).isSameInstanceAs(MSG);
+  }
+
+  @Test
+  void testHandleConditionMet() throws Exception {
+    AtomicReference<Message> error = new AtomicReference<>();
+    Consumer<Message> handler = error::set;
+    Check.that(true)
+        .otherwiseHandle(() -> SimpleMessage.of("error"), handler);
+    Truth.assertThat(error.get()).isNull();
+  }
+
+  @Test
+  void testHandleConditionNotMet() throws Exception {
+    AtomicReference<Message> error = new AtomicReference<>();
+    Consumer<Message> handler = error::set;
+    Check.that(false)
+        .otherwiseHandle(() -> SimpleMessage.of("error"), handler);
+    Truth.assertThat(error.get()).isEqualTo(SimpleMessage.of("error"));
   }
 
 }

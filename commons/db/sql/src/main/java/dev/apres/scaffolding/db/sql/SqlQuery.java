@@ -11,12 +11,21 @@ import java.time.ZonedDateTime;
 import java.time.temporal.TemporalAccessor;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableList;
+import com.google.re2j.Pattern;
 
+import dev.apres.scaffolding.context.Context;
 import dev.apres.scaffolding.date.Dates;
+import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.resolver.PatternReplacementResolver;
+import dev.apres.scaffolding.resolver.Resolver;
+import dev.apres.scaffolding.type.ObjectType;
+import dev.apres.scaffolding.type.SimpleType;
+import dev.apres.scaffolding.type.ValueAndType;
 
 /**
  * Wrapper around a SQL query and its parameters (for a prepared statement).
@@ -39,6 +48,50 @@ public record SqlQuery(@Nonnull String sql, @Nonnull List<SqlParameter<?>> param
     for (SqlParameter<?> parameter : parameters()) {
       parameter.set(statement, index++);
     }
+  }
+
+  public String commentedSql() {
+    return Messages.format(
+        "/* instance={} version={} */ {}",
+        Context.get().get(Context.INSTANCE_KEY),
+        Context.get().get(Context.VERSION_KEY),
+        sql()
+    );
+  }
+
+  @Override
+  public String toString() {
+    if (parameters().isEmpty()) {
+      return Messages.format("SqlQuery[sql={}]", sql());
+    }
+    AtomicInteger cnt = new AtomicInteger();
+    Resolver resolver = new PatternReplacementResolver(
+        Pattern.compile("(\\?)"),
+        1,
+        -1,
+        s -> parameters().size() > cnt.get() ? value(parameters().get(cnt.getAndIncrement())) : "<missing parameter value>"
+    );
+    String resolved = (String) resolver.resolve(sql());
+    return Messages.format(
+        """
+        SqlQuery[
+          parameterized={}
+          parameters={}
+          resolved={}
+        ]
+        """,
+        sql(),
+        parameters(),
+        resolved
+    );
+  }
+
+  private String value(SqlParameter<?> parameter) {
+    Object value = parameter.value();
+    if (value instanceof Number || value instanceof Boolean) {
+      return String.valueOf(value);
+    }
+    return Messages.format("'{}'", String.valueOf(value));
   }
 
   @FunctionalInterface
@@ -132,6 +185,10 @@ public record SqlQuery(@Nonnull String sql, @Nonnull List<SqlParameter<?>> param
       }
       if (value instanceof Number number) {
         return number(number);
+      }
+      ValueAndType vt = ValueAndType.inferType(value, SimpleType.NUMBER, ObjectType.OBJECT_TYPE);
+      if (vt.type() == SimpleType.NUMBER) {
+        return number(vt.type().cast(vt.value()));
       }
       return new SqlParameter<>(value, PreparedStatement::setObject);
     }

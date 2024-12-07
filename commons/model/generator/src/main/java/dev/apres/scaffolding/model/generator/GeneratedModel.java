@@ -103,6 +103,11 @@ import dev.apres.scaffolding.util.Check;
   }
 
   @Nonnull
+  /* default */ ClassName name() {
+    return name;
+  }
+
+  @Nonnull
   /* default */ Builder builder() {
     return builder;
   }

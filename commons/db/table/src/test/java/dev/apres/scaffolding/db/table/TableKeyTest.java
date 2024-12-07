@@ -40,8 +40,8 @@ class TableKeyTest extends BaseTest implements TestGeneratedModelObject<TableKey
 
   @Test
   void testParseOneKey() {
-    final String input = "Contact:123";
-    final TableKey output = TableKey.parse(input);
+    final var input = "Contact:123";
+    final var output = TableKey.parse(input);
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.toString()).isEqualTo(input);
@@ -55,8 +55,8 @@ class TableKeyTest extends BaseTest implements TestGeneratedModelObject<TableKey
 
   @Test
   void testParseTwoKeys() {
-    final String input = "Account:xyz|Contact:123";
-    final TableKey output = TableKey.parse(input);
+    final var input = "Account:xyz|Contact:123";
+    final var output = TableKey.parse(input);
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.toString()).isEqualTo(input);
@@ -72,7 +72,7 @@ class TableKeyTest extends BaseTest implements TestGeneratedModelObject<TableKey
   @SuppressWarnings("DataFlowIssue")
   @Test
   void testFailureModeParseNull() {
-    InvalidArgumentException exception = assertThrows(
+    final var exception = assertThrows(
         InvalidArgumentException.class,
         () -> TableKey.parse(null)
     );
@@ -82,7 +82,7 @@ class TableKeyTest extends BaseTest implements TestGeneratedModelObject<TableKey
 
   @Test
   void testFailureModeParseEmptyString() {
-    IllegalArgumentException exception = assertThrows(
+    final var exception = assertThrows(
         IllegalArgumentException.class,
         () -> TableKey.parse("")
     );
@@ -92,7 +92,7 @@ class TableKeyTest extends BaseTest implements TestGeneratedModelObject<TableKey
 
   @Test
   void testFailureModeParseEmptyStringMidCollection() {
-    IllegalArgumentException exception = assertThrows(
+    final var exception = assertThrows(
         IllegalArgumentException.class,
         () -> TableKey.parse("Tenant:ABC||Contact:XYZ")
     );
@@ -105,7 +105,7 @@ class TableKeyTest extends BaseTest implements TestGeneratedModelObject<TableKey
 
     @Test
     void testFailureModeNoEntities() {
-      InvalidArgumentException exception = assertThrows(
+      final var exception = assertThrows(
           InvalidArgumentException.class,
           () -> _TableKey.builder().build()
       );

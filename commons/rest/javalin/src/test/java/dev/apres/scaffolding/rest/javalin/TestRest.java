@@ -11,6 +11,8 @@ import java.net.http.HttpResponse.BodySubscribers;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import javax.inject.Singleton;
 
 import com.auth0.jwt.JWT;
@@ -35,6 +37,7 @@ import dev.apres.scaffolding.Defaults;
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.config._EmptyAppConfig;
 import dev.apres.scaffolding.config.common.ToggleConfig.State;
+import dev.apres.scaffolding.config.manager.ConfigManager;
 import dev.apres.scaffolding.config.manager.ConfigModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.date.TestDates;
@@ -45,6 +48,7 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.monitoring.MetricExporter;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
+import dev.apres.scaffolding.property.Property;
 import dev.apres.scaffolding.rest.RestConfig;
 import dev.apres.scaffolding.rest.RestConfig.RestLogConfig;
 import dev.apres.scaffolding.rest.RestServer;
@@ -57,7 +61,9 @@ import dev.apres.scaffolding.rest.auth.jwt.JwtAuthConfig;
 import dev.apres.scaffolding.rest.auth.jwt.JwtModule;
 import dev.apres.scaffolding.rest.auth.jwt._JwtAuthConfig;
 import dev.apres.scaffolding.rest.auth.jwt._JwtConfig;
+import dev.apres.scaffolding.rest.javalin.error.JavalinExceptionModule;
 import dev.apres.scaffolding.serde.Deserializer.ByteSerializedInput;
+import dev.apres.scaffolding.serde.Deserializer.StringSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.SerdeException;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
@@ -192,9 +198,14 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected JWTCreator.Builder jwt(String user) {
+    return jwt(user, "test");
+  }
+
+  protected JWTCreator.Builder jwt(String user, String tenant) {
     return JWT.create()
         .withIssuer("http://apres.dev")
-        .withClaim("user", user);
+        .withClaim("user", user)
+        .withClaim("tenant", tenant);
   }
 
   protected String sign(JWTCreator.Builder jwt) {
@@ -202,7 +213,11 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
   }
 
   protected Consumer<Request.Builder> auth(String user) {
-    return req -> req.header("authorization", "Bearer " + sign(jwt(user)));
+    return auth(jwt(user));
+  }
+
+  protected Consumer<Request.Builder> auth(JWTCreator.Builder jwt) {
+    return req -> req.header("authorization", "Bearer " + sign(jwt));
   }
 
   protected <T> HttpResponse<T> request(String path, BodySubscriber<T> bodySubscriber) throws Exception {
@@ -229,6 +244,13 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     Truth.assertThat(body).isEqualTo(expected);
   }
 
+  protected <T> void assertResponse(Response response, int status, Class<T> type, T expected) throws Exception {
+    String body = response.body().string();
+    Truth.assertWithMessage("Response with body " + body).that(response.code()).isEqualTo(status);
+    var deserializedBody = json().deserialize(new StringSerializedInput(body), type);
+    Truth.assertThat(deserializedBody).isEqualTo(expected);
+  }
+
   @Module(
       includes = {
           JavalinModule.class,
@@ -238,7 +260,8 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
           TerminatorModule.class,
           OtelDefaultModule.class,
           JwtModule.class,
-          NoAuthzModule.class
+          NoAuthzModule.class,
+          JavalinExceptionModule.class
       }
   )
   public interface TestRestModule {
@@ -283,6 +306,7 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
                             .build()
                     )
                     .userClaim("user")
+                    .tenantClaim("tenant")
                     .addJwt(_JwtConfig.builder()
                                 .issuer("http://apres.dev")
                                 .hmac("secret")
@@ -316,6 +340,24 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     @Provides
     static OtelConfig provideOtelConfig(OtelTracingConfig config) {
       return config.otel();
+    }
+
+    @Provides
+    static ConfigManager provideConfigManager() {
+      return new ConfigManager() {
+        private AppConfig config = _EmptyAppConfig.builder().process("test").build();
+
+        @Nonnull
+        @Override
+        public <C extends AppConfig> C config() {
+          return (C) config;
+        }
+
+        @Override
+        public void update(@Nonnull Property property, @Nullable Object value) {
+          config = (AppConfig) config.with(property, value);
+        }
+      };
     }
 
   }

@@ -9,6 +9,7 @@ import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.test.TestModelObject;
 
@@ -39,6 +40,24 @@ class ArrayTypeTest extends BaseTest implements TestModelObject<ArrayType> {
   }
 
   @Test
+  void testArguments() throws Exception {
+    Truth.assertThat(instances().instance1().arguments()).containsExactly(SimpleType.STRING);
+  }
+
+  @Test
+  void testForArguments() throws Exception {
+    Truth.assertThat(instances().instance1().forArguments(List.of(SimpleType.NUMBER)).arguments()).containsExactly(SimpleType.NUMBER);
+  }
+
+  @Test
+  void testForBadArguments() throws Exception {
+    Assertions.assertThrows(
+        InvalidArgumentException.class,
+        () -> instances().instance1().forArguments(List.of(SimpleType.STRING, SimpleType.NUMBER))
+    );
+  }
+
+  @Test
   void testCastNull() throws Exception {
     Truth.assertThat((Iterable<?>) ArrayType.ARRAY_TYPE.cast(null)).isNull();
   }
@@ -49,6 +68,14 @@ class ArrayTypeTest extends BaseTest implements TestModelObject<ArrayType> {
     Collection<String> cast = ArrayType.ARRAY_TYPE.cast(list);
     Truth.assertThat(cast).containsExactly("a", "b", "c");
     Assertions.assertThrows(UnsupportedOperationException.class, () -> cast.add("d"));
+  }
+
+  @Test
+  void testCastListOfLists() throws Exception {
+    List<List<String>> list = List.of(List.of("a", "b"), List.of("c"));
+    List<List<String>> cast = ArrayType.ARRAY_TYPE.cast(list);
+    Truth.assertThat(cast).containsExactly(List.of("a", "b"), List.of("c"));
+    Assertions.assertThrows(UnsupportedOperationException.class, () -> cast.add(List.of("d")));
   }
 
   @Test

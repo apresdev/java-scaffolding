@@ -267,6 +267,734 @@
           }
         }
       }
+    },
+    "/read-only-entities": {
+      "get": {
+        "operationId": "listReadOnlyEntities",
+        "summary": "Lists all read only entities.",
+        "tags": [
+          "ReadOnlyEntity"
+        ],
+        "description": "Lists all read only entities.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListReadOnlyEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/global-entities": {
+      "get": {
+        "operationId": "listGlobalEntities",
+        "summary": "Lists all global entities.",
+        "tags": [
+          "GlobalEntity"
+        ],
+        "description": "Creates a foo.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListGlobalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createGlobalEntity",
+        "summary": "Creates a foo.",
+        "tags": [
+          "GlobalEntity"
+        ],
+        "description": "Creates a foo.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateGlobalEntityRequest"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CreateGlobalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/global-entities/{globalEntityId}": {
+      "get": {
+        "operationId": "retrieveGlobalEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "GlobalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GlobalEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RetrieveGlobalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateGlobalEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "GlobalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GlobalEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateGlobalEntityRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateGlobalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteGlobalEntity",
+        "summary": "Deletes a foo.",
+        "tags": [
+          "GlobalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/GlobalEntityIdParameter"
+          }
+        ],
+        "description": "Deletes a foo.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/tenant-entities": {
+      "get": {
+        "operationId": "listTenantEntities",
+        "summary": "Lists all tenant entities.",
+        "tags": [
+          "TenantEntity"
+        ],
+        "description": "Creates a tenant entity.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListTenantEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTenantEntity",
+        "summary": "Creates a foo.",
+        "tags": [
+          "TenantEntity"
+        ],
+        "description": "Creates a foo.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateTenantEntityRequest"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CreateTenantEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/tenant-entities/{tenantEntityId}": {
+      "get": {
+        "operationId": "retrieveTenantEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "TenantEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RetrieveTenantEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateTenantEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "TenantEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateTenantEntityRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateTenantEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteTenantEntity",
+        "summary": "Deletes a foo.",
+        "tags": [
+          "TenantEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantEntityIdParameter"
+          }
+        ],
+        "description": "Deletes a foo.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/natural-entities": {
+      "get": {
+        "operationId": "listNaturalEntities",
+        "summary": "Lists all natural entities.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "description": "Creates a natural entity.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/natural-entities/{naturalEntityId}": {
+      "post": {
+        "operationId": "createNaturalEntity",
+        "summary": "Creates a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Creates a foo.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateNaturalEntityRequest"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CreateNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "get": {
+        "operationId": "retrieveNaturalEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Updates a natural entity.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RetrieveNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateNaturalEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateNaturalEntityRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateNaturalEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteNaturalEntity",
+        "summary": "Deletes a foo.",
+        "tags": [
+          "NaturalEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/NaturalEntityIdParameter"
+          }
+        ],
+        "description": "Deletes a foo.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/collection/{collectionId}/user-entities": {
+      "get": {
+        "operationId": "listUserEntities",
+        "summary": "Lists all user entities.",
+        "tags": [
+          "UserEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CollectionIdParameter"
+          }
+        ],
+        "description": "Creates a foo.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ListUserEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createUserEntity",
+        "summary": "Creates a foo.",
+        "tags": [
+          "UserEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CollectionIdParameter"
+          }
+        ],
+        "description": "Creates a foo.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/CreateUserEntityRequest"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CreateUserEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/collection/{collectionId}/user-entities/{userEntityId}": {
+      "get": {
+        "operationId": "retrieveUserEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "UserEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CollectionIdParameter"
+          },
+          {
+            "$ref": "#/components/parameters/UserEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RetrieveUserEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateUserEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "UserEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CollectionIdParameter"
+          },
+          {
+            "$ref": "#/components/parameters/UserEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpdateUserEntityRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpdateUserEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteUserEntity",
+        "summary": "Deletes a foo.",
+        "tags": [
+          "UserEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CollectionIdParameter"
+          },
+          {
+            "$ref": "#/components/parameters/UserEntityIdParameter"
+          }
+        ],
+        "description": "Deletes a foo.",
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/NoContent"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/collection/{collectionId}/global-entities/{globalEntityId}/singleton-entity": {
+      "put": {
+        "operationId": "upsertSingletonEntity",
+        "summary": "Updates a foo.",
+        "tags": [
+          "SingletonEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CollectionIdParameter"
+          },
+          {
+            "$ref": "#/components/parameters/GlobalEntityIdParameter"
+          }
+        ],
+        "description": "Updates a deal date.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/UpsertSingletonEntityRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/UpsertSingletonEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -305,9 +1033,153 @@
         "schema": {
           "type": "string"
         }
+      },
+      "GlobalEntityIdParameter": {
+        "in": "path",
+        "name": "globalEntityId",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/EntityIdentifier"
+        }
+      },
+      "CollectionIdParameter": {
+        "in": "path",
+        "name": "collectionId",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/CollectionIdentifier"
+        }
+      },
+      "TenantEntityIdParameter": {
+        "in": "path",
+        "name": "tenantEntityId",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/EntityIdentifier"
+        }
+      },
+      "NaturalEntityIdParameter": {
+        "in": "path",
+        "name": "naturalEntityId",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/NaturalEntityIdentifier"
+        }
+      },
+      "UserEntityIdParameter": {
+        "in": "path",
+        "name": "userEntityId",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/EntityIdentifier"
+        }
+      }
+    },
+    "requestBodies": {
+      "CreateGlobalEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GlobalEntityInput"
+            }
+          }
+        }
+      },
+      "UpdateGlobalEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GlobalEntityInput"
+            }
+          }
+        }
+      },
+      "CreateTenantEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TenantEntityInput"
+            }
+          }
+        }
+      },
+      "UpdateTenantEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TenantEntityInput"
+            }
+          }
+        }
+      },
+      "CreateNaturalEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NaturalEntityInput"
+            }
+          }
+        }
+      },
+      "UpdateNaturalEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/NaturalEntityInput"
+            }
+          }
+        }
+      },
+      "CreateUserEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UserEntityInput"
+            }
+          }
+        }
+      },
+      "UpdateUserEntityRequest": {
+        "description": "The new foo",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UserEntityInput"
+            }
+          }
+        }
+      },
+      "UpsertSingletonEntityRequest": {
+        "description": "The new singleton entity/",
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SingletonEntityInput"
+            }
+          }
+        }
       }
     },
     "responses": {
+      "NoContent": {
+        "description": "The request completed successfully.  No response body will be sent.\n"
+      },
       "ListMyDataResponse": {
         "content": {
           "application/json": {
@@ -396,6 +1268,274 @@
                     ]
                   ]
                 }
+              }
+            }
+          }
+        }
+      },
+      "ListReadOnlyEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListReadOnlyEntityResponse"
+            }
+          }
+        }
+      },
+      "ListGlobalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListGlobalEntityResponse"
+            }
+          }
+        }
+      },
+      "CreateGlobalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateGlobalEntityResponse"
+            }
+          }
+        }
+      },
+      "RetrieveGlobalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RetrieveGlobalEntityResponse"
+            }
+          }
+        }
+      },
+      "UpdateGlobalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateGlobalEntityResponse"
+            }
+          }
+        }
+      },
+      "ListTenantEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListTenantEntityResponse"
+            }
+          }
+        }
+      },
+      "CreateTenantEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateTenantEntityResponse"
+            }
+          }
+        }
+      },
+      "RetrieveTenantEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RetrieveTenantEntityResponse"
+            }
+          }
+        }
+      },
+      "UpdateTenantEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateTenantEntityResponse"
+            }
+          }
+        }
+      },
+      "ListNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListNaturalEntityResponse"
+            }
+          }
+        }
+      },
+      "CreateNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateNaturalEntityResponse"
+            }
+          }
+        }
+      },
+      "RetrieveNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RetrieveNaturalEntityResponse"
+            }
+          }
+        }
+      },
+      "UpdateNaturalEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateNaturalEntityResponse"
+            }
+          }
+        }
+      },
+      "ListUserEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListUserEntityResponse"
+            }
+          }
+        }
+      },
+      "CreateUserEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CreateUserEntityResponse"
+            }
+          }
+        }
+      },
+      "RetrieveUserEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RetrieveUserEntityResponse"
+            }
+          }
+        }
+      },
+      "UpdateUserEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateUserEntityResponse"
+            }
+          }
+        }
+      },
+      "UpsertSingletonEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpsertSingletonEntityResponse"
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "An error occurred.  The client provided one or more invalid inputs.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/APIError"
+            },
+            "example": {
+              "status": "failure",
+              "data": {
+                "errors": [
+                  {
+                    "message": "bad_request",
+                    "description": "The supplied value was invalid.",
+                    "path": "request"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "An error occurred.  The client is not authenticated in the system.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/APIError"
+            },
+            "example": {
+              "status": "failure",
+              "data": {
+                "errors": [
+                  {
+                    "message": "unauthorized",
+                    "description": "The client should authenticate itself to get the requested response."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "An error occurred.  The client is not authorized to perform the requested action.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/APIError"
+            },
+            "example": {
+              "status": "failure",
+              "data": {
+                "errors": [
+                  {
+                    "message": "forbidden",
+                    "description": "The client does not have the access right for the content."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "An error occurred.  The client requested a resource that does not exist.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/APIError"
+            },
+            "example": {
+              "status": "failure",
+              "data": {
+                "errors": [
+                  {
+                    "message": "not_found",
+                    "description": "Could not find to requested resource."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "An unexexpected error occurred during the request.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/APIError"
+            },
+            "example": {
+              "status": "failure",
+              "data": {
+                "errors": [
+                  {
+                    "message": "server_error",
+                    "description": "An error occurred while processing the request."
+                  }
+                ]
               }
             }
           }
@@ -621,6 +1761,537 @@
                 "type": "string"
               }
             }
+          }
+        }
+      },
+      "GlobalEntityInput": {
+        "type": "object",
+        "properties": {
+          "foo": {
+            "type": "string"
+          }
+        }
+      },
+      "CollectionIdentifier": {
+        "type": "string",
+        "format": "hostname"
+      },
+      "ReadOnlyEntityIdentifier": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "EntityIdentifier": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "GlobalEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/EntityIdentifier"
+          },
+          "foo": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "TenantEntityInput": {
+        "type": "object",
+        "properties": {
+          "bar": {
+            "type": "string"
+          }
+        }
+      },
+      "TenantEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/EntityIdentifier"
+          },
+          "bar": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "x-apres-ownership": "tenant"
+      },
+      "NaturalEntityInput": {
+        "type": "object",
+        "properties": {
+          "bar": {
+            "type": "string"
+          }
+        }
+      },
+      "NaturalEntityIdentifier": {
+        "type": "string",
+        "pattern": "[a-z]{5}"
+      },
+      "NaturalEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/NaturalEntityIdentifier"
+          },
+          "bar": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "x-apres-ownership": "tenant"
+      },
+      "UserEntityInput": {
+        "type": "object",
+        "properties": {
+          "baz": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/EntityIdentifier"
+          },
+          "baz": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "x-apres-ownership": "user"
+      },
+      "SingletonEntityInput": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "ReadOnlyEntity": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/ReadOnlyEntityIdentifier"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "SingletonEntity": {
+        "type": "object",
+        "required": [
+          "id",
+          "values"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/EntityIdentifier"
+          },
+          "values": {
+            "type": "array",
+            "description": "tests the list generator",
+            "items": {
+              "type": "string"
+            }
+          },
+          "secret": {
+            "type": "string",
+            "description": "tests the @Secret annotation",
+            "x-apres-data-classification": "sensitive"
+          },
+          "count": {
+            "type": "integer",
+            "description": "tests a calculated field",
+            "x-apres-calculated": true
+          },
+          "address": {
+            "type": "object",
+            "description": "tests an inner class",
+            "properties": {
+              "address1": {
+                "type": "string",
+                "description": ""
+              },
+              "address2": {
+                "type": "string"
+              },
+              "city": {
+                "$ref": "#/components/schemas/City"
+              },
+              "state": {
+                "$ref": "#/components/schemas/State"
+              }
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "tests an read only property",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "x-apres-ownership": "user"
+      },
+      "City": {
+        "type": "object",
+        "description": "tests an referenced class",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "State": {
+        "$ref": "#/components/schemas/Named"
+      },
+      "Named": {
+        "type": "object",
+        "description": "tests an nested reference class",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ListReadOnlyEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReadOnlyEntity"
+            }
+          }
+        }
+      },
+      "ListGlobalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GlobalEntity"
+            }
+          }
+        }
+      },
+      "CreateGlobalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/GlobalEntity"
+          }
+        }
+      },
+      "RetrieveGlobalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/GlobalEntity"
+          }
+        }
+      },
+      "UpdateGlobalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/GlobalEntity"
+          }
+        }
+      },
+      "ListTenantEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TenantEntity"
+            }
+          }
+        }
+      },
+      "CreateTenantEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TenantEntity"
+          }
+        }
+      },
+      "RetrieveTenantEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TenantEntity"
+          }
+        }
+      },
+      "UpdateTenantEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TenantEntity"
+          }
+        }
+      },
+      "ListNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NaturalEntity"
+            }
+          }
+        }
+      },
+      "CreateNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NaturalEntity"
+          }
+        }
+      },
+      "RetrieveNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NaturalEntity"
+          }
+        }
+      },
+      "UpdateNaturalEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NaturalEntity"
+          }
+        }
+      },
+      "ListUserEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEntity"
+            }
+          }
+        }
+      },
+      "CreateUserEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserEntity"
+          }
+        }
+      },
+      "RetrieveUserEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserEntity"
+          }
+        }
+      },
+      "UpdateUserEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserEntity"
+          }
+        }
+      },
+      "UpsertSingletonEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SingletonEntity"
           }
         }
       }

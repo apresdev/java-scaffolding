@@ -24,6 +24,10 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>model.validation</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>model.generator</artifactId>
     </dependency>
     <dependency>
@@ -41,6 +45,14 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>config</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>rule.api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>rule.simple</artifactId>
     </dependency>
 
     <dependency>
@@ -89,6 +101,11 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>serde.api</artifactId>
+      <type>test-jar</type>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>rule.simple</artifactId>
       <type>test-jar</type>
     </dependency>
     <dependency>

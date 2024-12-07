@@ -1,8 +1,12 @@
 package dev.apres.scaffolding.generator.java;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
+import java.nio.file.FileSystem;
+import java.nio.file.Path;
+import java.nio.file.spi.FileSystemProvider;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.processing.Filer;
@@ -23,6 +27,14 @@ import dev.apres.scaffolding.test.TestUtilities;
 
 class JavaPoetTest extends BaseTest implements TestUtilities {
 
+  @Mock
+  FileSystemProvider fileSystemProvider;
+  @Mock
+  FileSystem fileSystem;
+  @Mock
+  Path path;
+  @Mock
+  File file;
   @Mock
   private Filer filer;
   @Mock
@@ -83,11 +95,11 @@ class JavaPoetTest extends BaseTest implements TestUtilities {
 
   @Test
   void testWrite() throws Exception {
-    Writer writer = new StringWriter();
+    final Writer writer = new StringWriter();
     when(filer.createSourceFile(anyString(), any(Element[].class))).thenReturn(javaFile);
     when(javaFile.openWriter()).thenReturn(writer);
-    AtomicReference<Message> info = new AtomicReference<>();
-    AtomicReference<Message> error = new AtomicReference<>();
+    final AtomicReference<Message> info = new AtomicReference<>();
+    final AtomicReference<Message> error = new AtomicReference<>();
     JavaPoet.writeGenerated(
         filer,
         info::set,
@@ -107,8 +119,8 @@ class JavaPoetTest extends BaseTest implements TestUtilities {
   @Test
   void testWriteFailure() throws Exception {
     doThrow(new IOException("error")).when(filer).createSourceFile(anyString(), any(Element[].class));
-    AtomicReference<Message> info = new AtomicReference<>();
-    AtomicReference<Message> error = new AtomicReference<>();
+    final AtomicReference<Message> info = new AtomicReference<>();
+    final AtomicReference<Message> error = new AtomicReference<>();
     JavaPoet.writeGenerated(
         filer,
         info::set,

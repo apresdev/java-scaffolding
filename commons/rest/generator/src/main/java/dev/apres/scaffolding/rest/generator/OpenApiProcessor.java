@@ -15,6 +15,7 @@ import com.google.auto.service.AutoService;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
 import dev.apres.scaffolding.generator.annotproc.ProcessorException;
+import dev.apres.scaffolding.message.SimpleMessage;
 
 @SupportedAnnotationTypes("dev.apres.scaffolding.rest.generator.OpenApi")
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
@@ -23,14 +24,15 @@ public class OpenApiProcessor extends AbstractProcessor {
 
   @Override
   @SuppressWarnings("PMD.GuardLogStatement")
-  public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
-    ProcessorContext context = new ProcessorContext(processingEnv);
-    OperationProcessor processor = new OperationProcessor(context);
+  public boolean process(final Set<? extends TypeElement> annotations, final RoundEnvironment roundEnv) {
+    final ProcessorContext context = new ProcessorContext(processingEnv);
+    final OperationProcessor processor = new OperationProcessor(context);
 
-    for (Element element : roundEnv.getElementsAnnotatedWith(OpenApi.class)) {
+    for (final Element element : roundEnv.getElementsAnnotatedWith(OpenApi.class)) {
+      context.info(SimpleMessage.of("OpenApiProcessor - Processing {}", element));
       try {
         processor.process((TypeElement) element);
-      } catch (InvalidArgumentException | ProcessorException e) {
+      } catch (final InvalidArgumentException | ProcessorException e) {
         context.error(e.message());
       }
     }

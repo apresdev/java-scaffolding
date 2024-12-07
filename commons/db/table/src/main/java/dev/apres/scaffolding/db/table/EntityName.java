@@ -16,10 +16,17 @@ public interface EntityName {
     return this.name();
   }
 
-  static <T> EntityName fromClass(@Nonnull Class<T> clazz) {
+  static <T> EntityName fromClass(@Nonnull final Class<T> clazz) {
     Check.notNull(clazz, "clazz");
     return _EntityName.builder()
         .name(clazz.getSimpleName())
+        .build();
+  }
+
+  static EntityName of(@Nonnull final String name) {
+    Check.notEmpty(name, "name");
+    return _EntityName.builder()
+        .name(name)
         .build();
   }
 

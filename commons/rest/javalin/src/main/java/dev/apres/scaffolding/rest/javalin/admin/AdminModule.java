@@ -7,6 +7,7 @@ import io.javalin.http.HandlerType;
 import io.javalin.router.Endpoint;
 
 import dev.apres.scaffolding.concurrent.ThreadDumpModule;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModule.AdminEndpoint;
 
 @Module(includes = ThreadDumpModule.class)
@@ -14,6 +15,8 @@ public interface AdminModule {
 
   String HEALTH_PATH = "/v1/health";
   String THREAD_DUMP_PATH = "/v1/thread-dump";
+  String CONFIG_PATH = "/v1/config";
+  String CONFIG_PROPERTY = "property";
 
   @Provides
   @IntoSet
@@ -25,6 +28,24 @@ public interface AdminModule {
   @IntoSet
   static Endpoint provideThreadDumpEndpoint(ThreadDumpEndpoint threadDump) {
     return new Endpoint(HandlerType.GET, THREAD_DUMP_PATH, threadDump::threadDump);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideGetConfigOperation(ConfigEndpoint endpoint) {
+    return new Endpoint(HandlerType.GET, CONFIG_PATH, endpoint::get);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideGetConfigPropertyOperation(ConfigEndpoint endpoint) {
+    return new Endpoint(HandlerType.GET, Messages.format("{}/{{}}", CONFIG_PATH, CONFIG_PROPERTY), endpoint::getProperty);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideUpdateConfigOperation(ConfigEndpoint endpoint) {
+    return new Endpoint(HandlerType.PUT, Messages.format("{}/{{}}", CONFIG_PATH, CONFIG_PROPERTY), endpoint::update);
   }
 
   @Provides

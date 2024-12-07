@@ -161,6 +161,17 @@ class XmlSerdeTest extends BaseTest implements TestJacksonSerde {
   }
 
   @Override
+  public String mapWithEmptyValuesIncluded() {
+    return """
+           <LinkedHashMap>\
+           <k>v</k>\
+           <emptyString></emptyString>\
+           <emptyMap/>\
+           </LinkedHashMap>\
+           """;
+  }
+
+  @Override
   public String mapWithNullOrEmptyValuesIncluded() {
     return """
            <LinkedHashMap>\
@@ -332,12 +343,12 @@ class XmlSerdeTest extends BaseTest implements TestJacksonSerde {
   @MethodSource("allTestCases")
   @SuppressWarnings("PMD.JUnit5TestShouldBePackagePrivate")
   public void testDeserializer(
-      String testName,
-      String input,
-      TestCase test,
-      Function<? super SerializedOutput, Object> serializedOutput,
-      Function<? super TestCase, Object> expected,
-      Supplier<? extends SerializedInput> serializedInput
+      final String testName,
+      final String input,
+      final TestCase test,
+      final Function<? super SerializedOutput, Object> serializedOutput,
+      final Function<? super TestCase, Object> expected,
+      final Supplier<? extends SerializedInput> serializedInput
   ) {
     if (!SKIP_DESERIALIZATION.contains(testName)) {
       TestJacksonSerde.super.testDeserializer(testName, input, test, serializedOutput, expected, serializedInput);

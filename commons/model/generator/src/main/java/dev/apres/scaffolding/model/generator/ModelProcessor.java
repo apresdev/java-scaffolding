@@ -31,6 +31,7 @@ public class ModelProcessor extends AbstractProcessor {
   public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
     ProcessorContext context = new ProcessorContext(processingEnv);
     for (Element element : roundEnv.getElementsAnnotatedWith(Model.class)) {
+      context.info(SimpleMessage.of("ModelProcessor - Processing {}", element));
       // @Model can only be applied to types
       TypeElement type = (TypeElement) element;
       if (type.getKind() != ElementKind.INTERFACE) {

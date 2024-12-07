@@ -85,7 +85,7 @@ import dev.apres.scaffolding.message.SimpleMessage;
 
   private PreparedStatement prepareStatement(SqlQuery query) {
     try {
-      PreparedStatement stmt = connection.prepareStatement(query.sql());
+      PreparedStatement stmt = connection.prepareStatement(query.commentedSql());
       query.applyParameters(stmt);
       return stmt;
     } catch (SQLException e) {

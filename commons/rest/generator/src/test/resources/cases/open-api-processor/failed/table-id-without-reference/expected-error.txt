@@ -1,0 +1,1 @@
+encountered id schema with no $ref for operation listWidgets

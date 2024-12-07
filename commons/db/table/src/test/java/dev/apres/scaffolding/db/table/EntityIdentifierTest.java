@@ -13,6 +13,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.model.annotation.TestGeneratedModelObject;
 import dev.apres.scaffolding.test.BaseTest;
 
@@ -44,7 +45,7 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
   @Test
   void testParse() {
-    final EntityIdentifier entityIdentifier = EntityIdentifier.parse("User:123");
+    final var entityIdentifier = EntityIdentifier.parse("User:123");
 
     Truth.assertThat(entityIdentifier.entity().name()).isEqualTo("User");
     Truth.assertThat(entityIdentifier.identifier()).isEqualTo("123");
@@ -52,8 +53,8 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
   }
 
   @Test
-  void testFromClass() {
-    final EntityIdentifier entityIdentifier = EntityIdentifier.fromClass(EntityIdentifierTest.class, "123");
+  void testOfClass() {
+    final var entityIdentifier = EntityIdentifier.of(EntityIdentifierTest.class, "123");
 
     Truth.assertThat(entityIdentifier.entity().name()).isEqualTo("EntityIdentifierTest");
     Truth.assertThat(entityIdentifier.identifier()).isEqualTo("123");
@@ -61,8 +62,27 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
   }
 
   @Test
+  void testOfString() {
+    final var entityIdentifier = EntityIdentifier.of("Tenant", "xyz");
+
+    Truth.assertThat(entityIdentifier.entity().name()).isEqualTo("Tenant");
+    Truth.assertThat(entityIdentifier.identifier()).isEqualTo("xyz");
+    Truth.assertThat(entityIdentifier.toString()).isEqualTo("Tenant:xyz");
+  }
+
+  @Test
+  void testOfIdentifiable() {
+    final TestIdentifiable identifiable = _TestIdentifiable.builder().id(456).build();
+    final var entityIdentifier = EntityIdentifier.of(TestIdentifiable.class, identifiable);
+
+    Truth.assertThat(entityIdentifier.entity().name()).isEqualTo("TestIdentifiable");
+    Truth.assertThat(entityIdentifier.identifier()).isEqualTo("456");
+    Truth.assertThat(entityIdentifier.toString()).isEqualTo("TestIdentifiable:456");
+  }
+
+  @Test
   void testFailureModeNoSeparator() {
-    final IllegalArgumentException exception = assertThrows(
+    final var exception = assertThrows(
         IllegalArgumentException.class,
         () -> EntityIdentifier.parse("User")
     );
@@ -74,7 +94,7 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
   @Test
   void testFailureModeTooManySeparators() {
-    final IllegalArgumentException exception = assertThrows(
+    final var exception = assertThrows(
         IllegalArgumentException.class,
         () -> EntityIdentifier.parse("User:123:456")
     );
@@ -87,7 +107,7 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
   @SuppressWarnings("DataFlowIssue")
   @Test
   void testFailureModeNullValue() {
-    final InvalidArgumentException exception = assertThrows(
+    final var exception = assertThrows(
         InvalidArgumentException.class,
         () -> EntityIdentifier.parse(null)
     );
@@ -99,17 +119,22 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
   @ParameterizedTest(name = "test character {0}")
   @MethodSource("invalidInputs")
-  void testFailureModesParseInvalidCharacters(String input) {
+  void testFailureModesParseInvalidCharacters(final String input) {
 
     // Test invalid entity names
-    InvalidArgumentException exception = assertThrows(
+    var exception = assertThrows(
         InvalidArgumentException.class,
         () -> EntityIdentifier.parse(input + "entity" + EntityIdentifier.ID_SEPARATOR + "valid")
     );
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("entity must match pattern");
+        .startsWith(
+            Messages.format(
+                "entity [{}] must match pattern",
+                input + "entity"
+            )
+        );
 
     exception = assertThrows(
         InvalidArgumentException.class,
@@ -121,7 +146,12 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("entity must match pattern");
+        .startsWith(
+            Messages.format(
+                "entity [{}] must match pattern",
+                input + "entity"
+            )
+        );
 
     // Test invalid identifiers
     exception = assertThrows(
@@ -131,7 +161,12 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("identifier must match pattern");
+        .startsWith(
+            Messages.format(
+                "identifier [{}] must match pattern",
+                input + "valid"
+            )
+        );
 
     exception = assertThrows(
         InvalidArgumentException.class,
@@ -143,7 +178,12 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     Truth.assertThat(exception)
         .hasMessageThat()
-        .startsWith("identifier must match pattern");
+        .startsWith(
+            Messages.format(
+                "identifier [{}] must match pattern",
+                input + "valid"
+            )
+        );
   }
 
   private static Stream<String> invalidInputs() {
@@ -173,8 +213,8 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
     void testBuild() {
 
       final EntityName expectedEntity = _EntityName.builder().name("Contact").build();
-      final String expectedIdentifier = "123";
-      final String expectedString = "Contact:123";
+      final var expectedIdentifier = "123";
+      final var expectedString = "Contact:123";
 
       final EntityIdentifier output = _EntityIdentifier.builder()
           .entity(expectedEntity)
@@ -189,7 +229,7 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     @Test
     void testFailureModeBuildNoValues() {
-      IllegalStateException exception = assertThrows(
+      final var exception = assertThrows(
           IllegalStateException.class,
           () -> _EntityIdentifier.builder().build()
       );
@@ -200,7 +240,7 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     @Test
     void testFailureModeBuildNoEntity() {
-      IllegalStateException exception = assertThrows(
+      final var exception = assertThrows(
           IllegalStateException.class,
           () -> _EntityIdentifier.builder()
               .identifier("123")
@@ -213,7 +253,7 @@ class EntityIdentifierTest extends BaseTest implements TestGeneratedModelObject<
 
     @Test
     void testFailureModeBuildNoIdentifier() {
-      IllegalStateException exception = assertThrows(
+      final var exception = assertThrows(
           IllegalStateException.class,
           () -> _EntityIdentifier.builder()
               .entity(_EntityName.builder().name("User").build())

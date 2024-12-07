@@ -2,8 +2,10 @@ package dev.apres.scaffolding.util;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -473,10 +475,12 @@ public final class Loop {
 
     private final Collection<T> elements;
     private final boolean unmodifiable;
+    private final Flags<? super IterableOption> options;
 
     /* default */ MutableIterableContainer(Flags<? super IterableOption> options, int size) {
       super();
       this.unmodifiable = !options.has(IterableOption.MUTABLE);
+      this.options = options;
       if (options.has(IterableOption.SET)) {
         elements = Sets.newHashSetWithExpectedSize(size);
       } else {
@@ -492,7 +496,14 @@ public final class Loop {
     @SuppressWarnings("unchecked")
     @Override
     public C elements() {
-      return (C) (unmodifiable ? Collections.unmodifiableCollection(elements) : elements);
+      if (unmodifiable) {
+        if (options.has(IterableOption.SET)) {
+          return (C) Collections.unmodifiableSet((Set<T>) elements);
+        } else {
+          return (C) Collections.unmodifiableList((List<T>) elements);
+        }
+      }
+      return (C) (elements);
     }
 
   }

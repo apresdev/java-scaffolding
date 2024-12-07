@@ -93,39 +93,39 @@ class CaseFormatsTest extends BaseTest implements TestUtilities {
 
   @ParameterizedTest
   @MethodSource("toCamelCaseArguments")
-  void testToCamelCase(String input, String expected) {
+  void testToCamelCase(final String input, final String expected) {
     Truth.assertThat(CaseFormats.toCamelCase(input)).isEqualTo(expected);
 
   }
 
   @ParameterizedTest
   @MethodSource("toPascalCaseArguments")
-  void testToPascalCase(String input, String expected) {
+  void testToPascalCase(final String input, final String expected) {
     Truth.assertThat(CaseFormats.toPascalCase(input)).isEqualTo(expected);
   }
 
   @ParameterizedTest
   @MethodSource("testToSnakeCaseArguments")
-  void testToSnakeCase(String input, String expected) {
+  void testToSnakeCase(final String input, final String expected) {
     Truth.assertThat(CaseFormats.toSnakeCase(input)).isEqualTo(expected);
   }
 
   @ParameterizedTest
   @MethodSource("testToKebabCaseArguments")
-  void testToKebabCase(String input, String expected) {
+  void testToKebabCase(final String input, final String expected) {
     Truth.assertThat(CaseFormats.toKebabCase(input)).isEqualTo(expected);
   }
 
   @ParameterizedTest
   @MethodSource("testToTitleCaseArguments")
-  void testToTitleCase(String input, String expected) {
+  void testToTitleCase(final String input, final String expected) {
     Truth.assertThat(CaseFormats.toTitleCase(input)).isEqualTo(expected);
   }
 
   @ParameterizedTest
   @MethodSource("testConditionsNotMetNullInputArguments")
-  void testConditionsNotMetNullInput(Function<String, String> fn) {
-    final InvalidArgumentException ex = assertThrows(
+  void testConditionsNotMetNullInput(final Function<String, String> fn) {
+    final var ex = assertThrows(
         InvalidArgumentException.class,
         () -> fn.apply(null)
     );

@@ -11,6 +11,7 @@ import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.db.sql.TestSqlDbConnector;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
+import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
 import dev.apres.scaffolding.serde.jackson.converter.JacksonConverterModule;
@@ -38,7 +39,7 @@ public abstract class BaseJdbcConnectorTest<C extends JdbcConfig> extends BaseTe
     configure(provider);
     when(tracingManager.registry()).thenReturn(registry);
     when(registry.observationConfig()).thenReturn(observationConfig);
-    JdbcConnector<C> connector = (JdbcConnector<C>) provider.get(config);
+    JdbcConnector<C> connector = (JdbcConnector<C>) LogAwareSingleton.build(() -> provider.get(config));
     connector.init();
     verify(terminator, times(1)).register(connector, Priority.LOW);
     return connector;

@@ -23,7 +23,7 @@ public final class English {
   }
 
   /**
-   * PLuralizes a term according to normal english translations.
+   * Pluralizes a term according to normal english translations.
    *
    * @param input the term to pluralize.
    * @return the pluralized term.
@@ -32,7 +32,7 @@ public final class English {
   public static String pluralize(@Nonnull final String input) {
     Check.notNull(input, "input");
 
-    for (final String suffix : ES_SUFFIXES) {
+    for (final var suffix : ES_SUFFIXES) {
       if (input.endsWith(suffix)) {
         return input + "es";
       }
@@ -43,6 +43,28 @@ public final class English {
     }
 
     return input + "s";
+  }
+
+  /**
+   * Ensures that a given string ends with proper sentence punctuation.
+   *
+   * <p>Automatically appends a "." unless the sentence already ends with "!", "?", or "."</p>
+   *
+   * @param input the term to ensure is a sentence.
+   * @return input as a sentence.
+   */
+  public static String asSentence(@Nonnull final String input) {
+    Check.notNull(input, "input");
+
+    final var trimmed = input.trim();
+    if (trimmed.isEmpty()) {
+      return "";
+    }
+
+    return switch (trimmed.charAt(trimmed.length() - 1)) {
+      case '!', '?', '.' -> input;
+      default -> input + ".";
+    };
   }
 
 }

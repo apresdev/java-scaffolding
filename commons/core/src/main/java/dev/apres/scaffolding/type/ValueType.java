@@ -4,6 +4,8 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import dev.apres.scaffolding.Null;
+
 /**
  * Represents the type of a value inferred at runtime.
  */
@@ -39,7 +41,7 @@ public interface ValueType {
   @Nullable
   @SuppressWarnings("unchecked")
   default <T> T cast(@Nullable Object value) {
-    if (value == null) {
+    if (Null.isNull(value)) {
       return null;
     }
     if (isAssignableFrom(value.getClass())) {

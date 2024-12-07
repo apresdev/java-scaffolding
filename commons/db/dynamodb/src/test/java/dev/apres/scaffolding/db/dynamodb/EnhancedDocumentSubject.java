@@ -8,8 +8,10 @@ import javax.annotation.Nullable;
 import com.google.common.truth.BooleanSubject;
 import com.google.common.truth.FailureMetadata;
 import com.google.common.truth.IntegerSubject;
+import com.google.common.truth.IterableSubject;
 import com.google.common.truth.StringSubject;
 import com.google.common.truth.Subject;
+import software.amazon.awssdk.enhanced.dynamodb.EnhancedType;
 import software.amazon.awssdk.enhanced.dynamodb.document.EnhancedDocument;
 
 /**
@@ -28,7 +30,7 @@ public final class EnhancedDocumentSubject extends Subject {
    * @param failureMetadata The failure metadata.
    * @param subject The actual document to inspect.
    */
-  private EnhancedDocumentSubject(FailureMetadata failureMetadata, @Nullable EnhancedDocument subject) {
+  private EnhancedDocumentSubject(final FailureMetadata failureMetadata, @Nullable final EnhancedDocument subject) {
     super(failureMetadata, subject);
     this.actual = subject;
   }
@@ -41,6 +43,16 @@ public final class EnhancedDocumentSubject extends Subject {
    */
   public StringSubject getString(@Nonnull final String name) {
     return check(name).that(this.actual.getString(name));
+  }
+
+  /**
+   * Creates a {@link IterableSubject} used to evaluate a given {@link java.util.List} property of a DynamoDb {@link EnhancedDocument}.
+   *
+   * @param name The name of the property to inspect.
+   * @return the {@link StringSubject} for the given property.
+   */
+  public <T> IterableSubject getList(@Nonnull final String name, @Nonnull final EnhancedType<T> type) {
+    return check(name).that(this.actual.getList(name, type));
   }
 
   /**
@@ -69,7 +81,7 @@ public final class EnhancedDocumentSubject extends Subject {
    * @param table The actual document to inspect.
    * @return the subject used to write assertions about a document within the table.
    */
-  public static EnhancedDocumentSubject assertThat(@Nullable EnhancedDocument table) {
+  public static EnhancedDocumentSubject assertThat(@Nullable final EnhancedDocument table) {
     return assertAbout(document()).that(table);
   }
 

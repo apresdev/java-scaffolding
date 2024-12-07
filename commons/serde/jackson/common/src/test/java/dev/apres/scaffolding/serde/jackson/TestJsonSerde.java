@@ -108,6 +108,18 @@ public interface TestJsonSerde extends TestJacksonSerde {
   }
 
   @Override
+  default String mapWithEmptyValuesIncluded() {
+    return """
+           {\
+           "k":"v",\
+           "emptyString":"",\
+           "emptyList":[],\
+           "emptyMap":{}\
+           }\
+           """;
+  }
+
+  @Override
   default String mapWithNullOrEmptyValuesIncluded() {
     return """
            {\

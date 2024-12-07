@@ -1,0 +1,1 @@
+Unsupported JSON type 'string' for the 'data' payload of listBadSchema. Expecting 'object' or 'array'

@@ -17,25 +17,27 @@ public class JacksonHelper {
   private static final JavaType[] EMPTY_JAVA_TYPE_ARRAY = new JavaType[0];
 
   @Nonnull
-  protected final JavaType convert(@Nonnull ObjectMapper mapper, @Nonnull TypeWrapper type) {
+  protected final JavaType convert(@Nonnull final ObjectMapper mapper, @Nonnull final TypeWrapper type) {
     return convert(mapper.getTypeFactory(), type);
   }
 
   @Nonnull
-  protected final ObjectMapper configure(@Nonnull ObjectMapper mapper, @Nonnull SerializationContext context) {
+  protected final ObjectMapper configure(@Nonnull final ObjectMapper mapper, @Nonnull final SerializationContext context) {
     if (context.includeNulls()) {
       return mapper.copy().setSerializationInclusion(Include.ALWAYS);
+    } else if (context.includeEmpty()) {
+      return mapper.copy().setSerializationInclusion(Include.NON_NULL);
     }
     return mapper;
   }
 
   @Nonnull
-  public static JavaType convert(@Nonnull TypeFactory typeFactory, @Nonnull TypeWrapper type) {
-    Class<?> baseType = type.baseType();
+  public static JavaType convert(@Nonnull final TypeFactory typeFactory, @Nonnull final TypeWrapper type) {
+    final Class<?> baseType = type.baseType();
     if (type.parameterTypes().isEmpty()) {
       return typeFactory.constructType(baseType);
     }
-    List<JavaType> parameters = Loop.map(type.parameterTypes(), parameter -> convert(typeFactory, parameter));
+    final List<JavaType> parameters = Loop.map(type.parameterTypes(), parameter -> convert(typeFactory, parameter));
     return typeFactory.constructParametricType(baseType, parameters.toArray(EMPTY_JAVA_TYPE_ARRAY));
   }
 

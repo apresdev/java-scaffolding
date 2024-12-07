@@ -1,0 +1,12 @@
+---
+report1:
+- name: "col1"
+  columnType: "dimension"
+  dataType:
+    type: "string"
+  sortable: true
+- name: "col2"
+  columnType: "measure"
+  dataType:
+    type: "number"
+  sortable: false
