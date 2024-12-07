@@ -12,6 +12,7 @@ import javax.annotation.Nonnull;
 import com.google.common.truth.Truth;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
+import com.squareup.javapoet.MethodSpec;
 import io.swagger.v3.oas.models.media.Schema;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,6 +24,7 @@ import org.mockito.Mock;
 import dev.apres.scaffolding.generator.annotproc.ProcessorContext;
 import dev.apres.scaffolding.rest.generator.schema.resolver.Resolver;
 import dev.apres.scaffolding.test.BaseTest;
+import dev.apres.scaffolding.test.Reflections;
 
 class ModelGeneratorGeneratorTest extends BaseTest {
 
@@ -84,6 +86,24 @@ class ModelGeneratorGeneratorTest extends BaseTest {
     Truth.assertThat(output).isEqualTo(expected);
   }
 
+  @ParameterizedTest(name = "{0} - {1}")
+  @MethodSource("models")
+  <T> void testGenerateModels(
+      @Nonnull final String name,
+      @Nonnull final Schema<T> schema,
+      @Nonnull final CodeBlock expected
+  ) throws Exception {
+    final var harness = new ModelGeneratorGenerator(resolver);
+    final MethodSpec output = Reflections.invoke(
+        harness,
+        "generateModelWithSuppliedGenerator",
+        new Class[] { ClassName.class, Schema.class },
+        new Object[] { ClassName.get("com.example", name), schema }
+    );
+
+    Truth.assertThat(output.code).isEqualTo(expected);
+  }
+
   static Stream<Arguments> values() {
     return Stream.of(
             strings(),
@@ -93,6 +113,13 @@ class ModelGeneratorGeneratorTest extends BaseTest {
             examples(),
             booleans(),
             nulls()
+        )
+        .flatMap(Function.identity());
+  }
+
+  static Stream<Arguments> models() {
+    return Stream.of(
+            requiresOneOf()
         )
         .flatMap(Function.identity());
   }
@@ -407,6 +434,66 @@ class ModelGeneratorGeneratorTest extends BaseTest {
             CodeBlock.of(
                 """
                 generator.getRandom(java.util.List.of(true))\
+                """
+            )
+        )
+    );
+  }
+
+  @SuppressWarnings("unchecked")
+  static Stream<Arguments> requiresOneOf() {
+    return Stream.of(
+        Arguments.of(
+            "Vehicle",
+            new Schema<>()
+                .type("object")
+                .required(List.of("engine"))
+                .properties(
+                    Map.of(
+                        "engine", new Schema<String>().type("string"),
+                        "propeller", new Schema<String>().type("string"),
+                        "tread", new Schema<String>().type("string"),
+                        "wheel", new Schema<String>().type("string")
+                    )
+                )
+                .extensions(
+                    Map.of(
+                        "x-apres-requires-one-of",
+                        List.of(
+                            List.of("tread"),
+                            List.of("wheel"),
+                            List.of("propeller"),
+                            List.of("propeller", "wheel")
+                        )
+                    )
+                ),
+            CodeBlock.of(
+                """
+                final var builder = com.example._Vehicle.builder();
+
+                generateEngine(builder, generator);
+
+                switch ( generator.integer(3L, 0L).intValue() ) {
+                  case 0: {
+                    generateTread(builder, generator);
+                    break;
+                  }
+                  case 1: {
+                    generateWheel(builder, generator);
+                    break;
+                  }
+                  case 2: {
+                    generatePropeller(builder, generator);
+                    break;
+                  }
+                  case 3: {
+                    generatePropeller(builder, generator);
+                    generateWheel(builder, generator);
+                    break;
+                  }
+                };
+
+                return builder.build();
                 """
             )
         )

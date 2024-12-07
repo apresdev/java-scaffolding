@@ -17,6 +17,7 @@ import com.google.common.base.Ascii;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
+import com.google.common.collect.Sets;
 import com.squareup.javapoet.ClassName;
 import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.MethodSpec;
@@ -219,6 +220,12 @@ public class ModelGeneratorGenerator implements ModelGenerator {
   ) {
     final Map<String, Schema> properties = Default.as(schema.getProperties(), Map::of);
     final var required = Default.as(schema.getRequired(), List::of);
+    final List<List<String>> requiredOneOf = ApresOpenApiExtensions.requiresOneOf(schema);
+
+    // Create a set of properties that are potentially required.
+    // This includes all properties that are required or are included in at least one requiresOneOf scenario.
+    final var potentiallyRequired = Sets.newHashSet(required);
+    requiredOneOf.forEach(potentiallyRequired::addAll);
 
     properties.keySet().stream()
         .map(
@@ -227,7 +234,7 @@ public class ModelGeneratorGenerator implements ModelGenerator {
                 className,
                 property,
                 properties.get(property),
-                required.contains(property)
+                potentiallyRequired.contains(property)
             )
         )
         .forEach(generated::addMethod);
@@ -336,15 +343,25 @@ public class ModelGeneratorGenerator implements ModelGenerator {
         .addStatement("final var builder = $T.builder()", modelClass)
         .addCode("\n");
 
+    final List<List<String>> requiresOneOf = ApresOpenApiExtensions.requiresOneOf(schema);
+    final var scenarioProperties = Sets.newHashSet();
+    requiresOneOf.forEach(scenarioProperties::addAll);
+
     final Map<String, Schema> properties = Optional.ofNullable(schema.getProperties()).orElse(Map.of());
 
+    // Add all properties that are not part of a requiresOneOf.
     properties.keySet()
+        .stream()
+        .filter(property -> !scenarioProperties.contains(property))
         .forEach(
             property ->
                 methodBuilder.addStatement(
                     Messages.format("generate{}(builder, generator)", CaseFormats.toPascalCase(property))
                 )
         );
+
+    // Generate the requiresOneOf scenarios.
+    generateRequiresOneOf(requiresOneOf, methodBuilder);
 
     return methodBuilder
         .addCode("\n")
@@ -631,6 +648,46 @@ public class ModelGeneratorGenerator implements ModelGenerator {
       @Nonnull final String regex
   ) {
     return CodeBlock.of("generator.pattern($S)", regex);
+  }
+
+  /**
+   * Generates the requiresOneOf scenarios.
+   *
+   * <p>requiresOneOf defines a set of scenarios, where one and only one of the scenarios must be true.  Each scenario defines a set of properties
+   * that are required to be set.  Note, the scenarios can overlap, i.e. A, A and B, or A and B and C.
+   *
+   * <p>The generate creates a random switch, based on the number of scenarios, then each case statement generates the set of required properties for
+   * the given scenario.
+   *
+   * @param requiresOneOf The collection of scenarios.
+   * @param methodBuilder The method builder.
+   */
+  private static void generateRequiresOneOf(final List<List<String>> requiresOneOf, final MethodSpec.Builder methodBuilder) {
+
+    if (requiresOneOf.isEmpty()) {
+      return;
+    }
+
+    methodBuilder.addCode("\n");
+
+    // Switch on the number of scenarios.
+    methodBuilder.addCode("switch ( generator.integer($LL, 0L).intValue() ) {\n$>", requiresOneOf.size() - 1);
+    for (var i = 0; i < requiresOneOf.size(); i++) {
+
+      // Generate the current scenario
+      methodBuilder.addCode("case $L: {\n$>", i);
+      for (var property : requiresOneOf.get(i)) {
+        methodBuilder.addStatement(
+            Messages.format("generate{}(builder, generator)", CaseFormats.toPascalCase(property))
+        );
+      }
+      methodBuilder.addCode("break;\n", i);
+      methodBuilder.addCode("$<}\n", i);
+
+    }
+
+    methodBuilder.addCode("$<};\n", requiresOneOf.size());
+
   }
 
   /**

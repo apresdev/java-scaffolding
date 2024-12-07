@@ -9,6 +9,8 @@ import io.swagger.v3.oas.models.media.Schema;
 
 import dev.apres.scaffolding.entity.OwnershipType;
 import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.type.ArrayType;
+import dev.apres.scaffolding.type.SimpleType;
 import dev.apres.scaffolding.util.Check;
 
 @SuppressWarnings({ "PMD.LongVariable" })
@@ -46,6 +48,11 @@ public final class ApresOpenApiExtensions {
    */
   private static final String X_APRES_EXAMPLES = "x-apres-examples";
 
+  /**
+   * The extension including a list of common examples.
+   */
+  private static final String X_APRES_REQUIRES_ONE_OF = "x-apres-requires-one-of";
+
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   // Data classification constants
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -76,6 +83,23 @@ public final class ApresOpenApiExtensions {
     return getExtension(X_APRES_OWNERSHIP, String.class, schema)
         .map(OwnershipType::from)
         .orElse(OwnershipType.Global);
+  }
+
+  /**
+   * Returns the flag indicating if the schema is sensitive.
+   *
+   * @param schema The schema to evaluate.
+   * @param <T> the schema type
+   * @return the list of required oneOf scenarios, or any empty list if not present.
+   */
+  @SuppressWarnings("unchecked")
+  public static <T> List<List<String>> requiresOneOf(@Nonnull final Schema<T> schema) {
+    final var requiresOneOf = getExtension(X_APRES_REQUIRES_ONE_OF, List.class, schema).orElse(List.of());
+    if (requiresOneOf.isEmpty()) {
+      return List.of();
+    }
+
+    return new ArrayType(new ArrayType(SimpleType.STRING)).cast(requiresOneOf);
   }
 
   @SuppressWarnings("unchecked")
