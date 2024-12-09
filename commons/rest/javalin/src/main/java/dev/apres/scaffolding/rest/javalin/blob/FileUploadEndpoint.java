@@ -30,7 +30,7 @@ public class FileUploadEndpoint {
   private static final String BAD_CONTENT_TYPE = "bad-content-type";
   private static final String FILE_TOO_LARGE = "file-too-large";
   private static final String INVALID_MD5 = "invalid-md5";
-  private static final Pattern MD5_PATTERN = Pattern.compile("[a-zA-Z0-9]{32}");
+  private static final Pattern MD5_PATTERN = Pattern.compile("[a-zA-Z0-9+/=]{24}");
 
   private final BlobStoreConnector blobStoreConnector;
   private final BlobConfig blobConfig;

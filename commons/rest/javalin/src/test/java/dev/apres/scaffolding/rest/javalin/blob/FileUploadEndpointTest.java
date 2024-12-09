@@ -2,6 +2,7 @@ package dev.apres.scaffolding.rest.javalin.blob;
 
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -32,7 +33,7 @@ import dev.apres.scaffolding.unit.UnitQuantity;
 class FileUploadEndpointTest extends TestRest {
 
   @SuppressWarnings("deprecated")
-  private static final String MD5 = Hashing.md5().hashBytes("test".getBytes(StandardCharsets.UTF_8)).toString();
+  private static final String MD5 = Base64.getEncoder().encodeToString(Hashing.md5().hashBytes("test".getBytes(StandardCharsets.UTF_8)).asBytes());
 
   @Mock
   private BlobStoreConnectorFactory connectorFactory;
