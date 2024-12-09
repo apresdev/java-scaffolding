@@ -323,7 +323,7 @@ final class S3ConnectorIntegrationTest extends BaseTest implements AwsConnector<
   /** Configures the monitoring components. */
   private void setUpMeterRegistry() {
     final var meterRegistry = new SimpleMeterRegistry();
-    doReturn(meterRegistry).when(this.monitoringManager).registry();
+    doReturn(meterRegistry).when(monitoringManager).registry();
   }
 
   /** Initializes the S3 client. */

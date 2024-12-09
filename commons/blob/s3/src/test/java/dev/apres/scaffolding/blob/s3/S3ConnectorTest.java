@@ -103,7 +103,7 @@ class S3ConnectorTest extends BaseTest {
     Reflections.invoke(
         connector,
         "configurePreSigner",
-        new Class[] { S3Presigner.Builder.class },
+        new Class<?>[] { S3Presigner.Builder.class },
         new Object[] { builder }
     );
 

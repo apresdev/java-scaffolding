@@ -12,7 +12,8 @@ import dev.apres.scaffolding.lifecycle.TerminatorModule;
 @Module(
     includes = {
         BlobStoreModule.class,
-        TerminatorModule.class
+        TerminatorModule.class,
+        _S3Config_Module.class
     }
 )
 public interface S3Module {
