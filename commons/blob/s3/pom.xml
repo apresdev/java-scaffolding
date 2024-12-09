@@ -53,7 +53,7 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>rest.common</artifactId>
+      <artifactId>http.common</artifactId>
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>

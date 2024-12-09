@@ -37,7 +37,7 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>rest.common</artifactId>
+      <artifactId>http.common</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>

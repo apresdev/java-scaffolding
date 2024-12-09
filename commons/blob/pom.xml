@@ -37,6 +37,13 @@
       </dependency>
       <dependency>
         <groupId>${project.groupId}</groupId>
+        <artifactId>http</artifactId>
+        <version>${project.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>${project.groupId}</groupId>
         <artifactId>cloud</artifactId>
         <version>${project.version}</version>
         <type>pom</type>
@@ -52,13 +59,6 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>testing</artifactId>
-        <version>${project.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>${project.groupId}</groupId>
-        <artifactId>rest</artifactId>
         <version>${project.version}</version>
         <type>pom</type>
         <scope>import</scope>
@@ -91,77 +91,5 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
-
-  <build>
-    <plugins>
-      <!-- Override dependency plugin to ignore dependencies often leading to warnings that can be ignored -->
-      <plugin>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>dependency-analyze</id>
-            <configuration>
-              <ignoredUnusedDeclaredDependencies>
-                <!-- Always included for convenience, but as provided, so it won't end up in the runtime classpath -->
-                <ignoredUnusedDeclaredDependency>com.github.spotbugs:spotbugs-annotations</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>com.google.errorprone:error_prone_annotations</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>com.google.code.findbugs:jsr305</ignoredUnusedDeclaredDependency>
-                <!-- Needed for the annotation processor, declared as provided, won't end up in the runtime classpath -->
-                <ignoredUnusedDeclaredDependency>com.google.dagger:dagger-compiler</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>com.google.auto.service:auto-service</ignoredUnusedDeclaredDependency>
-                <!-- Added as a test dependency to avoid the SL4J warning that there is no implementation -->
-                <ignoredUnusedDeclaredDependency>org.slf4j:slf4j-nop</ignoredUnusedDeclaredDependency>
-                <!-- Always required as a transitive test dependency, even if not explicitly used -->
-                <ignoredUnusedDeclaredDependency>org.opentest4j:opentest4j</ignoredUnusedDeclaredDependency>
-                <!-- Some modules may only rely on inherited test behaviours from other modules -->
-                <ignoredUnusedDeclaredDependency>org.junit.jupiter:junit-jupiter-api</ignoredUnusedDeclaredDependency>
-                <!-- Sometimes required as a transitive test dependency, when re-use test behaviour from another module using parameterized test -->
-                <ignoredUnusedDeclaredDependency>org.junit.jupiter:junit-jupiter-params</ignoredUnusedDeclaredDependency>
-                <!-- Always included as a test dependency, although unlikely, it may not be used. Can be the case for small modules inheriting all
-                     test cases from test classes defined in other modules, it is then still required as a transitive dependency.
-                 -->
-                <ignoredUnusedDeclaredDependency>com.google.truth:truth</ignoredUnusedDeclaredDependency>
-                <!-- May be needed as a transitive test dependency, but not explicitly used -->
-                <ignoredUnusedDeclaredDependency>com.google.truth.extensions:truth-java8-extension</ignoredUnusedDeclaredDependency>
-                <!-- Always included as a test dependency, but may not always be used -->
-                <ignoredUnusedDeclaredDependency>org.mockito:mockito-core</ignoredUnusedDeclaredDependency>
-                <!-- Required as a transitive test dependency for any test deriving from TestModelObject -->
-                <ignoredUnusedDeclaredDependency>nl.jqno.equalsverifier:equalsverifier</ignoredUnusedDeclaredDependency>
-
-                <!-- Guava is used by a lot of things, some of it might transitively require failureaccess, which we exclude by default -->
-                <ignoredUnusedDeclaredDependency>com.google.guava:failureaccess</ignoredUnusedDeclaredDependency>
-
-                <!-- May be required as a transitive test dependencies -->
-                <ignoredUnusedDeclaredDependency>com.google.dagger:dagger</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:core</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:model.api</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.api</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.jackson.common</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.jackson.yaml</ignoredUnusedDeclaredDependency>
-
-                <!-- Needed for the annotation processor -->
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:model.generator</ignoredUnusedDeclaredDependency>
-                <!-- May be used for the logging configuration -->
-                <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:observability.logging.log4j2</ignoredUnusedDeclaredDependency>
-
-                <!-- Needed for the BlobStoreConnector tests -->
-                <ignoredUnusedDeclaredDependency>org.testcontainers:junit-jupiter</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>org.testcontainers:testcontainers</ignoredUnusedDeclaredDependency>
-                <ignoredUnusedDeclaredDependency>org.testcontainers:localstack</ignoredUnusedDeclaredDependency>
-              </ignoredUnusedDeclaredDependencies>
-              <ignoredNonTestScopedDependencies>
-                <ignoreNonTestScopedDependency>org.immutables:value</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>com.fasterxml.jackson.core:jackson-annotations</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>com.fasterxml.jackson.core:jackson-databind</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>dev.apres.scaffolding:model.api</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>dev.apres.scaffolding:config</ignoreNonTestScopedDependency>
-                <ignoreNonTestScopedDependency>dev.apres.scaffolding:serde.jackson.common</ignoreNonTestScopedDependency>
-              </ignoredNonTestScopedDependencies>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
 
 </project>

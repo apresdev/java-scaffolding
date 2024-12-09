@@ -60,6 +60,10 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>http.common</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>rest.common</artifactId>
     </dependency>
 
@@ -83,6 +87,11 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>db.table</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>blob.common</artifactId>
       <scope>provided</scope>
     </dependency>
 
@@ -183,6 +192,11 @@
     <dependency>
       <groupId>${project.groupId}</groupId>
       <artifactId>serde.jackson.yaml</artifactId>
+      <type>test-jar</type>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>config</artifactId>
       <type>test-jar</type>
     </dependency>
     <dependency>
