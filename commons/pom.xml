@@ -25,6 +25,7 @@
     <module>observability</module>
     <module>blob</module>
     <module>db</module>
+    <module>http</module>
     <module>rest</module>
     <module>rule</module>
     <module>queue</module>
@@ -152,6 +153,9 @@
                 <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.jackson.common</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:serde.jackson.yaml</ignoredUnusedDeclaredDependency>
                 <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:config</ignoredUnusedDeclaredDependency>
+                <!-- Potential transitive dependencies when using test containers -->
+                <ignoredUnusedDeclaredDependency>org.testcontainers:junit-jupiter</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>org.testcontainers:localstack</ignoredUnusedDeclaredDependency>
 
                 <!-- Needed for the annotation processor -->
                 <ignoredUnusedDeclaredDependency>dev.apres.scaffolding:model.generator</ignoredUnusedDeclaredDependency>
