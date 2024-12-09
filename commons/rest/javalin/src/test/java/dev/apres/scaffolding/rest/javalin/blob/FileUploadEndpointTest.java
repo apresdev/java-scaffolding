@@ -1,9 +1,11 @@
 package dev.apres.scaffolding.rest.javalin.blob;
 
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import com.google.common.hash.Hashing;
 import io.javalin.Javalin;
 import io.javalin.testtools.JavalinTest;
 import io.javalin.testtools.TestConfig;
@@ -29,6 +31,9 @@ import dev.apres.scaffolding.unit.UnitQuantity;
 
 class FileUploadEndpointTest extends TestRest {
 
+  @SuppressWarnings("deprecated")
+  private static final String MD5 = Hashing.md5().hashBytes("test".getBytes(StandardCharsets.UTF_8)).toString();
+
   @Mock
   private BlobStoreConnectorFactory connectorFactory;
   @Mock
@@ -47,9 +52,9 @@ class FileUploadEndpointTest extends TestRest {
         config,
         _BlobConfig.builder()
             .maxLength(maxLength)
-            .contentType("*/*")
-            .putChild("text", _BlobConfig.builder().contentType("text/*").maxLength(maxLength).build())
-            .putChild("img", _BlobConfig.builder().contentType("image/*").maxLength(maxLength).build())
+            .addContentType("*/*")
+            .putChild("text", _BlobConfig.builder().addContentType("text/*").maxLength(maxLength).build())
+            .putChild("img", _BlobConfig.builder().addContentType("image/*").maxLength(maxLength).build())
             .build()
     );
     app = createJavalinApp();
@@ -124,7 +129,27 @@ class FileUploadEndpointTest extends TestRest {
       assertResponse(response, 400,
                      """
                      {"status":"failure","data":[{"message":"bad-content-type",\
-                     "description":"The upload request with content-type 'bad/type' doesn't match the expected content-type: text/*"}]}\
+                     "description":"The upload request with content-type 'bad/type' doesn't match one of the expected content-types: [text/*]"}]}\
+                     """
+      );
+    });
+  }
+
+  @Test
+  void testUploadRequestBadMd5() throws Exception {
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      Response response = client.post(
+          "/upload/text",
+          Map.of(
+              "contentType", "text/plain",
+              "contentLength", 123,
+              "contentMD5", "md5"
+          )
+      );
+      assertResponse(response, 400,
+                     """
+                     {"status":"failure","data":[{"message":"invalid-md5",\
+                     "description":"The provided MD5 is not a valid MD5 hash: md5"}]}\
                      """
       );
     });
@@ -132,8 +157,8 @@ class FileUploadEndpointTest extends TestRest {
 
   private static Stream<Arguments> uploadRequests() {
     return Stream.<Arguments>builder()
-        .add(Arguments.of("text", 23L, "text/plain", "md5"))
-        .add(Arguments.of("img", 456L, "image/png", "md5"))
+        .add(Arguments.of("text", 23L, "text/plain", MD5))
+        .add(Arguments.of("img", 456L, "image/png", MD5))
         .build();
   }
 

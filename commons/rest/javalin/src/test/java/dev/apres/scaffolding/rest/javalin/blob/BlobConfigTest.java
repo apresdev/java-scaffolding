@@ -15,11 +15,12 @@ class BlobConfigTest extends BaseTest implements TestInheritedConfig<BlobConfig>
     return new InstanceWrapper<>(
         () -> _BlobConfig.builder()
             .maxLength(new UnitQuantity<>(123, ByteUnit.KIBI))
-            .contentType("text/*")
+            .addContentType("text/*")
+            .addContentType("binary/*")
             .build(),
         _BlobConfig.builder()
             .maxLength(new UnitQuantity<>(45, ByteUnit.MEGA))
-            .contentType("image/*")
+            .addContentType("image/*")
             .build()
     );
   }
@@ -29,7 +30,9 @@ class BlobConfigTest extends BaseTest implements TestInheritedConfig<BlobConfig>
     return """
            ---
            maxLength: 123 KiB
-           contentType: text/*
+           contentTypes:
+             - text/*
+             - binary/*
            """;
   }
 
@@ -37,7 +40,7 @@ class BlobConfigTest extends BaseTest implements TestInheritedConfig<BlobConfig>
   void testBadContentType() throws Exception {
     Assertions.assertThrows(IllegalArgumentException.class, () -> _BlobConfig.builder()
         .maxLength(new UnitQuantity<>(123, ByteUnit.KIBI))
-        .contentType("not a content type")
+        .addContentType("not a content type")
         .build());
   }
 
