@@ -52,29 +52,30 @@ class FileUploadEndpointTest extends TestRest {
         connectorFactory,
         config,
         _BlobConfig.builder()
+            .prefix("blob")
             .maxLength(maxLength)
             .addContentType("*/*")
-            .putChild("text", _BlobConfig.builder().addContentType("text/*").maxLength(maxLength).build())
-            .putChild("img", _BlobConfig.builder().addContentType("image/*").maxLength(maxLength).build())
+            .putChild("text/.*", _BlobConfig.builder().prefix("blob").addContentType("text/*").maxLength(maxLength).build())
+            .putChild("img/.*", _BlobConfig.builder().prefix("blob").addContentType("image/*").maxLength(maxLength).build())
             .build()
     );
     app = createJavalinApp();
-    app.post("/upload/text", ctx -> endpoint.uploadRequest(ctx));
-    app.post("/upload/img", ctx -> endpoint.uploadRequest(ctx));
+    app.post("/upload/text/{id}", ctx -> endpoint.uploadRequest(ctx));
+    app.post("/upload/img/{id}", ctx -> endpoint.uploadRequest(ctx));
   }
 
   @ParameterizedTest
   @MethodSource("uploadRequests")
   void testUploadRequest(String path, long length, String contentType, String md5) throws Exception {
     when(connector.prepareUpload(_UploadObjectRequest.builder()
-                                     .path(path)
+                                     .path("blob/" + path)
                                      .contentType(contentType)
                                      .contentLength(length)
                                      .contentMd5(md5)
                                      .build()))
         .thenReturn(_PreparedUploadEndpoint.builder()
                         .method(HttpMethod.POST)
-                        .url(new URL(Messages.format("https://blob.store/{}?key=abc123", path)))
+                        .url(new URL(Messages.format("https://blob.store/blob/{}?key=abc123", path)))
                         .build());
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
       Response response = client.post(
@@ -88,7 +89,7 @@ class FileUploadEndpointTest extends TestRest {
       assertResponse(response, 200,
                      Messages.format(
                          """
-                         {"status":"success","data":{"id":"{}","method":"POST","url":"https://blob.store/{}?key=abc123"}}\
+                         {"status":"success","data":{"id":"blob/{}","method":"POST","url":"https://blob.store/blob/{}?key=abc123"}}\
                          """,
                          path, path
                      )
@@ -100,7 +101,7 @@ class FileUploadEndpointTest extends TestRest {
   void testUploadRequestTooLarge() throws Exception {
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
       Response response = client.post(
-          "/upload/text",
+          "/upload/text/fail",
           Map.of(
               "contentType", "text/plain",
               "contentLength", 1000L * 1000L * 1000L,
@@ -120,7 +121,7 @@ class FileUploadEndpointTest extends TestRest {
   void testUploadRequestBadContentType() throws Exception {
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
       Response response = client.post(
-          "/upload/text",
+          "/upload/text/fail",
           Map.of(
               "contentType", "bad/type",
               "contentLength", 123,
@@ -140,7 +141,7 @@ class FileUploadEndpointTest extends TestRest {
   void testUploadRequestBadMd5() throws Exception {
     JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
       Response response = client.post(
-          "/upload/text",
+          "/upload/text/fail",
           Map.of(
               "contentType", "text/plain",
               "contentLength", 123,
@@ -158,8 +159,8 @@ class FileUploadEndpointTest extends TestRest {
 
   private static Stream<Arguments> uploadRequests() {
     return Stream.<Arguments>builder()
-        .add(Arguments.of("text", 23L, "text/plain", MD5))
-        .add(Arguments.of("img", 456L, "image/png", MD5))
+        .add(Arguments.of("text/test", 23L, "text/plain", MD5))
+        .add(Arguments.of("img/test", 456L, "image/png", MD5))
         .build();
   }
 
