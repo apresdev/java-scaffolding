@@ -1,9 +1,12 @@
 package dev.apres.scaffolding.rest.javalin.blob;
 
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import javax.annotation.Nonnull;
 
 import com.google.common.net.MediaType;
+import com.google.re2j.Pattern;
 
 import dev.apres.scaffolding.config.common.InheritedConfig;
 import dev.apres.scaffolding.flags.EnumFlags;
@@ -24,6 +27,9 @@ public interface BlobConfig extends InheritedConfig<BlobConfig> {
   @Nonnull
   Set<String> contentTypes();
 
+  @Nonnull
+  String prefix();
+
   @Property(type = PropertyType.COMPUTED)
   @Nonnull
   default Set<MediaType> mediaTypes() {
@@ -33,6 +39,26 @@ public interface BlobConfig extends InheritedConfig<BlobConfig> {
   @Property(type = PropertyType.COMPUTED)
   default long maxLengthInBytes() {
     return maxLength().convertTo(ByteUnit.BYTE).longValueExact();
+  }
+
+  @Property(type = PropertyType.COMPUTED)
+  @Nonnull
+  @SuppressWarnings("PMD.AvoidLiteralsInIfCondition")
+  default String normalizedPrefix() {
+    String normalized = prefix();
+    if (normalized.charAt(0) == '/') {
+      normalized = normalized.substring(1);
+    }
+    if (normalized.charAt(normalized.length() - 1) != '/') {
+      normalized += '/';
+    }
+    return normalized;
+  }
+
+  @Property(type = PropertyType.LAZY)
+  @Nonnull
+  default Map<Pattern, BlobConfig> patternChildren() {
+    return Loop.map(children(), Pattern::compile, Function.identity(), EnumFlags.empty());
   }
 
 }

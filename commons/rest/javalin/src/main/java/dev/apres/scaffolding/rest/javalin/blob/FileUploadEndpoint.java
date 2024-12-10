@@ -1,6 +1,7 @@
 package dev.apres.scaffolding.rest.javalin.blob;
 
 import java.net.URL;
+import java.util.Map.Entry;
 import java.util.Set;
 import javax.annotation.Nonnull;
 import javax.inject.Inject;
@@ -49,7 +50,7 @@ public class FileUploadEndpoint {
   public void uploadRequest(Context context) {
     final var request = context.bodyAsClass(UploadMetadataRequest.class);
     final var path = context.path().substring(PATH_START);
-    final var config = blobConfig.child(path);
+    final var config = findConfig(blobConfig, path);
 
     final var contentType = request.contentType();
     checkContentType(MediaType.parse(contentType), config.mediaTypes());
@@ -70,15 +71,16 @@ public class FileUploadEndpoint {
             "The provided MD5 is not a valid MD5 hash: {}",
             md5
         ));
+    final var fullPath = config.normalizedPrefix() + path;
     final var response = blobStoreConnector.prepareUpload(_UploadObjectRequest.builder()
-                                                              .path(path)
+                                                              .path(fullPath)
                                                               .contentType(contentType)
                                                               .contentLength(length)
                                                               .contentMd5(md5)
                                                               .build());
     context.json(_RestResponse.builder()
                      .status(ApiStatus.success)
-                     .data(new UploadResponse(path, response.method(), response.url()))
+                     .data(new UploadResponse(fullPath, response.method(), response.url()))
                      .build());
   }
 
@@ -94,6 +96,15 @@ public class FileUploadEndpoint {
         contentType,
         allowed
     ));
+  }
+
+  private BlobConfig findConfig(BlobConfig config, String path) {
+    for (Entry<Pattern, BlobConfig> entry : config.patternChildren().entrySet()) {
+      if (entry.getKey().matches(path)) {
+        return entry.getValue();
+      }
+    }
+    return config;
   }
 
   @Model
