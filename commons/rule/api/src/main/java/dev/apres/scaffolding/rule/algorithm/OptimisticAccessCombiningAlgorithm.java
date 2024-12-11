@@ -1,10 +1,10 @@
 package dev.apres.scaffolding.rule.algorithm;
 
 import java.util.List;
+import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
 import dev.apres.scaffolding.rule.access.AccessControlDecision;
-import dev.apres.scaffolding.rule.access.AccessControlDecisions;
 import dev.apres.scaffolding.rule.access.Effect;
 import dev.apres.scaffolding.util.Check;
 
@@ -13,14 +13,25 @@ import dev.apres.scaffolding.util.Check;
  *
  * <p>Will return a {@link Effect#Allow} unless there is at least one decision and all decisions are {@link Effect#Deny}.
  */
-/* default */ class OptimisticAccessCombiningAlgorithm implements DecisionCombiningAlgorithm<AccessControlDecision> {
+/* default */ class OptimisticAccessCombiningAlgorithm<D extends AccessControlDecision> implements DecisionCombiningAlgorithm<D> {
+
+  @Nonnull
+  private final Supplier<D> deny;
+
+  @Nonnull
+  private final Supplier<D> allow;
+
+  /* default */ OptimisticAccessCombiningAlgorithm(@Nonnull final Supplier<D> deny, @Nonnull final Supplier<D> allow) {
+    this.deny = deny;
+    this.allow = allow;
+  }
 
   @Override
-  public @Nonnull List<AccessControlDecision> combine(@Nonnull final List<AccessControlDecision> decisions) {
+  public @Nonnull List<D> handle(@Nonnull final List<D> decisions) {
     Check.notNull(decisions, "decisions");
 
     if (decisions.isEmpty()) {
-      return List.of(AccessControlDecisions.allow());
+      return List.of(allow.get());
     }
 
     for (final var decision : decisions) {
@@ -30,7 +41,7 @@ import dev.apres.scaffolding.util.Check;
     }
 
     // There is at least one decision and no decision
-    return List.of(AccessControlDecisions.deny());
+    return List.of(deny.get());
   }
 
 }

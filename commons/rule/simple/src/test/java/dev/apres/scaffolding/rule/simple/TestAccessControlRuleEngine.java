@@ -35,7 +35,7 @@ public interface TestAccessControlRuleEngine<F extends Facts, D extends AccessCo
                 testCase.name(),
                 () -> {
                   final var decisions = ruleEngine.execute(testCase.facts());
-                  final var combined = combiner.combine(decisions);
+                  final var combined = combiner.handle(decisions);
 
                   Truth.assertThat(combined).contains(AccessControlDecisions.allow());
                   Truth.assertThat(combined).doesNotContain(AccessControlDecisions.deny());
@@ -54,7 +54,7 @@ public interface TestAccessControlRuleEngine<F extends Facts, D extends AccessCo
                 testCase.name(),
                 () -> {
                   final var decisions = ruleEngine.execute(testCase.facts());
-                  final var combined = combiner.combine(decisions);
+                  final var combined = combiner.handle(decisions);
 
                   Truth.assertThat(combined).doesNotContain(AccessControlDecisions.allow());
                   Truth.assertThat(combined).contains(AccessControlDecisions.deny());

@@ -54,6 +54,10 @@
       <groupId>${project.groupId}</groupId>
       <artifactId>rule.simple</artifactId>
     </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>patterns.common</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>com.google.guava</groupId>

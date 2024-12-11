@@ -2,6 +2,7 @@ package dev.apres.scaffolding.db.dynamodb;
 
 import java.util.List;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.property.PropertyBasedObject;
@@ -12,7 +13,7 @@ public interface TestComplexInput extends PropertyBasedObject<TestComplexInput> 
   @Nonnull
   String name();
 
-  @Nonnull
+  @Nullable
   List<String> owners();
 
   @Nonnull

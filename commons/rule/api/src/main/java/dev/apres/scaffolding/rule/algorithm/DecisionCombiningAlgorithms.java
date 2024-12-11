@@ -1,10 +1,12 @@
 package dev.apres.scaffolding.rule.algorithm;
 
 import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import javax.annotation.Nonnull;
 
-import com.google.common.collect.Lists;
-
+import dev.apres.scaffolding.patterns.chain.Handler;
+import dev.apres.scaffolding.patterns.chain.Handlers;
 import dev.apres.scaffolding.rule.Decision;
 import dev.apres.scaffolding.rule.access.AccessControlDecision;
 import dev.apres.scaffolding.rule.access.Effect;
@@ -53,10 +55,15 @@ public final class DecisionCombiningAlgorithms {
    *
    * <p>Will return a {@link Effect#Deny} unless there is at least one decision and all decisions are {@link Effect#Allow}.
    *
+   * @param deny A supplier of deny decisions
+   * @param allow A supplier of allow decisions
    * @return A pessimistic decision combining algorithm for {@link AccessControlDecision}.
    */
-  public static DecisionCombiningAlgorithm<AccessControlDecision> pessimistic() {
-    return new PessimisticAccessCombiningAlgorithm();
+  public static <D extends AccessControlDecision> DecisionCombiningAlgorithm<D> pessimistic(
+      @Nonnull final Supplier<D> deny,
+      @Nonnull final Supplier<D> allow
+  ) {
+    return new PessimisticAccessCombiningAlgorithm<>(deny, allow);
   }
 
   /**
@@ -64,10 +71,15 @@ public final class DecisionCombiningAlgorithms {
    *
    * <p>Will return a {@link Effect#Allow} unless there is at least one decision and all decisions are {@link Effect#Deny}.
    *
+   * @param deny A supplier of deny decisions
+   * @param allow A supplier of allow decisions
    * @return An optimistic decision combining algorithm for {@link AccessControlDecision}.
    */
-  public static DecisionCombiningAlgorithm<AccessControlDecision> optimistic() {
-    return new OptimisticAccessCombiningAlgorithm();
+  public static <D extends AccessControlDecision> DecisionCombiningAlgorithm<D> optimistic(
+      @Nonnull final Supplier<D> deny,
+      @Nonnull final Supplier<D> allow
+  ) {
+    return new OptimisticAccessCombiningAlgorithm<>(deny, allow);
   }
 
   /**
@@ -89,6 +101,30 @@ public final class DecisionCombiningAlgorithms {
       @Nonnull final DecisionCombiningAlgorithm<S> delegate
   ) {
     return new SieveCombiningAlgorithm<>(sieveClass, delegate);
+  }
+
+  /**
+   * A GroupByCombiningAlgorithm combines a subset of decisions in a list.
+   *
+   * <p>The algorithm accepts: a {@code groupBy} function which it used to declare the types of decisions that should be combined, and a {@code
+   * delegate} decision combining algorithm that should combine the grouped decisions.
+   *
+   * <p>The order of the output decisions is as follows:
+   * <ul>
+   *   <li>the decisions are outputted as sequentially combined groups</li>
+   *   <li>the ordering of the groups are determined by the order in which the first item of each group is encountered</li>
+   * </ul>
+   *
+   * @param groupBy The function used to group decisions by.
+   * @param combiner The function used to create the decision combining algorithm for the group.
+   * @param <D> The base decision type.
+   * @param <G> The type of the GroupBy clause.
+   */
+  public static <D extends Decision, G> DecisionCombiningAlgorithm<D> groupBy(
+      @Nonnull final Function<D, G> groupBy,
+      @Nonnull final Function<G, DecisionCombiningAlgorithm<D>> combiner
+  ) {
+    return new GroupByCombiningAlgorithm<>(groupBy, combiner);
   }
 
   /**
@@ -115,9 +151,9 @@ public final class DecisionCombiningAlgorithms {
    * @return A ChainOfResponsibilityCombiningAlgorithm decision combining algorithm.
    */
   public static <T extends Decision> DecisionCombiningAlgorithm<T> chain(
-      @Nonnull final Iterable<DecisionCombiningAlgorithm<T>> delegates
+      @Nonnull final Iterable<Handler<List<T>>> delegates
   ) {
-    return new ChainOfResponsibilityCombiningAlgorithm<>(Lists.newArrayList(delegates));
+    return Handlers.chain(delegates)::handle;
   }
 
 }

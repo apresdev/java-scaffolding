@@ -16,6 +16,7 @@ import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.rule.access.AccessControlDecision;
+import dev.apres.scaffolding.rule.access.AccessControlDecisions;
 import dev.apres.scaffolding.rule.access.Effect;
 import dev.apres.scaffolding.rule.algorithm.DecisionCombiningAlgorithm;
 import dev.apres.scaffolding.rule.algorithm.DecisionCombiningAlgorithms;
@@ -32,7 +33,9 @@ import dev.apres.scaffolding.util.Firsts;
   /**
    * The decision combining algorithm.
    */
-  private static final DecisionCombiningAlgorithm<AccessControlDecision> combiner = DecisionCombiningAlgorithms.pessimistic();
+  private static final DecisionCombiningAlgorithm<AccessControlDecision> combiner = DecisionCombiningAlgorithms.pessimistic(
+      AccessControlDecisions::deny, AccessControlDecisions::allow
+  );
 
   /**
    * The name of the table being guarded.
@@ -172,7 +175,7 @@ import dev.apres.scaffolding.util.Firsts;
     final var facts = TableFacts.from(this.db, collection, entityName, action);
 
     // Execute the rule engine and combine the decisions.
-    final var decisions = combiner.combine(this.ruleEngine.execute(facts));
+    final var decisions = combiner.handle(this.ruleEngine.execute(facts));
 
     // Return the first effect found (there should be only one).
     // If no decisions were made then Deny access (pessimistic). This should not happen, the pessimistic combining algorithm should always return

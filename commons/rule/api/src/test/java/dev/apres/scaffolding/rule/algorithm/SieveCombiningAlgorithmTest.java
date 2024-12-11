@@ -47,7 +47,7 @@ class SieveCombiningAlgorithmTest extends BaseTest {
   void testCombinedNullDecisions() {
     final var cause = assertThrows(
         InvalidArgumentException.class,
-        () -> new SieveCombiningAlgorithm<>(Decision.class, algorithm).combine(null)
+        () -> new SieveCombiningAlgorithm<>(Decision.class, algorithm).handle(null)
     );
 
     Truth.assertThat(cause).hasMessageThat().isEqualTo("decisions must not be null");
@@ -75,7 +75,7 @@ class SieveCombiningAlgorithmTest extends BaseTest {
         decisions -> decisions.stream().limit(2).toList()
     );
 
-    final var output = harness.combine(input);
+    final var output = harness.handle(input);
     Truth.assertThat(output).isEqualTo(expected);
 
   }

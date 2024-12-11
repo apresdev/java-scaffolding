@@ -18,6 +18,7 @@ import dev.apres.scaffolding.db.table.TableKey;
 import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
 import dev.apres.scaffolding.db.table.filters.Expressions;
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
+import dev.apres.scaffolding.db.table.filters.rule.TableFieldAccessDecision;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterDecision;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.rule.RuleEngine;
@@ -32,7 +33,9 @@ class DynamoDbConnectorTest extends BaseTest {
   MonitoringManager monitoringManager;
 
   @Mock
-  RuleEngine<TableFacts, TableFilterDecision> ruleEngine;
+  RuleEngine<TableFacts, TableFilterDecision> filterEngine;
+  @Mock
+  RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine;
 
   @Mock
   TableKey collection;
@@ -43,12 +46,13 @@ class DynamoDbConnectorTest extends BaseTest {
   @BeforeEach
   void setUp() {
     doReturn("myTestDb").when(config).name();
+    doReturn(List.of()).when(fieldAccessEngine).execute(any());
   }
 
   @Test
   void testIsDeleted() {
 
-    final var harness = new DynamoDbConnector(config, monitoringManager, ruleEngine);
+    final var harness = new DynamoDbConnector(config, monitoringManager, filterEngine, fieldAccessEngine);
 
     Truth.assertThat(harness.isDeleted(null)).isFalse();
     Truth.assertThat(harness.isDeleted(Map.of())).isFalse();
@@ -102,15 +106,15 @@ class DynamoDbConnectorTest extends BaseTest {
     final var decision1 = TableFilterDecision.of(filter1);
     final var decision2 = TableFilterDecision.of(filter2);
 
-    final var harness = new DynamoDbConnector(config, monitoringManager, ruleEngine);
+    final var harness = new DynamoDbConnector(config, monitoringManager, filterEngine, fieldAccessEngine);
 
-    doReturn(List.of()).when(ruleEngine).execute(any());
+    doReturn(List.of()).when(filterEngine).execute(any());
     Truth.assertThat(harness.filter(collection, entityName)).isEmpty();
 
-    doReturn(List.of(decision1)).when(ruleEngine).execute(any());
+    doReturn(List.of(decision1)).when(filterEngine).execute(any());
     Truth.assertThat(harness.filter(collection, entityName)).hasValue(filter1);
 
-    doReturn(List.of(decision1, decision2)).when(ruleEngine).execute(any());
+    doReturn(List.of(decision1, decision2)).when(filterEngine).execute(any());
     Truth.assertThat(harness.filter(collection, entityName)).hasValue(Expressions.and(filter1, filter2));
 
   }

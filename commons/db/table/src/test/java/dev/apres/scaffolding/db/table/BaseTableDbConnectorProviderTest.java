@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
+import dev.apres.scaffolding.db.table.filters.rule.TableFieldAccessDecision;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterDecision;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.rule.RuleEngine;
@@ -32,7 +33,7 @@ class BaseTableDbConnectorProviderTest implements TestMockito {
     provider.configure(terminator);
 
     // Invoke the provide method.
-    final var output = provider.provide(config, RuleEngine.empty());
+    final var output = provider.provide(config, RuleEngine.empty(), RuleEngine.empty());
 
     // Verify that the value provided came from the abstract method.
     Truth.assertThat(output).isSameInstanceAs(connector);
@@ -49,7 +50,11 @@ class BaseTableDbConnectorProviderTest implements TestMockito {
 
     @Nonnull
     @Override
-    protected TableDbConnector connector(@Nonnull final TableDbConfig config, RuleEngine<TableFacts, TableFilterDecision> ruleEngine) {
+    protected TableDbConnector connector(
+        @Nonnull final TableDbConfig config,
+        @Nonnull final RuleEngine<TableFacts, TableFilterDecision> filterEngine,
+        @Nonnull final RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine
+    ) {
       return connector;
     }
 

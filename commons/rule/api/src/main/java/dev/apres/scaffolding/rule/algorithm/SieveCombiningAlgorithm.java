@@ -6,6 +6,7 @@ import javax.annotation.Nonnull;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.Lists;
 
+import dev.apres.scaffolding.patterns.delegate.Delegated;
 import dev.apres.scaffolding.rule.Decision;
 import dev.apres.scaffolding.util.Check;
 
@@ -23,7 +24,8 @@ import dev.apres.scaffolding.util.Check;
  * @param <T> The base decision type.
  * @param <S> The sieved decision type.
  */
-/* default */ class SieveCombiningAlgorithm<T extends Decision, S extends T> implements DecisionCombiningAlgorithm<T> {
+/* default */ class SieveCombiningAlgorithm<T extends Decision, S extends T> extends Delegated<DecisionCombiningAlgorithm<S>>
+    implements DecisionCombiningAlgorithm<T> {
 
   /**
    * The class to group and sieve decisions by.
@@ -31,13 +33,6 @@ import dev.apres.scaffolding.util.Check;
   @VisibleForTesting
   @Nonnull
   final Class<S> sieveClass;
-
-  /**
-   * The delegate algorithm used to combine the sieved decisions.
-   */
-  @VisibleForTesting
-  @Nonnull
-  final DecisionCombiningAlgorithm<S> delegate;
 
   /**
    * Creates an instance of a SieveCombiningAlgorithm.
@@ -49,16 +44,15 @@ import dev.apres.scaffolding.util.Check;
       @Nonnull final Class<S> sieveClass,
       @Nonnull final DecisionCombiningAlgorithm<S> delegate
   ) {
+    super(delegate);
 
     Check.notNull(sieveClass, "sieveClass");
-    Check.notNull(delegate, "delegate");
 
     this.sieveClass = sieveClass;
-    this.delegate = delegate;
   }
 
   @Override
-  public @Nonnull List<T> combine(@Nonnull final List<T> decisions) {
+  public @Nonnull List<T> handle(@Nonnull final List<T> decisions) {
     Check.notNull(decisions, "decisions");
 
     final var preList = Lists.<T>newArrayList();
@@ -77,7 +71,7 @@ import dev.apres.scaffolding.util.Check;
       }
     }
 
-    preList.addAll(delegate.combine(sieveList));
+    preList.addAll(delegate.handle(sieveList));
     preList.addAll(postList);
 
     return List.copyOf(preList);
