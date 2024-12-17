@@ -37,7 +37,7 @@ class DynamoDbConnectorProviderTest extends BaseTest {
 
     Truth.assertThat(provider.serde).isSameInstanceAs(serde);
 
-    final var output = provider.connector(config, RuleEngine.empty());
+    final var output = provider.connector(config, RuleEngine.empty(), RuleEngine.empty());
 
     Truth.assertThat(output).isInstanceOf(expectedClass);
   }

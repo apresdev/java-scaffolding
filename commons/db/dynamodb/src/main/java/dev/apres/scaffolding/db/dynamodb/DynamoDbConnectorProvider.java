@@ -9,6 +9,7 @@ import com.google.common.annotations.VisibleForTesting;
 import dev.apres.scaffolding.db.table.BaseTableDbConnectorProvider;
 import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
+import dev.apres.scaffolding.db.table.filters.rule.TableFieldAccessDecision;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterDecision;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.rule.RuleEngine;
@@ -33,15 +34,17 @@ import dev.apres.scaffolding.util.Check;
   @Override
   protected TableDbConnector connector(
       @Nonnull final DynamoDbConfig config,
-      @Nonnull final RuleEngine<TableFacts, TableFilterDecision> ruleEngine
+      @Nonnull final RuleEngine<TableFacts, TableFilterDecision> filterEngine,
+      @Nonnull final RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine
   ) {
     Check.notNull(config, "config");
-    Check.notNull(ruleEngine, "ruleEngine");
+    Check.notNull(filterEngine, "ruleEngine");
 
     final var connector = new DynamoDbConnector(
         config,
         monitoringManager,
-        ruleEngine
+        filterEngine,
+        fieldAccessEngine
     );
     connector.configure(serde);
     connector.init();

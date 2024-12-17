@@ -4,25 +4,18 @@ import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import com.google.common.annotations.VisibleForTesting;
-
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.entity.Updateable;
 import dev.apres.scaffolding.lifecycle.Terminator;
+import dev.apres.scaffolding.patterns.delegate.Delegated;
 import dev.apres.scaffolding.property.PropertyBasedObject;
-import dev.apres.scaffolding.util.Check;
 
-public abstract class DelegatedTableConnector implements TableDbConnector {
-
-  @VisibleForTesting
-  @Nonnull
-  protected final TableDbConnector delegate;
+public abstract class DelegatedTableConnector extends Delegated<TableDbConnector> implements TableDbConnector {
 
   public DelegatedTableConnector(@Nonnull final TableDbConnector delegate) {
-    Check.notNull(delegate, "delegate");
-    this.delegate = delegate;
+    super(delegate);
   }
 
   // Note - the delegate connector registers with the Terminator via the delegated register call.  As such, this connector does not need to delegate

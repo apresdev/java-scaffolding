@@ -1,8 +1,8 @@
 package dev.apres.scaffolding.rule.algorithm;
 
 import java.util.List;
-import javax.annotation.Nonnull;
 
+import dev.apres.scaffolding.patterns.chain.Handler;
 import dev.apres.scaffolding.rule.Decision;
 import dev.apres.scaffolding.rule.access.Effect;
 
@@ -15,17 +15,6 @@ import dev.apres.scaffolding.rule.access.Effect;
  *
  * @param <T> The decision type.
  */
-public interface DecisionCombiningAlgorithm<T extends Decision> {
-
-  /**
-   * Used to combine a collection of decisions.
-   *
-   * <p>This can be useful when there is ambiguity between one or more decisions.
-   *
-   * @param decisions The collection of decisions.
-   * @return The combined decisions.
-   */
-  @Nonnull
-  List<T> combine(@Nonnull List<T> decisions);
-
+@FunctionalInterface
+public interface DecisionCombiningAlgorithm<T extends Decision> extends Handler<List<T>> {
 }

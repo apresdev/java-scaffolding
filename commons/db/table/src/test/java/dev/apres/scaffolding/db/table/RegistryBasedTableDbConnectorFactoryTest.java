@@ -17,6 +17,7 @@ import dev.apres.scaffolding.model.validation.ValidationProvider;
 import dev.apres.scaffolding.model.validation.Validators;
 import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
+import dev.apres.scaffolding.test.Reflections;
 import dev.apres.scaffolding.test.TestMockito;
 
 class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
@@ -56,6 +57,7 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
         ),
         Set.of(),
         Set.of(),
+        Set.of(),
         ruleEngineProvider,
         validationProvider
     );
@@ -74,49 +76,53 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
         .table("test2")
         .build();
 
-    doReturn(connector1).when(provider1).provide(eq(config1), any());
-    doReturn(childConnector1).when(provider1).provide(eq(config1Child), any());
-    doReturn(connector2).when(provider2).provide(eq(config2), any());
+    doReturn(connector1).when(provider1).provide(eq(config1), any(), any());
+    doReturn(childConnector1).when(provider1).provide(eq(config1Child), any(), any());
+    doReturn(connector2).when(provider2).provide(eq(config2), any(), any());
   }
 
   @Test
-  void testConnector1() {
+  void testConnector1() throws Exception {
     final var connector = factory.connector(config1);
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
-    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
+    final var validatedConnector = Reflections.getField(accessControlledConnector, "delegate");
+    final var delegate = Reflections.getField(validatedConnector, "delegate");
 
-    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(connector1);
+    Truth.assertThat(delegate).isSameInstanceAs(connector1);
   }
 
   @Test
-  void testConnector2() {
+  void testConnector2() throws Exception {
     final var connector = factory.connector(config2);
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
-    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
+    final var validatedConnector = Reflections.getField(accessControlledConnector, "delegate");
+    final var delegate = Reflections.getField(validatedConnector, "delegate");
 
-    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(connector2);
+    Truth.assertThat(delegate).isSameInstanceAs(connector2);
   }
 
   @Test
-  void testChildConnector() {
+  void testChildConnector() throws Exception {
     final var connector = factory.connector(config1, "child");
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
-    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
+    final var validatedConnector = Reflections.getField(accessControlledConnector, "delegate");
+    final var delegate = Reflections.getField(validatedConnector, "delegate");
 
-    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(childConnector1);
+    Truth.assertThat(delegate).isSameInstanceAs(childConnector1);
   }
 
   @Test
-  void testMissingChildConnector() {
+  void testMissingChildConnector() throws Exception {
     final var connector = factory.connector(config1, "missing");
     Truth.assertThat(connector).isInstanceOf(AccessControlledTableConnector.class);
     final var accessControlledConnector = (AccessControlledTableConnector) connector;
-    final var validatedConnector = (ValidatingTableConnector) accessControlledConnector.delegate;
+    final var validatedConnector = Reflections.getField(accessControlledConnector, "delegate");
+    final var delegate = Reflections.getField(validatedConnector, "delegate");
 
-    Truth.assertThat(validatedConnector.delegate).isSameInstanceAs(connector1);
+    Truth.assertThat(delegate).isSameInstanceAs(connector1);
   }
 
   @Model

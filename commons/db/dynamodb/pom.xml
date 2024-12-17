@@ -62,6 +62,10 @@
       <groupId>${project.groupId}</groupId>
       <artifactId>observability.monitoring.common</artifactId>
     </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>patterns.common</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>com.google.guava</groupId>

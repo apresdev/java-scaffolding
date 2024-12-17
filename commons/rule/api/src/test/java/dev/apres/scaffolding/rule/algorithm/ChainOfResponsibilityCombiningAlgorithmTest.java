@@ -20,53 +20,40 @@ class ChainOfResponsibilityCombiningAlgorithmTest extends BaseTest {
   private final List<Decision> output3 = List.of(mock(Decision.class));
 
   @Mock
-  DecisionCombiningAlgorithm<Decision> algorithm1;
+  private DecisionCombiningAlgorithm<Decision> algorithm1;
   @Mock
-  DecisionCombiningAlgorithm<Decision> algorithm2;
+  private DecisionCombiningAlgorithm<Decision> algorithm2;
   @Mock
-  DecisionCombiningAlgorithm<Decision> algorithm3;
-
-  @SuppressWarnings("DataFlowIssue")
-  @Test
-  void testConstructorNullDelegates() {
-    final var cause = assertThrows(
-        InvalidArgumentException.class,
-        () -> new ChainOfResponsibilityCombiningAlgorithm<>(null)
-    );
-
-    Truth.assertThat(cause).hasMessageThat().isEqualTo("delegates must not be null");
-  }
+  private DecisionCombiningAlgorithm<Decision> algorithm3;
 
   @SuppressWarnings("DataFlowIssue")
   @Test
   void testCombinedNullDecisions() {
     final var cause = assertThrows(
         InvalidArgumentException.class,
-        () -> new ChainOfResponsibilityCombiningAlgorithm<>(List.of()).combine(null)
+        () -> DecisionCombiningAlgorithms.chain().handle(null)
     );
 
-    Truth.assertThat(cause).hasMessageThat().isEqualTo("decisions must not be null");
+    Truth.assertThat(cause).hasMessageThat().endsWith("must not be null");
   }
 
   @Test
   void testChainOfResponsibility() {
 
     // Mock the chain inputs and outputs.
-    doReturn(output1).when(algorithm1).combine(eq(input));
-    doReturn(output2).when(algorithm2).combine(eq(output1));
-    doReturn(output3).when(algorithm3).combine(eq(output2));
+    doReturn(output1).when(algorithm1).handle(eq(input));
+    doReturn(output2).when(algorithm2).handle(eq(output1));
+    doReturn(output3).when(algorithm3).handle(eq(output2));
 
-    final var harness = new ChainOfResponsibilityCombiningAlgorithm<>(
-        List.of(algorithm1, algorithm2, algorithm3)
-    );
+    final var harness = DecisionCombiningAlgorithms.chain(algorithm1, algorithm2, algorithm3);
 
-    final var output = harness.combine(input);
+    final var output = harness.handle(input);
 
     Truth.assertThat(output).isSameInstanceAs(output3);
 
-    verify(algorithm1, times(1)).combine(eq(input));
-    verify(algorithm2, times(1)).combine(eq(output1));
-    verify(algorithm3, times(1)).combine(eq(output2));
+    verify(algorithm1, times(1)).handle(eq(input));
+    verify(algorithm2, times(1)).handle(eq(output1));
+    verify(algorithm3, times(1)).handle(eq(output2));
   }
 
 }

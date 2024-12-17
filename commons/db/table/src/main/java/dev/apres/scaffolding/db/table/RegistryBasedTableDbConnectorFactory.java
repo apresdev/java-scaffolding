@@ -8,6 +8,8 @@ import javax.inject.Singleton;
 
 import dev.apres.scaffolding.db.table.filters.rule.TableAccessRule;
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
+import dev.apres.scaffolding.db.table.filters.rule.TableFieldAccessDecision;
+import dev.apres.scaffolding.db.table.filters.rule.TableFieldAccessRule;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterDecision;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterRule;
 import dev.apres.scaffolding.model.validation.ValidationProvider;
@@ -33,7 +35,13 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
    * The rule engine used to perform entity-level access control.
    */
   @Nonnull
-  private final RuleEngine<TableFacts, AccessControlDecision> accessControlEngine;
+  private final RuleEngine<TableFacts, AccessControlDecision> entityAccessEngine;
+
+  /**
+   * The rule engine used to perform entity-level access control.
+   */
+  @Nonnull
+  private final RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine;
 
   /**
    * The validation provider, used to lookup custom validators for input models.
@@ -44,6 +52,7 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
   @Inject
     /* default */ RegistryBasedTableDbConnectorFactory(
       @Nonnull final Map<Class<?>, TableDbConnectorProvider<?>> providers,
+      @Nonnull final Set<TableFieldAccessRule> fieldAccessRuleSet,
       @Nonnull final Set<TableFilterRule> filterRuleSet,
       @Nonnull final Set<TableAccessRule> accessRuleSet,
       @Nonnull final SimpleRuleEngineProvider ruleEngineProvider,
@@ -52,8 +61,9 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
     this.registry.registerAll(providers);
 
     /// Compile the rule engines.
+    this.fieldAccessEngine = ruleEngineProvider.provide(fieldAccessRuleSet);
     this.filterEngine = ruleEngineProvider.provide(filterRuleSet);
-    this.accessControlEngine = ruleEngineProvider.provide(accessRuleSet);
+    this.entityAccessEngine = ruleEngineProvider.provide(accessRuleSet);
     this.validationProvider = validationProvider;
   }
 
@@ -61,7 +71,7 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
   @Override
   public <C extends TableDbConfig> TableDbConnector connector(final C config) {
     final var provider = (TableDbConnectorProvider<C>) this.registry.find(config.getClass());
-    final var delegate = provider.provide(config, this.filterEngine);
+    final var delegate = provider.provide(config, this.filterEngine, this.fieldAccessEngine);
 
     // Wrap the final connector in an access-controlled table connector.  This will fire all access control rules BEFORE any validation occurs.  This
     // helps to ensure that the table does not act as an oracle for unauthorized users.
@@ -82,7 +92,7 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
    * @return the access controlled table connector.
    */
   private TableDbConnector accessControlled(@Nonnull final String db, @Nonnull final TableDbConnector delegate) {
-    return new AccessControlledTableConnector(db, delegate, accessControlEngine);
+    return new AccessControlledTableConnector(db, delegate, entityAccessEngine);
   }
 
   /**

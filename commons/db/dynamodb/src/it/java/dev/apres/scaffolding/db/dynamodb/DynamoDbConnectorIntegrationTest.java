@@ -46,6 +46,7 @@ import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
 
 import dev.apres.scaffolding.context.AuthContext;
 import dev.apres.scaffolding.date.DatesModule;
+import dev.apres.scaffolding.db.AccessForbiddenException;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.ItemAlreadyExistsException;
 import dev.apres.scaffolding.db.ItemNotFoundException;
@@ -147,7 +148,7 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
         .build();
 
     // Create the connector.
-    connector = new DynamoDbConnector(config, monitoringManager, RuleEngine.empty());
+    connector = new DynamoDbConnector(config, monitoringManager, RuleEngine.empty(), RuleEngine.empty());
     connector.configure(testComponent.jsonSerde());
 
     // Test termination prior to initialization.
@@ -182,6 +183,7 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
               .region("us-east-1")
               .build(),
           monitoringManager,
+          RuleEngine.empty(),
           RuleEngine.empty()
       );
 
@@ -1098,7 +1100,8 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
             Set.of(
                 new GuestCustomersCanOnlyViewSelf()
             )
-        )
+        ),
+        RuleEngine.empty()
     );
     harness.configure(testComponent.jsonSerde());
     harness.init();
@@ -1200,6 +1203,158 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
             );
           }
         }
+    );
+
+  }
+
+  @Test
+  void testFieldAccess() {
+    final var collection = TableKey.parse("tenant:testFieldAccess");
+    final var harness = new DynamoDbConnector(
+        config,
+        monitoringManager,
+        RuleEngine.empty(),
+        testComponent.simpleRuleEngineProvider().provide(
+            Set.of(
+                new GuestDenyOwners()
+            )
+        )
+    );
+    harness.configure(testComponent.jsonSerde());
+    harness.init();
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Create an item in the table with owners set.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var input = _TestComplexInput.builder()
+        .name("John Smith")
+        .owners(List.of("john", "foo"))
+        .coordinates(_Coordinates.builder().latitude(1.2).longitude(3.4).build())
+        .build();
+
+    final var output = connector.create(TestComplex.class, collection, TestComplexInput.class, input, TableDbConnector::defaultIdentifier);
+
+    assertSuccessMetrics("create");
+
+    Truth.assertThat(output).isNotNull();
+    Truth.assertThat(output.id()).isNotNull();
+    Truth.assertThat(output.id()).isNotNull();
+    Truth.assertThat(output.createdAt()).isNotNull();
+    Truth.assertThat(output.updatedAt()).isNotNull();
+    Truth.assertThat(output.updatedAt()).isEqualTo(output.createdAt());
+    Truth.assertThat(output.deletedAt()).isNull();
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Ensure there actually is a record in the DynamoDB table.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var expectedPartitionKey = collection.toString();
+    final var expectedSortKey = EntityIdentifier.of(TestComplex.class, output).toString();
+
+    assertAll(
+        DynamoDbTableSubject.assertThat(connector.table).item(expectedPartitionKey, expectedSortKey),
+        Subject::isNotNull,
+        item -> item.getString("name").isEqualTo("John Smith"),
+        item -> item.getList("owners", EnhancedType.of(String.class)).isEqualTo(List.of("john", "foo"))
+    );
+
+    final var testUser = "mark";
+    AuthContext.get().user(testUser);
+    AuthContext.get().group("guest");
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // List the items in the table and verify that owners are empty.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var listResult = harness.list(TestComplex.class, collection, null, null);
+
+    Truth.assertThat(listResult.count()).isEqualTo(1);
+
+    final var listItem = listResult.data().toList().get(0);
+    Truth.assertThat(listItem.name()).isEqualTo("John Smith");
+    Truth.assertThat(listItem.owners()).isNull();
+    Truth.assertThat(listItem.coordinates().latitude()).isEqualTo(1.2);
+    Truth.assertThat(listItem.coordinates().longitude()).isEqualTo(3.4);
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Retrieve an item from the table and verify that owners are empty.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var retrieveResult = harness.retrieve(TestComplex.class, output.id(), collection);
+    Truth.assertThat(retrieveResult.name()).isEqualTo("John Smith");
+    Truth.assertThat(retrieveResult.owners()).isNull();
+    Truth.assertThat(listItem.coordinates().latitude()).isEqualTo(1.2);
+    Truth.assertThat(listItem.coordinates().longitude()).isEqualTo(3.4);
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Attempt to edit an existing item in the table with existing owners and verify that the owners is unmodified.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var updateCause = assertThrows(
+        AccessForbiddenException.class,
+        () -> harness.update(
+            TestComplex.class, output.id(), collection, TestComplexInput.class,
+            _TestComplexInput.builder()
+                .name("George Costanza")
+                .owners(List.of("johnson", "johnson"))
+                .coordinates(_Coordinates.builder().latitude(5.6).longitude(7.8).build())
+                .build()
+        )
+    );
+
+    Truth.assertThat(updateCause).hasMessageThat().isEqualTo("user does not have permissions to modify the fields at the path [owners]");
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Attempt to create an item with owners and verify that the owners is not set in the table.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var createCause = assertThrows(
+        AccessForbiddenException.class,
+        () -> harness.create(
+            TestComplex.class, collection, TestComplexInput.class,
+            _TestComplexInput.builder()
+                .name("Art Vandelay")
+                .owners(List.of("bar", "baz"))
+                .coordinates(_Coordinates.builder().latitude(5.6).longitude(7.8).build())
+                .build(),
+            TableDbConnector::defaultIdentifier
+        )
+    );
+
+    Truth.assertThat(createCause).hasMessageThat().isEqualTo("user does not have permissions to modify the fields at the path [owners]");
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Now create an item without the restricted fields.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    final var createResponse = harness.create(
+        TestComplex.class, collection, TestComplexInput.class,
+        _TestComplexInput.builder()
+            .name("Art Vandelay")
+            .coordinates(_Coordinates.builder().latitude(5.6).longitude(7.8).build())
+            .build(),
+        TableDbConnector::defaultIdentifier
+    );
+
+    assertAll(
+        DynamoDbTableSubject.assertThat(connector.table)
+            .item(expectedPartitionKey, EntityIdentifier.of(TestComplex.class, createResponse).toString()),
+        Subject::isNotNull,
+        item -> item.getString("name").isEqualTo("Art Vandelay"),
+        item -> item.getList("owners", EnhancedType.of(String.class)).isNull()
+    );
+
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Finally update an item without the restricted fields.
+    // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    harness.update(
+        TestComplex.class, output.id(), collection, TestComplexInput.class,
+        _TestComplexInput.builder()
+            .name("Jerry Seinfeld")
+            .coordinates(_Coordinates.builder().latitude(5.6).longitude(7.8).build())
+            .build()
+    );
+
+    assertAll(
+        DynamoDbTableSubject.assertThat(connector.table)
+            .item(expectedPartitionKey, EntityIdentifier.of(TestComplex.class, output).toString()),
+        Subject::isNotNull,
+        item -> item.getString("name").isEqualTo("Jerry Seinfeld"),
+        item -> item.getList("owners", EnhancedType.of(String.class)).isEqualTo(List.of("john", "foo"))
     );
 
   }

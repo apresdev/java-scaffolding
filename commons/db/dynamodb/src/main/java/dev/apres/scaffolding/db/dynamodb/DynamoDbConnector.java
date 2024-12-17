@@ -60,6 +60,7 @@ import dev.apres.scaffolding.db.table._TableListResponse;
 import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
 import dev.apres.scaffolding.db.table.filters.Expressions;
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
+import dev.apres.scaffolding.db.table.filters.rule.TableFieldAccessDecision;
 import dev.apres.scaffolding.db.table.filters.rule.TableFilterDecision;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
@@ -144,8 +145,17 @@ import dev.apres.scaffolding.util.Check;
   @Nonnull
   private final MonitoringManager monitoringManager;
 
+  /**
+   * The rule engine containing all object level access controls.
+   */
   @Nonnull
-  private final RuleEngine<TableFacts, TableFilterDecision> ruleEngine;
+  private final RuleEngine<TableFacts, TableFilterDecision> filterEngine;
+
+  /**
+   * The rule engine containing all field level access controls.
+   */
+  @Nonnull
+  private final RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine;
 
   /**
    * The DynamoDB client, used for raw DynamoDB commands.
@@ -191,15 +201,20 @@ import dev.apres.scaffolding.util.Check;
    * Creates an instance of a DynamoDbConnector.
    *
    * @param config The configuration used to control which DynamoDB table to connect to.
+   * @param monitoringManager The monitoring manager used to manage observability metrics.
+   * @param filterEngine The rule engine containing all object level access controls.
+   * @param fieldAccessEngine The rule engine containing all field level access controls.
    */
   /* default */ DynamoDbConnector(
       @Nonnull final DynamoDbConfig config,
       @Nonnull final MonitoringManager monitoringManager,
-      @Nonnull final RuleEngine<TableFacts, TableFilterDecision> ruleEngine
+      @Nonnull final RuleEngine<TableFacts, TableFilterDecision> filterEngine,
+      @Nonnull final RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine
   ) {
     this.config = config;
     this.monitoringManager = monitoringManager;
-    this.ruleEngine = ruleEngine;
+    this.filterEngine = filterEngine;
+    this.fieldAccessEngine = fieldAccessEngine;
   }
 
   @Override
@@ -215,7 +230,9 @@ import dev.apres.scaffolding.util.Check;
             // Ensures all entities are versioned.
             new DynamoDbVersionExtension(),
             // Adds condition expressions to prevent writes to unauthorized entities.
-            new DynamoDbFilterExtension(this.config.name(), this.ruleEngine)
+            new DynamoDbFilterExtension(this.config.name(), this.filterEngine),
+            // Prevents users from accessing fields they are not permitted to access.
+            new DynamoDbFieldAccessExtension(this.config.name(), this.fieldAccessEngine)
         )
         .build();
 
@@ -740,7 +757,7 @@ import dev.apres.scaffolding.util.Check;
   Optional<ConditionalExpression> filter(@Nonnull final TableKey collection, @Nonnull final EntityName entityName) {
 
     final var facts = TableFacts.from(this.config.name(), collection, entityName);
-    final var decisions = this.ruleEngine.execute(facts);
+    final var decisions = this.filterEngine.execute(facts);
 
     if (decisions.isEmpty()) {
       return Optional.empty();

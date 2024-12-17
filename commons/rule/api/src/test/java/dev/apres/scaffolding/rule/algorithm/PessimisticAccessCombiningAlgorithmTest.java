@@ -16,6 +16,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.rule.access.AccessControlDecision;
+import dev.apres.scaffolding.rule.access.AccessControlDecisions;
 import dev.apres.scaffolding.test.BaseTest;
 
 class PessimisticAccessCombiningAlgorithmTest extends BaseTest {
@@ -25,7 +26,7 @@ class PessimisticAccessCombiningAlgorithmTest extends BaseTest {
   void testCombinedNullDecisions() {
     final var cause = assertThrows(
         InvalidArgumentException.class,
-        () -> new PessimisticAccessCombiningAlgorithm().combine(null)
+        () -> new PessimisticAccessCombiningAlgorithm<>(AccessControlDecisions::deny, AccessControlDecisions::allow).handle(null)
     );
 
     Truth.assertThat(cause).hasMessageThat().isEqualTo("decisions must not be null");
@@ -39,8 +40,8 @@ class PessimisticAccessCombiningAlgorithmTest extends BaseTest {
       @Nonnull final AccessControlDecision expected
   ) {
 
-    final var harness = new PessimisticAccessCombiningAlgorithm();
-    final var output = harness.combine(input);
+    final var harness = new PessimisticAccessCombiningAlgorithm<>(AccessControlDecisions::deny, AccessControlDecisions::allow);
+    final var output = harness.handle(input);
 
     Truth.assertThat(output).isEqualTo(List.of(expected));
   }
