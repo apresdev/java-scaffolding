@@ -12,71 +12,83 @@ import javax.annotation.Nullable;
 import com.amazonaws.services.lambda.runtime.events.models.dynamodb.AttributeValue;
 import com.google.common.base.Charsets;
 import com.google.common.truth.Truth;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import dev.apres.scaffolding.Null;
 import dev.apres.scaffolding.db.table.TableChangeEvent.Action;
+import dev.apres.scaffolding.db.table.TableChangeEventParser.Options;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.flags.EnumFlags;
 import dev.apres.scaffolding.test.BaseTest;
 
 class DynamoDbChangeEventParserTest extends BaseTest {
 
+  private static final String CREATE_INPUT =
+      """
+      {
+        "awsRegion": "us-east-2",
+        "dynamodb": {
+          "ApproximateCreationDateTime": 1726755289,
+          "Keys": {
+            "pk": {
+              "S": "Global:*"
+            },
+            "sk": {
+              "S": "Procedure:0047U"
+            }
+          },
+          "NewImage": {
+            "createdAt": {
+              "S": "2024-04-17T14:18:17.000Z"
+            },
+            "deletedAt": {
+              "S": ""
+            },
+            "id": {
+              "S": "0047U"
+            },
+            "name": {
+              "S": "Prostate cancer genome testing (various)"
+            },
+            "pk": {
+              "S": "Global:*"
+            },
+            "sk": {
+              "S": "Procedure:0047U"
+            },
+            "updatedAt": {
+              "S": "2024-04-17T14:18:17.000Z"
+            },
+            "optional": {
+              "NULL": true
+            }
+          },
+          "SequenceNumber": "37689500001544920491253256",
+          "SizeBytes": 180,
+          "StreamViewType": "NEW_AND_OLD_IMAGES"
+        },
+        "eventID": "57d18d5165e0875e53202b76c80020cf",
+        "eventName": "INSERT",
+        "eventSource": "aws:dynamodb",
+        "eventVersion": "1.1",
+        "eventSourceARN": "arn:aws:dynamodb:us-east-2:339712977894:table/339712977894-dev-us-east-2-backend/stream/2024-09-10T21:07:11.514"
+      }
+      """;
+
+  private DynamoDbChangeEventParser parser;
+
+  @BeforeEach
+  void beforeEach() throws Exception {
+    parser = new DynamoDbChangeEventParser();
+  }
+
   @Test
   void testCreate() {
-    final var input =
-        """
-        {
-          "awsRegion": "us-east-2",
-          "dynamodb": {
-            "ApproximateCreationDateTime": 1726755289,
-            "Keys": {
-              "pk": {
-                "S": "Global:*"
-              },
-              "sk": {
-                "S": "Procedure:0047U"
-              }
-            },
-            "NewImage": {
-              "createdAt": {
-                "S": "2024-04-17T14:18:17.000Z"
-              },
-              "deletedAt": {
-                "S": ""
-              },
-              "id": {
-                "S": "0047U"
-              },
-              "name": {
-                "S": "Prostate cancer genome testing (various)"
-              },
-              "pk": {
-                "S": "Global:*"
-              },
-              "sk": {
-                "S": "Procedure:0047U"
-              },
-              "updatedAt": {
-                "S": "2024-04-17T14:18:17.000Z"
-              }
-            },
-            "SequenceNumber": "37689500001544920491253256",
-            "SizeBytes": 180,
-            "StreamViewType": "NEW_AND_OLD_IMAGES"
-          },
-          "eventID": "57d18d5165e0875e53202b76c80020cf",
-          "eventName": "INSERT",
-          "eventSource": "aws:dynamodb",
-          "eventVersion": "1.1",
-          "eventSourceARN": "arn:aws:dynamodb:us-east-2:339712977894:table/339712977894-dev-us-east-2-backend/stream/2024-09-10T21:07:11.514"
-        }
-        """;
-
-    final var harness = new DynamoDbChangeEventParser();
-
-    final var output = harness.parse(input);
+    final var output = parser.parse(CREATE_INPUT);
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.action()).isEqualTo(Action.CREATE);
@@ -85,6 +97,28 @@ class DynamoDbChangeEventParserTest extends BaseTest {
         Map.of(
             "id", "0047U",
             "name", "Prostate cancer genome testing (various)",
+            "optional", Null.INSTANCE,
+            "createdAt", "2024-04-17T14:18:17.000Z",
+            "updatedAt", "2024-04-17T14:18:17.000Z",
+            "deletedAt", ""
+        )
+    );
+  }
+
+  @Test
+  void testCreatePreserveKeys() {
+    final var output = parser.parse(CREATE_INPUT, EnumFlags.of(Options.PRESERVE_KEYS));
+
+    Truth.assertThat(output).isNotNull();
+    Truth.assertThat(output.action()).isEqualTo(Action.CREATE);
+    Truth.assertThat(output.entity().name()).isEqualTo("Procedure");
+    Truth.assertThat(output.columns()).isEqualTo(
+        Map.of(
+            "pk", "Global:*",
+            "sk", "Procedure:0047U",
+            "id", "0047U",
+            "name", "Prostate cancer genome testing (various)",
+            "optional", Null.INSTANCE,
             "createdAt", "2024-04-17T14:18:17.000Z",
             "updatedAt", "2024-04-17T14:18:17.000Z",
             "deletedAt", ""
@@ -120,9 +154,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
         }
         """;
 
-    final var harness = new DynamoDbChangeEventParser();
-
-    final var output = harness.parse(input);
+    final var output = parser.parse(input);
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.action()).isEqualTo(Action.DELETE);
@@ -204,9 +236,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
         }
         """;
 
-    final var harness = new DynamoDbChangeEventParser();
-
-    final var output = harness.parse(input);
+    final var output = parser.parse(input);
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.action()).isEqualTo(Action.DELETE);
@@ -296,9 +326,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
         }
         """;
 
-    final var harness = new DynamoDbChangeEventParser();
-
-    final var output = harness.parse(input);
+    final var output = parser.parse(input);
 
     Truth.assertThat(output).isNotNull();
     Truth.assertThat(output.action()).isEqualTo(Action.UPDATE);
@@ -320,8 +348,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
         InvalidArgumentException.class,
         () -> {
           final var input = "this is not json";
-          final var harness = new DynamoDbChangeEventParser();
-          harness.parse(input);
+          parser.parse(input);
         }
     );
 
@@ -332,9 +359,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
   @ParameterizedTest(name = "{0}")
   @MethodSource("mapCases")
   void testMap(@Nonnull final String ignored, @Nonnull final AttributeValue input, @Nullable Object expected) {
-
-    final var harness = new DynamoDbChangeEventParser();
-    final var output = harness.map(input);
+    final var output = parser.map(input);
 
     Truth.assertThat(output).isEqualTo(expected);
 
@@ -343,9 +368,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
   @ParameterizedTest(name = "{0}")
   @MethodSource("deletedAtCases")
   void testDeletedAt(@Nonnull final String ignored, @Nonnull final Map<String, AttributeValue> image, @Nullable String expected) {
-
-    final var harness = new DynamoDbChangeEventParser();
-    final var output = harness.deletedAt(image);
+    final var output = parser.deletedAt(image);
 
     Truth.assertThat(output).isEqualTo(expected);
 
@@ -357,8 +380,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
     final var cause = assertThrows(
         IllegalStateException.class,
         () -> {
-          final var harness = new DynamoDbChangeEventParser();
-          harness.map(new AttributeValue());
+          parser.map(new AttributeValue());
         }
     );
 
@@ -372,8 +394,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
     final var cause = assertThrows(
         InvalidArgumentException.class,
         () -> {
-          final var harness = new DynamoDbChangeEventParser();
-          harness.map(new AttributeValue().withN("foo bar"));
+          parser.map(new AttributeValue().withN("foo bar"));
         }
     );
 
@@ -387,8 +408,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
     final var cause = assertThrows(
         InvalidArgumentException.class,
         () -> {
-          final var harness = new DynamoDbChangeEventParser();
-          harness.map(new AttributeValue().withNS("foo", "bar"));
+          parser.map(new AttributeValue().withNS("foo", "bar"));
         }
     );
 
@@ -460,7 +480,7 @@ class DynamoDbChangeEventParserTest extends BaseTest {
         ),
 
         // Null
-        Arguments.of("Null", new AttributeValue().withNULL(true), null),
+        Arguments.of("Null", new AttributeValue().withNULL(true), Null.INSTANCE),
 
         // Boolean
         Arguments.of("Boolean: true", new AttributeValue().withBOOL(true), Boolean.TRUE),
