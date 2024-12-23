@@ -19,6 +19,7 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableMap;
 
+import dev.apres.scaffolding.Null;
 import dev.apres.scaffolding.db.table.EntityIdentifier;
 import dev.apres.scaffolding.db.table.EntityName;
 import dev.apres.scaffolding.db.table.TableChangeEvent;
@@ -26,6 +27,7 @@ import dev.apres.scaffolding.db.table.TableChangeEvent.Action;
 import dev.apres.scaffolding.db.table.TableChangeEventParser;
 import dev.apres.scaffolding.db.table._TableChangeEvent;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.flags.Flags;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.util.Firsts;
 
@@ -47,7 +49,7 @@ import dev.apres.scaffolding.util.Firsts;
 
   @Nonnull
   @Override
-  public TableChangeEvent parse(@Nonnull final String payload) {
+  public TableChangeEvent parse(@Nonnull final String payload, @Nonnull Flags<Options> flags) {
 
     try {
       final var record = MAPPER.readValue(
@@ -58,7 +60,7 @@ import dev.apres.scaffolding.util.Firsts;
       return _TableChangeEvent.builder()
           .action(this.action(record))
           .entity(this.entity(record))
-          .columns(this.columns(record))
+          .columns(this.columns(record, flags.has(Options.PRESERVE_KEYS)))
           .build();
 
     } catch (final JsonProcessingException e) {
@@ -80,7 +82,7 @@ import dev.apres.scaffolding.util.Firsts;
     // First, check to the value is null
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     if (null != av.isNULL() && av.isNULL()) {
-      return null;
+      return Null.INSTANCE;
     }
 
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -230,13 +232,13 @@ import dev.apres.scaffolding.util.Firsts;
   }
 
   @Nonnull
-  private Map<String, Object> columns(@Nonnull final DynamodbEvent.DynamodbStreamRecord record) {
+  private Map<String, Object> columns(@Nonnull final DynamodbEvent.DynamodbStreamRecord record, boolean preserveKeys) {
 
     final var newImage = record.getDynamodb().getNewImage();
     if (null != newImage) {
       return newImage.entrySet()
           .stream()
-          .filter(entry -> !"pk".equalsIgnoreCase(entry.getKey()) && !"sk".equalsIgnoreCase(entry.getKey()))
+          .filter(entry -> preserveKeys || !("pk".equalsIgnoreCase(entry.getKey()) || "sk".equalsIgnoreCase(entry.getKey())))
           .collect(ImmutableMap.toImmutableMap(
               Entry::getKey,
               entry -> map(entry.getValue())
