@@ -181,7 +181,7 @@ class SqsConnectorIntegrationTest extends BaseTest {
     final var consumer = mock(QueueConsumer.class);
 
     final var cause = assertThrows(QueueConsumerException.class, () -> harness.subscribe(consumer));
-    Truth.assertThat(cause).hasMessageThat().isEqualTo("failed to retrieve queue URL");
+    Truth.assertThat(cause).hasMessageThat().isEqualTo("failed to retrieve queue URL for 'testConsumeMissingQueue'");
   }
 
   /**
