@@ -34,6 +34,7 @@ import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 import dev.apres.scaffolding.log.LogAware;
 import dev.apres.scaffolding.log.Logs;
+import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.monitoring.MonitoringManager;
 import dev.apres.scaffolding.pubsub.Subscriber;
 import dev.apres.scaffolding.queue.QueueConnector;
@@ -254,7 +255,7 @@ import dev.apres.scaffolding.util.Loop;
           .get()
           .queueUrl();
     } catch (final InterruptedException | ExecutionException e) {
-      throw new QueueConsumerException("failed to retrieve queue URL", e);
+      throw new QueueConsumerException(SimpleMessage.of("failed to retrieve queue URL for '{}'", this.config.queue()), e);
     }
   }
 
