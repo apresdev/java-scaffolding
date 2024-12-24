@@ -61,6 +61,21 @@ import dev.apres.scaffolding.unit.UnitQuantity;
 
   @Override
   public void handle(@Nonnull Context context, @Nonnull Float executionTimeMs) throws Exception {
+    ContextFilter.runWithContext(context, () -> internalHandle(context, executionTimeMs));
+  }
+
+  @Override
+  public void onEvent(@Nonnull ConfigChangedEvent event) {
+    this.logConfig = event.newConfig();
+  }
+
+  @Inject
+    /* default */ void configure(RestLogConfig logConfig) {
+    this.logConfig = logConfig;
+    logConfig.register(this);
+  }
+
+  private void internalHandle(@Nonnull Context context, @Nonnull Float executionTimeMs) {
     context.header(HeaderFilter.TIME, new UnitQuantity<>(executionTimeMs, DurationUnit.MILLI).userFriendly());
 
     HttpStatus status = context.status();
@@ -98,17 +113,6 @@ import dev.apres.scaffolding.unit.UnitQuantity;
           body(context, RESPONSE_BODY_BUFFER)
       );
     }
-  }
-
-  @Override
-  public void onEvent(@Nonnull ConfigChangedEvent event) {
-    this.logConfig = event.newConfig();
-  }
-
-  @Inject
-    /* default */ void configure(RestLogConfig logConfig) {
-    this.logConfig = logConfig;
-    logConfig.register(this);
   }
 
   private String queryString(Map<String, ?> values) {

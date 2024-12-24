@@ -73,7 +73,7 @@ public interface JavalinObservabilityModule {
   @Singleton
   @IntoSet
   static OrderedHandler provideContextFilter(ContextFilter filter) {
-    return new OrderedHandler(new Endpoint(HandlerType.AFTER, "/*", ctx -> filter.reset()), OrderedHandler.CONTEXT_ORDER);
+    return new OrderedHandler(new Endpoint(HandlerType.AFTER, "/*", filter::reset), OrderedHandler.CONTEXT_ORDER);
   }
 
   @Module

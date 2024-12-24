@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.slf4j.MDC;
 
+import dev.apres.scaffolding.property.Property;
 import dev.apres.scaffolding.test.BaseTest;
 import dev.apres.scaffolding.test.TestUtilities;
 
@@ -114,6 +115,21 @@ class ContextTest extends BaseTest implements TestUtilities {
     Truth.assertThat((String) Context.get().get("k1")).isEqualTo("v1");
     Truth.assertThat((String) Context.get().get("k2")).isEqualTo("v2");
     mdc.verify(() -> MDC.put("k1", "v1"), times(2));
+  }
+
+  @Test
+  void testRestoreWithNestedMdc() throws Exception {
+    ContextData context = new DefaultContextData();
+    context.set("k1", "v1").addToMdc();
+    context.set("k2", "v2");
+    ContextData nested = context.getOrCreate("k3", DefaultContextData::new);
+    nested.set("n1", "val").addToMdc();
+    Context.restore(context);
+    Truth.assertThat((String) Context.get().get("k1")).isEqualTo("v1");
+    Truth.assertThat((String) Context.get().get("k2")).isEqualTo("v2");
+    Truth.assertThat((Object) Context.get().get("k3")).isEqualTo(nested.copy(new Property("k3"), false));
+    mdc.verify(() -> MDC.put("k1", "v1"), times(2));
+    mdc.verify(() -> MDC.put("k3.n1", "val"), times(2));
   }
 
 }

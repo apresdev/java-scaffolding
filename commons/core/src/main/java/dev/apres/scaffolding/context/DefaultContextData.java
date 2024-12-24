@@ -45,7 +45,7 @@ public class DefaultContextData implements ContextData {
   @Nonnull
   @Override
   public <C extends ContextData> C getOrCreate(@Nonnull String key, @Nonnull Supplier<C> supplier) {
-    return (C) data.computeIfAbsent(key, k -> supplier.get().copy(prefix(key)));
+    return (C) data.computeIfAbsent(key, k -> supplier.get().copy(prefix(key), false));
   }
 
   @Override
@@ -80,25 +80,28 @@ public class DefaultContextData implements ContextData {
   }
 
   @Override
+  @Nonnull
   public ContextData copy() {
-    return copy(prefix);
+    return copy(prefix, false);
   }
 
   @Override
-  public ContextData copy(Property prefix) {
+  @Nonnull
+  public ContextData copy(@Nonnull Property prefix, boolean restore) {
     DefaultContextData copy = newInstance(prefix);
     for (Entry<String, Object> entry : data.entrySet()) {
       String key = entry.getKey();
-      copy.data.put(key, copy(key, entry.getValue()));
+      copy.data.put(key, copy(key, entry.getValue(), restore));
     }
     copy.mdc.addAll(mdc);
     return copy;
   }
 
   @Override
+  @Nonnull
   public ContextData restore() {
-    ContextData copy = copy();
-    mdc.forEach(key -> MDC.put(key, get(key)));
+    ContextData copy = copy(prefix, true);
+    mdc.forEach(key -> MDC.put(prefix(key).toString(), get(key)));
     return copy;
   }
 
@@ -142,9 +145,9 @@ public class DefaultContextData implements ContextData {
     return prefix == null ? new Property(key) : prefix.nest(key);
   }
 
-  private Object copy(String key, Object value) {
+  private Object copy(String key, Object value, boolean restore) {
     if (value instanceof ContextData data) {
-      return data.copy(prefix(key));
+      return restore ? data.restore() : data.copy(prefix(key), false);
     }
     return value;
   }
