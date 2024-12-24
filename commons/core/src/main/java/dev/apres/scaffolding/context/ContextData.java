@@ -62,21 +62,28 @@ public interface ContextData {
   /**
    * Provides a copy of this context data.
    */
+  @Nonnull
   ContextData copy();
 
   /**
    * Provides a copy of this context data under the given prefix.
+   *
+   * @param prefix the prefix under which the context is nested under
+   * @param restore whether the {@link MDC} should be restored while creating the copy
    */
-  ContextData copy(Property prefix);
+  @Nonnull
+  ContextData copy(@Nonnull Property prefix, boolean restore);
 
   /**
    * Creates a copy of this context data, restoring values in the {@link MDC}.
    */
+  @Nonnull
   ContextData restore();
 
   /**
    * Provides the nested {@link ContextData} stored under the given key, creating a new {@link DefaultContextData} if needed.
    */
+  @Nonnull
   default ContextData getOrCreate(@Nonnull String key) {
     return getOrCreate(key, DefaultContextData::new);
   }

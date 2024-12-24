@@ -118,6 +118,7 @@ public class AuthContext extends DefaultContextData {
      * Creates an instance of an Impersonation.
      */
     private Impersonate() {
+      super();
     }
 
     /**
@@ -131,7 +132,7 @@ public class AuthContext extends DefaultContextData {
     public void user(@Nonnull final String user) {
       Check.notEmpty(user, "user");
 
-      AuthContext.get()
+      get()
           .user()
           .ifPresent(string -> set(ImpersonatedBy.USER_KEY, string).addToMdc());
 
@@ -167,7 +168,7 @@ public class AuthContext extends DefaultContextData {
     public void group(@Nonnull final String group) {
       Check.notEmpty(group, "group");
 
-      AuthContext.get()
+      get()
           .group()
           .ifPresent(string -> set(ImpersonatedBy.GROUP_KEY, string).addToMdc());
 
@@ -198,7 +199,7 @@ public class AuthContext extends DefaultContextData {
      * @return The actual user performing impersonation, if the user is impersonating another user.
      */
     public Optional<String> user() {
-      return Optional.ofNullable(get(ImpersonatedBy.USER_KEY));
+      return Optional.ofNullable(get(USER_KEY));
     }
 
     /**
@@ -207,7 +208,7 @@ public class AuthContext extends DefaultContextData {
      * @return The actual user's tenant, if the user is impersonating another user.
      */
     public Optional<String> tenant() {
-      return Optional.ofNullable(get(ImpersonatedBy.TENANT_KEY));
+      return Optional.ofNullable(get(TENANT_KEY));
     }
 
     /**
@@ -216,7 +217,7 @@ public class AuthContext extends DefaultContextData {
      * @return The actual user's group, if the user is impersonating another user.
      */
     public Optional<String> group() {
-      return Optional.ofNullable(get(ImpersonatedBy.GROUP_KEY));
+      return Optional.ofNullable(get(GROUP_KEY));
     }
 
   }
