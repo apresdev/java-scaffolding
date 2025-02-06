@@ -189,6 +189,35 @@ import dev.apres.scaffolding.util.Loop;
     }
   }
 
+  @Override
+  public Status check() {
+    try {
+      final var queues = sqs.listQueues().get();
+      return new Status(
+          getClass(),
+          config.name(),
+          queues.hasQueueUrls()
+      );
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      return new Status(
+          getClass(),
+          config.name(),
+          false,
+          "Interrupted while listing queues",
+          e
+      );
+    } catch (ExecutionException e) {
+      return new Status(
+          getClass(),
+          config.name(),
+          false,
+          "Error listing queues",
+          e.getCause()
+      );
+    }
+  }
+
   /* default */ SqsConnector configure(@Nonnull final SqsConfig config) {
     config.register(this);
     this.config = config;

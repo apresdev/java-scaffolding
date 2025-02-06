@@ -29,6 +29,7 @@ import dev.apres.scaffolding.db.sql.SqlQuery.SqlParameter;
 import dev.apres.scaffolding.db.sql.jdbc.StructAsObject;
 import dev.apres.scaffolding.exception.UnsupportedBranchException;
 import dev.apres.scaffolding.io.CloseableIterator;
+import dev.apres.scaffolding.lifecycle.Dependency.Status;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.type.ArrayType;
@@ -402,6 +403,16 @@ public interface TestSqlDbConnector extends TestDates {
         reader -> new SqlRecord(reader.read(1, new EnumType<>(SqlEnum.class)))
     );
     Truth.assertThat(records).containsExactly(new SqlRecord(SqlEnum.A), new SqlRecord(SqlEnum.B));
+  }
+
+  @Test
+  default void testCheck() throws Exception {
+    Status status = connector().check();
+    Truth.assertThat(status.healthy()).isTrue();
+    Truth.assertThat(status.implementation()).isEqualTo(connector().getClass());
+    Truth.assertThat(status.name()).isEqualTo("test");
+    Truth.assertThat(status.message()).isNull();
+    Truth.assertThat(status.error()).isNull();
   }
 
   private void testConditional(

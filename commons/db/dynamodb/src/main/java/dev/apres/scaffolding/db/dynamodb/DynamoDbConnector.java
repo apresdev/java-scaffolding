@@ -40,6 +40,7 @@ import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClientBuilder;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
+import software.amazon.awssdk.services.dynamodb.model.DescribeTableRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
 import software.amazon.awssdk.services.dynamodb.model.QueryResponse;
 import software.amazon.awssdk.services.dynamodb.model.ReturnValuesOnConditionCheckFailure;
@@ -729,6 +730,28 @@ import dev.apres.scaffolding.util.Check;
   @Override
   public Logger log() {
     return LOG;
+  }
+
+  @Override
+  public Status check() {
+    try {
+      var response = client.describeTable(DescribeTableRequest.builder()
+                                              .tableName(config.table())
+                                              .build());
+      return new Status(
+          getClass(),
+          config.name(),
+          config.table().equals(response.table().tableName())
+      );
+    } catch (SdkException e) {
+      return new Status(
+          getClass(),
+          config.name(),
+          false,
+          Messages.format("Error describing DynamoDb table: '{}'", config.table()),
+          e
+      );
+    }
   }
 
   @Inject

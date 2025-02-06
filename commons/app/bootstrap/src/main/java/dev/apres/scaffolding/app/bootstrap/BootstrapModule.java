@@ -13,6 +13,7 @@ import dev.apres.scaffolding.config.manager.ConfigManager;
 import dev.apres.scaffolding.config.manager.ConfigModule;
 import dev.apres.scaffolding.config.manager.ConfigModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
+import dev.apres.scaffolding.lifecycle.DependencyModule;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.TerminatorModule;
 import dev.apres.scaffolding.logging.log4j2.Log4j2Module;
@@ -42,7 +43,8 @@ import dev.apres.scaffolding.version.Version;
         ConfigModule.class,
         MonitoringModule.class,
         TerminatorModule.class,
-        SystemShutdownModule.class
+        SystemShutdownModule.class,
+        DependencyModule.class
     }
 )
 public interface BootstrapModule {

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.google.common.truth.Truth;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -27,21 +28,23 @@ import dev.apres.scaffolding.test.BaseTest;
 class DynamoDbConnectorTest extends BaseTest {
 
   @Mock
-  DynamoDbConfig config;
+  private DynamoDbConfig config;
 
   @Mock
-  MonitoringManager monitoringManager;
+  private MonitoringManager monitoringManager;
+  @Mock
+  private MeterRegistry meterRegistry;
 
   @Mock
-  RuleEngine<TableFacts, TableFilterDecision> filterEngine;
+  private RuleEngine<TableFacts, TableFilterDecision> filterEngine;
   @Mock
-  RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine;
+  private RuleEngine<TableFacts, TableFieldAccessDecision> fieldAccessEngine;
 
   @Mock
-  TableKey collection;
+  private TableKey collection;
 
   @Mock
-  EntityName entityName;
+  private EntityName entityName;
 
   @BeforeEach
   void setUp() {
@@ -117,6 +120,19 @@ class DynamoDbConnectorTest extends BaseTest {
     doReturn(List.of(decision1, decision2)).when(filterEngine).execute(any());
     Truth.assertThat(harness.filter(collection, entityName)).hasValue(Expressions.and(filter1, filter2));
 
+  }
+
+  @Test
+  void testCheck() throws Exception {
+    final var harness = new DynamoDbConnector(config, monitoringManager, filterEngine, fieldAccessEngine);
+    when(config.region()).thenReturn("us-east-1");
+    when(monitoringManager.registry()).thenReturn(meterRegistry);
+    when(config.table()).thenReturn("testTable");
+    harness.init();
+    final var status = harness.check();
+    Truth.assertThat(status.healthy()).isFalse();
+    Truth.assertThat(status.message()).isEqualTo("Error describing DynamoDb table: 'testTable'");
+    Truth.assertThat(status.error().getMessage()).contains("Unable to load credentials from any of the providers");
   }
 
 }

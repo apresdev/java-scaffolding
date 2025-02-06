@@ -325,6 +325,27 @@ class SqsConnectorIntegrationTest extends BaseTest {
     return sqsConnector;
   }
 
+  @Test
+  void testCheck() throws Exception {
+    createQueue("testCheck");
+    final var status = connector("testCheck").check();
+    Truth.assertThat(status.healthy()).isTrue();
+    Truth.assertThat(status.implementation()).isEqualTo(SqsConnector.class);
+    Truth.assertThat(status.name()).isEqualTo("testCheck");
+    Truth.assertThat(status.message()).isNull();
+    Truth.assertThat(status.error()).isNull();
+  }
+
+  @Test
+  void testCheckNoQueue() throws Exception {
+    final var status = connector("testNoQueue").check();
+    Truth.assertThat(status.healthy()).isFalse();
+    Truth.assertThat(status.implementation()).isEqualTo(SqsConnector.class);
+    Truth.assertThat(status.name()).isEqualTo("testNoQueue");
+    Truth.assertThat(status.message()).isNull();
+    Truth.assertThat(status.error()).isNull();
+  }
+
   @BeforeEach
   void setupTest() {
 

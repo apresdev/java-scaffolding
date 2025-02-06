@@ -22,4 +22,10 @@ public interface HsqlDbConfig extends JdbcConfig {
     return "jdbc:hsqldb:mem:" + name();
   }
 
+  @Nonnull
+  @Override
+  default String dependencyCheckSql() {
+    return "SELECT 1 FROM INFORMATION_SCHEMA.SYSTEM_USERS";
+  }
+
 }

@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
+import dev.apres.scaffolding.lifecycle.DependencyRegistry;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.model.validation.ValidationProvider;
 import dev.apres.scaffolding.model.validation.Validators;
@@ -38,6 +39,8 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
   private ValidationProvider validationProvider;
   @Mock
   private RuleEngine<?, ?> ruleEngine;
+  @Mock
+  private DependencyRegistry dependencyRegistry;
 
   private TableDbConnectorFactory factory;
   private DbConfig1 config1;
@@ -45,7 +48,7 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
 
   @BeforeEach
   @SuppressWarnings("deprecation")
-  void beforeEach() {
+  void beforeEach() throws Exception {
 
     doReturn(Validators.alwaysValid()).when(validationProvider).provide(any());
     doReturn(ruleEngine).when(ruleEngineProvider).provide(any());
@@ -61,6 +64,7 @@ class RegistryBasedTableDbConnectorFactoryTest implements TestMockito {
         ruleEngineProvider,
         validationProvider
     );
+    Reflections.invoke(factory, "configure", new Class<?>[] { DependencyRegistry.class }, new Object[] { dependencyRegistry });
 
     final DbConfig1 config1Child = _DbConfig1.builder()
         .name("test1.1")

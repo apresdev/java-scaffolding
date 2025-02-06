@@ -27,6 +27,7 @@ import dev.apres.scaffolding.db.sql._TestSqlConfig;
 import dev.apres.scaffolding.db.sql.hsqldb.HsqlDbConfig;
 import dev.apres.scaffolding.db.sql.hsqldb.HsqlDbConnectorProvider_Factory;
 import dev.apres.scaffolding.db.sql.hsqldb._HsqlDbConfig;
+import dev.apres.scaffolding.lifecycle.Dependency.Status;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.type.SimpleType;
 
@@ -256,6 +257,44 @@ class JdbcConnectorTest extends BaseJdbcConnectorTest<HsqlDbConfig> {
     Truth.assertThat(ex)
         .hasMessageThat()
         .isEqualTo("Error executing SqlQuery[sql=bad SQL]");
+  }
+
+  @Test
+  void testCheckBadQuery() throws Exception {
+    afterEachJacksonPolymorphism();
+    connector = LogAwareSingleton.build(() -> {
+      BaseJdbcConnectorProvider<HsqlDbConfig> provider = HsqlDbConnectorProvider_Factory.newInstance();
+      configure(provider);
+      return (JdbcConnector<?>) provider.provide(_HsqlDbConfig.builder().name("test").dependencyCheckSql("bad SQL").build());
+    });
+    connector.init();
+    Status status = connector.check();
+    Truth.assertThat(status.healthy()).isFalse();
+    Truth.assertThat(status.implementation()).isEqualTo(connector.getClass());
+    Truth.assertThat(status.name()).isEqualTo("test");
+    Truth.assertThat(status.message()).isEqualTo("Error executing test SQL: bad SQL");
+    Truth.assertThat(status.error()).isInstanceOf(DbException.class);
+  }
+
+  @Test
+  void testCheckNoRecords() throws Exception {
+    afterEachJacksonPolymorphism();
+    connector = LogAwareSingleton.build(() -> {
+      BaseJdbcConnectorProvider<HsqlDbConfig> provider = HsqlDbConnectorProvider_Factory.newInstance();
+      configure(provider);
+      return (JdbcConnector<?>) provider.provide(_HsqlDbConfig.builder()
+                                                     .name("test")
+                                                     .dependencyCheckSql("SELECT 1 FROM INFORMATION_SCHEMA.SYSTEM_USERS WHERE 1 = 0")
+                                                     .build());
+    });
+    connector.init();
+    Status status = connector.check();
+    Truth.assertThat(status.healthy()).isFalse();
+    Truth.assertThat(status.implementation()).isEqualTo(connector.getClass());
+    Truth.assertThat(status.name()).isEqualTo("test");
+    Truth.assertThat(status.message())
+        .isEqualTo("DB returned no records for the test SQL query: SELECT 1 FROM INFORMATION_SCHEMA.SYSTEM_USERS WHERE 1 = 0");
+    Truth.assertThat(status.error()).isNull();
   }
 
   private void createTableAndInsert() {

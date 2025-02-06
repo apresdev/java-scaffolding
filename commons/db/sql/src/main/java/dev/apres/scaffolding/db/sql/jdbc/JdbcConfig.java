@@ -42,4 +42,9 @@ public interface JdbcConfig extends DbConfig {
     return new UnitQuantity<>(1, DurationUnit.MINUTE);
   }
 
+  @Nonnull
+  default String dependencyCheckSql() {
+    return "SELECT 1";
+  }
+
 }

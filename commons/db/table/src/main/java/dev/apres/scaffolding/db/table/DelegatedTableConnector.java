@@ -93,4 +93,9 @@ public abstract class DelegatedTableConnector extends Delegated<TableDbConnector
     return this.delegate.list(entityClass, collection, limit, offset);
   }
 
+  @Override
+  public Status check() {
+    return this.delegate.check();
+  }
+
 }

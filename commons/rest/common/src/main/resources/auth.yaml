@@ -4,6 +4,8 @@ rest:
     authn:
       - path: /v1/health
         state: off
+      - path: /v1/dependency-check
+        state: off
       - path: /v1/metrics/prometheus
         state: off
       - path: /.*
