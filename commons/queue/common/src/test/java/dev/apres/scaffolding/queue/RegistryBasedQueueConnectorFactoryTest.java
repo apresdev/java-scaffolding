@@ -9,7 +9,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
+import dev.apres.scaffolding.lifecycle.DependencyRegistry;
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.test.Reflections;
 import dev.apres.scaffolding.test.TestMockito;
 
 class RegistryBasedQueueConnectorFactoryTest implements TestMockito {
@@ -24,6 +26,8 @@ class RegistryBasedQueueConnectorFactoryTest implements TestMockito {
   private QueueConnector childConnector1;
   @Mock
   private QueueConnector connector2;
+  @Mock
+  private DependencyRegistry dependencyRegistry;
 
   private QueueConnectorFactory factory;
   private QueueConfig1 config1;
@@ -38,6 +42,7 @@ class RegistryBasedQueueConnectorFactoryTest implements TestMockito {
             QueueConfig2.class, provider2
         )
     );
+    Reflections.invoke(factory, "configure", new Class<?>[] { DependencyRegistry.class }, new Object[] { dependencyRegistry });
 
     final QueueConfig1 config1Child = _QueueConfig1.builder()
         .name("test1.1")

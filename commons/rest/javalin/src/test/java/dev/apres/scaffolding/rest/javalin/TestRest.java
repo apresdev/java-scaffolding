@@ -42,6 +42,8 @@ import dev.apres.scaffolding.config.manager.ConfigModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.date.TestDates;
 import dev.apres.scaffolding.io.IoSuppliers;
+import dev.apres.scaffolding.lifecycle.DependencyModule;
+import dev.apres.scaffolding.lifecycle.DependencyRegistry;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.TerminatorModule;
 import dev.apres.scaffolding.log.LogAwareSingleton;
@@ -258,6 +260,7 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
           YamlModule.class,
           DatesModule.class,
           TerminatorModule.class,
+          DependencyModule.class,
           OtelDefaultModule.class,
           JwtModule.class,
           NoAuthzModule.class,
@@ -375,6 +378,8 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     Set<Consumer<Javalin>> appConsumers();
 
     Terminator terminator();
+
+    DependencyRegistry dependencyRegistry();
 
     @Json
     Serde json();

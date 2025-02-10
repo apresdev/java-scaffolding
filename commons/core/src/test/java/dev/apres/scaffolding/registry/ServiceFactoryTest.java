@@ -5,7 +5,10 @@ import javax.annotation.Nonnull;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
 
+import dev.apres.scaffolding.lifecycle.Dependency;
+import dev.apres.scaffolding.lifecycle.DependencyRegistry;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.test.BaseTest;
@@ -13,10 +16,13 @@ import dev.apres.scaffolding.test.BaseTest;
 class ServiceFactoryTest extends BaseTest {
 
   private TestFactory factory;
+  @Mock
+  private DependencyRegistry dependencyRegistry;
 
   @BeforeEach
   void beforeEach() throws Exception {
     factory = new TestFactory();
+    factory.configure(dependencyRegistry);
   }
 
   @Test
@@ -37,6 +43,13 @@ class ServiceFactoryTest extends BaseTest {
     Truth.assertThat(((TestInitializableService) service).initialized).isTrue();
   }
 
+  @Test
+  void testDependency() throws Exception {
+    TestService service = factory.get("dep");
+    Truth.assertThat(service).isInstanceOf(TestDependency.class);
+    verify(dependencyRegistry).register((TestDependency) service);
+  }
+
   private static class TestFactory extends ServiceFactory<String, TestService> {
 
     public TestFactory() {
@@ -48,6 +61,9 @@ class ServiceFactoryTest extends BaseTest {
     protected TestService build(@Nonnull String key) {
       if ("init".equals(key)) {
         return new TestInitializableService(key);
+      }
+      if ("dep".equals(key)) {
+        return new TestDependency(key);
       }
       return new TestService(key);
     }
@@ -80,6 +96,19 @@ class ServiceFactoryTest extends BaseTest {
     @Override
     public void init() {
       initialized = true;
+    }
+
+  }
+
+  private static class TestDependency extends TestService implements Dependency {
+
+    /* default */ TestDependency(String name) {
+      super(name);
+    }
+
+    @Override
+    public Status check() {
+      return new Status(getClass(), name(), true);
     }
 
   }

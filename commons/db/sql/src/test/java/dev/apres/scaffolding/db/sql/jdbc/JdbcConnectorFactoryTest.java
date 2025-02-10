@@ -9,6 +9,7 @@ import org.mockito.Mock;
 
 import dev.apres.scaffolding.db.sql.SqlDbConfig;
 import dev.apres.scaffolding.db.sql.SqlDbConnector;
+import dev.apres.scaffolding.lifecycle.DependencyRegistry;
 import dev.apres.scaffolding.model.annotation.Model;
 import dev.apres.scaffolding.test.BaseTest;
 
@@ -24,6 +25,8 @@ class JdbcConnectorFactoryTest extends BaseTest {
   private SqlDbConnector childConnector1;
   @Mock
   private JdbcConnector<?> connector2;
+  @Mock
+  private DependencyRegistry dependencyRegistry;
 
   private JdbcConnectorFactory factory;
   private DbConfig1 config1;
@@ -33,6 +36,7 @@ class JdbcConnectorFactoryTest extends BaseTest {
   @SuppressWarnings("deprecation")
   void beforeEach() throws Exception {
     factory = new JdbcConnectorFactory(Map.of(DbConfig1.class, provider1, DbConfig2.class, provider2));
+    invoke(factory, "configure", new Class<?>[] { DependencyRegistry.class }, new Object[] { dependencyRegistry });
     DbConfig1 config1Child = _DbConfig1.builder()
         .name("test1.1")
         .jdbcUrl("jdbc:test:1")
@@ -58,22 +62,27 @@ class JdbcConnectorFactoryTest extends BaseTest {
   void testConnector() throws Exception {
     Truth.assertThat(factory.connector(config1)).isSameInstanceAs(connector1);
     Truth.assertThat(factory.connector(config2)).isSameInstanceAs(connector2);
+    verify(dependencyRegistry).register(connector1);
+    verify(dependencyRegistry).register(connector2);
   }
 
   @Test
   void testChildConnector() throws Exception {
     Truth.assertThat(factory.connector(config1, "child")).isSameInstanceAs(childConnector1);
+    verify(dependencyRegistry).register(childConnector1);
   }
 
   @Test
   void testMissingChildConnector() throws Exception {
     Truth.assertThat(factory.connector(config1, "missing")).isSameInstanceAs(connector1);
+    verify(dependencyRegistry).register(connector1);
   }
 
   @Test
   void testJdbcConnector() throws Exception {
     Truth.assertThat(factory.connector(config2)).isSameInstanceAs(connector2);
     verify(connector2).init();
+    verify(dependencyRegistry).register(connector2);
   }
 
   @Model

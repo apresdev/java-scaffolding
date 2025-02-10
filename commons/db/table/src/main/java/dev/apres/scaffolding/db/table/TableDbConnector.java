@@ -9,10 +9,11 @@ import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
 import dev.apres.scaffolding.entity.Updateable;
+import dev.apres.scaffolding.lifecycle.Dependency;
 import dev.apres.scaffolding.lifecycle.Terminable;
 import dev.apres.scaffolding.property.PropertyBasedObject;
 
-public interface TableDbConnector extends Terminable {
+public interface TableDbConnector extends Terminable, Dependency {
 
   /**
    * Creates a new model instance.

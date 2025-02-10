@@ -11,6 +11,7 @@ import com.google.common.collect.Lists;
 
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.io.CloseableIterator;
+import dev.apres.scaffolding.lifecycle.Dependency;
 import dev.apres.scaffolding.lifecycle.Terminable;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
@@ -19,7 +20,7 @@ import dev.apres.scaffolding.type.NumberType;
 /**
  * A connector to access data in a SQL database.
  */
-public interface SqlDbConnector extends Terminable {
+public interface SqlDbConnector extends Terminable, Dependency {
 
   /**
    * Executes the given query.

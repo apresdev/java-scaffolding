@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import dev.apres.scaffolding.db.InvalidItemException;
+import dev.apres.scaffolding.lifecycle.Dependency.Status;
 import dev.apres.scaffolding.model.validation.ValidationError;
 import dev.apres.scaffolding.model.validation.ValidationProvider;
 import dev.apres.scaffolding.model.validation.ValidationResult;
@@ -86,6 +87,15 @@ class ValidatingTableConnectorTest extends BaseTest implements TestDelegateTable
     );
 
     Truth.assertThat(cause.validationErrors()).containsExactly(validationError);
+  }
+
+  @Test
+  void testCheck() throws Exception {
+    final var delegate = mock(TableDbConnector.class);
+    final var harness = delegateTo(delegate);
+    final var status = new Status(TableDbConnector.class, "delegate", true);
+    when(delegate.check()).thenReturn(status);
+    Truth.assertThat(harness.check()).isSameInstanceAs(status);
   }
 
 }

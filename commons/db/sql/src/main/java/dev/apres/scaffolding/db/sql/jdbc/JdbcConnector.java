@@ -27,14 +27,17 @@ import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 import dev.apres.scaffolding.log.LogAwareSingleton;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.tracing.TracingManager;
+import dev.apres.scaffolding.type.ObjectType;
 import dev.apres.scaffolding.unit.DurationUnit;
 
 /**
  * Base {@link SqlDbConnector} using JDBC to connect to the database.
  */
+@SuppressWarnings("PMD.ExcessiveImports")
 public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingleton implements SqlDbConnector, Initializable {
 
   private final C config;
@@ -131,6 +134,35 @@ public abstract class JdbcConnector<C extends JdbcConfig> extends LogAwareSingle
   @Override
   public void register(@Nonnull Terminator terminator) {
     terminator.register(this, Priority.LOW);
+  }
+
+  @Override
+  public Status check() {
+    try {
+      var records = list(config.dependencyCheckSql(), r -> r.read(1, ObjectType.OBJECT_TYPE));
+      if (records.isEmpty()) {
+        return new Status(
+            getClass(),
+            config.name(),
+            false,
+            Messages.format("DB returned no records for the test SQL query: {}", config.dependencyCheckSql()),
+            null
+        );
+      }
+      return new Status(
+          getClass(),
+          config.name(),
+          true
+      );
+    } catch (DbException e) {
+      return new Status(
+          getClass(),
+          config.name(),
+          false,
+          Messages.format("Error executing test SQL: {}", config.dependencyCheckSql()),
+          e
+      );
+    }
   }
 
   @SuppressWarnings("PMD.EmptyMethodInAbstractClassShouldBeAbstract")

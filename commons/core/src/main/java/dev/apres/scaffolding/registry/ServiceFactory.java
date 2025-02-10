@@ -1,7 +1,10 @@
 package dev.apres.scaffolding.registry;
 
 import javax.annotation.Nonnull;
+import javax.inject.Inject;
 
+import dev.apres.scaffolding.lifecycle.Dependency;
+import dev.apres.scaffolding.lifecycle.DependencyRegistry;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 
@@ -11,6 +14,7 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
 public abstract class ServiceFactory<K, V> {
 
   private final Registry<K, V> services;
+  private DependencyRegistry dependencyRegistry;
 
   public ServiceFactory(@Nonnull String name) {
     super();
@@ -33,10 +37,18 @@ public abstract class ServiceFactory<K, V> {
     return services.getOrCreate(key, () -> LogAwareSingleton.build(() -> buildAndInit(key)));
   }
 
+  @Inject
+  protected void configure(DependencyRegistry dependencyRegistry) {
+    this.dependencyRegistry = dependencyRegistry;
+  }
+
   private V buildAndInit(K key) {
     V service = build(key);
     if (service instanceof Initializable initializable) {
       initializable.init();
+    }
+    if (service instanceof Dependency dependency) {
+      dependencyRegistry.register(dependency);
     }
     return service;
   }

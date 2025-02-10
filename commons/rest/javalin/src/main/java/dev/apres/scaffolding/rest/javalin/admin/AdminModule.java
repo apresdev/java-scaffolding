@@ -14,6 +14,7 @@ import dev.apres.scaffolding.rest.javalin.observability.JavalinObservabilityModu
 public interface AdminModule {
 
   String HEALTH_PATH = "/v1/health";
+  String DEPENDENCY_CHECK_PATH = "/v1/dependency-check";
   String THREAD_DUMP_PATH = "/v1/thread-dump";
   String CONFIG_PATH = "/v1/config";
   String CONFIG_PROPERTY = "property";
@@ -22,6 +23,12 @@ public interface AdminModule {
   @IntoSet
   static Endpoint provideHealthCheckEndpoint(HealthCheck healthCheck) {
     return new Endpoint(HandlerType.GET, HEALTH_PATH, healthCheck::healthCheck);
+  }
+
+  @Provides
+  @IntoSet
+  static Endpoint provideDependencyCheckEndpoint(HealthCheck healthCheck) {
+    return new Endpoint(HandlerType.GET, DEPENDENCY_CHECK_PATH, healthCheck::dependencyCheck);
   }
 
   @Provides

@@ -1359,6 +1359,16 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
 
   }
 
+  @Test
+  void testCheck() throws Exception {
+    final var status = connector.check();
+    Truth.assertThat(status.healthy()).isTrue();
+    Truth.assertThat(status.implementation()).isEqualTo(connector.getClass());
+    Truth.assertThat(status.name()).isEqualTo("myTestDataSource");
+    Truth.assertThat(status.message()).isNull();
+    Truth.assertThat(status.error()).isNull();
+  }
+
   private void assertSuccessMetrics(@Nonnull final String operation) {
     assertMetrics(operation, 1, 0);
   }

@@ -15,12 +15,14 @@ import dev.apres.scaffolding.db.table.filters.rule.TableFilterRule;
 import dev.apres.scaffolding.model.validation.ValidationProvider;
 import dev.apres.scaffolding.registry.ClassRegistry;
 import dev.apres.scaffolding.registry.ConcurrentClassRegistry;
+import dev.apres.scaffolding.registry.ServiceFactory;
 import dev.apres.scaffolding.rule.RuleEngine;
 import dev.apres.scaffolding.rule.access.AccessControlDecision;
 import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
 
 @Singleton
-    /* default */ class RegistryBasedTableDbConnectorFactory implements TableDbConnectorFactory {
+/* default */ class RegistryBasedTableDbConnectorFactory extends ServiceFactory<TableDbConfig, TableDbConnector>
+    implements TableDbConnectorFactory {
 
   @Nonnull
   private final ClassRegistry<TableDbConnectorProvider<?>> registry = new ConcurrentClassRegistry<>("TableDb providers");
@@ -50,7 +52,7 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
   private final ValidationProvider validationProvider;
 
   @Inject
-    /* default */ RegistryBasedTableDbConnectorFactory(
+  /* default */ RegistryBasedTableDbConnectorFactory(
       @Nonnull final Map<Class<?>, TableDbConnectorProvider<?>> providers,
       @Nonnull final Set<TableFieldAccessRule> fieldAccessRuleSet,
       @Nonnull final Set<TableFilterRule> filterRuleSet,
@@ -58,6 +60,7 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
       @Nonnull final SimpleRuleEngineProvider ruleEngineProvider,
       @Nonnull final ValidationProvider validationProvider
   ) {
+    super("TableDB connector");
     this.registry.registerAll(providers);
 
     /// Compile the rule engines.
@@ -70,15 +73,21 @@ import dev.apres.scaffolding.rule.simple.SimpleRuleEngineProvider;
   @SuppressWarnings("unchecked")
   @Override
   public <C extends TableDbConfig> TableDbConnector connector(final C config) {
-    final var provider = (TableDbConnectorProvider<C>) this.registry.find(config.getClass());
-    final var delegate = provider.provide(config, this.filterEngine, this.fieldAccessEngine);
+    return get(config);
+  }
+
+  @Nonnull
+  @Override
+  protected TableDbConnector build(@Nonnull TableDbConfig key) {
+    final var provider = (TableDbConnectorProvider<TableDbConfig>) this.registry.find(key);
+    final var delegate = provider.provide(key, this.filterEngine, this.fieldAccessEngine);
 
     // Wrap the final connector in an access-controlled table connector.  This will fire all access control rules BEFORE any validation occurs.  This
     // helps to ensure that the table does not act as an oracle for unauthorized users.
     //
     // Wrap the actual connector in a validated table connector.  This will ensure that only valid models are passed to the concrete table connector.
     return accessControlled(
-        config.name(),
+        key.name(),
         // Wrap the connector in a validated table.
         validated(delegate)
     );
