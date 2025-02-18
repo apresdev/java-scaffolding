@@ -4,6 +4,7 @@ import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
@@ -91,6 +92,17 @@ public abstract class DelegatedTableConnector extends Delegated<TableDbConnector
       @Nullable final Integer offset
   ) {
     return this.delegate.list(entityClass, collection, limit, offset);
+  }
+
+  @Override
+  public <T> TableListResponse<T> query(
+      @Nonnull final Class<T> entityClass,
+      @Nonnull final TableKey collection,
+      @Nonnull final ConditionalExpression filter,
+      @Nullable final Integer limit,
+      @Nullable final Integer offset
+  ) {
+    return this.delegate.query(entityClass, collection, filter, limit, offset);
   }
 
   @Override

@@ -5,6 +5,7 @@ import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
@@ -97,7 +98,7 @@ public interface TableDbConnector extends Terminable, Dependency {
   );
 
   /**
-   * Returns a stream of models that .
+   * Returns a stream of models that belong to the provided collection.
    *
    * @param entityClass The type of entity that is being listed.
    * @param collection The key for the collection that the model should be created in (this should be the partition key)
@@ -108,6 +109,24 @@ public interface TableDbConnector extends Terminable, Dependency {
   <T> TableListResponse<T> list(
       @Nonnull Class<T> entityClass,
       @Nonnull TableKey collection,
+      @Nullable Integer limit,
+      @Nullable Integer offset
+  );
+
+  /**
+   * Returns a stream of models that match the query expression in the provided collection.
+   *
+   * @param entityClass The type of entity that is being listed.
+   * @param collection The key for the collection that the model should be created in (this should be the partition key)
+   * @param filter The filter to apply
+   * @param limit The maximum number of items to return in the list.
+   * @param offset The maximum number of items to return in the list.
+   * @return the stream of models for the given collection key.
+   */
+  <T> TableListResponse<T> query(
+      @Nonnull Class<T> entityClass,
+      @Nonnull TableKey collection,
+      @Nonnull ConditionalExpression filter,
       @Nullable Integer limit,
       @Nullable Integer offset
   );

@@ -3,7 +3,6 @@ package dev.apres.scaffolding.db.dynamodb;
 import static dev.apres.scaffolding.util.English.pluralize;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -16,6 +15,7 @@ import javax.inject.Inject;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.Iterables;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.Timer;
@@ -82,8 +82,16 @@ import dev.apres.scaffolding.serde.SerializationContext;
 import dev.apres.scaffolding.util.CaseFormats;
 import dev.apres.scaffolding.util.Check;
 
-// The majority of imports are from the DynamoDB client libraries.  Not much we can do about this.
-@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GuardLogStatement", "PMD.GodClass", "PMD.TooManyFields" })
+@SuppressWarnings
+    (
+      {
+          "PMD.ExcessiveImports",
+          "PMD.GuardLogStatement",
+          "PMD.GodClass",
+          "PMD.TooManyFields",
+          "PMD.TooManyMethods"
+      }
+    )
     /* default */  class DynamoDbConnector implements TableDbConnector, Initializable, LogAware, AwsConnector<DynamoDbClientBuilder, DynamoDbClient> {
 
   /**
@@ -589,6 +597,112 @@ import dev.apres.scaffolding.util.Check;
       @Nullable final Integer limit,
       @Nullable final Integer offset
   ) {
+    return list(entityClass, collection, null, limit, offset);
+  }
+
+  @Override
+  public <T> TableListResponse<T> query(
+      @Nonnull Class<T> entityClass,
+      @Nonnull TableKey collection,
+      @Nonnull ConditionalExpression filter,
+      @Nullable Integer limit,
+      @Nullable Integer offset
+  ) {
+    return list(entityClass, collection, filter, limit, offset);
+  }
+
+  @Override
+  public void terminate() {
+    if (null != this.client) {
+      this.client.close();
+    }
+  }
+
+  @Override
+  public void register(@Nonnull final Terminator terminator) {
+    terminator.register(this, Terminator.Priority.LOW);
+  }
+
+  @Override
+  public Logger log() {
+    return LOG;
+  }
+
+  @Override
+  public Status check() {
+    try {
+      var response = client.describeTable(DescribeTableRequest.builder()
+                                              .tableName(config.table())
+                                              .build());
+      return new Status(
+          getClass(),
+          config.name(),
+          config.table().equals(response.table().tableName())
+      );
+    } catch (SdkException e) {
+      return new Status(
+          getClass(),
+          config.name(),
+          false,
+          Messages.format("Error describing DynamoDb table: '{}'", config.table()),
+          e
+      );
+    }
+  }
+
+  @Inject
+    /* default */ void configure(@Nonnull final Serde serde) {
+    this.serde = serde;
+  }
+
+  @VisibleForTesting
+  boolean isDeleted(@Nullable final Map<String, AttributeValue> item) {
+    if (null == item) {
+      return false;
+    }
+
+    final var attributeValue = item.get(DELETED_AT);
+    if (null == attributeValue) {
+      return false;
+    }
+
+    final var deletedAt = attributeValue.s();
+
+    return null != deletedAt && !deletedAt.isEmpty();
+
+  }
+
+  @VisibleForTesting
+  Optional<ConditionalExpression> filter(@Nonnull final TableKey collection, @Nonnull final EntityName entityName) {
+
+    final var facts = TableFacts.from(this.config.name(), collection, entityName);
+    final var decisions = this.filterEngine.execute(facts);
+
+    if (decisions.isEmpty()) {
+      return Optional.empty();
+    }
+
+    if (decisions.size() == 1) {
+      return Optional.of(decisions.get(0).conditionalExpression());
+    }
+
+    return Optional.of(
+        Expressions.and(
+            decisions.stream()
+                .map(TableFilterDecision::conditionalExpression)
+                .toList()
+        )
+    );
+
+  }
+
+  private <T> TableListResponse<T> list(
+      @Nonnull final Class<T> entityClass,
+      @Nonnull final TableKey collection,
+      @Nullable final ConditionalExpression filter,
+      @Nullable final Integer limit,
+      @Nullable final Integer offset
+  ) {
 
     // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Pre-Conditions
@@ -612,8 +726,10 @@ import dev.apres.scaffolding.util.Check;
 
     //noinspection OptionalGetWithoutIsPresent
     final var filterExpression = this.applyFilters(
-            collection, entityName,
-            deletedAtNotExists
+            collection,
+            entityName,
+            filter == null ? List.of(deletedAtNotExists)
+                           : List.of(filter, deletedAtNotExists)
         )
         .get();
 
@@ -715,99 +831,22 @@ import dev.apres.scaffolding.util.Check;
     }
   }
 
-  @Override
-  public void terminate() {
-    if (null != this.client) {
-      this.client.close();
-    }
-  }
-
-  @Override
-  public void register(@Nonnull final Terminator terminator) {
-    terminator.register(this, Terminator.Priority.LOW);
-  }
-
-  @Override
-  public Logger log() {
-    return LOG;
-  }
-
-  @Override
-  public Status check() {
-    try {
-      var response = client.describeTable(DescribeTableRequest.builder()
-                                              .tableName(config.table())
-                                              .build());
-      return new Status(
-          getClass(),
-          config.name(),
-          config.table().equals(response.table().tableName())
-      );
-    } catch (SdkException e) {
-      return new Status(
-          getClass(),
-          config.name(),
-          false,
-          Messages.format("Error describing DynamoDb table: '{}'", config.table()),
-          e
-      );
-    }
-  }
-
-  @Inject
-    /* default */ void configure(@Nonnull final Serde serde) {
-    this.serde = serde;
-  }
-
-  @VisibleForTesting
-  boolean isDeleted(@Nullable final Map<String, AttributeValue> item) {
-    if (null == item) {
-      return false;
-    }
-
-    final var attributeValue = item.get(DELETED_AT);
-    if (null == attributeValue) {
-      return false;
-    }
-
-    final var deletedAt = attributeValue.s();
-
-    return null != deletedAt && !deletedAt.isEmpty();
-
-  }
-
-  @VisibleForTesting
-  Optional<ConditionalExpression> filter(@Nonnull final TableKey collection, @Nonnull final EntityName entityName) {
-
-    final var facts = TableFacts.from(this.config.name(), collection, entityName);
-    final var decisions = this.filterEngine.execute(facts);
-
-    if (decisions.isEmpty()) {
-      return Optional.empty();
-    }
-
-    if (decisions.size() == 1) {
-      return Optional.of(decisions.get(0).conditionalExpression());
-    }
-
-    return Optional.of(
-        Expressions.and(
-            decisions.stream()
-                .map(TableFilterDecision::conditionalExpression)
-                .toList()
-        )
-    );
-
+  private Optional<Expression> applyFilters(
+      @Nonnull final TableKey collection,
+      @Nonnull final EntityName entityName,
+      @Nonnull final ConditionalExpression expression
+  ) {
+    return applyFilters(collection, entityName, List.of(expression));
   }
 
   private Optional<Expression> applyFilters(
       @Nonnull final TableKey collection,
       @Nonnull final EntityName entityName,
-      @Nonnull final ConditionalExpression... expressions
+      @Nonnull final Iterable<? extends ConditionalExpression> expressions
   ) {
 
     // First add all hard coded conditionals
-    final var result = new ArrayList<>(List.of(expressions));
+    final List<ConditionalExpression> result = Lists.newArrayList(expressions);
 
     // Next, add all run time conditionals.
     this.filter(collection, entityName).ifPresent(result::add);

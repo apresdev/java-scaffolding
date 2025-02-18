@@ -6,6 +6,7 @@ import javax.annotation.Nullable;
 
 import dev.apres.scaffolding.context.AuthContext;
 import dev.apres.scaffolding.db.AccessForbiddenException;
+import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts;
 import dev.apres.scaffolding.db.table.filters.rule.TableFacts.Action;
 import dev.apres.scaffolding.entity.Createable;
@@ -133,6 +134,18 @@ import dev.apres.scaffolding.util.Firsts;
   ) {
     guard(collection, EntityName.fromClass(entityClass), Action.List);
     return super.list(entityClass, collection, limit, offset);
+  }
+
+  @Override
+  public <T> TableListResponse<T> query(
+      @Nonnull final Class<T> entityClass,
+      @Nonnull final TableKey collection,
+      @Nonnull final ConditionalExpression filter,
+      @Nullable final Integer limit,
+      @Nullable final Integer offset
+  ) {
+    guard(collection, EntityName.fromClass(entityClass), Action.List);
+    return super.query(entityClass, collection, filter, limit, offset);
   }
 
   /**
