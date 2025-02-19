@@ -4,6 +4,7 @@ import static dev.apres.scaffolding.monitoring.MonitoringManagerSubject.monitori
 
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
@@ -36,6 +37,7 @@ import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TableDbConnectorFactory;
 import dev.apres.scaffolding.db.table.TableKey;
 import dev.apres.scaffolding.db.table._TableListResponse;
+import dev.apres.scaffolding.db.table.filters.Expressions;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
@@ -78,6 +80,13 @@ class TableEndpointTest extends TestRest {
         _TableListResponse.builder()
             .count(3)
             .data(Stream.of("1", "2", "3"))
+            .build()
+    );
+
+    when(connector.query(any(), any(), any(), any(), any())).thenReturn(
+        _TableListResponse.builder()
+            .count(2)
+            .data(Stream.of("1", "3"))
             .build()
     );
 
@@ -143,6 +152,17 @@ class TableEndpointTest extends TestRest {
         )
     );
     app.post(
+        "/search/widgets",
+        ctx -> endpoint.query(
+            ctx,
+            Widget.class,
+            TableKey.parse("tenant:123"),
+            Expressions.eq(Expressions.attribute("name"), Expressions.constant("test")),
+            null,
+            null
+        )
+    );
+    app.post(
         "/widgets", ctx -> endpoint.create(
             ctx,
             Widget.class,
@@ -191,6 +211,24 @@ class TableEndpointTest extends TestRest {
 
       verify(connector, times(1)).list(any(), any(), any(), any());
       assertSuccessMetrics("list");
+    });
+
+  }
+
+  @Test
+  void testQuery() {
+    JavalinTest.test(app, new TestConfig(false, false), (server, client) -> {
+      final var response = query().apply(client);
+      assertResponse(
+          response,
+          HttpStatus.OK.getCode(),
+          """
+          {"status":"success","metadata":{"total":2},"data":["1","3"]}\
+          """
+      );
+
+      verify(connector, times(1)).query(any(), any(), any(), any(), any());
+      assertSuccessMetrics("query");
     });
 
   }
@@ -333,6 +371,7 @@ class TableEndpointTest extends TestRest {
   void testAccessDenied(@Nonnull final String operation, @Nonnull final Function<HttpClient, Response> testCase) {
 
     doThrow(new AccessForbiddenException("forbidden")).when(connector).list(any(), any(), any(), any());
+    doThrow(new AccessForbiddenException("forbidden")).when(connector).query(any(), any(), any(), any(), any());
     doThrow(new AccessForbiddenException("forbidden")).when(connector).create(any(), any(), any(), any(), any());
     doThrow(new AccessForbiddenException("forbidden")).when(connector).retrieve(any(), any(), any());
     doThrow(new AccessForbiddenException("forbidden")).when(connector).update(any(), any(), any(), any(), any());
@@ -381,6 +420,7 @@ class TableEndpointTest extends TestRest {
   ) {
 
     doThrow(new DbException("random error")).when(connector).list(any(), any(), any(), any());
+    doThrow(new DbException("random error")).when(connector).query(any(), any(), any(), any(), any());
     doThrow(new DbException("random error")).when(connector).create(any(), any(), any(), any(), any());
     doThrow(new DbException("random error")).when(connector).retrieve(any(), any(), any());
     doThrow(new DbException("random error")).when(connector).update(any(), any(), any(), any(), any());
@@ -440,6 +480,10 @@ class TableEndpointTest extends TestRest {
 
   private static Function<HttpClient, Response> list() {
     return client -> client.get("/widgets");
+  }
+
+  private static Function<HttpClient, Response> query() {
+    return client -> client.post("/search/widgets", Map.of("query", "test"));
   }
 
   private static Function<HttpClient, Response> create() {
@@ -509,6 +553,7 @@ class TableEndpointTest extends TestRest {
   private static Stream<Arguments> forbidden() {
     return Stream.of(
         Arguments.of("list", list()),
+        Arguments.of("query", query()),
         Arguments.of("create", create()),
         Arguments.of("retrieve", retrieve()),
         Arguments.of("update", update()),
@@ -525,6 +570,7 @@ class TableEndpointTest extends TestRest {
   private static Stream<Arguments> internalServerErrors() {
     return Stream.of(
         Arguments.of("list", list(), "Error retrieving data from the database"),
+        Arguments.of("query", query(), "Error retrieving data from the database"),
         Arguments.of("create", create(), "Error creating data in the database"),
         Arguments.of("retrieve", retrieve(), "Error retrieving data from the database"),
         Arguments.of("update", update(), "Error updating data in the database"),

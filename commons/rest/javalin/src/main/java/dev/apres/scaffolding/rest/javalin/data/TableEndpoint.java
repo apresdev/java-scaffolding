@@ -23,6 +23,7 @@ import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TableDbConnectorFactory;
 import dev.apres.scaffolding.db.table.TableKey;
 import dev.apres.scaffolding.db.table.TableListResponse;
+import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
@@ -42,7 +43,7 @@ import dev.apres.scaffolding.rest._RestError;
 import dev.apres.scaffolding.rest._RestResponse;
 import dev.apres.scaffolding.rest.javalin.JavalinRestException;
 
-@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GodClass" })
+@SuppressWarnings({ "PMD.ExcessiveImports", "PMD.GodClass", "PMD.TooManyFields" })
 public class TableEndpoint {
 
   private static final String DB_ERROR = "db_error";
@@ -54,6 +55,7 @@ public class TableEndpoint {
   // Timers by operation (count and duration)
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private Timer listTimer;
+  private Timer queryTimer;
   private Timer createTimer;
   private Timer retrieveTimer;
   private Timer updateTimer;
@@ -64,6 +66,7 @@ public class TableEndpoint {
   // Failures by operation
   // /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
   private Counter listFailures;
+  private Counter queryFailures;
   private Counter createFailures;
   private Counter retrieveFailures;
   private Counter updateFailures;
@@ -77,14 +80,7 @@ public class TableEndpoint {
   }
 
   /**
-   * Creates an item in the supplied table.
-   *
-   * <p>Returns an HTTP "201 Created" with the standard success API response containing the current server state of the newly created item.</p>
-   *
-   * @param context The HTTP execution context.
-   * @param outputClass The type of output entity that is being created.
-   * @param collection The key for the collection that the model should be created in.
-   * @param <T> The full data type of the item representing the current server state.
+   * Lists items in the supplied table.
    */
   public <T> void list(
       @Nonnull final Context context,
@@ -116,6 +112,44 @@ public class TableEndpoint {
       throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
     } catch (final DbException e) {
       this.listFailures.increment();
+      throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error retrieving data from the database"), e);
+    }
+  }
+
+  /**
+   * Queries items in the supplied table.
+   */
+  public <T> void query(
+      @Nonnull final Context context,
+      @Nonnull final Class<T> outputClass,
+      @Nonnull final TableKey collection,
+      @Nonnull ConditionalExpression filter,
+      @Nullable final Integer limit,
+      @Nullable final Integer offset
+  ) {
+
+    try {
+      final Supplier<TableListResponse<T>> daoOp = () -> connector.query(outputClass, collection, filter, limit, offset);
+      final var response = this.queryTimer.wrap(daoOp).get();
+
+      context.status(HttpStatus.OK);
+
+      context.json(
+          _RestResponse.builder()
+              .status(ApiStatus.success)
+              .metadata(
+                  _Metadata.builder()
+                      .total(response.count())
+                      .build()
+              )
+              .data(response.data().collect(Collectors.toList()))
+              .build()
+      );
+    } catch (final AccessForbiddenException e) {
+      this.queryFailures.increment();
+      throw new RestException(RestStatus.FORBIDDEN, forbidden(), e);
+    } catch (final DbException e) {
+      this.queryFailures.increment();
       throw new JavalinRestException(UserMessage.of(DB_ERROR, "Error retrieving data from the database"), e);
     }
   }
@@ -375,6 +409,7 @@ public class TableEndpoint {
 
   private void configureMetrics(@Nonnull final MonitoringManager monitoringManager) {
     this.listTimer = operationTimer(monitoringManager, db, "list");
+    this.queryTimer = operationTimer(monitoringManager, db, "query");
     this.createTimer = operationTimer(monitoringManager, db, "create");
     this.retrieveTimer = operationTimer(monitoringManager, db, "retrieve");
     this.updateTimer = operationTimer(monitoringManager, db, "update");
@@ -382,6 +417,7 @@ public class TableEndpoint {
     this.upsertTimer = operationTimer(monitoringManager, db, "upsert");
 
     this.listFailures = operationFailures(monitoringManager, db, "list");
+    this.queryFailures = operationFailures(monitoringManager, db, "query");
     this.createFailures = operationFailures(monitoringManager, db, "create");
     this.retrieveFailures = operationFailures(monitoringManager, db, "retrieve");
     this.updateFailures = operationFailures(monitoringManager, db, "update");
