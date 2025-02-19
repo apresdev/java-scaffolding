@@ -138,6 +138,12 @@ interface _MyApi_Module {
 
   @Provides
   @IntoSet
+  static Endpoint provideRetrieveSingletonEntityEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
+    return new Endpoint.Companion.EndpointBuilder(HandlerType.GET, "/collection/{collectionId}/global-entities/{globalEntityId}/singleton-entity").handler(endpoint::retrieveSingletonEntity);
+  }
+
+  @Provides
+  @IntoSet
   static Endpoint provideUpsertSingletonEntityEndpoint(_MyApi_Oltp_0_EndPoint endpoint) {
     return new Endpoint.Companion.EndpointBuilder(HandlerType.PUT, "/collection/{collectionId}/global-entities/{globalEntityId}/singleton-entity").handler(endpoint::upsertSingletonEntity);
   }

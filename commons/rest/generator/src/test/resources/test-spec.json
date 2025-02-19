@@ -994,6 +994,42 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         }
+      },
+      "get": {
+        "operationId": "retrieveSingletonEntity",
+        "summary": "Retrieves a foo.",
+        "tags": [
+          "SingletonEntity"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CollectionIdParameter"
+          },
+          {
+            "$ref": "#/components/parameters/GlobalEntityIdParameter"
+          }
+        ],
+        "description": "Retrieves a singleton entity.",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/RetrieveSingletonEntityResponse"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
       }
     }
   },
@@ -1431,6 +1467,15 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/UpsertSingletonEntityResponse"
+            }
+          }
+        }
+      },
+      "RetrieveSingletonEntityResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RetrieveSingletonEntityResponse"
             }
           }
         }
@@ -2282,6 +2327,20 @@
         }
       },
       "UpsertSingletonEntityResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApiStatus"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SingletonEntity"
+          }
+        }
+      },
+      "RetrieveSingletonEntityResponse": {
         "type": "object",
         "properties": {
           "status": {

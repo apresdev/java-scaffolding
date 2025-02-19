@@ -37,6 +37,7 @@ import javax.annotation.processing.Generated;
                 @OpenApi.Operation( value="retrieveUserEntity", action=Action.RETRIEVE, entity="UserEntity" ),
                 @OpenApi.Operation( value="updateUserEntity", action=Action.UPDATE, entity="UserEntity" ),
                 @OpenApi.Operation( value="deleteUserEntity", action=Action.DELETE, entity="UserEntity" ),
+                @OpenApi.Operation( value="retrieveSingletonEntity", action=Action.RETRIEVE, entity="SingletonEntity" ),
                 @OpenApi.Operation( value="upsertSingletonEntity", action=Action.UPSERT, entity="SingletonEntity" )
             }
         ) }
