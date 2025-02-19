@@ -618,6 +618,7 @@ class _MyApi_Oltp_0_EndPoint extends TableEndpoint {
         .addEntity(EntityIdentifier.of(Tenant.class, _Tenant.builder().id(AuthContext.get().tenant().get()).build()))
         .addEntity(EntityIdentifier.of(User.class, _User.builder().id(AuthContext.get().user().get()).build()))
         .addEntity(EntityIdentifier.of("Collection", context.pathParam("collectionId")))
+        .addEntity(EntityIdentifier.of("GlobalEntity", context.pathParam("globalEntityId")))
         .build();
     // ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Extract the singleton entity identifier from the path.
@@ -645,6 +646,7 @@ class _MyApi_Oltp_0_EndPoint extends TableEndpoint {
         .addEntity(EntityIdentifier.of(Tenant.class, _Tenant.builder().id(AuthContext.get().tenant().get()).build()))
         .addEntity(EntityIdentifier.of(User.class, _User.builder().id(AuthContext.get().user().get()).build()))
         .addEntity(EntityIdentifier.of("Collection", context.pathParam("collectionId")))
+        .addEntity(EntityIdentifier.of("GlobalEntity", context.pathParam("globalEntityId")))
         .build();
     // ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Extract the singleton entity identifier from the path.
