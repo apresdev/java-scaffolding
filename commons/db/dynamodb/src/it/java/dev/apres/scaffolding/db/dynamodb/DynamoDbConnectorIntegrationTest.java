@@ -54,6 +54,7 @@ import dev.apres.scaffolding.db.table.EntityIdentifier;
 import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TableKey;
 import dev.apres.scaffolding.db.table.TableListResponse;
+import dev.apres.scaffolding.db.table.filters.Expressions;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.lifecycle.Terminator.Priority;
 import dev.apres.scaffolding.message.Message;
@@ -1204,6 +1205,67 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
           }
         }
     );
+
+  }
+
+  @Test
+  void testQuery() {
+    final var collection = TableKey.parse("tenant:testQuery");
+    final var harness = new DynamoDbConnector(
+        config,
+        monitoringManager,
+        testComponent.simpleRuleEngineProvider().provide(
+            Set.of(
+                new GuestCustomersCanOnlyViewSelf()
+            )
+        ),
+        RuleEngine.empty()
+    );
+    harness.configure(testComponent.jsonSerde());
+    harness.init();
+
+    // Create a collection of customers.
+    final var inputs = List.of(
+        _TestComplexInput.builder()
+            .name("John Smith")
+            .owners(List.of("john", "foo"))
+            .coordinates(_Coordinates.builder().longitude(1.0).latitude(1.0).build())
+            .build(),
+        _TestComplexInput.builder()
+            .name("Jane Doe")
+            .owners(List.of("jane", "bar"))
+            .coordinates(_Coordinates.builder().longitude(2.0).latitude(2.0).build())
+            .build(),
+        _TestComplexInput.builder()
+            .name("Mark Twain")
+            .owners(List.of("mark", "foo"))
+            .coordinates(_Coordinates.builder().longitude(3.0).latitude(3.0).build())
+            .build(),
+        _TestComplexInput.builder()
+            .name("Art Vandelay")
+            .owners(List.of("art", "bar"))
+            .coordinates(_Coordinates.builder().longitude(4.0).latitude(4.0).build())
+            .build()
+    );
+
+    inputs.stream().map(
+            input -> harness.create(TestComplex.class, collection, TestComplexInput.class, input, TableDbConnector::defaultIdentifier)
+        )
+        .toList();
+
+    final var ownedByFoo = harness.query(
+        TestComplex.class,
+        collection,
+        Expressions.contains(
+            Expressions.attribute("owners"),
+            "foo"
+        ),
+        null,
+        null
+    );
+    Truth.assertThat(ownedByFoo.count()).isEqualTo(2);
+    Truth.assertThat(ownedByFoo.data().map(TestComplexInput::name))
+        .containsExactly("John Smith", "Mark Twain");
 
   }
 

@@ -11,6 +11,7 @@ import javax.annotation.Nonnull;
 
 import org.junit.jupiter.api.Test;
 
+import dev.apres.scaffolding.db.table.filters.ConditionalExpression;
 import dev.apres.scaffolding.entity.Createable;
 import dev.apres.scaffolding.entity.Deleteable;
 import dev.apres.scaffolding.entity.Identifiable;
@@ -34,6 +35,21 @@ public interface TestDelegateTableDbConnector {
     );
 
     verify(delegate, times(1)).list(any(), any(), any(), any());
+
+  }
+
+  @Test
+  default void testQuery() {
+    final var delegate = mock(TableDbConnector.class);
+    final var collection = mock(TableKey.class);
+    final var harness = delegateTo(delegate);
+    final var filter = mock(ConditionalExpression.class);
+
+    assertDoesNotThrow(
+        () -> harness.query(ValidatingTableConnectorTest.TestModel.class, collection, filter, null, null)
+    );
+
+    verify(delegate, times(1)).query(any(), any(), any(), any(), any());
 
   }
 
