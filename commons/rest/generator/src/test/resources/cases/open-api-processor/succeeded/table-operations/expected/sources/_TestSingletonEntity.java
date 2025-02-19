@@ -1,13 +1,22 @@
 package dev.apres.scaffolding.rest.generator.test;
 
+import dev.apres.scaffolding.db.table.EntityIdentifier;
+import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TestTableConnector;
+import dev.apres.scaffolding.db.table._TableKey;
 import dev.apres.scaffolding.generator.data.Generate;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.rest.generator.test.models.SingletonEntity;
+import dev.apres.scaffolding.rest.generator.test.models.SingletonEntityInput;
 import dev.apres.scaffolding.rest.generator.test.models._SingletonEntityInput_Generator;
 import dev.apres.scaffolding.rest.javalin.TestResource;
+import dev.apres.scaffolding.rest.javalin.data.Tenant;
+import dev.apres.scaffolding.rest.javalin.data.User;
+import dev.apres.scaffolding.rest.javalin.data._Tenant;
+import dev.apres.scaffolding.rest.javalin.data._User;
 import java.lang.Exception;
 import java.lang.String;
+import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.processing.Generated;
 import org.junit.jupiter.api.Test;
@@ -78,6 +87,47 @@ interface _TestSingletonEntity extends TestTableConnector, TestResource {
   }
 
   /**
+   * Tests retrieving an existing {@link SingletonEntity}.
+   */
+  @Test
+  default void testRetrieveSingletonEntity() throws Exception {
+    // Generate the input parameters
+    final var generator = new Generate(-3530164741775133980L);
+    final var collectionId = generator.hostname();
+    final var globalEntityId = generator.uuid();
+    // Generate a collection identifier for the table
+    final var collection = _TableKey.builder()
+        .addEntity(EntityIdentifier.of(Tenant.class, _Tenant.builder().id(tenant()).build()))
+        .addEntity(EntityIdentifier.of(User.class, _User.builder().id(user()).build()))
+        .addEntity(EntityIdentifier.of("Collection", collectionId.toString()))
+        .addEntity(EntityIdentifier.of("GlobalEntity", globalEntityId.toString()))
+        .build();
+
+
+    final var createInput = _SingletonEntityInput_Generator.generate(generator);
+    final Function<SingletonEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
+
+    // Add the item directly to the database.
+    final var created = createTableItem(
+        "",
+        SingletonEntity.class,
+        collection,
+        SingletonEntityInput.class,
+        createInput,
+        idProvider
+    );
+    // Next, retrieve the item
+    final var output = retrieveResource(
+        Messages.format(
+            "/collection/{}/global-entities/{}/singleton-entity", collectionId, globalEntityId
+        ),
+        SingletonEntity.class,
+        getSingletonEntitySchema()
+    );
+    assertInputMatchesOutput(createInput, output);
+  }
+
+  /**
    * Tests upserting a {@link SingletonEntity}.
    */
   @Test
@@ -86,9 +136,8 @@ interface _TestSingletonEntity extends TestTableConnector, TestResource {
     final var generator = new Generate(-1159407525341548963L);
     final var collectionId = generator.hostname();
     final var globalEntityId = generator.uuid();
-    final var createInput = _SingletonEntityInput_Generator.generate(generator);
-
     // First create the item
+    final var createInput = _SingletonEntityInput_Generator.generate(generator);
     final var created = upsertResource(
         Messages.format(
             "/collection/{}/global-entities/{}/singleton-entity", collectionId, globalEntityId
@@ -108,7 +157,6 @@ interface _TestSingletonEntity extends TestTableConnector, TestResource {
         updateInput,
         getSingletonEntitySchema()
     );
-
     assertInputMatchesOutput(updateInput, output);
   }
 }

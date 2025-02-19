@@ -34,9 +34,13 @@ import dev.apres.scaffolding.util.CaseFormats;
       @Nonnull final ClassName inputClass
   ) {
     final var path = convertPathToMessageFormat(operation.path());
-    final var paramIds = extractPathParameters(operation.path()).stream()
+    final var pathParams = extractPathParameters(operation.path());
+
+    final var paramIds = pathParams.stream()
         .filter(paramId -> !paramId.equalsIgnoreCase(entity + "Id"))
         .toList();
+
+    final var isSingleton = pathParams.stream().anyMatch(paramId -> !paramId.equalsIgnoreCase(entity + "Id"));
 
     return CodeBlock.of(
         """
@@ -55,7 +59,7 @@ import dev.apres.scaffolding.util.CaseFormats;
                     Stream.of(CodeBlock.of("$S", path)),
                     paramIds.stream().map(paramId -> CodeBlock.of("$L", paramId))
                 ),
-                Stream.of(CodeBlock.of("created.id()"))
+                isSingleton ? Stream.of() : Stream.of(CodeBlock.of("created.id()"))
             )
             .collect(CodeBlock.joining(", ")),
         outputClass(context, entity),
