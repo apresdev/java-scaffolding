@@ -1,7 +1,6 @@
 package dev.apres.scaffolding.rest.generator.test;
 
 import dev.apres.scaffolding.db.table.EntityIdentifier;
-import dev.apres.scaffolding.db.table.TableDbConnector;
 import dev.apres.scaffolding.db.table.TestTableConnector;
 import dev.apres.scaffolding.db.table._TableKey;
 import dev.apres.scaffolding.generator.data.Generate;
@@ -105,7 +104,7 @@ interface _TestSingletonEntity extends TestTableConnector, TestResource {
 
 
     final var createInput = _SingletonEntityInput_Generator.generate(generator);
-    final Function<SingletonEntityInput, ?> idProvider = TableDbConnector::defaultIdentifier;
+    final Function<SingletonEntityInput, ?> idProvider = entity -> globalEntityId;
 
     // Add the item directly to the database.
     final var created = createTableItem(

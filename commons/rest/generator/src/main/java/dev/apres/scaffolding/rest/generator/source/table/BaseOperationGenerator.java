@@ -200,7 +200,8 @@ public abstract class BaseOperationGenerator implements OperationGenerator {
                   )
           );
 
-          return !idSchema.get$ref().equalsIgnoreCase(parameter.getSchema().get$ref());
+          return !idSchema.get$ref().equalsIgnoreCase(parameter.getSchema().get$ref())
+                 || !parameter.getName().equalsIgnoreCase(operation.entity() + "Id");
 
         })
         .map(part -> part.substring(0, part.length() - 2));

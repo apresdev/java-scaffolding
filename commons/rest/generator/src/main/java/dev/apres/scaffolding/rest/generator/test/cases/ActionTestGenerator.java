@@ -304,9 +304,14 @@ import dev.apres.scaffolding.util.Default;
     // Add the code to generate the table key
     final var tableKey = generateTableKey(context, entity, paramIds);
 
+    final var pathParams = extractPathParameters(operation.path());
+    final var isSingleton = pathParams.stream().anyMatch(paramId -> !paramId.equalsIgnoreCase(entity + "Id"));
     final CodeBlock idProvider;
     if (BaseOperationGenerator.isNaturalIdentifier(resolver, entity)) {
       idProvider = CodeBlock.of("final $T<$T, ?> idProvider = entity -> $LId", Function.class, inputClass, CaseFormats.toCamelCase(entity));
+    } else if (isSingleton) {
+      final var lastParam = paramIds.get(paramIds.size() - 1);
+      idProvider = CodeBlock.of("final $T<$T, ?> idProvider = entity -> $L", Function.class, inputClass, CaseFormats.toCamelCase(lastParam));
     } else {
       idProvider = CodeBlock.of("final $T<$T, ?> idProvider = $T::defaultIdentifier", Function.class, inputClass, TableDbConnector.class);
     }
