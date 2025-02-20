@@ -305,7 +305,7 @@ import dev.apres.scaffolding.util.Default;
     final var tableKey = generateTableKey(context, entity, paramIds);
 
     final var pathParams = extractPathParameters(operation.path());
-    final var isSingleton = pathParams.stream().anyMatch(paramId -> !paramId.equalsIgnoreCase(entity + "Id"));
+    final var isSingleton = pathParams.stream().noneMatch(paramId -> paramId.equalsIgnoreCase(entity + "Id"));
     final CodeBlock idProvider;
     if (BaseOperationGenerator.isNaturalIdentifier(resolver, entity)) {
       idProvider = CodeBlock.of("final $T<$T, ?> idProvider = entity -> $LId", Function.class, inputClass, CaseFormats.toCamelCase(entity));
