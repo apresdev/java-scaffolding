@@ -253,6 +253,13 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     Truth.assertThat(deserializedBody).isEqualTo(expected);
   }
 
+  protected <T> void assertResponse(Response response, int status, TypeWrapper type, T expected) throws Exception {
+    String body = response.body().string();
+    Truth.assertWithMessage("Response with body " + body).that(response.code()).isEqualTo(status);
+    var deserializedBody = json().deserialize(new StringSerializedInput(body), type);
+    Truth.assertThat(deserializedBody).isEqualTo(expected);
+  }
+
   @Module(
       includes = {
           JavalinModule.class,
