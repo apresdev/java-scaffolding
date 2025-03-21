@@ -34,7 +34,7 @@ import dev.apres.scaffolding.resolver.Resolver;
   private static final String REQUEST_KEY = "req";
   private static final String CONTEXT_KEY = "ctx";
   private static final String BODY_ATTRIBUTE = GenericRequestBody.class.getName();
-  /* default */ static final Pattern VARIABLE_PATTERN = PatternReplacementResolver.buildPattern('$', '{', '}', ':');
+  /* default */ static final Pattern VARIABLE_PATTERN = PatternReplacementResolver.VARIABLE_PATTERN;
 
   private ParameterHandler() {
     throw new AssertionError();

@@ -8,10 +8,10 @@ import dagger.Provides;
 import dagger.multibindings.Multibinds;
 
 import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.ConfigModule;
 import dev.apres.scaffolding.config.EmptyAppConfig;
 import dev.apres.scaffolding.config.manager.ConfigManager;
-import dev.apres.scaffolding.config.manager.ConfigModule;
-import dev.apres.scaffolding.config.manager.ConfigModule.Config;
+import dev.apres.scaffolding.config.manager.ConfigManagerModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.lifecycle.DependencyModule;
 import dev.apres.scaffolding.lifecycle.Initializable;

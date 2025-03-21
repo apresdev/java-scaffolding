@@ -11,7 +11,7 @@ import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.version.Version;
 
 @Module
-public interface ConfigModule {
+public interface ConfigManagerModule {
 
   @Binds
   ConfigManager bindConfigManager(ResourceOrFileConfigManager configManager);

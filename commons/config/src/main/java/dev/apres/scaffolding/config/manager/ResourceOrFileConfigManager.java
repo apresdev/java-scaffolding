@@ -7,7 +7,7 @@ import javax.inject.Singleton;
 
 import dev.apres.scaffolding.concurrent.LazyReference;
 import dev.apres.scaffolding.config.AppConfig;
-import dev.apres.scaffolding.config.manager.ConfigModule.Config;
+import dev.apres.scaffolding.config.manager.ConfigManagerModule.Config;
 import dev.apres.scaffolding.property.Property;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.serde.Serde;

@@ -46,7 +46,7 @@ class ResourceOrFileConfigManagerTest extends BaseTest {
       Truth.assertThat(context.arguments().get(2)).isSameInstanceAs(converter);
 
     });
-    configManager = new ResourceOrFileConfigManager(EmptyAppConfig.class, ConfigModule.provideVersion(EmptyAppConfig.class), serde, converter);
+    configManager = new ResourceOrFileConfigManager(EmptyAppConfig.class, ConfigManagerModule.provideVersion(EmptyAppConfig.class), serde, converter);
     configLoader = configLoaderConstructor.constructed().get(0);
     when(configLoader.load()).then((Answer<AppConfig>) invocation -> {
       Truth.assertThat(System.getProperty(Version.VERSION)).isEqualTo("1.2.3#45@now, revision: rev");

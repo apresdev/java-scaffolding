@@ -6,7 +6,7 @@ import javax.inject.Singleton;
 import io.javalin.http.Context;
 
 import dev.apres.scaffolding.config.AppConfig;
-import dev.apres.scaffolding.config.manager.ConfigModule.Config;
+import dev.apres.scaffolding.config.manager.ConfigManagerModule.Config;
 import dev.apres.scaffolding.version.Version;
 
 @Singleton

@@ -24,6 +24,8 @@ public class PatternReplacementResolver implements Resolver {
   private static final Joiner JOINER = Joiner.on(" -> ");
   private static final int MAX_DEPTH = 10;
 
+  public static final Pattern VARIABLE_PATTERN = buildPattern('$', '{', '}', ':');
+
   private final Pattern pattern;
   private final int keyGroup;
   private final int defaultGroup;
