@@ -35,6 +35,7 @@ import dev.apres.scaffolding.resolver.Resolver;
   private static final String CONTEXT_KEY = "ctx";
   private static final String BODY_ATTRIBUTE = GenericRequestBody.class.getName();
   /* default */ static final Pattern VARIABLE_PATTERN = PatternReplacementResolver.VARIABLE_PATTERN;
+  public static final String CONFIG_KEY = "cfg";
 
   private ParameterHandler() {
     throw new AssertionError();
@@ -54,7 +55,7 @@ import dev.apres.scaffolding.resolver.Resolver;
         param -> resolve(queryParameters, resolve(data, param))
     );
     try {
-      String  resolvedQuery = (String) variableResolver.resolve(query);
+      String resolvedQuery = (String) variableResolver.resolve(query);
       resolvedQuery = (String) sqlParameterResolver.resolve(resolvedQuery);
       return new SqlQuery(resolvedQuery, queryParameters);
     } catch (ParameterizedRuntimeException e) {

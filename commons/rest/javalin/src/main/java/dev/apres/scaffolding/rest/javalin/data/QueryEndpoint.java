@@ -8,6 +8,7 @@ import javax.inject.Inject;
 import io.javalin.http.Context;
 
 import dev.apres.scaffolding.config.AppConfig;
+import dev.apres.scaffolding.config.manager.ConfigManagerModule.Config;
 import dev.apres.scaffolding.db.DbException;
 import dev.apres.scaffolding.db.sql.SqlDbConnector;
 import dev.apres.scaffolding.db.sql.SqlDbConnectorFactory;
@@ -16,6 +17,7 @@ import dev.apres.scaffolding.db.sql.SqlRecordBuilder;
 import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.message.UserMessage;
+import dev.apres.scaffolding.resolver.Resolver;
 import dev.apres.scaffolding.rest.RestException;
 import dev.apres.scaffolding.rest.RestResponse;
 import dev.apres.scaffolding.rest.RestResponse.ApiStatus;
@@ -90,15 +92,20 @@ public abstract class QueryEndpoint extends LogAwareSingleton {
   }
 
   @Inject
-  /* default */ void configure(@Nonnull @Yaml Serde serde, @Nonnull SqlDbConnectorFactory factory, @Nonnull AppConfig config) {
+    /* default */ void configure(
+      @Nonnull @Yaml Serde serde,
+      @Nonnull SqlDbConnectorFactory factory,
+      @Nonnull AppConfig config,
+      @Nonnull @Config Resolver resolver
+  ) {
     Operations spec = serde.deserialize(new StreamSerializedInput(queries()), Operations.class);
     connector = factory.connector(config.get(spec.db()));
-    operations = spec.resolvedOperations();
-    reports = spec.resolvedReports();
+    operations = spec.resolvedOperations(resolver);
+    reports = spec.resolvedReports(resolver);
     if (!reports.isEmpty()) {
       reportsMetadata = Reports.reportsMetadata(getClass(), serde);
     }
-    this.variables = spec.variables();
+    this.variables = spec.resolvedVariables(resolver);
   }
 
   private RestResponse<?> list(QueryOperation operation, Context context, SqlRecordBuilder<?> recordBuilder) {
