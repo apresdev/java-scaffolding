@@ -35,6 +35,7 @@ import dev.apres.scaffolding.db.sql.SqlRecordReader;
 import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.io.IoSuppliers;
 import dev.apres.scaffolding.model.annotation.Model;
+import dev.apres.scaffolding.resolver.PatternReplacementResolver;
 import dev.apres.scaffolding.rest.javalin.TestRest;
 import dev.apres.scaffolding.rest.javalin.data.QueryEndpoint.Type;
 import dev.apres.scaffolding.type.SimpleType;
@@ -63,8 +64,9 @@ class QueryEndpointTest extends TestRest {
   void beforeEach() throws Exception {
     endpoint = new TestEndpoint();
     when(config.get("test")).thenReturn(dbConfig);
+    when(config.get("table")).thenReturn("table");
     when(factory.connector(dbConfig)).thenReturn(connector);
-    endpoint.configure(yaml(), factory, config);
+    endpoint.configure(yaml(), factory, config, new PatternReplacementResolver(PatternReplacementResolver.VARIABLE_PATTERN, config::get));
 
     recordBuilder = _MyData_SqlRecordBuilder::buildByName;
     app = createJavalinApp();

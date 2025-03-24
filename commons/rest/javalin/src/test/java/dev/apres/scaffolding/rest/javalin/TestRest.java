@@ -38,7 +38,7 @@ import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.config._EmptyAppConfig;
 import dev.apres.scaffolding.config.common.ToggleConfig.State;
 import dev.apres.scaffolding.config.manager.ConfigManager;
-import dev.apres.scaffolding.config.manager.ConfigModule.Config;
+import dev.apres.scaffolding.config.manager.ConfigManagerModule.Config;
 import dev.apres.scaffolding.date.DatesModule;
 import dev.apres.scaffolding.date.TestDates;
 import dev.apres.scaffolding.io.IoSuppliers;

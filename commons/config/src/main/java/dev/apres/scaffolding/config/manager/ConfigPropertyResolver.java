@@ -18,6 +18,7 @@ import dev.apres.scaffolding.resolver.PatternReplacementResolver;
 import dev.apres.scaffolding.resolver.Resolver;
 import dev.apres.scaffolding.util.Loop;
 
+// internal resolver to resolve the configuration when loading it from YAML files.
 /* default */ class ConfigPropertyResolver implements Resolver {
 
   private static final String ENV_PREFIX = "env.";
@@ -33,7 +34,7 @@ import dev.apres.scaffolding.util.Loop;
     this.configAsMap = configAsMap;
     this.missing = missing;
 
-    this.pattern = PatternReplacementResolver.buildPattern('$', '{', '}', ':');
+    this.pattern = PatternReplacementResolver.VARIABLE_PATTERN;
     this.delegate = new PatternReplacementResolver(pattern, buildReplacements(config, configAsMap));
   }
 

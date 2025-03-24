@@ -2,7 +2,7 @@
 db: test
 vars:
   cols: col1, col2
-  table: table
+  table: '${cfg.table}'
 operations:
   testList:
     projections: ${cols}
