@@ -944,7 +944,10 @@ import dev.apres.scaffolding.util.Check;
               // Re-use the supplied identifier.  This guards against non-idempotent idProviders.
               entity -> identifier,
               // Pass the current version.  This ensures that we continue re-using the same item and guards against concurrent undeletes.
-              Integer.parseInt(cause.item().get(VERSION).n())
+              Optional.ofNullable(cause.item().get(VERSION))
+                  .map(AttributeValue::n)
+                  .map(Integer::parseInt)
+                  .orElse(1)
           );
         } else {
           this.createFailures.increment();
