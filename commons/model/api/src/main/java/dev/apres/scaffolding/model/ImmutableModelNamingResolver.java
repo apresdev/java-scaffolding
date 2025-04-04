@@ -52,9 +52,11 @@ import dev.apres.scaffolding.util.Classes;
     String name = Classes.simpleName(implementation);
     if (name.charAt(0) == IMPLEMENTATION_PREFIX) {
       Optional<Class<?>> superClass = superClassOrSingleInterface(implementation);
-      if (superClass.isPresent()
-          && Classes.simpleName(implementation).equals(IMPLEMENTATION_PREFIX + Classes.simpleName(superClass.get()))) {
-        return superClass;
+      while (superClass.isPresent()) {
+        if (Classes.simpleName(implementation).equals(IMPLEMENTATION_PREFIX + Classes.simpleName(superClass.get()))) {
+          return superClass;
+        }
+        superClass = superClassOrSingleInterface(superClass.get());
       }
     }
     return Optional.empty();

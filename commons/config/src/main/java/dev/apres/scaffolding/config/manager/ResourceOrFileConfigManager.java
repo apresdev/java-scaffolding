@@ -8,6 +8,7 @@ import javax.inject.Singleton;
 import dev.apres.scaffolding.concurrent.LazyReference;
 import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.config.manager.ConfigManagerModule.Config;
+import dev.apres.scaffolding.model.ModelNamingResolver;
 import dev.apres.scaffolding.property.Property;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.serde.Serde;
@@ -21,9 +22,15 @@ import dev.apres.scaffolding.version.Version;
   private final LazyReference<AppConfig> config;
 
   @Inject
-  /* default */ ResourceOrFileConfigManager(Class<? extends AppConfig> type, @Config Version version, @Yaml Serde serde, Converter converter) {
+  /* default */ ResourceOrFileConfigManager(
+      Class<? extends AppConfig> type,
+      @Config Version version,
+      @Yaml Serde serde,
+      Converter converter,
+      ModelNamingResolver modelNamingResolver
+  ) {
     super();
-    this.loader = new ConfigLoader(type, serde, converter);
+    this.loader = new ConfigLoader(type, serde, converter, modelNamingResolver);
     this.config = LazyReference.reference(() -> load(loader, version));
   }
 

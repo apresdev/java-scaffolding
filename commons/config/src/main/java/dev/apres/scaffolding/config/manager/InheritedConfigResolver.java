@@ -9,16 +9,19 @@ import com.google.common.collect.Maps;
 import dev.apres.scaffolding.config.Config;
 import dev.apres.scaffolding.config.common.InheritedConfig;
 import dev.apres.scaffolding.merge.MergeStrategy;
+import dev.apres.scaffolding.model.ModelNamingResolver;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.type.TypeWrapper;
 
 /* default */ class InheritedConfigResolver {
 
   private final Converter converter;
+  private final ModelNamingResolver modelNamingResolver;
 
-  /* default */ InheritedConfigResolver(Converter converter) {
+  /* default */ InheritedConfigResolver(Converter converter, ModelNamingResolver modelNamingResolver) {
     super();
     this.converter = converter;
+    this.modelNamingResolver = modelNamingResolver;
   }
 
   /* default */ Config resolveInheritedConfigs(Config config) {
@@ -37,7 +40,7 @@ import dev.apres.scaffolding.type.TypeWrapper;
   }
 
   private <C extends InheritedConfig<C>> InheritedConfig<C> resolveInheritedConfig(InheritedConfig<? extends C> config) {
-    TypeWrapper type = TypeWrapper.of(config.getClass());
+    TypeWrapper type = TypeWrapper.of(modelNamingResolver.modelBaseClass(config.getClass()).orElse(config.getClass()));
     Map<String, Object> parent = Maps.newHashMap();
     InheritedConfig<C> withoutNested = config.withNested(Map.of());
     withoutNested.entries().forEach(e -> parent.put(e.getKey(), e.getValue()));

@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.mockito.Mock;
 
 import dev.apres.scaffolding.config.ConfigurationException;
 import dev.apres.scaffolding.config.manager.TestInheritedAppConfig.TestInheritedConfig;
@@ -21,6 +22,7 @@ import dev.apres.scaffolding.date.Dates;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
 import dev.apres.scaffolding.io.IoSuppliers;
 import dev.apres.scaffolding.message.Messages;
+import dev.apres.scaffolding.model.ModelNamingResolver;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.serde.Serde;
 import dev.apres.scaffolding.serde.jackson.DefaultJacksonModule;
@@ -33,6 +35,8 @@ import dev.apres.scaffolding.type.TypeWrapper;
 
 class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
 
+  @Mock
+  private ModelNamingResolver modelNamingResolver;
   private ConfigLoader loader;
 
   @BeforeEach
@@ -40,7 +44,7 @@ class ConfigLoaderTest extends BaseTest implements TestWithJacksonPolymorphism {
     ConfigLoaderComponent component = DaggerConfigLoaderTest_ConfigLoaderComponent.builder()
         .dates(Dates.INSTANCE)
         .build();
-    loader = new ConfigLoader(TestAppConfig.class, component.yaml(), component.converter());
+    loader = new ConfigLoader(TestAppConfig.class, component.yaml(), component.converter(), modelNamingResolver);
   }
 
   @AfterEach

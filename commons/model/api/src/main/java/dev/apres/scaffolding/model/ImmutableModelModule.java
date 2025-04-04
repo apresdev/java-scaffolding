@@ -4,7 +4,7 @@ import dagger.Binds;
 import dagger.Module;
 import dagger.multibindings.IntoSet;
 
-@Module
+@Module(includes = ModelNamingResolverModule.class)
 public interface ImmutableModelModule {
 
   @Binds
