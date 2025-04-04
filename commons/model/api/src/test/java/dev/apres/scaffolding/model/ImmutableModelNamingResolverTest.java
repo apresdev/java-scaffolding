@@ -87,8 +87,15 @@ class ImmutableModelNamingResolverTest extends BaseTest {
     Truth.assertThat(resolver.modelBaseClass(_MySubModelObject.class)).isEmpty();
   }
 
+  @Test
+  void testModelBaseClassWithIntermediateClass() throws Exception {
+    Truth.assertThat(resolver.modelBaseClass(_MyModel.class)).hasValue(MyModel.class);
+  }
+
   // CHECKSTYLE.OFF: TypeName
   /* default */ interface _MyGeneratedModel_WithSuffix {}
+
+  private interface MyModel {}
 
   private interface _MyContract {}
 
@@ -97,6 +104,10 @@ class ImmutableModelNamingResolverTest extends BaseTest {
   private static class _MyOtherModelObject {}
 
   private static class _MySubModelObject extends _MyModelObject {}
+
+  private static class _MyModel_Intermediate implements MyModel {}
+
+  private static class _MyModel extends _MyModel_Intermediate {}
   // CHECKSTYLE.ON: TypeName
 
 }
