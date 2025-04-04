@@ -145,6 +145,10 @@ class UnitProcessorTest extends BaseModelProcessorTest {
           @Override
           @SuppressWarnings({ "unchecked" })
           public UnitQuantity<ByteUnit> deserialize(JsonParser parser, DeserializationContext context) throws IOException {
+            if (parser.isExpectedStartObjectToken()) {
+              var type = context.getTypeFactory().constructParametricType(UnitQuantity.class, ByteUnit.class);
+              return context.readValue(parser, type);
+            }
             return UnitQuantity.parse(parser.getText(), ByteUnit.class);
           }
         }

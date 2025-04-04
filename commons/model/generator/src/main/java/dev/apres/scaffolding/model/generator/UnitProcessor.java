@@ -41,7 +41,13 @@ import dev.apres.scaffolding.unit.UnitQuantity;
 
   private MethodSpec deserialize(TypeName deserializedType) {
     TypeName unit = ((ParameterizedTypeName) deserializedType).typeArguments.get(0);
-    CodeBlock code = CodeBlock.of("return $T.parse(parser.getText(), $T.class);", UnitQuantity.class, unit);
+    CodeBlock code = CodeBlock.builder()
+        .beginControlFlow("if (parser.isExpectedStartObjectToken())")
+        .addStatement("var type = context.getTypeFactory().constructParametricType($T.class, $T.class)", UnitQuantity.class, unit)
+        .addStatement("return context.readValue(parser, type)")
+        .endControlFlow()
+        .addStatement("return $T.parse(parser.getText(), $T.class)", UnitQuantity.class, unit)
+        .build();
     return SerdeProcessor.createDeserializeMethod(deserializedType, code);
   }
 
