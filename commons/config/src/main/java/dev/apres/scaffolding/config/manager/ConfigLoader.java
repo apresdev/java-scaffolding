@@ -22,6 +22,7 @@ import dev.apres.scaffolding.log.LogAwareSingleton;
 import dev.apres.scaffolding.merge.MergeStrategy;
 import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.SimpleMessage;
+import dev.apres.scaffolding.model.ModelNamingResolver;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.serde.Deserializer.StreamSerializedInput;
 import dev.apres.scaffolding.serde.Serde;
@@ -45,12 +46,14 @@ import dev.apres.scaffolding.util.Resources;
   private final TypeWrapper type;
   private final Serde serde;
   private final Converter converter;
+  private final ModelNamingResolver modelNamingResolver;
 
-  /* default */ ConfigLoader(Class<?> type, Serde serde, Converter converter) {
+  /* default */ ConfigLoader(Class<?> type, Serde serde, Converter converter, ModelNamingResolver modelNamingResolver) {
     super();
     this.type = TypeWrapper.of(type);
     this.serde = serde;
     this.converter = converter;
+    this.modelNamingResolver = modelNamingResolver;
   }
 
   /* default */ AppConfig load() {
@@ -76,7 +79,7 @@ import dev.apres.scaffolding.util.Resources;
     // the config should now be fully resolved, convert it back to the Java model
     config = converter.convert(fullyResolved, type);
     // resolve all inherited configs within the config
-    return (AppConfig) new InheritedConfigResolver(converter).resolveInheritedConfigs(config);
+    return (AppConfig) new InheritedConfigResolver(converter, modelNamingResolver).resolveInheritedConfigs(config);
   }
 
   @SuppressWarnings("PMD.CloseResource") // closed by the deserializer

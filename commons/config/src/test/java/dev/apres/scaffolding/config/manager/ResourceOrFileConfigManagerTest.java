@@ -12,6 +12,7 @@ import dev.apres.scaffolding.config.AppConfig;
 import dev.apres.scaffolding.config.EmptyAppConfig;
 import dev.apres.scaffolding.config._EmptyAppConfig;
 import dev.apres.scaffolding.config.common._SystemConfig;
+import dev.apres.scaffolding.model.ModelNamingResolver;
 import dev.apres.scaffolding.property.Property;
 import dev.apres.scaffolding.serde.Converter;
 import dev.apres.scaffolding.serde.Serde;
@@ -24,6 +25,8 @@ class ResourceOrFileConfigManagerTest extends BaseTest {
   private Serde serde;
   @Mock
   private Converter converter;
+  @Mock
+  private ModelNamingResolver modelNamingResolver;
   private ResourceOrFileConfigManager configManager;
   private ConfigLoader configLoader;
   private AppConfig config;
@@ -46,7 +49,13 @@ class ResourceOrFileConfigManagerTest extends BaseTest {
       Truth.assertThat(context.arguments().get(2)).isSameInstanceAs(converter);
 
     });
-    configManager = new ResourceOrFileConfigManager(EmptyAppConfig.class, ConfigManagerModule.provideVersion(EmptyAppConfig.class), serde, converter);
+    configManager = new ResourceOrFileConfigManager(
+        EmptyAppConfig.class,
+        ConfigManagerModule.provideVersion(EmptyAppConfig.class),
+        serde,
+        converter,
+        modelNamingResolver
+    );
     configLoader = configLoaderConstructor.constructed().get(0);
     when(configLoader.load()).then((Answer<AppConfig>) invocation -> {
       Truth.assertThat(System.getProperty(Version.VERSION)).isEqualTo("1.2.3#45@now, revision: rev");
