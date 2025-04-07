@@ -6,6 +6,7 @@ import javax.annotation.Nullable;
 
 import dev.apres.scaffolding.exception.ParameterizedRuntimeException;
 import dev.apres.scaffolding.message.Message;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.message.UserMessage;
 
 public class RestException extends ParameterizedRuntimeException {
@@ -50,6 +51,11 @@ public class RestException extends ParameterizedRuntimeException {
 
   public List<RestError> errors() {
     return errors;
+  }
+
+  @Override
+  public String getMessage() {
+    return Messages.format("{}. Errors: {}", super.getMessage(), errors);
   }
 
   private static RestError restErrorFromMessage(UserMessage message) {

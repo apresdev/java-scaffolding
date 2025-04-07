@@ -176,7 +176,7 @@ class JwtVerifierTest extends BaseTest implements TestDates {
                                                       .build());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("Error building JWT verifier");
+        .isEqualTo("Error building JWT verifier. Errors: [RestError{message=jwt-01, description=Error building JWT verifier}]");
   }
 
   @Test
@@ -399,7 +399,7 @@ class JwtVerifierTest extends BaseTest implements TestDates {
                                                       .build());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("Invalid JWT token");
+        .isEqualTo("Invalid JWT token. Errors: [RestError{message=jwt-02, description=Invalid JWT token}]");
   }
 
   private static Stream<Arguments> algorithms() throws Exception {
