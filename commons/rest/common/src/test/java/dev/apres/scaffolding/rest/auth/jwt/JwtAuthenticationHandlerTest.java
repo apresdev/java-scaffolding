@@ -88,7 +88,7 @@ class JwtAuthenticationHandlerTest extends BaseTest {
                                                       .build());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("Missing authorization header");
+        .isEqualTo("Missing authorization header. Errors: [RestError{message=auth-01, description=Unauthorized}]");
   }
 
   @Test
@@ -109,7 +109,7 @@ class JwtAuthenticationHandlerTest extends BaseTest {
                                                       .build());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("Missing scheme in authorization header");
+        .isEqualTo("Missing scheme in authorization header. Errors: [RestError{message=auth-02, description=Unauthorized}]");
   }
 
   @Test
@@ -130,7 +130,7 @@ class JwtAuthenticationHandlerTest extends BaseTest {
                                                       .build());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("Invalid scheme in authorization header: 'basic'");
+        .isEqualTo("Invalid scheme in authorization header: 'basic'. Errors: [RestError{message=auth-03, description=Unauthorized}]");
   }
 
   @Test

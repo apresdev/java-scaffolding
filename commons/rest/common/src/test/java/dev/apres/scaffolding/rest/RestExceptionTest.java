@@ -18,7 +18,7 @@ class RestExceptionTest extends BaseTest {
     Truth.assertThat(ex.errors()).containsExactly(_RestError.builder().message("code").description("message").build());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("message");
+        .isEqualTo("message. Errors: [RestError{message=code, description=message}]");
   }
 
   @Test
@@ -28,7 +28,7 @@ class RestExceptionTest extends BaseTest {
     Truth.assertThat(ex.errors()).containsExactly(_RestError.builder().message("401").description("not authorized").build());
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("not authorized");
+        .isEqualTo("not authorized. Errors: [RestError{message=401, description=not authorized}]");
   }
 
   @Test
@@ -39,7 +39,7 @@ class RestExceptionTest extends BaseTest {
     Truth.assertThat(ex.errors()).containsExactly(error);
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("not authorized");
+        .isEqualTo("not authorized. Errors: [RestError{message=401, description=not authorized}]");
   }
 
   @Test
@@ -53,7 +53,8 @@ class RestExceptionTest extends BaseTest {
     Truth.assertThat(ex.errors()).containsExactlyElementsIn(errors);
     Truth.assertThat(ex)
         .hasMessageThat()
-        .isEqualTo("not authorized");
+        .isEqualTo("not authorized. Errors: [RestError{message=401, description=not authorized}, "
+                   + "RestError{message=403, description=forbidden}]");
   }
 
 }
