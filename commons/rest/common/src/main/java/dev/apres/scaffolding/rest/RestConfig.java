@@ -15,6 +15,8 @@ import dev.apres.scaffolding.model.annotation.Model.Property;
 import dev.apres.scaffolding.model.annotation.Model.PropertyType;
 import dev.apres.scaffolding.rest.auth.AuthConfig;
 import dev.apres.scaffolding.rest.auth._AuthConfig;
+import dev.apres.scaffolding.unit.ByteUnit;
+import dev.apres.scaffolding.unit.UnitQuantity;
 import dev.apres.scaffolding.util.Loop;
 
 @Model
@@ -22,6 +24,11 @@ public interface RestConfig extends Config {
 
   default int port() {
     return 8080;
+  }
+
+  @Nonnull
+  default UnitQuantity<ByteUnit> maxRequestLength() {
+    return new UnitQuantity<>(1, ByteUnit.MEGA);
   }
 
   @Nonnull
