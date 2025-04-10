@@ -5,12 +5,13 @@ import static dev.apres.scaffolding.test.TestHelper.assertAll;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpResponse.BodyHandlers;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
@@ -42,6 +43,7 @@ import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3ClientBuilder;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
@@ -53,6 +55,7 @@ import dev.apres.scaffolding.blob.UploadObjectRequest;
 import dev.apres.scaffolding.blob._UploadObjectRequest;
 import dev.apres.scaffolding.cloud.aws.AwsConnector;
 import dev.apres.scaffolding.http.HttpMethod;
+import dev.apres.scaffolding.io.IoSuppliers;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.message.Message;
 import dev.apres.scaffolding.message.Messages;
@@ -120,7 +123,7 @@ final class S3ConnectorIntegrationTest extends BaseTest implements AwsConnector<
 
   @SuppressWarnings("deprecation")
   @Test
-  void testPrepareUpload() throws URISyntaxException, IOException, InterruptedException {
+  void testPrepareUpload() throws Exception {
 
     final var data =
         """
@@ -175,9 +178,7 @@ final class S3ConnectorIntegrationTest extends BaseTest implements AwsConnector<
       @Nonnull final UploadObjectRequest actual,
       @Nonnull final int expectedStatusCode,
       final byte[] data
-  ) throws URISyntaxException,
-           IOException,
-           InterruptedException {
+  ) throws Exception {
 
     Truth.assertWithMessage("the bucket should be empty")
         .that(this.connector.listObjects("/", null).toList())
@@ -275,6 +276,39 @@ final class S3ConnectorIntegrationTest extends BaseTest implements AwsConnector<
     assertDoesNotThrow(() -> this.connector.deleteObject("/bar"));
     Truth.assertThat(this.connector.listObjects("", null).toList()).hasSize(2);
 
+  }
+
+  @Test
+  void testPutObject() {
+
+    final var names = List.of("/foo", "/bar", "/baz");
+
+    // Upload three simple files
+    names.forEach(
+        key -> this.connector.putObject(
+            key,
+            IoSuppliers.from(new ByteArrayInputStream(key.getBytes(StandardCharsets.UTF_8))),
+            "text/plain"
+        )
+    );
+
+    Truth.assertThat(this.connector.listObjects("", null).toList()).hasSize(3);
+
+    names.forEach(
+        key -> {
+          try {
+            Truth.assertThat(IoSuppliers.from(s3.getObjectAsBytes(GetObjectRequest.builder()
+                                                                      .bucket(BUCKET_UNDER_TEST)
+                                                                      .key(key)
+                                                                      .build())
+                                                  .asInputStream()
+                             ).readAsString()
+            ).isEqualTo(key);
+          } catch (IOException e) {
+            throw new RuntimeException(e);
+          }
+        }
+    );
   }
 
   /** Simulates SdkExceptions. */

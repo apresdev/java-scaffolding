@@ -26,8 +26,10 @@ import dev.apres.scaffolding.blob.UploadObjectRequest;
 import dev.apres.scaffolding.blob.s3.commands.DeleteObjectCommand;
 import dev.apres.scaffolding.blob.s3.commands.ListObjectsCommand;
 import dev.apres.scaffolding.blob.s3.commands.PrepareUploadCommand;
+import dev.apres.scaffolding.blob.s3.commands.PutObjectCommand;
 import dev.apres.scaffolding.cloud.aws.AwsConfig;
 import dev.apres.scaffolding.cloud.aws.AwsConnector;
+import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.lifecycle.Initializable;
 import dev.apres.scaffolding.lifecycle.Terminator;
 import dev.apres.scaffolding.log.LogAware;
@@ -82,6 +84,10 @@ import dev.apres.scaffolding.util.Default;
    */
   private Timer deleteObjectTimer;
   /**
+   * Tracks the invocation count and invocation time of the {@link S3Connector#putObject(String, InputStreamSupplier)} operation.
+   */
+  private Timer putObjectTimer;
+  /**
    * Tracks the invocation count and invocation time of the {@link S3Connector#listObjects(String, String)} operation.
    */
   private Timer listObjectsTimer;
@@ -93,6 +99,10 @@ import dev.apres.scaffolding.util.Default;
    * Tracks the failure rate of the {@link S3Connector#deleteObject(String)} operation.
    */
   private Counter deleteObjectFailures;
+  /**
+   * Tracks the failure rate of the {@link S3Connector#putObject(String, InputStreamSupplier)} operation.
+   */
+  private Counter putObjectFailures;
   /**
    * Tracks the failure rate of the {@link S3Connector#listObjects(String, String)} operation.
    */
@@ -142,6 +152,22 @@ import dev.apres.scaffolding.util.Default;
 
     } catch (final SdkException e) {
       throw new BlobStoreException(Messages.format("failed to delete object at path {} in bucket {}", path, config.bucket()), e);
+    }
+
+  }
+
+  @Override
+  public void putObject(@Nonnull String path, @Nonnull InputStreamSupplier content, @Nonnull String contentType) {
+
+    try {
+
+      // Create and invoke a putObject command.
+      this.invoke(
+          putObjectCommand(path, content, contentType)
+      );
+
+    } catch (final SdkException e) {
+      throw new BlobStoreException(Messages.format("failed to put object at path {} in bucket {}", path, config.bucket()), e);
     }
 
   }
@@ -276,6 +302,22 @@ import dev.apres.scaffolding.util.Default;
   }
 
   /**
+   * Creates a new command to store an object in the S3 bucket.
+   *
+   * @param path The path to the object to store.
+   * @param content The content of the object to store.
+   * @param contentType The content type of the object.
+   * @return The command.
+   */
+  private Command<Void> putObjectCommand(@Nonnull final String path, @Nonnull final InputStreamSupplier content, @Nonnull String contentType) {
+    return Commands.observe(
+        new PutObjectCommand(s3, this.config, path, content, contentType),
+        this.putObjectTimer,
+        this.putObjectFailures
+    );
+  }
+
+  /**
    * Configures the AWS client.
    */
   private void configureClient() {
@@ -296,6 +338,7 @@ import dev.apres.scaffolding.util.Default;
   private void configureTimers() {
     this.prepareUploadTimer = operationTimer("prepareUpload");
     this.deleteObjectTimer = operationTimer("deleteObject");
+    this.putObjectTimer = operationTimer("putObject");
     this.listObjectsTimer = operationTimer("listObjects");
   }
 
@@ -305,6 +348,7 @@ import dev.apres.scaffolding.util.Default;
   private void configureFailureCounters() {
     this.prepareUploadFailures = operationFailures("prepareUpload");
     this.deleteObjectFailures = operationFailures("deleteObject");
+    this.putObjectFailures = operationFailures("putObject");
     this.listObjectsFailures = operationFailures("listObjects");
   }
 
