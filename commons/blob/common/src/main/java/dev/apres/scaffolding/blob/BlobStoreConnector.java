@@ -4,6 +4,7 @@ import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import dev.apres.scaffolding.io.InputStreamSupplier;
 import dev.apres.scaffolding.lifecycle.Terminable;
 
 /**
@@ -30,6 +31,15 @@ public interface BlobStoreConnector extends Terminable {
    * @param path The path to the object to delete.
    */
   void deleteObject(@Nonnull String path);
+
+  /**
+   * Puts an object in the BlobStore at the given path.
+   *
+   * @param path The path to the object to store.
+   * @param content The content of the object to store.
+   * @param contentType The content type of the object to store.
+   */
+  void putObject(@Nonnull String path, @Nonnull InputStreamSupplier content, @Nonnull String contentType);
 
   /**
    * Lists the objects in a given path within the Blob Store.
