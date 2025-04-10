@@ -79,6 +79,8 @@ import dev.apres.scaffolding.tracing.otel.OtelTracingConfig;
 import dev.apres.scaffolding.tracing.otel.OtelTracingConfig.OtelConfig;
 import dev.apres.scaffolding.tracing.otel._OtelTracingConfig;
 import dev.apres.scaffolding.type.TypeWrapper;
+import dev.apres.scaffolding.unit.ByteUnit;
+import dev.apres.scaffolding.unit.UnitQuantity;
 import dev.apres.scaffolding.version.Version;
 
 @SuppressWarnings("PMD.CouplingBetweenObjects")
@@ -299,6 +301,7 @@ public abstract class TestRest extends BaseTest implements TestDates, TestWithJa
     @Provides
     static RestConfig provideRestConfig() {
       return _RestConfig.builder()
+          .maxRequestLength(new UnitQuantity<>(10, ByteUnit.KILO))
           .log(_RestLogConfig.builder()
                    .maxBodyLength(100)
                    .build())
