@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import javax.annotation.Nonnull;
@@ -707,6 +708,43 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
     Truth.assertThat(listCustomerResult.count()).isEqualTo(5);
     final var customerItems = listCustomerResult.data().toList();
     Truth.assertThat(customerItems).hasSize(5);
+  }
+
+  @Test
+  void testListWithOneMBScanLimitReached() {
+    final var collection = TableKey.parse("tenant:testList");
+
+    // 50 customers * 100 items * ~700 bytes = at least 3.5MB of data
+    IntStream.rangeClosed(1, 50).forEach((i) -> {
+      final TestCustomerInput input = _TestCustomerInput.builder()
+          .id("large-customer" + i)
+          .name("large-customer" + i)
+          .email("customer." + i + ".list.com")
+          .addAllItems(
+              IntStream.range(1, 100)
+                  .mapToObj(j -> ("abc" + i + '-' + j + '-').repeat(100))
+                  .collect(Collectors.toList())
+          )
+          .regDate(ZonedDateTime.now())
+          .build();
+
+      connector.create(TestCustomer.class, collection, TestCustomerInput.class, input, TableDbConnector::defaultIdentifier);
+    });
+
+    final var listCustomerResult = connector.query(
+        TestCustomer.class,
+        collection,
+        Expressions.startsWith(Expressions.attribute("name"), "large-customer"),
+        5,
+        null
+    );
+    Truth.assertThat(listCustomerResult.count()).isEqualTo(50);
+    final var customerItems = listCustomerResult.data().toList();
+    Truth.assertThat(customerItems).hasSize(5);
+
+    assertSuccessMetrics("list.count");
+    assertSuccessMetrics("list.query");
+
   }
 
   @Test

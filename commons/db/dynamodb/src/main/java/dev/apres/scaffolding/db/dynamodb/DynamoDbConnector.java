@@ -761,9 +761,12 @@ import dev.apres.scaffolding.util.Check;
           .filterExpression(filterExpression.expression())
           .build();
 
-      final Supplier<QueryResponse> countOp = () -> this.client.query(countRequest);
-      final var countResponse = this.listCountTimer.wrap(countOp).get();
-      count = countResponse.count();
+      final Supplier<Integer> countOp = () -> this.client.queryPaginator(countRequest)
+          .stream()
+          .map(QueryResponse::count)
+          .reduce(0, Integer::sum);
+
+      count = this.listCountTimer.wrap(countOp).get();
 
     } catch (final SdkException cause) {
       this.listCountFailures.increment();
