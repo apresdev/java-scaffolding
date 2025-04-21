@@ -17,7 +17,7 @@ import dev.apres.scaffolding.message.Messages;
 @Testcontainers
 class MySqlConnectorTest extends BaseJdbcConnectorTest<MySqlConfig> {
 
-  private static final MySQLContainer<?> MYSQL_CONTAINER = new MySQLContainer<>("mysql:latest");
+  private static final MySQLContainer<?> MYSQL_CONTAINER = new MySQLContainer<>("mysql:9.0.1");
   private static final int MYSQL_PORT = 3306;
 
   private JdbcConnector<MySqlConfig> connector;
