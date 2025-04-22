@@ -711,7 +711,7 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
   }
 
   @Test
-  void testListWithOneMBScanLimitReached() {
+  void testListWithOneMbScanLimitReached() {
     final var collection = TableKey.parse("tenant:testList");
 
     // 50 customers * 100 items * ~700 bytes = at least 3.5MB of data
