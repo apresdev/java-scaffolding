@@ -851,6 +851,42 @@ class DynamoDbConnectorIntegrationTest extends BaseTest implements TestWithJacks
   }
 
   @Test
+  void testListWithMoreThanOneHundredInOperands() {
+    final var collection = TableKey.parse("tenant:testListIn");
+
+    // 50 customers * 100 items * ~700 bytes = at least 3.5MB of data
+    IntStream.rangeClosed(1, 200).forEach((i) -> {
+      final TestCustomerInput input = _TestCustomerInput.builder()
+          .id("in-customer-" + i)
+          .name("in-customer-" + i)
+          .email("customer." + i + ".list.com")
+          .addItem("a" + i)
+          .regDate(ZonedDateTime.now())
+          .build();
+
+      connector.create(TestCustomer.class, collection, TestCustomerInput.class, input, TableDbConnector::defaultIdentifier);
+    });
+
+    final var values = IntStream.range(1, 200)
+        .mapToObj(i -> "in-customer-" + i)
+        .collect(Collectors.toList());
+    final var listCustomerResult = connector.query(
+        TestCustomer.class,
+        collection,
+        Expressions.in(Expressions.attribute("name"), values),
+        5,
+        null
+    );
+    Truth.assertThat(listCustomerResult.count()).isEqualTo(199);
+    final var customerItems = listCustomerResult.data().toList();
+    Truth.assertThat(customerItems).hasSize(5);
+
+    assertSuccessMetrics("list.count");
+    assertSuccessMetrics("list.query");
+
+  }
+
+  @Test
   void testUpsert() {
     final var collection = TableKey.parse("tenant:testUpsert");
     final TestPhoneNumberInput input = _TestPhoneNumberInput.builder()
