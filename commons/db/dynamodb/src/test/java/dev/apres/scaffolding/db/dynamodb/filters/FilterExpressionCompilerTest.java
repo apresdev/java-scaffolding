@@ -4,8 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import javax.annotation.Nonnull;
 
+import com.google.common.base.Joiner;
 import com.google.common.truth.Truth;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -20,6 +23,7 @@ import dev.apres.scaffolding.db.table.filters._Comparator;
 import dev.apres.scaffolding.db.table.filters._Constant;
 import dev.apres.scaffolding.db.table.filters._LogicalExpression;
 import dev.apres.scaffolding.exception.InvalidArgumentException;
+import dev.apres.scaffolding.message.Messages;
 import dev.apres.scaffolding.test.BaseTest;
 
 class FilterExpressionCompilerTest extends BaseTest {
@@ -200,6 +204,35 @@ class FilterExpressionCompilerTest extends BaseTest {
               ":v_2", AttributeValue.fromS("b"),
               ":v_3", AttributeValue.fromS("c")
           )
+      );
+    }
+
+    @Test
+    void testInMoreThanOneHundredOperands() {
+      final var values = IntStream.range(0, 150)
+          .boxed()
+          .toList();
+      final var input = Expressions.in(Expressions.attribute("foo"), values);
+      final var output = FilterExpressionCompiler.compile(input);
+
+      Truth.assertThat(output).isNotNull();
+      final var part1 = IntStream.range(0, 100)
+          .mapToObj(i -> ":v_" + (i + 1))
+          .toList();
+      final var part2 = IntStream.range(100, 150)
+          .mapToObj(i -> ":v_" + (i + 1))
+          .toList();
+      Truth.assertThat(output.expression())
+          .isEqualTo(Messages.format("(#foo IN ({})) OR (#foo IN ({}))", Joiner.on(", ").join(part1), Joiner.on(", ").join(part2)));
+      Truth.assertThat(output.expressionNames()).isEqualTo(
+          Map.of(
+              "#foo", "foo"
+          )
+      );
+      Truth.assertThat(output.expressionValues()).isEqualTo(
+          IntStream.range(0, 150)
+              .boxed()
+              .collect(Collectors.toMap(i -> ":v_" + (i + 1), i -> AttributeValue.fromN(String.valueOf(i))))
       );
     }
 

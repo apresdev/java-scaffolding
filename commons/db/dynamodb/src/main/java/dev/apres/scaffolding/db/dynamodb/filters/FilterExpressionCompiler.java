@@ -1,5 +1,6 @@
 package dev.apres.scaffolding.db.dynamodb.filters;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
@@ -7,6 +8,7 @@ import javax.annotation.Nonnull;
 
 import com.google.common.base.Joiner;
 import com.google.common.base.Splitter;
+import com.google.common.collect.Lists;
 import software.amazon.awssdk.enhanced.dynamodb.Expression;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
 
@@ -43,6 +45,7 @@ public final class FilterExpressionCompiler {
       "gt", ">",      // Greater than
       "gte", ">="         // Greater than or equals
   );
+  private static final int MAX_IN_OPERANDS = 100;
 
   /**
    * An internal counter used to generate unique value keys.
@@ -163,14 +166,23 @@ public final class FilterExpressionCompiler {
 
   @Nonnull
   private Expression in(@Nonnull final In in) {
+    return Expression.or(
+        Lists.partition(in.values(), MAX_IN_OPERANDS).stream()
+            .map(partition -> in(in.target(), partition))
+            .collect(Collectors.toList())
+    );
+  }
+
+  @Nonnull
+  private Expression in(@Nonnull final Operand target, @Nonnull List<Operand> values) {
     final var builder = Expression.builder();
     return builder.expression(
             Messages.format(
                 "{} IN ({})",
-                operand(in.target(), builder),
+                operand(target, builder),
                 Joiner.on(", ")
                     .join(
-                        in.values().stream()
+                        values.stream()
                             .map(o -> this.operand(o, builder))
                             .toList()
                     )
