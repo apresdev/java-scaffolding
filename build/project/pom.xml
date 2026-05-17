@@ -105,7 +105,7 @@
     <pmd.skip>${ast.analysis.skip}</pmd.skip>
 
     <!-- CheckStyle configuration -->
-    <checkstyle.plugin.version>3.3.1</checkstyle.plugin.version>
+    <checkstyle.plugin.version>3.4.0</checkstyle.plugin.version>
     <checkstyle.version>10.17.0</checkstyle.version>
     <checkstyle.sevntu.version>1.44.1</checkstyle.sevntu.version>
     <checkstyle.fail>${ast.analysis.fail}</checkstyle.fail>
